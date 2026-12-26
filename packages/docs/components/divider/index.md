@@ -17,7 +17,7 @@
 ```vue
 <template>
   <p>第一段：我们终将远行，和过去稚嫩的自己告别。</p>
-  <c-divider />
+  <cc-divider />
   <p>第二段：保持冷静，继续前行。</p>
 </template>
 ```
@@ -33,9 +33,9 @@
 ```vue
 <template>
   <p>实线分隔</p>
-  <c-divider />
+  <cc-divider />
   <p>虚线分隔</p>
-  <c-divider border-style="dashed" />
+  <cc-divider border-style="dashed" />
   <p>结束</p>
 </template>
 ```
@@ -51,9 +51,9 @@
 ```vue
 <template>
   <p>默认</p>
-  <c-divider />
+  <cc-divider />
   <p>自定义颜色</p>
-  <c-divider color="#7693f5" />
+  <cc-divider color="#7693f5" />
 </template>
 ```
 
@@ -67,9 +67,9 @@
 
 ```vue
 <template>
-  <c-divider>居中文案</c-divider>
-  <c-divider content-position="left">左侧文案</c-divider>
-  <c-divider content-position="right">右侧文案</c-divider>
+  <cc-divider>居中文案</cc-divider>
+  <cc-divider content-position="left">左侧文案</cc-divider>
+  <cc-divider content-position="right">右侧文案</cc-divider>
 </template>
 ```
 
@@ -83,8 +83,8 @@
 
 ```vue
 <template>
-  <c-divider content-color="#7693f5">蓝色文字</c-divider>
-  <c-divider content-color="#874d00" content-background-color="#fff7e6">米色背景</c-divider>
+  <cc-divider content-color="#7693f5">蓝色文字</cc-divider>
+  <cc-divider content-color="#874d00" content-background-color="#fff7e6">米色背景</cc-divider>
 </template>
 ```
 
@@ -98,11 +98,11 @@
 
 ```vue
 <template>
-  <c-button type="text">编辑</c-button>
-  <c-divider direction="vertical" />
-  <c-button type="text">复制</c-button>
-  <c-divider direction="vertical" />
-  <c-button type="text" danger>删除</c-button>
+  <cc-button type="text">编辑</cc-button>
+  <cc-divider direction="vertical" />
+  <cc-button type="text">复制</cc-button>
+  <cc-divider direction="vertical" />
+  <cc-button type="text" danger>删除</cc-button>
 </template>
 ```
 
@@ -116,9 +116,9 @@
 
 ```vue
 <template>
-  <c-divider border-style="dashed">虚线居中</c-divider>
-  <c-divider border-style="dashed" content-position="left">虚线靠左</c-divider>
-  <c-divider border-style="dashed" content-position="right" content-color="#1677ff"> 可选区块 → </c-divider>
+  <cc-divider border-style="dashed">虚线居中</cc-divider>
+  <cc-divider border-style="dashed" content-position="left">虚线靠左</cc-divider>
+  <cc-divider border-style="dashed" content-position="right" content-color="#1677ff"> 可选区块 → </cc-divider>
 </template>
 ```
 
@@ -133,15 +133,15 @@
 ```vue
 <template>
   <h3 style="margin: 16px 0 0">基本信息</h3>
-  <c-divider style="margin: 12px 0" />
+  <cc-divider style="margin: 12px 0" />
   <p style="color: var(--ccui-color-text-secondary); margin: 0">姓名 / 头像 / 联系方式</p>
 
   <h3 style="margin: 24px 0 0">账号设置</h3>
-  <c-divider style="margin: 12px 0" />
+  <cc-divider style="margin: 12px 0" />
   <p style="color: var(--ccui-color-text-secondary); margin: 0">密码 / 双因素验证 / 登录历史</p>
 
   <h3 style="margin: 24px 0 0">通知偏好</h3>
-  <c-divider style="margin: 12px 0" />
+  <cc-divider style="margin: 12px 0" />
   <p style="color: var(--ccui-color-text-secondary); margin: 0">邮件 / 短信 / 站内消息</p>
 </template>
 ```
@@ -163,7 +163,7 @@ const styleMode = ref('solid')
 
 <template>
   <cc-segmented v-model="styleMode" :options="['solid', 'dashed']" style="margin-bottom: 12px" />
-  <c-divider :border-style="styleMode">当前线型：{{ styleMode }}</c-divider>
+  <cc-divider :border-style="styleMode">当前线型：{{ styleMode }}</cc-divider>
 </template>
 ```
 
@@ -171,20 +171,20 @@ const styleMode = ref('solid')
 
 ## 行内多段分组
 
-垂直 Divider 配合一行多段操作时，可以用多个 `c-divider direction="vertical"` 把按钮分成「编辑组 / 状态组 / 危险操作组」三段。
+垂直 Divider 配合一行多段操作时，可以用多个 `cc-divider direction="vertical"` 把按钮分成「编辑组 / 状态组 / 危险操作组」三段。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; align-items: center; gap: 4px">
-    <c-button type="text">复制</c-button>
-    <c-button type="text">编辑</c-button>
-    <c-divider direction="vertical" />
-    <c-button type="text">归档</c-button>
-    <c-button type="text">置顶</c-button>
-    <c-divider direction="vertical" />
-    <c-button type="text" danger>删除</c-button>
+    <cc-button type="text">复制</cc-button>
+    <cc-button type="text">编辑</cc-button>
+    <cc-divider direction="vertical" />
+    <cc-button type="text">归档</cc-button>
+    <cc-button type="text">置顶</cc-button>
+    <cc-divider direction="vertical" />
+    <cc-button type="text" danger>删除</cc-button>
   </div>
 </template>
 ```
@@ -203,3 +203,7 @@ const styleMode = ref('solid')
 | contentPosition        | `'left' \| 'right' \| 'center'` | `center`     | 文案位置       |
 | contentColor           | string                          | -            | 文案文字颜色   |
 | contentBackgroundColor | string                          | -            | 文案文字背景色 |
+
+## 样式定制
+
+`CcDivider` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `ui.text` 控制分隔线上的文字。

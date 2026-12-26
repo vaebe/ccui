@@ -1,79 +1,95 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-typography {
-  color: $ccui-color-text;
-  word-break: break-word;
-  font-size: $ccui-font-size;
-  line-height: $ccui-line-height-base;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  &:where(:not([data-unstyled])) {
+    color: $ccui-color-text;
+    font-size: var(--ccui-body-size, 16px);
+    line-height: var(--ccui-body-line-height, 1.7);
+  }
+  &--link,
+  &__edit,
+  &__copy,
+  &__expand,
+  &__collapse,
+  &__edit-input {
+    @include control.focus-ring;
+  }
+  &__edit-input {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+  }
 
-  &--secondary {
+  &--secondary:where(:not([data-unstyled])) {
     color: $ccui-color-text-secondary;
   }
 
-  &--success {
+  &--success:where(:not([data-unstyled])) {
     color: $ccui-color-success;
   }
 
-  &--warning {
+  &--warning:where(:not([data-unstyled])) {
     color: $ccui-color-warning;
   }
 
-  &--danger {
+  &--danger:where(:not([data-unstyled])) {
     color: $ccui-color-error;
   }
 
-  &--disabled {
+  &--disabled:where(:not([data-unstyled])) {
     color: $ccui-color-text-disabled;
     cursor: not-allowed;
     user-select: none;
   }
 
-  &--text {
+  &--text:where(:not([data-unstyled])) {
     font-size: inherit;
   }
 
-  &--paragraph {
+  &--paragraph:where(:not([data-unstyled])) {
     margin-bottom: 1em;
   }
 
-  &--title {
+  &--title:where(:not([data-unstyled])) {
     margin-top: 1.2em;
     margin-bottom: 0.5em;
     color: $ccui-color-text-heading;
     font-weight: 600;
   }
 
-  &--title-1 {
+  &--title-1:where(:not([data-unstyled])) {
     margin-top: 0;
     font-size: $ccui-font-size-heading-1;
     line-height: $ccui-line-height-heading-1;
   }
 
-  &--title-2 {
+  &--title-2:where(:not([data-unstyled])) {
     font-size: $ccui-font-size-heading-2;
     line-height: $ccui-line-height-heading-2;
   }
 
-  &--title-3 {
+  &--title-3:where(:not([data-unstyled])) {
     font-size: $ccui-font-size-heading-3;
     line-height: $ccui-line-height-heading-3;
   }
 
-  &--title-4 {
+  &--title-4:where(:not([data-unstyled])) {
     font-size: $ccui-font-size-heading-4;
     line-height: $ccui-line-height-heading-4;
   }
 
-  &--title-5 {
+  &--title-5:where(:not([data-unstyled])) {
     font-size: $ccui-font-size-heading-5;
     line-height: $ccui-line-height-heading-5;
   }
 
-  &--link {
+  &--link:where(:not([data-unstyled])) {
     color: $ccui-color-primary;
     text-decoration: none;
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
 
     &:hover {
       color: $ccui-color-primary-hover;
@@ -85,7 +101,7 @@
     }
   }
 
-  code {
+  &:where(:not([data-unstyled])) > code {
     margin: 0 0.2em;
     padding: 0.2em 0.4em;
     font-size: 85%;
@@ -95,7 +111,7 @@
     font-family: $ccui-font-family-code;
   }
 
-  kbd {
+  &:where(:not([data-unstyled])) > kbd {
     margin: 0 0.2em;
     padding: 0.15em 0.4em 0.1em;
     font-size: 90%;
@@ -106,18 +122,17 @@
     font-family: $ccui-font-family-code;
   }
 
-  mark {
+  &:where(:not([data-unstyled])) > mark {
     background-color: $ccui-color-warning-bg;
     padding: 0;
   }
 
   // L-3.7 copyable / editable / ellipsis
-  &__copy,
-  &__edit {
+  &:where(:not([data-unstyled])) > &__copy,
+  &:where(:not([data-unstyled])) > &__edit {
     margin-inline-start: 4px;
     color: $ccui-color-primary;
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
     font-size: 0.9em;
 
     &:hover {
@@ -125,13 +140,13 @@
     }
   }
 
-  &__copy.is-copied {
+  &:where(:not([data-unstyled])) > &__copy.is-copied {
     color: $ccui-color-success;
     cursor: default;
   }
 
-  &__expand,
-  &__collapse {
+  &:where(:not([data-unstyled])) > &__expand,
+  &:where(:not([data-unstyled])) > &__collapse {
     margin-inline-start: 4px;
     color: $ccui-color-primary;
     cursor: pointer;
@@ -141,58 +156,35 @@
     }
   }
 
-  &__edit-input {
+  &:where(:not([data-unstyled])) > &__edit-input {
     display: inline-block;
-    width: 100%;
-    min-width: 200px;
     padding: 4px 8px;
     font: inherit;
     color: inherit;
     background: $ccui-color-bg-elevated;
     border: 1px solid $ccui-color-border;
     border-radius: $ccui-border-radius-sm;
-    outline: none;
     resize: vertical;
-    transition: border-color $ccui-motion-duration-mid;
 
     &:focus {
       border-color: $ccui-color-primary;
     }
   }
 
-  // 单行截断
-  &--ellipsis {
+  &__clipped {
+    display: block;
+    max-width: 100%;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
 
-  // 多行截断（webkit line-clamp）
-  &--ellipsis-2,
-  &--ellipsis-3,
-  &--ellipsis-4,
-  &--ellipsis-5,
-  &--ellipsis-6 {
-    overflow: hidden;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-  }
-
-  &--ellipsis-2 {
-    -webkit-line-clamp: 2;
-  }
-  &--ellipsis-3 {
-    -webkit-line-clamp: 3;
-  }
-  &--ellipsis-4 {
-    -webkit-line-clamp: 4;
-  }
-  &--ellipsis-5 {
-    -webkit-line-clamp: 5;
-  }
-  &--ellipsis-6 {
-    -webkit-line-clamp: 6;
+  @for $rows from 2 through 6 {
+    &--ellipsis-#{$rows} > &__clipped {
+      display: -webkit-box;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: $rows;
+    }
   }
 }

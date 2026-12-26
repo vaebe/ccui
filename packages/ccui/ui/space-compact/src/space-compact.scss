@@ -18,27 +18,27 @@
   }
 
   // 横向拼接：相邻子项 border 合并，圆角合并
-  &--horizontal > *:not(:first-child) {
+  &--horizontal:where(:not([data-unstyled])) > *:not(:first-child) {
     margin-inline-start: -1px;
   }
 
-  &--horizontal > *:not(:first-child):not(:last-child),
-  &--horizontal
+  &--horizontal:where(:not([data-unstyled])) > *:not(:first-child):not(:last-child),
+  &--horizontal:where(:not([data-unstyled]))
     > *:not(:first-child):not(:last-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-radius: 0;
   }
 
-  &--horizontal > *:first-child:not(:last-child),
-  &--horizontal
+  &--horizontal:where(:not([data-unstyled])) > *:first-child:not(:last-child),
+  &--horizontal:where(:not([data-unstyled]))
     > *:first-child:not(:last-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  &--horizontal > *:last-child:not(:first-child),
-  &--horizontal
+  &--horizontal:where(:not([data-unstyled])) > *:last-child:not(:first-child),
+  &--horizontal:where(:not([data-unstyled]))
     > *:last-child:not(:first-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-top-left-radius: 0;
@@ -52,27 +52,27 @@
   }
 
   // 纵向拼接
-  &--vertical > *:not(:first-child) {
+  &--vertical:where(:not([data-unstyled])) > *:not(:first-child) {
     margin-top: -1px;
   }
 
-  &--vertical > *:not(:first-child):not(:last-child),
-  &--vertical
+  &--vertical:where(:not([data-unstyled])) > *:not(:first-child):not(:last-child),
+  &--vertical:where(:not([data-unstyled]))
     > *:not(:first-child):not(:last-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-radius: 0;
   }
 
-  &--vertical > *:first-child:not(:last-child),
-  &--vertical
+  &--vertical:where(:not([data-unstyled])) > *:first-child:not(:last-child),
+  &--vertical:where(:not([data-unstyled]))
     > *:first-child:not(:last-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 
-  &--vertical > *:last-child:not(:first-child),
-  &--vertical
+  &--vertical:where(:not([data-unstyled])) > *:last-child:not(:first-child),
+  &--vertical:where(:not([data-unstyled]))
     > *:last-child:not(:first-child)
     :is(input, button, .#{$cls-prefix}-input, .#{$cls-prefix}-button, .#{$cls-prefix}-select) {
     border-top-left-radius: 0;

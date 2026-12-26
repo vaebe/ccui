@@ -108,14 +108,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-space direction="vertical">
+  <cc-space direction="vertical">
     <cc-switch v-model="showRole" /> 显示角色列
     <c-table :data-source="data">
       <c-table-column title="姓名" data-index="name" column-key="name" />
       <c-table-column title="年龄" data-index="age" column-key="age" />
       <c-table-column v-if="showRole" title="角色" data-index="role" column-key="role" />
     </c-table>
-  </c-space>
+  </cc-space>
 </template>
 ```
 

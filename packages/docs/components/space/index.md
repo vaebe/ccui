@@ -14,11 +14,11 @@
 
 ```vue
 <template>
-  <c-space>
-    <c-button>Button</c-button>
-    <c-tag>Tag</c-tag>
+  <cc-space>
+    <cc-button>Button</cc-button>
+    <cc-tag>Tag</cc-tag>
     <span>Text</span>
-  </c-space>
+  </cc-space>
 </template>
 ```
 
@@ -30,11 +30,11 @@
 
 ```vue
 <template>
-  <c-space direction="vertical">
-    <c-button>Button 1</c-button>
-    <c-button>Button 2</c-button>
-    <c-button>Button 3</c-button>
-  </c-space>
+  <cc-space direction="vertical">
+    <cc-button>Button 1</cc-button>
+    <cc-button>Button 2</cc-button>
+    <cc-button>Button 3</cc-button>
+  </cc-space>
 </template>
 ```
 
@@ -46,25 +46,25 @@
 
 ```vue
 <template>
-  <c-space size="small">
-    <c-button>small</c-button>
-    <c-button>small</c-button>
-  </c-space>
+  <cc-space size="small">
+    <cc-button>small</cc-button>
+    <cc-button>small</cc-button>
+  </cc-space>
   <br /><br />
-  <c-space size="middle">
-    <c-button>middle</c-button>
-    <c-button>middle</c-button>
-  </c-space>
+  <cc-space size="middle">
+    <cc-button>middle</cc-button>
+    <cc-button>middle</cc-button>
+  </cc-space>
   <br /><br />
-  <c-space size="large">
-    <c-button>large</c-button>
-    <c-button>large</c-button>
-  </c-space>
+  <cc-space size="large">
+    <cc-button>large</cc-button>
+    <cc-button>large</cc-button>
+  </cc-space>
   <br /><br />
-  <c-space :size="40">
-    <c-button>40px</c-button>
-    <c-button>40px</c-button>
-  </c-space>
+  <cc-space :size="40">
+    <cc-button>40px</cc-button>
+    <cc-button>40px</cc-button>
+  </cc-space>
 </template>
 ```
 
@@ -76,17 +76,17 @@
 
 ```vue
 <template>
-  <c-space split="·">
+  <cc-space split="·">
     <a href="#">Link 1</a>
     <a href="#">Link 2</a>
     <a href="#">Link 3</a>
-  </c-space>
+  </cc-space>
 </template>
 ```
 
 :::
 
-## Space 参数
+## CcSpace 参数
 
 | 参数      | 类型                                                     | 默认值       | 说明                   |
 | --------- | -------------------------------------------------------- | ------------ | ---------------------- |
@@ -95,3 +95,7 @@
 | size      | 'small' / 'middle' / 'large' / number / [number, number] | 'small'      | 间距大小               |
 | wrap      | boolean                                                  | false        | 自动换行（仅水平方向） |
 | split     | string                                                   | --           | 设置拆分               |
+
+## 样式定制
+
+`CcSpace` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `ui.item` 控制每个子项，`ui.split` 控制分隔符。

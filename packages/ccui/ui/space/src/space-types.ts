@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type SpaceSize = 'small' | 'middle' | 'large' | number | [number, number]
@@ -5,6 +6,8 @@ export type SpaceDirection = 'horizontal' | 'vertical'
 export type SpaceAlign = 'start' | 'end' | 'center' | 'baseline'
 
 export const spaceProps = {
+  ...uiProps<'item' | 'split'>(),
+
   align: {
     type: String as PropType<SpaceAlign>,
     default: undefined,

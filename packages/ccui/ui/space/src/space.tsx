@@ -18,7 +18,7 @@ function flatChildren(nodes: VNode[]): VNode[] {
 }
 
 export default defineComponent({
-  name: 'CSpace',
+  name: 'CcSpace',
   props: spaceProps,
   setup(props: SpaceProps, { slots }) {
     const ns = useNamespace('space')
@@ -46,10 +46,10 @@ export default defineComponent({
       const total = children.length
 
       return (
-        <div class={cls.value} style={style.value}>
+        <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
           {children.map((child, idx) => {
             const item = (
-              <div class={ns.e('item')} key={idx}>
+              <div class={[ns.e('item'), props.ui?.item]} key={idx}>
                 {child}
               </div>
             )
@@ -57,7 +57,7 @@ export default defineComponent({
               return (
                 <Fragment key={idx}>
                   {item}
-                  <span class={ns.e('split')}>{splitContent}</span>
+                  <span class={[ns.e('split'), props.ui?.split]}>{splitContent}</span>
                 </Fragment>
               )
             }

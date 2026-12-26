@@ -2,18 +2,18 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { Comment, h } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Space } from '../index'
+import { CcSpace } from '../index'
 
 const ns = useNamespace('space', true)
 
 describe('space', () => {
   it('renders horizontal by default', () => {
-    const wrapper = mount(Space, { slots: { default: '<span>a</span><span>b</span>' } })
+    const wrapper = mount(CcSpace, { slots: { default: '<span>a</span><span>b</span>' } })
     expect(wrapper.find(ns.m('horizontal')).exists()).toBe(true)
   })
 
   it('renders vertical direction', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       props: { direction: 'vertical' },
       slots: { default: '<span>a</span><span>b</span>' },
     })
@@ -21,13 +21,13 @@ describe('space', () => {
   })
 
   it('applies size as number', () => {
-    const wrapper = mount(Space, { props: { size: 20 }, slots: { default: '<span>a</span>' } })
+    const wrapper = mount(CcSpace, { props: { size: 20 }, slots: { default: '<span>a</span>' } })
     const style = wrapper.find(ns.b()).attributes('style') ?? ''
     expect(style).toContain('20px')
   })
 
   it('renders split slot between items', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       slots: {
         default: '<span>a</span><span>b</span><span>c</span>',
         split: '|',
@@ -38,7 +38,7 @@ describe('space', () => {
   })
 
   it('applies align and wrap modifiers', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       props: {
         align: 'center',
         wrap: true,
@@ -51,7 +51,7 @@ describe('space', () => {
   })
 
   it('applies tuple size as column and row gaps', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       props: { size: [8, 16] },
       slots: { default: '<span>a</span>' },
     })
@@ -62,7 +62,7 @@ describe('space', () => {
   })
 
   it('uses split prop and filters comment children', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       props: { split: '/' },
       slots: {
         default: () => [h('span', 'a'), h(Comment), h('span', 'b')],
@@ -74,7 +74,7 @@ describe('space', () => {
   })
 
   it('forwards root attrs and normalizes invalid gaps', () => {
-    const wrapper = mount(Space, {
+    const wrapper = mount(CcSpace, {
       attrs: { 'aria-label': 'actions', role: 'group', id: 'space-root' },
       props: { size: [-4, Number.NaN] },
       slots: { default: '<span>a</span>' },

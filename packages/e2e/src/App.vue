@@ -8,7 +8,7 @@ import { CcDrawer } from '@ccui/drawer'
 import { Form, FormItem } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcModal } from '@ccui/modal'
-import { Panel, Splitter } from '@ccui/splitter'
+import { CcPanel, CcSplitter } from '@ccui/splitter'
 import { Table } from '@ccui/table'
 import { Tab, Tabs } from '@ccui/tabs'
 import { Upload } from '@ccui/upload'
@@ -300,14 +300,14 @@ function controlledUploadState(file?: UploadFile) {
 
       <section v-if="showFixture('core')" class="fixture" data-testid="splitter-fixture">
         <h2>Splitter</h2>
-        <Splitter class="splitter-fixture">
-          <Panel :default-size="200" :min="100" :max="300">
+        <cc-splitter class="splitter-fixture">
+          <cc-panel :default-size="200" :min="100" :max="300">
             <div class="splitter-pane">Left</div>
-          </Panel>
-          <Panel :default-size="300" :min="100">
+          </cc-panel>
+          <cc-panel :default-size="300" :min="100">
             <div class="splitter-pane">Right</div>
-          </Panel>
-        </Splitter>
+          </cc-panel>
+        </cc-splitter>
       </section>
     </div>
   </div>
