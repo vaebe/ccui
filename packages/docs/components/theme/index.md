@@ -21,11 +21,16 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
       <cc-button type="primary">石墨暗色</cc-button>
       <cc-config-provider :theme="{ palette: 'clay', mode }">
         <div style="margin-top: 12px; padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
-          <select v-model="mode" aria-label="陶土明暗模式">
-            <option value="light">亮色</option>
-            <option value="dark">暗色</option>
-            <option value="system">跟随系统</option>
-          </select>
+          <cc-select
+            v-model="mode"
+            aria-label="陶土明暗模式"
+            style="width: 136px; margin-inline-end: 8px"
+            :options="[
+              { value: 'light', label: '亮色' },
+              { value: 'dark', label: '暗色' },
+              { value: 'system', label: '跟随系统' },
+            ]"
+          />
           <cc-button type="primary">陶土</cc-button>
         </div>
       </cc-config-provider>
@@ -56,7 +61,7 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 
 ```vue
 <template>
-  <cc-config-provider :theme="{ token: { colorPrimary: color, borderRadius: radius + 'px' } }">
+  <cc-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
     <cc-space>
       <cc-button type="primary">主按钮</cc-button>
       <cc-button type="primary" danger>危险按钮</cc-button>
@@ -73,8 +78,10 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
     >
       {{ c }}
     </cc-button>
+    <label style="display: inline-flex; align-items:center; gap:8px">主色<input type="color" v-model="color" /></label>
     <span style="margin-inline-start: 8px">圆角</span>
-    <cc-input-number v-model:value="radius" :min="0" :max="20" style="width: 96px" />
+    <cc-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
+    <cc-button @click="resetTheme">重置主题</cc-button>
   </div>
 </template>
 
@@ -84,9 +91,13 @@ import { ref } from 'vue'
 const colors = ['#1677ff', '#52c41a', '#722ed1', '#fa541c']
 const color = ref('#1677ff')
 const radius = ref(6)
+function resetTheme() {
+  color.value = colors[0]
+  radius.value = 6
+}
 </script>
 ```
 
 :::
 
-`theme.token` 接收的字段使用 camelCase，`colorPrimary` / `borderRadius` / `colorError` 等都可以一起传。需要更细的派生色（hover / active / 边框 / 浅底）时，直接覆盖对应的 `--ccui-color-primary-hover` 等 CSS 变量即可。
+`theme.token` 接收的字段使用 camelCase，`primary` / `radiusControl` / `colorError` 等都可以一起传。需要更细的派生色（hover / active / 边框 / 浅底）时，直接覆盖对应的 `--ccui-color-primary-hover` 等 CSS 变量即可。

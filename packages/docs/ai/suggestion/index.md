@@ -21,7 +21,7 @@ function choose(item: SuggestionItem) {
 
 <template>
   <cc-suggestion :items="items" @select="choose" @cancel="message = '已取消'" />
-  <p>{{ message }}</p>
+  <p v-if="message">{{ message }}</p>
 </template>
 ```
 

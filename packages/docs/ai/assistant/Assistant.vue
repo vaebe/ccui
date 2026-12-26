@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { CcButton, CcConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
+import { CcButton, CcSelect, CcConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
 import {
   CcBubble,
   CcMarkdown,
@@ -136,22 +136,32 @@ function phase(status: Call['status']): ToolCallStatus {
   <cc-config-provider :locale="locales[language]">
     <section aria-label="会议助手" class="meeting">
       <header>
-        <label
-          >界面语言
-          <select v-model="language">
-            <option value="zh">简体中文</option>
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="ko">한국어</option>
-          </select></label
-        >
-        <label
-          >模拟结果
-          <select v-model="outcome">
-            <option value="success">成功</option>
-            <option value="failed">失败</option>
-          </select></label
-        >
+        <div class="setting">
+          界面语言
+          <cc-select
+            v-model="language"
+            aria-label="界面语言"
+            size="sm"
+            :options="[
+              { value: 'zh', label: '简体中文' },
+              { value: 'en', label: 'English' },
+              { value: 'ja', label: '日本語' },
+              { value: 'ko', label: '한국어' },
+            ]"
+          />
+        </div>
+        <div class="setting">
+          模拟结果
+          <cc-select
+            v-model="outcome"
+            aria-label="模拟结果"
+            size="sm"
+            :options="[
+              { value: 'success', label: '成功' },
+              { value: 'failed', label: '失败' },
+            ]"
+          />
+        </div>
         <cc-button size="sm" @click="reset">重新演示</cc-button>
       </header>
       <cc-bubble role="user" :content="message" />
@@ -236,14 +246,13 @@ function phase(status: Call['status']): ToolCallStatus {
   gap: 12px;
   justify-content: space-between;
 }
-select {
-  appearance: auto;
-  cursor: pointer;
-  padding: 4px 8px;
-  background: var(--ccui-surface);
-  border: 1px solid var(--ccui-border);
-  border-radius: 8px;
-  color: inherit;
+.setting {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.setting .ccui-select {
+  width: 120px;
 }
 .run {
   border-top: 1px solid var(--ccui-border);

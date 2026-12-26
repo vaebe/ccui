@@ -2,17 +2,12 @@ import { Loading } from '@vaebe/ccui-icons'
 import type { CSSProperties } from 'vue'
 import type { ConfigContext } from '../../config-provider/src/config-provider-types'
 import type { IconProps, IconSize } from './icon-types'
-import { Icon as IconifyIcon } from '@iconify/vue'
 import { computed, defineComponent, h, inject, useAttrs } from 'vue'
 import { CONFIG_INJECT_KEY } from '../../config-provider/src/config-provider-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { resolveIcon } from './icon-registry'
 import { iconProps } from './icon-types'
 import './icon.scss'
-// 副作用 import：覆盖只用 `<cc-icon>` 但没走 renderIconNode 的场景
-// （use-icon.ts 也有相同 import，重复触发幂等无副作用）。
-import '@vaebe/ccui-icons/install'
-
 const DEFAULT_CONFIG: ConfigContext = {
   prefixCls: 'ccui',
   componentSize: 'middle',
@@ -30,10 +25,6 @@ const SIZE_PRESETS: Record<string, number> = {
   xl: 24,
   small: 14,
   large: 20,
-}
-
-function isIconifyName(name?: string) {
-  return !!name && name.includes(':')
 }
 
 function resolveSize(size: IconSize | undefined, fallback: IconSize | undefined): string | undefined {
@@ -65,31 +56,7 @@ export default defineComponent({
     const ns = useNamespace('icon')
     const config = inject<ConfigContext>(CONFIG_INJECT_KEY, DEFAULT_CONFIG)
 
-    const iconPrefixCls = computed(() => props.prefixCls || config.iconPrefixCls || 'ccui-icon')
-    const themePrefix = computed(() => {
-      if (!props.theme || !props.themePrefixMap) return undefined
-      return props.themePrefixMap[props.theme]
-    })
-    const resolvedName = computed(() => {
-      if (!props.name) return ''
-      if (props.name.includes(':')) return props.name
-      if (themePrefix.value) return `${themePrefix.value}:${props.name}`
-      if (props.iconifyPrefix) return `${props.iconifyPrefix}:${props.name}`
-      return props.name
-    })
-    const iconifyName = computed(() => (isIconifyName(resolvedName.value) ? resolvedName.value : undefined))
-    const registryIcon = computed(() => {
-      if (props.component) {
-        return props.component
-      }
-      if (props.name && !iconifyName.value) {
-        return resolveIcon(props.name)
-      }
-      return undefined
-    })
-    const hasNamedFontIcon = computed(
-      () => !!props.name && !iconifyName.value && !registryIcon.value && !props.component,
-    )
+    const glyph = computed(() => resolveIcon(props.name ?? ''))
 
     const iconStyle = computed(() => {
       const style: CSSProperties & Record<string, string> = {}
@@ -100,9 +67,6 @@ export default defineComponent({
       if (props.color) {
         style.color = props.color
       }
-      if (props.twoToneColor) {
-        style['--ccui-icon-two-tone-color'] = props.twoToneColor
-      }
       style['--ccui-icon-rotate'] = `${props.rotate}deg`
       return style
     })
@@ -111,10 +75,7 @@ export default defineComponent({
       [ns.b()]: true,
       [ns.m('spin')]: props.spin || props.loading,
       [ns.m('spin-ccw')]: (props.spin || props.loading) && props.spinDirection === 'ccw',
-      [ns.m('font')]: hasNamedFontIcon.value,
-      [ns.m('svg')]: !!registryIcon.value || !!iconifyName.value || !!slots.default,
-      [ns.m('iconify')]: !!iconifyName.value,
-      [ns.m(props.theme!)]: !!props.theme,
+      [ns.m('svg')]: !!glyph.value || !!slots.default,
       [ns.m('clickable')]: props.clickable && !props.disabled,
       [ns.m('disabled')]: props.clickable && props.disabled,
       [ns.m('loading')]: props.loading,
@@ -145,12 +106,8 @@ export default defineComponent({
       let content
       if (props.loading) {
         content = slots.loadingIcon?.() ?? h(Loading)
-      } else if (registryIcon.value) {
-        content = h(registryIcon.value as never)
-      } else if (iconifyName.value) {
-        content = h(IconifyIcon, { icon: iconifyName.value })
-      } else if (hasNamedFontIcon.value) {
-        content = h('i', { class: [iconPrefixCls.value, `${iconPrefixCls.value}-${props.name}`] })
+      } else if (glyph.value) {
+        content = h(glyph.value)
       } else {
         content = slots.default?.()
       }

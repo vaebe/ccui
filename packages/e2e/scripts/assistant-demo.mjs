@@ -29,7 +29,11 @@ try {
   await page.clock.install()
   await page.clock.pauseAt(new Date(Date.now() + 1000))
   await button('重新演示').click()
-  await app.getByLabel('模拟结果').selectOption('failed')
+  async function choose(label, name) {
+    await app.getByRole('combobox', { name: label }).click()
+    await page.getByRole('option', { name, exact: true }).click()
+  }
+  await choose('模拟结果', '失败')
   await button('同意').click()
   await page.clock.runFor(6000)
   await expect(app).toContainText('执行失败')
@@ -41,7 +45,7 @@ try {
   await repeat(button('重试'))
   await expect(app).toContainText('重试请求 1 次')
   await expect(app).toContainText('写入失败')
-  await app.getByLabel('模拟结果').selectOption('success')
+  await choose('模拟结果', '成功')
   await button('同意').click()
   await page.clock.runFor(1000)
   await button('并行保存清单').click()
@@ -113,7 +117,7 @@ try {
     ['ko', '전송', '실행 중'],
     ['zh', '发送', '执行中'],
   ]) {
-    await app.getByLabel('界面语言').selectOption(locale)
+    await choose('界面语言', { en: 'English', ja: '日本語', ko: '한국어', zh: '简体中文' }[locale])
     await expect(button(send)).toBeVisible()
     await expect(app).toContainText(running)
     await expect(app).toContainText('已生成草稿')

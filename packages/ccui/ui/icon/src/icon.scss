@@ -41,9 +41,6 @@
         opacity: 0.75;
       }
     }
-    &.ccui-icon--two-tone {
-      color: var(--ccui-icon-two-tone-color, var(--ccui-primary));
-    }
     &.ccui-icon--disabled {
       color: var(--ccui-text-disabled);
     }

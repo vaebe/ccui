@@ -1,5 +1,7 @@
+import { Copy, Retry, ThumbsUp, ThumbsDown } from '@vaebe/ccui-icons'
 import { defineComponent, type ExtractPublicPropTypes, type PropType } from 'vue'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
+const glyphs = { copy: Copy, retry: Retry, like: ThumbsUp, dislike: ThumbsDown }
 const actions = ['copy', 'retry', 'like', 'dislike'] as const
 export type MessageAction = (typeof actions)[number]
 export interface MessageActionEvent {
@@ -28,6 +30,7 @@ export const CcMessageActions = defineComponent({
     return () => (
       <div class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
         {props.actions.map((action) => {
+          const Glyph = glyphs[action]
           const label = t(action, props.labels?.[action])
           return (
             <button
@@ -35,9 +38,10 @@ export const CcMessageActions = defineComponent({
               type="button"
               class={[ns.e('button'), props.ui?.button]}
               aria-label={label}
+              title={label}
               onClick={() => emit('action', { action, messageId: props.messageId })}
             >
-              {slots.default?.({ action, label }) ?? label}
+              {slots.default?.({ action, label }) ?? <Glyph size={17} />}
             </button>
           )
         })}

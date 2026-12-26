@@ -49,4 +49,3 @@ test-results/
 docs-notes/screenshots
 packages/ai/ui/index.ts
 packages/ai/ui/entries.json
-packages/docs/.vitepress/theme/tools/runtime.html

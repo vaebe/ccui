@@ -1,4 +1,22 @@
-@use '../../shared/styles/choices';
+@use '../../shared/styles/control';
 .ccui-message-actions {
-  @include choices.buttons;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccui-space-4);
+  &__button {
+    @include control.reset-button;
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  &:where(:not([data-unstyled])) > &__button {
+    color: var(--ccui-text-secondary);
+    border-radius: var(--ccui-radius-control);
+    &:hover,
+    &:focus-visible {
+      background: var(--ccui-hover);
+      color: var(--ccui-text);
+    }
+  }
 }

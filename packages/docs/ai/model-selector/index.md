@@ -10,14 +10,29 @@ import { ref } from 'vue'
 import { CcModelSelector } from '@vaebe/ccui-ai'
 const current = ref('fast')
 const models = [
-  { value: 'fast', label: '快速' },
-  { value: 'offline', label: '离线', disabled: true },
-  { value: 'deep', label: 'Deep' },
+  { value: 'fast', label: '快速响应' },
+  { value: 'offline', label: '本地模型（离线）', disabled: true },
+  { value: 'deep', label: '深入推理' },
 ]
 </script>
 <template>
   <cc-model-selector v-model="current" :options="models" />
-  <output>{{ current }}</output>
+</template>
+```
+
+:::
+
+## 暂无可用模型
+
+列表为空时会显示提示并禁止展开。
+
+:::demo
+
+```vue
+<script setup lang="ts">
+import { CcModelSelector } from '@vaebe/ccui-ai'
+</script>
+<template>
   <cc-model-selector :options="[]" label="空列表" />
 </template>
 ```

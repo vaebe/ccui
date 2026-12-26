@@ -7,6 +7,7 @@
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Sparkles, Mic, Brain, Clock } from '@vaebe/ccui-icons'
 import { CcSender, type SuggestionItem } from '@vaebe/ccui-ai'
 
 const draft = ref('')
@@ -18,6 +19,9 @@ const options: SuggestionItem[] = [
 const running = ref(false)
 const status = ref('')
 const model = ref('快速')
+function toggleModel() {
+  model.value = model.value === '快速' ? '深入' : '快速'
+}
 function send(text: string, attachments: File[]) {
   running.value = true
   status.value = `${model.value}模式正在处理「${text}」，共 ${attachments.length} 个附件`
@@ -40,13 +44,35 @@ function finish() {
     @stop="status = '等待应用确认停止'"
   >
     <template #tags><cc-tag>会议记录</cc-tag></template>
-    <template #toolbar><cc-button size="sm" @click="draft = '/摘要 '">摘要</cc-button></template>
-    <template #model
-      ><cc-button size="sm" @click="model = model === '快速' ? '深入' : '快速'">{{ model }}</cc-button></template
-    >
-    <template #voice><cc-button size="sm" @click="draft += '整理会议记录'">模拟语音</cc-button></template>
+    <template #toolbar>
+      <button data-sender-tool type="button" title="插入摘要指令" aria-label="插入摘要指令" @click="draft = '/摘要 '">
+        <Sparkles :size="18" />
+      </button>
+    </template>
+    <template #model>
+      <button
+        data-sender-tool
+        type="button"
+        :title="model + '模式，点击切换'"
+        :aria-label="model + '模式，点击切换'"
+        @click="toggleModel"
+      >
+        <Brain v-if="model === '深入'" :size="18" /><Clock v-else :size="18" />
+      </button>
+    </template>
+    <template #voice>
+      <button
+        data-sender-tool
+        type="button"
+        title="模拟语音输入"
+        aria-label="模拟语音输入"
+        @click="draft += '整理会议记录'"
+      >
+        <Mic :size="18" />
+      </button>
+    </template>
   </cc-sender>
-  <p>{{ status }}</p>
+  <p v-if="status">{{ status }}</p>
   <cc-button v-if="running" @click="finish">模拟应用回传结束</cc-button>
 </template>
 ```
@@ -69,4 +95,4 @@ function finish() {
 
 `send(text, files)` 返回原始文本和文件数组副本。应用负责上传、发送请求和更新 `running`。点击停止只触发一次 `stop()`，按钮保持禁用直到应用将 `running` 改回 false。选择建议后触发 `select(item)`。
 
-`tags` 放在输入框内的文本区上方，`toolbar`、`model` 和 `voice` 分别提供工具、模型和语音入口。插槽内操作由应用处理。用 `--ccui-sender-max-height` 调整文本区最大高度（默认八行），用 `--ccui-sender-radius` 调整外框圆角。
+`tags` 放在输入框内的文本区上方，`toolbar`、`model` 和 `voice` 分别提供工具、模型和语音入口。插槽内操作由应用处理。给图标按钮加上 `data-sender-tool` 可复用附件按钮的尺寸和悬停样式，同时设置 `aria-label` 和 `title` 说明用途。用 `--ccui-sender-max-height` 调整文本区最大高度（默认八行），用 `--ccui-sender-radius` 调整外框圆角。

@@ -5,14 +5,20 @@
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Sparkles, ArrowRight } from '@vaebe/ccui-icons'
 import { CcWelcome } from '@vaebe/ccui-ai'
 const started = ref(false)
 </script>
 
 <template>
-  <cc-welcome title="欢迎回来" description="从今天的会议开始吧。"
-    ><cc-button @click="started = true">整理会议</cc-button></cc-welcome
-  >
+  <cc-welcome description="粘贴一段会议记录，提取决定、负责人和截止日期。">
+    <template #title
+      ><span style="display: inline-flex; align-items: center; gap: 10px"
+        ><Sparkles :size="22" />欢迎回来</span
+      ></template
+    >
+    <cc-button @click="started = true">整理会议<ArrowRight :size="16" /></cc-button>
+  </cc-welcome>
   <p v-if="started">请选择会议记录。</p>
 </template>
 ```

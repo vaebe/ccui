@@ -2,14 +2,21 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--ccui-space-12);
+  gap: var(--ccui-space-8);
   overflow-wrap: anywhere;
-  &__title {
+  > h2.ccui-welcome__title {
     margin: 0;
+    padding: 0;
+    border: 0;
+    line-height: 1.35;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
   &:where(:not([data-unstyled])) {
     color: var(--ccui-text);
     > .ccui-welcome__description {
+      margin: 0 0 var(--ccui-space-8);
       color: var(--ccui-text-secondary);
       font-size: var(--ccui-font);
     }

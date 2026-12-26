@@ -15,7 +15,10 @@
   button {
     @include control.reset-button;
     flex: none;
-    min-height: 32px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
   }
   pre {
     overflow: auto;
@@ -39,7 +42,15 @@
       padding: 12px;
       line-height: 1.6;
     }
-    button,
+    button {
+      color: var(--ccui-text-secondary);
+      border-radius: var(--ccui-radius-control);
+      &:hover,
+      &:focus-visible {
+        background: var(--ccui-hover);
+        color: var(--ccui-text);
+      }
+    }
     .hljs-keyword,
     .hljs-title {
       color: var(--ccui-primary);

@@ -1,18 +1,8 @@
-@use '../../shared/styles/control';
-.ccui-model-selector {
-  @include control.focus-ring;
-  max-width: 100%;
-  min-width: 0;
-  &:where(:not([data-unstyled])) {
-    min-height: var(--ccui-height);
-    padding-inline: var(--ccui-space-8);
-    background: var(--ccui-surface);
-    color: var(--ccui-text);
-    border: 1px solid var(--ccui-border);
-    border-radius: var(--ccui-radius-control);
-    font-size: var(--ccui-font);
-    &:disabled {
-      opacity: 0.5;
-    }
+.ccui-model-selector.ccui-select {
+  width: min(100%, 15rem);
+  vertical-align: middle;
+  &:where(:not([data-unstyled])) .ccui-select__selector {
+    gap: var(--ccui-space-8);
+    padding-inline: var(--ccui-space-12);
   }
 }

@@ -1,3 +1,4 @@
+import { Copy } from '@vaebe/ccui-icons/icons/copy'
 import { defineComponent, ref, watch, type ExtractPublicPropTypes } from 'vue'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
 import { useRendered } from '../../shared/use-rendered'
@@ -51,8 +52,14 @@ export const CcCodeBlock = defineComponent({
         <header>
           <span>{props.language}</span>
           <span role="status">{status.value && t(status.value)}</span>
-          <button class={props.ui?.copy} type="button" onClick={copy}>
-            {t('copy', props.copyLabel)}
+          <button
+            class={props.ui?.copy}
+            type="button"
+            aria-label={t('copy', props.copyLabel)}
+            title={t('copy', props.copyLabel)}
+            onClick={copy}
+          >
+            <Copy size={16} />
           </button>
         </header>
         <pre tabindex="0">

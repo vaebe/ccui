@@ -205,9 +205,10 @@ export const CcSender = defineComponent({
             class={ns.e('attach')}
             disabled={props.disabled}
             aria-label={t('add')}
+            title={t('add')}
             onClick={() => picker.value?.click()}
           >
-            <Paperclip />
+            <Paperclip size={18} />
           </button>
           {slots.toolbar?.()}
           {slots.model?.()}
@@ -217,10 +218,11 @@ export const CcSender = defineComponent({
               type="button"
               class={[ns.e('action'), props.ui?.action]}
               aria-label={props.running ? t('stop', props.stopLabel) : t('send', props.sendLabel)}
+              title={props.running ? t('stop', props.stopLabel) : t('send', props.sendLabel)}
               disabled={blocked()}
               onClick={act}
             >
-              {props.running ? <Stop /> : <ArrowUp />}
+              {props.running ? <Stop size={18} /> : <ArrowUp size={20} />}
             </button>
           </div>
         </div>

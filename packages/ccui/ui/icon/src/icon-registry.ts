@@ -1,26 +1,8 @@
-import type { Component } from 'vue'
+import { builtInIcons } from '@vaebe/ccui-icons'
 
-const iconRegistry = new Map<string, Component>()
+const normalize = (name: string) => name.trim().replace(/[-_]/g, '').toLowerCase()
+const icons = new Map(Object.entries(builtInIcons).map(([name, icon]) => [normalize(name), icon]))
 
-function normalizeName(name: string) {
-  return name.trim()
-}
-
-export function registerIcon(name: string, component: Component) {
-  iconRegistry.set(normalizeName(name), component)
-}
-
-export function unregisterIcon(name: string) {
-  iconRegistry.delete(normalizeName(name))
-}
-
-export function clearIconRegistry() {
-  iconRegistry.clear()
-}
-
-export function resolveIcon(name?: string) {
-  if (!name) {
-    return undefined
-  }
-  return iconRegistry.get(normalizeName(name))
+export function resolveIcon(name: string) {
+  return icons.get(normalize(name))
 }

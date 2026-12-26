@@ -7,15 +7,11 @@
 :::demo
 
 ```vue
-<script setup lang="ts">
-import { HelpCircle } from '@vaebe/ccui-icons'
-</script>
-
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
     <cc-float-button aria-label="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <cc-icon :component="HelpCircle" />
+        <cc-icon name="HelpCircle" />
       </template>
     </cc-float-button>
   </div>
@@ -38,7 +34,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:bell-outline" />
+        <cc-icon name="Bell" />
       </template>
     </cc-float-button>
   </div>
@@ -60,7 +56,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:home-outline" />
+        <cc-icon name="Home" />
       </template>
     </cc-float-button>
   </div>
@@ -83,7 +79,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:help-circle-outline" :size="20" />
+        <cc-icon name="HelpCircle" :size="20" />
       </template>
     </cc-float-button>
     <cc-float-button
@@ -92,7 +88,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '80px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:message-text-outline" :size="20" />
+        <cc-icon name="Chat" :size="20" />
       </template>
     </cc-float-button>
   </div>
@@ -117,7 +113,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:file-document-outline" />
+        <cc-icon name="FileText" />
       </template>
     </cc-float-button>
   </div>
@@ -141,7 +137,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:help-circle-outline" />
+        <cc-icon name="HelpCircle" />
       </template>
     </cc-float-button>
   </div>
@@ -161,12 +157,12 @@ import { HelpCircle } from '@vaebe/ccui-icons'
   <div style="position: relative; height: 280px; background: var(--ccui-area)">
     <cc-float-button tooltip="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <cc-icon name="mdi:help-circle-outline" />
+        <cc-icon name="HelpCircle" />
       </template>
     </cc-float-button>
     <cc-float-button tooltip="反馈" :style="{ insetBlockEnd: '80px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <cc-icon name="mdi:email-outline" />
+        <cc-icon name="Inbox" />
       </template>
     </cc-float-button>
     <cc-float-button
@@ -176,7 +172,7 @@ import { HelpCircle } from '@vaebe/ccui-icons'
       :style="{ insetBlockEnd: '144px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <cc-icon name="mdi:plus" />
+        <cc-icon name="Add" />
       </template>
     </cc-float-button>
   </div>

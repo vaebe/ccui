@@ -1,3 +1,4 @@
+import { CcSelect } from '@vaebe/ccui'
 import { defineComponent, type ExtractPublicPropTypes, type PropType } from 'vue'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
 export interface ModelOption {
@@ -26,36 +27,42 @@ export const CcModelSelector = defineComponent({
       'ja-JP': { label: 'モデル', choose: 'モデルを選択', empty: '利用可能なモデルがありません' },
       'ko-KR': { label: '모델', choose: '모델 선택', empty: '사용 가능한 모델 없음' },
     })
+    function choose(value: unknown) {
+      const target = props.options?.find((option) => option.value === value)
+      if (props.disabled || !target || target.disabled || target.value === props.modelValue) return
+      emit('update:modelValue', target.value)
+      emit('select', target)
+    }
+    function typeAhead(event: KeyboardEvent) {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.key.length !== 1) return
+      const key = event.key.trim().toLowerCase()
+      if (!key) return
+      const options = props.options ?? []
+      const start = options.findIndex((item) => item.value === props.modelValue) + 1
+      const match = [...options.slice(start), ...options.slice(0, start)].find(
+        (item) => !item.disabled && item.label.toLowerCase().startsWith(key),
+      )
+      if (match) {
+        event.preventDefault()
+        choose(match.value)
+      }
+    }
     return () => {
       const options = props.options ?? []
       const available = options.some((o) => !o.disabled)
-      const value = options.find((o) => o.value === props.modelValue)?.value ?? ''
-      function change(event: Event) {
-        const select = event.currentTarget as HTMLSelectElement
-        const target = options.find((o) => o.value === select.value)
-        select.value = value
-        if (!target || target.disabled || props.disabled) return
-        emit('update:modelValue', target.value)
-        emit('select', target)
-      }
       return (
-        <select
+        <CcSelect
           class={[ns.b(), props.ui?.root]}
-          data-unstyled={props.unstyled || undefined}
+          ui={{ option: props.ui?.option }}
+          unstyled={props.unstyled}
           aria-label={t('label', props.label)}
-          value={value}
+          modelValue={available ? options.find((o) => o.value === props.modelValue)?.value : undefined}
+          placeholder={t(available ? 'choose' : 'empty', props.placeholder)}
+          options={options.map((o) => ({ ...o }))}
           disabled={props.disabled || !available}
-          onChange={change}
-        >
-          <option value="" disabled hidden>
-            {t(available ? 'choose' : 'empty', props.placeholder)}
-          </option>
-          {options.map((o) => (
-            <option key={o.value} value={o.value} disabled={o.disabled} class={[ns.e('option'), props.ui?.option]}>
-              {o.label}
-            </option>
-          ))}
-        </select>
+          onUpdate:modelValue={choose}
+          {...{ onKeydown: typeAhead }}
+        />
       )
     }
   },

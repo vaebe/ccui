@@ -4,7 +4,6 @@ import DemoPreview, { useComponents } from '@vitepress-code-preview/container'
 import DefaultTheme from 'vitepress/theme'
 import ccui from '@vaebe/ccui/ui/vue-ccui'
 import Layout from './Layout.vue'
-import IconShowcase from './components/IconShowcase.vue'
 import './styles/index.css'
 // 暗色主题：从 workspace 源码 (@vaebe/ccui-theme) 引入，规则用 `.dark`
 // 选择器作用域，与 VitePress 默认 html.dark 切换约定一致；替代了之前从
@@ -23,7 +22,6 @@ export default {
     DefaultTheme.enhanceApp(ctx)
 
     ctx.app.use(ccui as Parameters<typeof ctx.app.use>[0])
-    ctx.app.component('IconShowcase', IconShowcase)
 
     useComponents(ctx.app, DemoPreview)
   },

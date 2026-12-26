@@ -43,6 +43,7 @@
     display: flex;
     align-items: center;
   }
+  &__toolbar button[data-sender-tool],
   &__attach,
   &__action {
     @include control.reset-button;
@@ -63,9 +64,12 @@
     .ccui-sender__editor::placeholder {
       color: var(--ccui-text-placeholder);
     }
-    .ccui-sender__attach {
+    .ccui-sender__attach,
+    .ccui-sender__toolbar button[data-sender-tool] {
+      color: var(--ccui-text-secondary);
       border-radius: var(--ccui-radius-round);
       &:hover:enabled {
+        color: var(--ccui-text);
         background: var(--ccui-hover);
       }
     }
