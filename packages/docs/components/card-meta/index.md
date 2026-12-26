@@ -34,7 +34,7 @@
   <c-card style="width: 320px">
     <c-card-meta title="Mando Diao" description="瑞典摇滚乐队">
       <template #avatar>
-        <c-avatar name="MD" :width="48" :height="48" />
+        <cc-avatar name="MD" :width="48" :height="48" />
       </template>
     </c-card-meta>
   </c-card>

@@ -187,7 +187,7 @@ test('[BackTop] becomes visible and restores its element scroll target', async (
   await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(0)
 })
 
-test('[Image] loads its data source with explicit dimensions and alt text', async ({ page }) => {
+test('[CcImage] loads its data source with explicit dimensions and alt text', async ({ page }) => {
   // 可预览图片本身是带 button 角色的 img，名称仍由 alt 提供。
   const image = page.getByTestId('image-fixture').getByRole('button', { name: 'Fixture image' })
   await expect(image).toHaveCSS('width', '160px')
@@ -196,7 +196,7 @@ test('[Image] loads its data source with explicit dimensions and alt text', asyn
     .toBe(true)
 })
 
-test('[Image] opens its own preview and supports toolbar zoom', async ({ page }) => {
+test('[CcImage] opens its own preview and supports toolbar zoom', async ({ page }) => {
   await page.getByRole('button', { name: 'Fixture image' }).click()
   const overlay = page.locator('.ccui-image__preview-mask')
   await expect(overlay).toBeVisible()
@@ -204,7 +204,7 @@ test('[Image] opens its own preview and supports toolbar zoom', async ({ page })
   await expect(overlay.locator('.ccui-image__preview-img')).toHaveCSS('transform', /matrix\(1\.25/)
 })
 
-test('[Image] replaces a failed source with the configured fallback image', async ({ page }) => {
+test('[CcImage] replaces a failed source with the configured fallback image', async ({ page }) => {
   const image = page.getByTestId('image-fixture').getByRole('img', { name: 'Fallback image' })
   await expect.poll(() => image.getAttribute('src')).toContain('data:image/svg+xml')
   await expect
@@ -212,35 +212,36 @@ test('[Image] replaces a failed source with the configured fallback image', asyn
     .toBe(true)
 })
 
-test('[ImagePreview] opens at the selected item and reports its counter', async ({ page }) => {
+test('[CcImagePreview] opens at the selected item and reports its counter', async ({ page }) => {
   const fixture = page.getByTestId('image-fixture')
   await fixture.getByRole('button', { name: 'Preview B' }).click()
   await expect(page.locator('.ccui-image-preview__counter')).toHaveText('2 / 3')
 })
 
-test('[ImagePreview] supports keyboard navigation and Escape dismissal', async ({ page }) => {
+test('[CcImagePreview] supports keyboard navigation and Escape dismissal', async ({ page }) => {
   await page.getByRole('button', { name: 'Preview B' }).click()
   const overlay = page.locator('.ccui-image-preview__mask')
   await page.keyboard.press('ArrowRight')
   await expect(overlay.locator('.ccui-image-preview__img')).toHaveAttribute('alt', 'Preview C')
   await page.keyboard.press('Escape')
   await expect(overlay).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Preview B' })).toBeFocused()
 })
 
-test('[ImagePreview] renders every supplied item as a keyboard-reachable thumbnail', async ({ page }) => {
+test('[CcImagePreview] renders every supplied item as a keyboard-reachable thumbnail', async ({ page }) => {
   const thumbnails = page.getByTestId('image-fixture').locator('.ccui-image-preview__thumb')
   await expect(thumbnails).toHaveCount(3)
   await expect(thumbnails.first()).toHaveAttribute('tabindex', '0')
 })
 
-test('[ImagePreview] opens a thumbnail through Enter keyboard activation', async ({ page }) => {
+test('[CcImagePreview] opens a thumbnail through Enter keyboard activation', async ({ page }) => {
   const thumbnail = page.getByRole('button', { name: 'Preview A' })
   await thumbnail.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.ccui-image-preview__img')).toHaveAttribute('alt', 'Preview A')
 })
 
-test('[ImagePreview] resets zoom after toolbar zoom changes', async ({ page }) => {
+test('[CcImagePreview] resets zoom after toolbar zoom changes', async ({ page }) => {
   await page.getByRole('button', { name: 'Preview A' }).click()
   const overlay = page.locator('.ccui-image-preview__mask')
   await overlay.getByRole('button', { name: 'zoom in' }).click()
@@ -554,4 +555,39 @@ test('[CcTable] unstyled data and pagination keep keyboard interaction without b
   await expect(second).toHaveCSS('border-bottom-width', '0px')
   await expect(second).toHaveCSS('outline-style', 'solid')
   await expect(page.getByTestId('pagination-fixture').locator('[aria-current]')).toHaveCSS('border-bottom-width', '1px')
+})
+
+test('[CcImage] keeps the provider theme and returns keyboard focus after Escape', async ({ page }) => {
+  const source = page.getByRole('button', { name: 'Fixture image' })
+  await source.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Fixture image' })
+  await expect(dialog).toHaveAttribute('data-palette', 'clay', { timeout: 2000 })
+  await expect(dialog).toHaveAttribute('data-mode', 'dark')
+  await expect(dialog).toHaveClass(/photo-overlay/)
+  await page.keyboard.press('Escape')
+  await expect(source).toBeFocused()
+})
+
+test('[CcAvatar] falls back to unstyled custom text when the source fails', async ({ page }) => {
+  const guest = page.getByTestId('image-fixture').locator('.guest')
+  await expect(guest).toHaveText('VIP')
+  await expect(guest).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
+test('[CcUpload] previews and removes a local photo without uploading it', async ({ page }) => {
+  const fixture = page.getByTestId('image-fixture')
+  await fixture.locator('input[type=file]').setInputFiles({
+    name: 'local.svg',
+    mimeType: 'image/svg+xml',
+    buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"/>'),
+  })
+  const trigger = fixture.getByRole('button', { name: 'local.svg', exact: true })
+  await trigger.press('Enter')
+  const viewer = page.getByRole('dialog')
+  await expect(viewer).toHaveAttribute('data-palette', 'clay')
+  await expect.poll(() => viewer.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(40)
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await fixture.getByRole('button', { name: '删除 local.svg' }).click()
+  await expect(trigger).toHaveCount(0)
 })

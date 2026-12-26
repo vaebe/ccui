@@ -361,7 +361,7 @@ test('[Tabs,Tab] clicking an enabled tab updates selected and panel state', asyn
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })
 
-test('[Upload] native file selection exposes the active file in the list', async ({ page }) => {
+test('[CcUpload] native file selection exposes the active file in the list', async ({ page }) => {
   const fixture = page.getByTestId('basic-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'report.txt',
@@ -372,7 +372,7 @@ test('[Upload] native file selection exposes the active file in the list', async
   await expect(fixture.getByRole('button', { name: '删除' })).toBeVisible()
 })
 
-test('[Upload] removing a file aborts its active custom request', async ({ page }) => {
+test('[CcUpload] removing a file aborts its active custom request', async ({ page }) => {
   const fixture = page.getByTestId('basic-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'report.txt',
@@ -384,7 +384,7 @@ test('[Upload] removing a file aborts its active custom request', async ({ page 
   await expect(fixture.getByTestId('upload-abort-count')).toHaveText('1')
 })
 
-test('[Upload] custom request success updates component DOM and emitted file model', async ({ page }) => {
+test('[CcUpload] custom request success updates component DOM and emitted file model', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('successful-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -397,7 +397,7 @@ test('[Upload] custom request success updates component DOM and emitted file mod
   await expect(fixture.getByTestId('successful-request')).toHaveText('success.txt:text/plain')
 })
 
-test('[Upload] custom request failure exposes error DOM and response state', async ({ page }) => {
+test('[CcUpload] custom request failure exposes error DOM and response state', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('failed-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -409,7 +409,7 @@ test('[Upload] custom request failure exposes error DOM and response state', asy
   await expect(fixture.getByTestId('failed-upload-state')).toHaveText('failure.txt:error:0:fixture upload failed')
 })
 
-test('[Upload] custom request progress updates visible percentage and emitted model state', async ({ page }) => {
+test('[CcUpload] custom request progress updates visible percentage and emitted model state', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('progressing-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -423,7 +423,7 @@ test('[Upload] custom request progress updates visible percentage and emitted mo
   await expect(fixture.getByTestId('progressing-upload-state')).toHaveText('progress.txt:uploading:42:')
 })
 
-test('[Upload] beforeUpload rejection emits its reason and excludes the blocked file', async ({ page }) => {
+test('[CcUpload] beforeUpload rejection emits its reason and excludes the blocked file', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('guarded-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles([
@@ -436,7 +436,7 @@ test('[Upload] beforeUpload rejection emits its reason and excludes the blocked 
   await expect(fixture.getByTestId('guarded-upload-reject')).toHaveText('secret.blocked:beforeUpload')
 })
 
-test('[Upload] maxCount keeps accepted files and emits the rejected overflow file', async ({ page }) => {
+test('[CcUpload] maxCount keeps accepted files and emits the rejected overflow file', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('limited-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles([
@@ -450,7 +450,7 @@ test('[Upload] maxCount keeps accepted files and emits the rejected overflow fil
   await expect(fixture.getByTestId('limited-upload-reject')).toHaveText('three.txt:maxCount')
 })
 
-test('[Upload] forwards accept and multiple while preserving selected MIME types', async ({ page }) => {
+test('[CcUpload] forwards accept and multiple while preserving selected MIME types', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('accepted-upload-fixture')
   const input = fixture.locator('input[type="file"]')
@@ -464,7 +464,7 @@ test('[Upload] forwards accept and multiple while preserving selected MIME types
   await expect(fixture.getByTestId('accepted-upload-types')).toHaveText('image/png,text/plain')
 })
 
-test('[Upload] controlled fileList survives synchronous custom request state callbacks', async ({ page }) => {
+test('[CcUpload] controlled fileList survives synchronous custom request state callbacks', async ({ page }) => {
   const fixture = page.getByTestId('controlled-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'controlled.txt',

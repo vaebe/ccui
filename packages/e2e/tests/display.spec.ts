@@ -18,11 +18,11 @@ test('[CcAlert] emits close and removes itself from the document', async ({ page
   await expect(page.getByTestId('alert-close-count')).toHaveText('1')
 })
 
-test('[Avatar] derives initials from a multi-part name', async ({ page }) => {
+test('[CcAvatar] derives initials from a multi-part name', async ({ page }) => {
   await expect(page.locator('.ccui-avatar')).toContainText('AL')
 })
 
-test('[Avatar] applies requested square geometry to its text surface', async ({ page }) => {
+test('[CcAvatar] applies requested square geometry to its text surface', async ({ page }) => {
   const avatar = page.locator('.ccui-avatar__style')
   await expect(avatar).toHaveCSS('width', '48px')
   await expect(avatar).toHaveCSS('height', '48px')

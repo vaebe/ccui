@@ -1,4 +1,4 @@
-# Image 图片
+# CcImage 图片
 
 带占位、错误兜底、懒加载和大图预览的图片组件。
 
@@ -10,7 +10,7 @@
 
 ```vue
 <template>
-  <c-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
+  <cc-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
 </template>
 ```
 
@@ -24,7 +24,7 @@
 
 ```vue
 <template>
-  <c-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
+  <cc-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击图片打开预览</p>
 </template>
 ```
@@ -46,7 +46,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 <template>
   <div style="display: flex; gap: 16px; flex-wrap: wrap">
     <div v-for="f in fits" :key="f" style="text-align: center">
-      <c-image :src="url" :fit="f" :width="120" :height="80" />
+      <cc-image :src="url" :fit="f" :width="120" :height="80" />
       <div style="margin-top: 4px; color: var(--ccui-color-text-secondary)">{{ f }}</div>
     </div>
   </div>
@@ -63,22 +63,22 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <c-image
+  <cc-image
     src="https://invalid.example.com/x.png"
     width="160"
     height="120"
     fallback="https://picsum.photos/seed/c-image-fallback/600/400"
   />
   &nbsp;
-  <c-image src="https://invalid.example.com/y.png" :width="160" :height="120">
+  <cc-image src="https://invalid.example.com/y.png" :width="160" :height="120">
     <template #error>
       <div
         style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ccui-color-error)"
       >
-        资源已下线 <c-icon name="mdi:close-circle" />
+        资源已下线
       </div>
     </template>
-  </c-image>
+  </cc-image>
 </template>
 ```
 
@@ -95,7 +95,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
   <div style="height: 200px; overflow: auto; border: 1px dashed var(--ccui-color-border); padding: 8px">
     <p style="color: var(--ccui-color-text-secondary)">滚动下方查看懒加载图片：</p>
     <div style="height: 240px"></div>
-    <c-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
+    <cc-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
   </div>
 </template>
 ```
@@ -110,7 +110,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <c-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
+  <cc-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
     <template #placeholder>
       <div
         style="
@@ -128,7 +128,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
         loading…
       </div>
     </template>
-  </c-image>
+  </cc-image>
 </template>
 
 <style>
@@ -164,7 +164,7 @@ function trace(type, e) {
 
 <template>
   <div style="display: flex; gap: 12px; align-items: flex-start">
-    <c-image
+    <cc-image
       src="https://picsum.photos/seed/c-image-event/600/400"
       :width="160"
       :height="120"
@@ -182,9 +182,9 @@ function trace(type, e) {
 
 :::
 
-## 多张图片相册（ImagePreview）
+## 多张图片相册（CcImagePreview）
 
-`<c-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
+`<cc-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
 
 :::demo
 
@@ -198,11 +198,7 @@ const photos = [
 </script>
 
 <template>
-  <c-image-preview :items="photos">
-    <div style="display: flex; gap: 12px">
-      <c-image v-for="(url, i) in photos" :key="i" :src="url" :width="120" :height="80" fit="cover" />
-    </div>
-  </c-image-preview>
+  <cc-image-preview :items="photos" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击任一张图片打开相册预览</p>
 </template>
 ```
@@ -229,10 +225,10 @@ function openAt(idx) {
 
 <template>
   <div style="display: flex; gap: 8px; margin-bottom: 12px">
-    <c-button @click="openAt(0)">从第 1 张开始</c-button>
-    <c-button @click="openAt(1)">从第 2 张开始</c-button>
+    <cc-button @click="openAt(0)">从第 1 张开始</cc-button>
+    <cc-button @click="openAt(1)">从第 2 张开始</cc-button>
   </div>
-  <c-image-preview v-model:preview="previewState" :items="photos" />
+  <cc-image-preview v-model:preview="previewState" :items="photos" />
 </template>
 ```
 
@@ -246,7 +242,7 @@ function openAt(idx) {
 
 ```vue
 <template>
-  <c-image
+  <cc-image
     src="https://invalid.example.com/y.png"
     :width="200"
     :height="120"
@@ -266,11 +262,10 @@ function openAt(idx) {
           gap: 4px;
         "
       >
-        <c-icon name="mdi:alert" />
         <span>主图与备份图均失败</span>
       </div>
     </template>
-  </c-image>
+  </cc-image>
 </template>
 ```
 
@@ -310,3 +305,7 @@ function openAt(idx) {
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`image`、`previewMask`。
+
+## 样式定制
+
+用 `class` 设置根节点，用 `ui` 分别指定 `root`、`image`、`placeholder`、`error`、`previewMask`、`toolbar`、`previewImage` 的类名。设置 `unstyled` 可关闭默认装饰，保留布局和键盘焦点。

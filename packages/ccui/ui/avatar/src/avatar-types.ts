@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -5,6 +6,7 @@ export type FitType = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
 export type GenderType = 'male' | 'female' | (string & {})
 
 export const avatarProps = {
+  ...uiProps<'image' | 'text' | 'icon'>(),
   name: {
     type: String,
     default: null,

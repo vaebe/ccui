@@ -237,11 +237,11 @@ const count = ref(8)
 
 <template>
   <c-badge :count="count">
-    <c-avatar custom-text="🔔" :width="40" :height="40" />
+    <cc-avatar custom-text="🔔" :width="40" :height="40" />
   </c-badge>
   &nbsp;&nbsp;
   <c-badge dot>
-    <c-avatar custom-text="📩" :width="40" :height="40" gender="male" />
+    <cc-avatar custom-text="📩" :width="40" :height="40" gender="male" />
   </c-badge>
   <br /><br />
   <c-button @click="count += 1">+1</c-button>

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { ImagePreview } from '../index'
+import { CcImagePreview } from '../index'
 
 const ns = useNamespace('image-preview', true)
 const cls = useNamespace('image-preview')
@@ -16,13 +16,13 @@ const items = [
 describe('image-preview', () => {
   describe('items 模式', () => {
     it('挂载基础 DOM + N 个缩略图', () => {
-      const wrapper = mount(ImagePreview, { props: { items } })
+      const wrapper = mount(CcImagePreview, { props: { items } })
       expect(wrapper.find(ns.b()).exists()).toBe(true)
       expect(wrapper.findAll(ns.e('thumb')).length).toBe(3)
     })
 
     it('items 接 string[]', () => {
-      const wrapper = mount(ImagePreview, { props: { items: ['x.jpg', 'y.jpg'] } })
+      const wrapper = mount(CcImagePreview, { props: { items: ['x.jpg', 'y.jpg'] } })
       expect(wrapper.findAll(ns.e('thumb')).length).toBe(2)
       expect((wrapper.findAll(ns.e('thumb'))[0].element as HTMLImageElement).src).toContain('x.jpg')
       expect(wrapper.findAll(ns.e('thumb'))[0].attributes('aria-label')).toBe('Preview image 1')
@@ -30,12 +30,12 @@ describe('image-preview', () => {
     })
 
     it('uses item alt as the interactive thumbnail name', () => {
-      const wrapper = mount(ImagePreview, { props: { items } })
+      const wrapper = mount(CcImagePreview, { props: { items } })
       expect(wrapper.findAll(ns.e('thumb'))[0].attributes('aria-label')).toBe('A')
     })
 
     it('点击缩略图打开 mask + 显示当前图', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[1].trigger('click')
       await nextTick()
       const mask = document.querySelector(`.${cls.b().replace('.', '')}__mask`)
@@ -49,7 +49,7 @@ describe('image-preview', () => {
     })
 
     it('locks scroll, traps focus, and restores the thumbnail focus after close', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       const thumb = wrapper.findAll(ns.e('thumb'))[0].element as HTMLElement
       thumb.focus()
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
@@ -72,7 +72,7 @@ describe('image-preview', () => {
     })
 
     it('点击 mask 关闭预览', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
       await nextTick()
       const mask = document.querySelector(`.${cls.b().replace('.', '')}__mask`) as HTMLElement | null
@@ -84,7 +84,7 @@ describe('image-preview', () => {
     })
 
     it('toolbar 的 prev / next 切换当前图', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -102,7 +102,7 @@ describe('image-preview', () => {
     })
 
     it('next 在末尾时循环到首张', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[2].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -115,7 +115,7 @@ describe('image-preview', () => {
     })
 
     it('counter 显示 current / total', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[1].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -125,7 +125,7 @@ describe('image-preview', () => {
     })
 
     it('单张时不渲染 counter', async () => {
-      const wrapper = mount(ImagePreview, { props: { items: ['solo.jpg'] }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items: ['solo.jpg'] }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -135,7 +135,7 @@ describe('image-preview', () => {
     })
 
     it('keyboard ArrowRight / ArrowLeft / Escape', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -158,7 +158,7 @@ describe('image-preview', () => {
     })
 
     it('zoom 按钮改变 scale transform', async () => {
-      const wrapper = mount(ImagePreview, { props: { items }, attachTo: document.body })
+      const wrapper = mount(CcImagePreview, { props: { items }, attachTo: document.body })
       await wrapper.findAll(ns.e('thumb'))[0].trigger('click')
       await nextTick()
       const prefix = cls.b().replace('.', '')
@@ -178,7 +178,7 @@ describe('image-preview', () => {
 
   describe('受控 preview', () => {
     it('slot 触发器受控打开后恢复打开前焦点', async () => {
-      const wrapper = mount(ImagePreview, {
+      const wrapper = mount(CcImagePreview, {
         props: { items, preview: { visible: false, current: 0 } },
         slots: { default: '<button class="custom-trigger">打开预览</button>' },
         attachTo: document.body,
@@ -197,7 +197,7 @@ describe('image-preview', () => {
     })
 
     it('preview.visible=true 立即显示当前图', async () => {
-      const wrapper = mount(ImagePreview, {
+      const wrapper = mount(CcImagePreview, {
         props: { items, preview: { visible: true, current: 1 } },
         attachTo: document.body,
       })
@@ -209,7 +209,7 @@ describe('image-preview', () => {
     })
 
     it('next 触发 update:preview 与 change 事件', async () => {
-      const wrapper = mount(ImagePreview, {
+      const wrapper = mount(CcImagePreview, {
         props: { items, preview: { visible: true, current: 0 } },
         attachTo: document.body,
       })
@@ -227,7 +227,7 @@ describe('image-preview', () => {
     })
 
     it('close 触发 visible-change(false)', async () => {
-      const wrapper = mount(ImagePreview, {
+      const wrapper = mount(CcImagePreview, {
         props: { items, preview: { visible: true, current: 0 } },
         attachTo: document.body,
       })
@@ -243,7 +243,7 @@ describe('image-preview', () => {
 
   describe('默认 slot 模式', () => {
     it('未传 items 时不渲染缩略图，但渲染默认 slot', () => {
-      const wrapper = mount(ImagePreview, {
+      const wrapper = mount(CcImagePreview, {
         slots: { default: '<div class="my-content">自定义</div>' },
       })
       expect(wrapper.find('.my-content').exists()).toBe(true)
