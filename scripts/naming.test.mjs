@@ -10,7 +10,7 @@ test('generated entry imports public alias names and declares Vue template types
   const entry = readFileSync(new URL('../packages/ccui/ui/vue-ccui.ts', import.meta.url), 'utf8')
   assert.match(entry, /import ButtonInstall, \{ [^}]*\bCcButton\b[^}]*\} from '.\/button'/)
   assert.match(entry, /CcButton: typeof CcButton/)
-  assert.match(entry, /CButton: typeof CcButton/)
+  assert.doesNotMatch(entry, /CButton: typeof CcButton/)
   assert.doesNotMatch(entry, /CcMessage: typeof/)
 })
 

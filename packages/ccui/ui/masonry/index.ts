@@ -7,7 +7,7 @@ Masonry.install = function (app: App): void {
   register(app, Masonry)
 }
 
-export { Masonry, Masonry as CcMasonry }
+export { Masonry as CcMasonry }
 
 export default {
   title: 'Masonry 瀑布流',

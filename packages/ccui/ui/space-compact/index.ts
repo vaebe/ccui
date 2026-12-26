@@ -6,7 +6,7 @@ SpaceCompact.install = function (app: App): void {
   register(app, SpaceCompact)
 }
 
-export { SpaceCompact, SpaceCompact as CcSpaceCompact }
+export { SpaceCompact as CcSpaceCompact }
 
 export type { SpaceCompactDirection, SpaceCompactProps, SpaceCompactSize } from './src/space-compact-types'
 

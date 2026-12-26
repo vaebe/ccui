@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { Fragment, h, nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Card } from '../../card'
+import { CcCard } from '../../card'
 import { CcBorderBeam, borderBeamPresetKeys, borderBeamPresets } from '../index'
 
 const ns = useNamespace('border-beam', true)
@@ -52,10 +52,10 @@ describe('border-beam', () => {
     expect(root.lastElementChild?.classList.contains('ccui-border-beam__effect')).toBe(true)
   })
 
-  it('wraps a ccui Card without swallowing it', () => {
+  it('wraps a ccui CcCard without swallowing it', () => {
     const wrapper = mount(CcBorderBeam, {
       slots: {
-        default: () => h(Card, { header: '智能助手' }, () => '流光卡片'),
+        default: () => h(CcCard, { header: '智能助手' }, () => '流光卡片'),
       },
     })
     expect(wrapper.find('.ccui-card').exists()).toBeTruthy()
@@ -252,7 +252,7 @@ describe('border-beam', () => {
     it('supports a component with a single HTMLElement root', async () => {
       const wrapper = mount(CcBorderBeam, {
         props: { asChild: true },
-        slots: { default: () => h(Card, { class: 'host', header: '卡片' }, () => '内容') },
+        slots: { default: () => h(CcCard, { class: 'host', header: '卡片' }, () => '内容') },
       })
       await nextTick()
 

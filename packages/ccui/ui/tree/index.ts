@@ -7,7 +7,7 @@ Tree.install = function (app: App): void {
   register(app, Tree)
 }
 
-export { Tree, Tree as CcTree }
+export { Tree as CcTree }
 
 // 按需
 export default {

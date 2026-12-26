@@ -305,7 +305,7 @@ test('[CcTable] fixed columns and scroll dimensions reach sticky component DOM',
   await expect(headers.last()).toHaveCSS('right', '0px')
 })
 
-test('[Tabs] disabled tabs remain unavailable and cannot activate', async ({ page }) => {
+test('[CcTabs] disabled tabs remain unavailable and cannot activate', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await expect(tabs.nth(1)).toBeDisabled()
@@ -314,7 +314,7 @@ test('[Tabs] disabled tabs remain unavailable and cannot activate', async ({ pag
   await expect(fixture.getByTestId('tab-one-panel')).toBeVisible()
 })
 
-test('[Tabs] ArrowRight skips a disabled tab and updates the panel', async ({ page }) => {
+test('[CcTabs] ArrowRight skips a disabled tab and updates the panel', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await tabs.nth(0).focus()
@@ -324,7 +324,7 @@ test('[Tabs] ArrowRight skips a disabled tab and updates the panel', async ({ pa
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })
 
-test('[Tabs] external model changes update selected tab and roving tabindex', async ({ page }) => {
+test('[CcTabs] external model changes update selected tab and roving tabindex', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await fixture.getByTestId('activate-third-tab').click()
@@ -333,13 +333,13 @@ test('[Tabs] external model changes update selected tab and roving tabindex', as
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1')
 })
 
-test('[Tabs,Tab] exposes a tablist containing every declared tab', async ({ page }) => {
+test('[CcTabs,CcTab] exposes a tablist containing every declared tab', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await expect(fixture.getByRole('tablist')).toBeVisible()
   await expect(fixture.getByRole('tab')).toHaveCount(3)
 })
 
-test('[Tabs,Tab] associates the selected tab with its tabpanel', async ({ page }) => {
+test('[CcTabs,CcTab] associates the selected tab with its tabpanel', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tab = fixture.getByRole('tab', { name: 'One' })
   const panelId = await tab.getAttribute('aria-controls')
@@ -347,14 +347,14 @@ test('[Tabs,Tab] associates the selected tab with its tabpanel', async ({ page }
   await expect(fixture.locator(`#${panelId}`)).toHaveAttribute('role', 'tabpanel')
 })
 
-test('[Tabs,Tab] End moves selection to the last enabled tab', async ({ page }) => {
+test('[CcTabs,CcTab] End moves selection to the last enabled tab', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await fixture.getByRole('tab', { name: 'One' }).focus()
   await page.keyboard.press('End')
   await expect(fixture.getByRole('tab', { name: 'Three' })).toHaveAttribute('aria-selected', 'true')
 })
 
-test('[Tabs,Tab] clicking an enabled tab updates selected and panel state', async ({ page }) => {
+test('[CcTabs,CcTab] clicking an enabled tab updates selected and panel state', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await fixture.getByRole('tab', { name: 'Three' }).click()
   await expect(fixture.getByRole('tab', { name: 'Three' })).toHaveAttribute('aria-selected', 'true')

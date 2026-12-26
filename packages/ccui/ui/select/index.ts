@@ -6,7 +6,7 @@ Select.install = function (app: App): void {
   register(app, Select)
 }
 
-export { Select, Select as CcSelect }
+export { Select as CcSelect }
 
 export default {
   title: 'Select 选择器',

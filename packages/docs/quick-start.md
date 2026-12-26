@@ -28,7 +28,7 @@ createApp(App).use(ccui).mount('#app')
 
 ## 按需引入
 
-搭配 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 与官方 resolver 包 `@vaebe/unplugin-vue-components-ccui`，模板里直接写 `<c-button>` 即可，组件代码与样式由插件按需注入，未使用的组件会被 tree-shake。
+搭配 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 与官方 resolver 包 `@vaebe/unplugin-vue-components-ccui`，模板里直接写 `<cc-button>` 即可，组件代码与样式由插件按需注入，未使用的组件会被 tree-shake。
 
 ```bash
 pnpm add @vaebe/ccui
@@ -56,10 +56,10 @@ export default defineConfig({
 <template>
   <cc-form :model="form">
     <cc-form-item label="用户名">
-      <c-input v-model="form.username" />
+      <cc-input v-model="form.username" />
     </cc-form-item>
     <cc-form-item>
-      <c-button type="primary" @click="submit">提交</c-button>
+      <cc-button type="primary" @click="submit">提交</cc-button>
     </cc-form-item>
   </cc-form>
 </template>
@@ -91,4 +91,28 @@ Webpack / Rspack / Rollup / esbuild 把 `Vue3CCUIResolver()` 注册到对应构�
   app.use(VueCcui.default)
   app.mount('#app')
 </script>
+```
+
+## 从 2.x 升级
+
+全量注册、按名导入和自动导入都使用同一个名称。例如注册名 `CButton` 和按名导出 `Button` 统一改为 `CcButton`，模板里的 `<c-button>` 改为 `<cc-button>`。组件子路径和样式路径保持不变，自动导入项目需同步升级解析器并重新生成类型声明。
+
+| 旧注册名或导出                                                           | 3.0                                                                            |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| CLayoutHeader、CLayoutContent、CLayoutFooter、CLayoutSider               | CcHeader、CcContent、CcFooter、CcSider                                         |
+| CTypographyTitle、CTypographyText、CTypographyLink、CTypographyParagraph | CcTitle、CcText、CcLink、CcParagraph                                           |
+| CSplitterPanel                                                           | CcPanel                                                                        |
+| CCheckBoxGroup                                                           | CcCheckBoxGroup，随 CcCheckBox 全局注册                                        |
+| Message、message 和 Notification、notification                           | CcMessage 和 CcNotification，保留插件的 `$message`、`$notification` 和组合函数 |
+
+```ts
+import { CcButton, CcMessage } from '@vaebe/ccui'
+import { CcCard } from '@vaebe/ccui/card'
+import '@vaebe/ccui/button/style.css'
+import '@vaebe/ccui/card/style.css'
+import '@vaebe/ccui/message/style.css'
+
+app.use(CcButton)
+app.use(CcCard)
+CcMessage.success('保存成功')
 ```

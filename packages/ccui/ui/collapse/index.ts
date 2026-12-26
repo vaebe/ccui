@@ -8,7 +8,7 @@ Collapse.install = function (app: App): void {
   register(app, CollapseItem)
 }
 
-export { Collapse, Collapse as CcCollapse, CollapseItem, CollapseItem as CcCollapseItem }
+export { Collapse as CcCollapse, CollapseItem as CcCollapseItem }
 export type {
   CollapseContext,
   CollapseExpandIconPosition,

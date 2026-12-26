@@ -58,7 +58,7 @@ node --inspect-brk ./index.js create -t component
 
 ## 组件名称
 
-脚手架输入 `demo-widget` 或 `CcDemoWidget`，生成 `CcDemoWidget` 导出和 `<cc-demo-widget />` 示例，同时登记到[共享清单](../ccui/ui/shared/components.json)。子组件也需按公开名登记，`dir` 指向入口目录，`styleDir` 可指定共享样式目录。新组件省略 `legacy`。仅全局注册的组件用 `globalOnly` 指向类型来源，命令式入口标记 `imperative`。
+脚手架输入 `demo-widget` 或 `CcDemoWidget`，生成 `CcDemoWidget` 导出和 `<cc-demo-widget />` 示例，同时登记到[共享清单](../ccui/ui/shared/components.json)。子组件也需按公开名登记，`dir` 指向入口目录，`styleDir` 可指定共享样式目录。仅全局注册的组件用 `globalOnly` 指向类型来源，命令式入口标记 `imperative`。
 
 运行 `vp run build:lib` 生成并检查根入口、子路径和全量注册。迁移期间 `export { Button, Button as CcButton }` 让新旧名称引用同一对象。
 

@@ -8,7 +8,7 @@ export type { Align, Breakpoint, ColProps, ColSize, ColSizeProp, Gutter, Justify
   register(app, Col)
 }
 
-export { Col, Col as CcCol, Row, Row as CcRow }
+export { Col as CcCol, Row as CcRow }
 
 export default {
   title: 'Grid 栅格',

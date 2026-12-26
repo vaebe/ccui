@@ -6,7 +6,7 @@ Switch.install = function (app: App): void {
   register(app, Switch)
 }
 
-export { Switch, Switch as CcSwitch }
+export { Switch as CcSwitch }
 
 export default {
   title: 'Switch 开关',

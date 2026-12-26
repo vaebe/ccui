@@ -76,7 +76,7 @@ export default defineComponent({
     <cc-table-column title="姓名" data-index="name" column-key="name" />
     <cc-table-column title="年龄" data-index="age" column-key="age">
       <template #customRender="{ text }">
-        <c-tag :type="text > 30 ? 'warning' : 'info'">{{ text }} 岁</c-tag>
+        <cc-tag :type="text > 30 ? 'warning' : 'info'">{{ text }} 岁</cc-tag>
       </template>
     </cc-table-column>
   </cc-table>

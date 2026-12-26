@@ -1,3 +1,4 @@
+import type { JSX } from 'vue/jsx-runtime'
 import type { AnchorLink, AnchorProps } from './anchor-types'
 import { defineComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'

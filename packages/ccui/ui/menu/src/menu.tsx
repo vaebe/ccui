@@ -1,3 +1,4 @@
+import type { JSX } from 'vue/jsx-runtime'
 import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { MenuInfo, MenuItem, MenuKey, MenuOpenInfo, MenuProps } from './menu-types'
 import type { UseNamespace } from '../../shared/hooks/use-namespace'

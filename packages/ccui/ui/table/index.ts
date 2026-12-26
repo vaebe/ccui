@@ -6,7 +6,7 @@ Table.install = function (app: App): void {
   register(app, Table)
 }
 
-export { Table, Table as CcTable }
+export { Table as CcTable }
 export type {
   TableCellRenderProps,
   TableColumn,

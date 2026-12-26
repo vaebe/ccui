@@ -5,7 +5,7 @@ import { CcAvatar } from '@ccui/avatar'
 import { CcUpload, type UploadFile } from '@ccui/upload'
 import { CcAffix } from '@ccui/affix'
 import { CcAnchor } from '@ccui/anchor'
-import { Button } from '@ccui/button'
+import { CcButton } from '@ccui/button'
 import { CcCalendar } from '@ccui/calendar'
 import { CcCarousel } from '@ccui/carousel'
 import { CcCollapse, CcCollapseItem } from '@ccui/collapse'
@@ -162,8 +162,8 @@ function updateAdvancedTreeExternally() {
         <template #header="{ currentMonth, changeMonth }">
           <div class="calendar-header">
             <output data-testid="calendar-month">{{ currentMonth }}</output>
-            <Button data-testid="calendar-next" native-type="button" @click="changeMonth('nextMonth')"
-              >Next month</Button
+            <CcButton data-testid="calendar-next" native-type="button" @click="changeMonth('nextMonth')"
+              >Next month</CcButton
             >
           </div>
         </template>
@@ -190,8 +190,8 @@ function updateAdvancedTreeExternally() {
           <cc-collapse-item name="disabled" title="Collapse disabled" disabled>Disabled content</cc-collapse-item>
         </cc-collapse>
       </div>
-      <Button data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
-        >Open panel two</Button
+      <CcButton data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
+        >Open panel two</CcButton
       >
       <div data-testid="accordion-collapse">
         <cc-collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
@@ -309,10 +309,10 @@ function updateAdvancedTreeExternally() {
       <output data-testid="advanced-tree-selection">{{ advancedSelectedKeys.join(',') }}</output>
       <output data-testid="advanced-tree-checked">{{ advancedCheckedKeys.join(',') }}</output>
       <output data-testid="tree-load-count">{{ treeLoadCount }}</output>
-      <Button data-testid="tree-filter" native-type="button" @click="treeSearch = 'match'">Filter tree</Button>
-      <Button data-testid="tree-external-update" native-type="button" @click="updateAdvancedTreeExternally">
+      <CcButton data-testid="tree-filter" native-type="button" @click="treeSearch = 'match'">Filter tree</CcButton>
+      <CcButton data-testid="tree-external-update" native-type="button" @click="updateAdvancedTreeExternally">
         Update tree externally
-      </Button>
+      </CcButton>
     </section>
   </div>
 </template>

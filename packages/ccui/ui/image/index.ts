@@ -7,7 +7,7 @@ Image.install = function (app: App): void {
   register(app, Image)
 }
 
-export { Image, Image as CcImage }
+export { Image as CcImage }
 
 export default {
   title: 'Image 图片',

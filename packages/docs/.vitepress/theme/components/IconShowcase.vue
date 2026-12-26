@@ -58,7 +58,7 @@ async function copy(name: string) {
           @click="copy(name)"
         >
           <span class="icon-showcase__icon-wrap">
-            <c-icon :name="name" :size="26" />
+            <cc-icon :name="name" :size="26" />
           </span>
           <code class="icon-showcase__name">{{ name }}</code>
           <span v-if="copiedName === name" class="icon-showcase__toast" aria-hidden="true">已复制</span>

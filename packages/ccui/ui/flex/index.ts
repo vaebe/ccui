@@ -7,7 +7,7 @@ Flex.install = function (app: App): void {
   register(app, Flex)
 }
 
-export { Flex, Flex as CcFlex }
+export { Flex as CcFlex }
 
 export default {
   title: 'Flex 弹性布局',

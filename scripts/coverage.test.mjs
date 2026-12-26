@@ -10,7 +10,13 @@ test('the coverage CLI rejects an unregistered AI export and both ways of weaken
   const copy = mkdtempSync(join(tmpdir(), 'ccui-coverage-'))
   t.after(() => rmSync(copy, { recursive: true, force: true }))
   const root = fileURLToPath(new URL('../', import.meta.url))
-  for (const path of ['docs-notes/specs/baseline/entries.tsv', 'packages/ccui/ui', 'packages/ai/ui', 'packages/e2e']) {
+  for (const path of [
+    'docs-notes/specs/baseline/entries.tsv',
+    'docs-notes/specs/baseline/scenarios.tsv',
+    'packages/ccui/ui',
+    'packages/ai/ui',
+    'packages/e2e',
+  ]) {
     cpSync(join(root, path), join(copy, path), {
       recursive: true,
       filter: (source) => !/(?:node_modules|test-results|playwright-report|blob-report|__tests__)$/.test(source),
@@ -53,7 +59,7 @@ test('the coverage CLI rejects an unregistered AI export and both ways of weaken
     const source = readFileSync(file, 'utf8')
     writeFileSync(
       file,
-      source.replace(/\[(?:Cc)?Modal(?=[,\]])/g, (tag) => (remaining-- > 0 ? tag : '[Drawer')),
+      source.replace(/\[(?:Cc)?Modal(?=[,\]])/g, (tag) => (remaining-- > 0 ? tag : '[CcDrawer')),
     )
   }
   const tooFew = run()
@@ -66,6 +72,11 @@ test('the coverage CLI rejects an unregistered AI export and both ways of weaken
     'packages/e2e/coverage-manifest.mjs',
     (s) => s.replace(/CcModal:\s*8,/, ''),
     /CcModal: must retain minimum of 8/,
+  )
+  reject(
+    'packages/e2e/tests/inputs.spec.ts',
+    (s) => s.replace('increments by step with ArrowRight', 'another slider scenario'),
+    /missing baseline scenario .*increments by step with ArrowRight/,
   )
   const recovered = run()
   assert.equal(recovered.status, 0, recovered.stderr)

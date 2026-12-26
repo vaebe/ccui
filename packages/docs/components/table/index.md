@@ -412,7 +412,7 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
 <template>
   <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
     <cc-segmented v-model="size" :options="['small', 'middle', 'default']" />
-    <c-button @click="reload">刷新（模拟 loading）</c-button>
+    <cc-button @click="reload">刷新（模拟 loading）</cc-button>
     <label style="margin-inline-start:8px;color:var(--ccui-color-text-secondary)">
       <input v-model="showHeader" type="checkbox" /> 显示表头
     </label>
@@ -478,7 +478,7 @@ function reload() {
       <div style="padding:24px 0;text-align:center;color:var(--ccui-color-text-tertiary)">
         <div style="font-size:32px">📭</div>
         <div style="margin-top:6px">还没有任何记录</div>
-        <c-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</c-button>
+        <cc-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</cc-button>
       </div>
     </template>
   </cc-table>

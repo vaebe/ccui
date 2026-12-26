@@ -269,10 +269,10 @@ function reset() {
 <template>
   <cc-input-number ref="inputRef" v-model="value" :step="1" :min="0" :max="10" />
   <div style="display: flex; gap: 8px; margin-top: 8px">
-    <c-button @click="inc">+1</c-button>
-    <c-button @click="dec">-1</c-button>
-    <c-button @click="focus">聚焦</c-button>
-    <c-button type="primary" @click="reset">重置</c-button>
+    <cc-button @click="inc">+1</cc-button>
+    <cc-button @click="dec">-1</cc-button>
+    <cc-button @click="focus">聚焦</cc-button>
+    <cc-button type="primary" @click="reset">重置</cc-button>
   </div>
 </template>
 ```

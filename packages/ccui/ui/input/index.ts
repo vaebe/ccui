@@ -6,7 +6,7 @@ Input.install = function (app: App): void {
   register(app, Input)
 }
 
-export { Input, Input as CcInput }
+export { Input as CcInput }
 
 export default {
   title: 'Input 输入框',

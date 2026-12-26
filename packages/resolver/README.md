@@ -64,7 +64,7 @@ export default defineConfig({
 ```ts
 Vue3CCUIResolver({
   importStyle: 'css', // 'css' | 'scss' | false   默认 'css'
-  prefix: 'C', //                         默认 'C'
+  prefix: 'Cc', //                         默认 'Cc'
   exclude: [/^CcIcon/], // string | RegExp | (string | RegExp)[]
 })
 ```
@@ -83,7 +83,7 @@ Vue3CCUIResolver({
 
 ### `prefix`
 
-仅筛选完整注册名。过渡期默认值 `'C'` 同时允许 `CcButton` 和 `CButton`，设置为 `'Cc'` 可只接受新名称。
+默认只解析以 `Cc` 开头的完整注册名。
 
 ### `exclude`
 
@@ -108,9 +108,9 @@ monorepo 内做了 re-export、或者你自定义了 CSS bundle 文件名时使�
 
 ## 支持的组件列表
 
-通过包导出的 `componentNames` 获取模板名称列表，兼容别名不重复计数。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `CcButton`、`CcHeader`、`CcPanel`。预留的 `CcSender` 指向 `@vaebe/ccui-ai`，需配套安装提供该组件的 AI 包。
+通过包导出的 `componentNames` 获取模板名称列表。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `CcButton`、`CcHeader`、`CcPanel`。`CcSender` 指向 `@vaebe/ccui-ai`，需配套安装提供该组件的 AI 包。
 
-命令式入口使用 `import { CcMessage, CcNotification } from '@vaebe/ccui'`。仅全局注册的 `CcCheckBoxGroup` 随 CheckBox 插件安装。
+命令式入口使用 `import { CcMessage, CcNotification } from '@vaebe/ccui'`。仅全局注册的 `CcCheckBoxGroup` 随 CcCheckBox 插件安装。
 
 ## License
 

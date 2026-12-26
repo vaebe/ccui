@@ -8,7 +8,7 @@ FloatButton.install = function (app: App): void {
   register(app, BackTop)
 }
 
-export { BackTop, BackTop as CcBackTop, FloatButton, FloatButton as CcFloatButton }
+export { BackTop as CcBackTop, FloatButton as CcFloatButton }
 export type { BackTopProps, FloatButtonProps, FloatButtonShape, FloatButtonType } from './src/float-button-types'
 
 export default {

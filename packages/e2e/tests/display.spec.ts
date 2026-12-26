@@ -76,20 +76,20 @@ test('[CcBorderBeam] refreshes inferred inset when an ancestor class changes the
   await expect(effect).toHaveCSS('--ccui-bb-inset-offset', '-6px -6px -6px -6px')
 })
 
-test('[Breadcrumb] renders a labelled navigation landmark', async ({ page }) => {
+test('[CcBreadcrumb] renders a labelled navigation landmark', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible()
 })
 
-test('[Breadcrumb] renders separators between supplied items', async ({ page }) => {
+test('[CcBreadcrumb] renders separators between supplied items', async ({ page }) => {
   // 两个面包屑项目之间只应渲染一个分隔符，末项不追加分隔符。
   await expect(page.locator('.ccui-breadcrumb__separator')).toHaveCount(1)
 })
 
-test('[BreadcrumbItem] renders linked items with their href', async ({ page }) => {
+test('[CcBreadcrumbItem] renders linked items with their href', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/home')
 })
 
-test('[BreadcrumbItem] marks the terminal item as the current page', async ({ page }) => {
+test('[CcBreadcrumbItem] marks the terminal item as the current page', async ({ page }) => {
   await expect(page.getByText('Components', { exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
@@ -343,18 +343,18 @@ test('[CcSpin] marks nested content busy while spinning', async ({ page }) => {
   await expect(page.locator('.ccui-spin__container')).toHaveAttribute('aria-busy', 'true')
 })
 
-test('[Steps] identifies the controlled current step', async ({ page }) => {
+test('[CcSteps] identifies the controlled current step', async ({ page }) => {
   await expect(page.locator('[aria-current="step"]')).toContainText('Profile')
 })
 
-test('[Steps] updates controlled state through keyboard activation', async ({ page }) => {
+test('[CcSteps] updates controlled state through keyboard activation', async ({ page }) => {
   const done = page.getByLabel(/Done/)
   await done.focus()
   await page.keyboard.press('Enter')
   await expect(done).toHaveAttribute('aria-current', 'step')
 })
 
-test('[Steps] stacks navigation items without title overlap on narrow screens', async ({ page }) => {
+test('[CcSteps] stacks navigation items without title overlap on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
 

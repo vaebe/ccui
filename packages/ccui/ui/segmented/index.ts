@@ -8,7 +8,7 @@ Segmented.install = function (app: App): void {
   register(app, Segmented)
 }
 
-export { Segmented, Segmented as CcSegmented }
+export { Segmented as CcSegmented }
 
 export default {
   title: 'Segmented 分段控制器',

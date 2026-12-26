@@ -6,7 +6,7 @@ TableColumnGroup.install = function (app: App): void {
   register(app, TableColumnGroup)
 }
 
-export { TableColumnGroup, TableColumnGroup as CcTableColumnGroup }
+export { TableColumnGroup as CcTableColumnGroup }
 
 export type { TableColumnGroupProps } from './src/table-column-group-types'
 

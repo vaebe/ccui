@@ -7,7 +7,7 @@ import { Breadcrumb, BreadcrumbItem } from './src/breadcrumb'
   register(app, BreadcrumbItem)
 }
 
-export { Breadcrumb, Breadcrumb as CcBreadcrumb, BreadcrumbItem, BreadcrumbItem as CcBreadcrumbItem }
+export { Breadcrumb as CcBreadcrumb, BreadcrumbItem as CcBreadcrumbItem }
 export type { BreadcrumbItemProps, BreadcrumbProps, BreadcrumbRoute } from './src/breadcrumb-types'
 
 export default {

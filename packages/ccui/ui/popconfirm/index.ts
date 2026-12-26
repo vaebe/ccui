@@ -6,7 +6,7 @@ Popconfirm.install = function (app: App): void {
   register(app, Popconfirm)
 }
 
-export { Popconfirm, Popconfirm as CcPopconfirm }
+export { Popconfirm as CcPopconfirm }
 
 export default {
   title: 'Popconfirm 气泡确认',
