@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
+  test: {
+    projects: ['packages/{ccui,resolver,ai}/vite.config.ts'],
+  },
   fmt: {
     singleQuote: true,
     semi: false,
