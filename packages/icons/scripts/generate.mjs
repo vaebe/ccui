@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { collect } from './collect.mjs'
 import { plan } from './plan.mjs'
 
-const input = '../../docs-notes/design/icons'
+const input = 'svg'
 const files = readdirSync(input, { recursive: true })
   .filter((file) => file.endsWith('.svg'))
   .sort((a, b) => a.localeCompare(b, 'en'))

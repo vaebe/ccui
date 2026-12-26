@@ -1,6 +1,6 @@
 // 文件名即独立语义。选中态共用基本名称，另加 -filled。
 export const plan = {
-  '07': [
+  actions: [
     // 操作
     'add remove close check copy cut paste delete edit search',
     'retry refresh undo redo save share link unlink external-link print',
@@ -11,7 +11,7 @@ export const plan = {
     'home menu sitemap grid list dashboard compass map location history',
     'expand collapse fullscreen exit-fullscreen panel-left panel-right tabs log-in log-out return',
   ],
-  '08': [
+  assistant: [
     // 对话与智能体
     'chat chat-add chat-delete chat-search reply forward quote mention branch merge',
     'stop sparkles bot brain memory lightbulb prompt context translate globe',
@@ -22,7 +22,7 @@ export const plan = {
     'file-add file-delete file-search file-check folder folder-open folder-add folder-move archive inbox',
     'upload download cloud cloud-upload cloud-download hard-drive package book clipboard document-scan',
   ],
-  '09': [
+  system: [
     // 编辑与媒体
     'bold italic underline strikethrough highlight heading paragraph align-left align-center align-right',
     'bullet-list ordered-list indent outdent table divider eraser palette emoji math',
