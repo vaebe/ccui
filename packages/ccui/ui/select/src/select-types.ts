@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -9,7 +10,7 @@ export type SelectModelValue =
   | LabelInValuePayload[]
   | null
   | undefined
-export type SelectSize = 'large' | 'default' | 'small'
+export type SelectSize = ControlSize | 'large' | 'default' | 'small'
 export type SelectMode = 'default' | 'multiple' | 'tags'
 export type SelectPlacement = 'bottom' | 'top' | 'auto'
 
@@ -53,6 +54,7 @@ export interface LabelInValuePayload {
 export type GetPopupContainer = (triggerNode: HTMLElement | null) => HTMLElement | null
 
 export const selectProps = {
+  ...uiProps<'input' | 'popup' | 'option'>(),
   modelValue: {
     type: [String, Number, Array, Object] as PropType<SelectModelValue>,
     default: undefined,

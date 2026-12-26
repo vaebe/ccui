@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
-import { AutoComplete } from '@ccui/auto-complete'
+import { CcAutoComplete } from '@ccui/auto-complete'
 import { Button } from '@ccui/button'
-import { Cascader } from '@ccui/cascader'
+import { CcCascader } from '@ccui/cascader'
 import { CcCheckBox } from '@ccui/check-box'
 import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
 import { CcConfigProvider } from '@ccui/config-provider'
@@ -13,12 +13,12 @@ import { CcInput } from '@ccui/input'
 import { CcInputNumber } from '@ccui/input-number'
 import { CcInputOtp } from '@ccui/input-otp'
 import { CcInputSearch } from '@ccui/input-search'
-import { Mentions } from '@ccui/mentions'
+import { CcMentions } from '@ccui/mentions'
 import { CcRadio, CcRadioGroup } from '@ccui/radio'
 import { RangePicker } from '@ccui/range-picker'
 import { Rate } from '@ccui/rate'
 import { CcSegmented } from '@ccui/segmented'
-import { Select } from '@ccui/select'
+import { CcSelect } from '@ccui/select'
 import { Slider } from '@ccui/slider'
 import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
@@ -192,8 +192,16 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
   <div class="input-fixtures" data-testid="input-fixtures">
     <section data-testid="auto-complete-fixture">
       <h2>AutoComplete</h2>
-      <AutoComplete v-model="autoCompleteValue" :options="['Apple', 'Banana', 'Cherry']" placeholder="Find fruit" />
-      <AutoComplete :options="['Disabled']" placeholder="Disabled fruit" disabled />
+      <cc-config-provider :theme="{ palette: 'clay', mode: 'dark', token: { overlay: '#433222' } }">
+        <cc-auto-complete
+          :options="['Pear']"
+          popup-append-to-body
+          placeholder="Scoped fruit"
+          :ui="{ popup: 'fruit-popup' }"
+        />
+      </cc-config-provider>
+      <cc-auto-complete v-model="autoCompleteValue" :options="['Apple', 'Banana', 'Cherry']" placeholder="Find fruit" />
+      <cc-auto-complete :options="['Disabled']" placeholder="Disabled fruit" disabled />
       <Button data-testid="auto-complete-external" native-type="button" @click="autoCompleteValue = 'Cherry'">
         Set Cherry
       </Button>
@@ -202,8 +210,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="cascader-fixture">
       <h2>Cascader</h2>
-      <Cascader v-model="cascaderValue" :options="cascaderOptions" clearable />
-      <Cascader
+      <cc-cascader v-model="cascaderValue" :options="cascaderOptions" clearable />
+      <cc-cascader
         v-model="disabledCascaderValue"
         :options="cascaderOptions"
         placeholder="Disabled cascader"
@@ -340,9 +348,9 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         allow-clear
         show-count
       />
-      <Mentions v-model="mentionsValue" :options="['alice', 'bob']" placeholder="Mention a person" />
+      <cc-mentions v-model="mentionsValue" :options="['alice', 'bob']" placeholder="Mention a person" />
       <cc-textarea placeholder="Readonly notes" model-value="fixed" readonly />
-      <Mentions placeholder="Disabled mentions" :options="['nobody']" disabled />
+      <cc-mentions placeholder="Disabled mentions" :options="['nobody']" disabled />
       <Button data-testid="textarea-external" native-type="button" @click="textareaValue = 'external'"
         >Set notes</Button
       >
@@ -365,7 +373,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         v-model="segmentedValue"
         :options="['daily', 'weekly', { label: 'monthly', value: 'monthly', disabled: true }]"
       />
-      <Select
+      <cc-select
         v-model="selectValue"
         :options="[
           { label: 'Small', value: 'small' },
@@ -376,7 +384,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         clearable
       />
       <div data-testid="searchable-select">
-        <Select
+        <cc-select
           v-model="searchableSelectValue"
           :options="[
             { label: 'Alpha choice', value: 'alpha' },
@@ -388,7 +396,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         />
       </div>
       <div data-testid="multiple-select">
-        <Select
+        <cc-select
           v-model="multipleSelectValue"
           :options="[
             { label: 'Alpha choice', value: 'alpha' },
@@ -402,7 +410,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <Slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
       <cc-switch v-model="switchValue" @change="switchChanges++" />
       <output data-testid="switch-changes">{{ switchChanges }}</output>
-      <Select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
+      <cc-select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
       <Slider :model-value="50" disabled aria-label="Disabled slider" />
       <cc-switch disabled />
       <Button data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</Button>

@@ -103,23 +103,23 @@
 
 ## 卡片栅格
 
-配合 `c-row` / `c-col` 实现卡片栅格，常见于仪表盘。
+配合 `cc-row` / `cc-col` 实现卡片栅格，常见于仪表盘。
 
 :::demo
 
 ```vue
 <template>
-  <c-row :gutter="12">
-    <c-col :span="8">
+  <cc-row :gutter="12">
+    <cc-col :span="8">
       <c-card header="今日订单">128</c-card>
-    </c-col>
-    <c-col :span="8">
+    </cc-col>
+    <cc-col :span="8">
       <c-card header="今日访客">2,408</c-card>
-    </c-col>
-    <c-col :span="8">
+    </cc-col>
+    <cc-col :span="8">
       <c-card header="今日 GMV">¥38,420</c-card>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -161,7 +161,7 @@
 
 ## 卡片底部操作
 
-用 default slot 内部把内容与操作行分两段；`c-divider` 隔开，操作按钮靠右是常见排版。
+用 default slot 内部把内容与操作行分两段；`cc-divider` 隔开，操作按钮靠右是常见排版。
 
 :::demo
 
@@ -169,7 +169,7 @@
 <template>
   <c-card header="确认删除" style="max-width: 360px">
     <p style="margin: 0">即将删除 3 条记录，删除后无法恢复。</p>
-    <c-divider style="margin: 16px 0 12px" />
+    <cc-divider style="margin: 16px 0 12px" />
     <div style="display: flex; justify-content: flex-end; gap: 8px">
       <c-button>取消</c-button>
       <c-button type="primary" danger>确认删除</c-button>
@@ -188,13 +188,13 @@
 
 ```vue
 <template>
-  <c-row :gutter="12">
-    <c-col v-for="i in 4" :key="i" :span="6">
+  <cc-row :gutter="12">
+    <cc-col v-for="i in 4" :key="i" :span="6">
       <c-card shadow="hover" :header="`方案 ${i}`" :body-style="{ padding: '12px' }" style="cursor: pointer">
         <p style="margin: 0; color: var(--ccui-color-text-secondary)">点击查看详情 / 移动到上方变高亮</p>
       </c-card>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
 </template>
 ```
 

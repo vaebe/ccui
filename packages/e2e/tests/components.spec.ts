@@ -475,7 +475,7 @@ test('[Upload] controlled fileList survives synchronous custom request state cal
   await expect(fixture.getByTestId('controlled-upload-state')).toHaveText('controlled.txt:done:100:controlled-success')
 })
 
-test('[Splitter,Panel] separator exposes orientation and numeric range semantics', async ({ page }) => {
+test('[CcSplitter,CcPanel] separator exposes orientation and numeric range semantics', async ({ page }) => {
   const separator = page.getByTestId('splitter-fixture').getByRole('separator').first()
   await expect(separator).toHaveAttribute('aria-orientation', 'vertical')
   await expect(separator).toHaveAttribute('aria-valuemin', '100')
@@ -483,7 +483,7 @@ test('[Splitter,Panel] separator exposes orientation and numeric range semantics
   await expect(separator).toHaveAttribute('aria-valuenow', '200')
 })
 
-test('[Splitter,Panel] ArrowRight performs a keyboard resize step', async ({ page }) => {
+test('[CcSplitter,CcPanel] ArrowRight performs a keyboard resize step', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -492,7 +492,7 @@ test('[Splitter,Panel] ArrowRight performs a keyboard resize step', async ({ pag
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '210px')
 })
 
-test('[Splitter] Home clamps the leading panel to its minimum boundary', async ({ page }) => {
+test('[CcSplitter] Home clamps the leading panel to its minimum boundary', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -501,7 +501,7 @@ test('[Splitter] Home clamps the leading panel to its minimum boundary', async (
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '100px')
 })
 
-test('[Splitter] End clamps the leading panel to its maximum boundary', async ({ page }) => {
+test('[CcSplitter] End clamps the leading panel to its maximum boundary', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -510,7 +510,7 @@ test('[Splitter] End clamps the leading panel to its maximum boundary', async ({
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '300px')
 })
 
-test('[Splitter] separator remains keyboard focusable at panel boundaries', async ({ page }) => {
+test('[CcSplitter] separator remains keyboard focusable at panel boundaries', async ({ page }) => {
   const separator = page.getByTestId('splitter-fixture').getByRole('separator').first()
   await expect(separator).toHaveAttribute('tabindex', '0')
   await separator.focus()

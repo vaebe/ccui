@@ -11,23 +11,24 @@ import { CcButton3d } from '@ccui/button-3d'
 import { Card } from '@ccui/card'
 import { CardMeta } from '@ccui/card-meta'
 import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
-import { Divider } from '@ccui/divider'
+import { CcDivider } from '@ccui/divider'
 import { Empty } from '@ccui/empty'
-import { Flex } from '@ccui/flex'
-import { Col, Row } from '@ccui/grid'
+import { CcFlex } from '@ccui/flex'
+import { CcCol, CcRow } from '@ccui/grid'
 import { CcIcon } from '@ccui/icon'
-import { Content, Footer, Header, Layout, Sider } from '@ccui/layout'
+import { CcContent, CcFooter, CcHeader, CcLayout, CcSider } from '@ccui/layout'
 import { Progress } from '@ccui/progress'
 import { Result } from '@ccui/result'
 import { Skeleton } from '@ccui/skeleton'
 import { SkeletonNode } from '@ccui/skeleton-node'
-import { Space } from '@ccui/space'
-import { SpaceCompact } from '@ccui/space-compact'
+import { CcPanel, CcSplitter } from '@ccui/splitter'
+import { CcSpace } from '@ccui/space'
+import { CcSpaceCompact } from '@ccui/space-compact'
 import { Spin } from '@ccui/spin'
 import { CcSteps } from '@ccui/steps'
 import { Tag } from '@ccui/tag'
 import { Timeline, TimelineItem } from '@ccui/timeline'
-import { Link, Paragraph, Text, Title, Typography } from '@ccui/typography'
+import { CcLink, CcParagraph, CcText, CcTitle, CcTypography } from '@ccui/typography'
 import { Watermark } from '@ccui/watermark'
 
 const buttonClicks = ref(0)
@@ -124,26 +125,40 @@ function widenBorderBeamHost(): void {
         <DescriptionsItem label="Name">Grace Hopper</DescriptionsItem>
         <DescriptionsItem label="Role">Admiral</DescriptionsItem>
       </Descriptions>
-      <Divider>More content</Divider>
+      <cc-divider>More content</cc-divider>
       <Empty description="Nothing to display" />
     </section>
 
     <section data-testid="display-layout">
-      <Flex justify="space-between" align="center" :gap="12"><span>Flex A</span><span>Flex B</span></Flex>
-      <Row :gutter="16"><Col :span="8">Column A</Col><Col :span="16">Column B</Col></Row>
-      <Layout>
-        <Header>Site header</Header>
-        <Layout>
-          <Sider v-model:collapsed="siderCollapsed" :width="160" :collapsed-width="64" collapsible breakpoint="md">
+      <cc-flex justify="space-between" align="center" :gap="12"><span>Flex A</span><span>Flex B</span></cc-flex>
+      <cc-row :gutter="16"><cc-col :span="8">Column A</cc-col><cc-col :span="16">Column B</cc-col></cc-row>
+      <cc-layout>
+        <cc-header>Site header</cc-header>
+        <cc-layout>
+          <cc-sider v-model:collapsed="siderCollapsed" :width="160" :collapsed-width="64" collapsible breakpoint="md">
             Side navigation
-          </Sider>
-          <Content>Page content</Content>
-        </Layout>
-        <Footer>Site footer</Footer>
-      </Layout>
-      <Space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></Space>
-      <SpaceCompact><cc-button>Compact A</cc-button><cc-button>Compact B</cc-button></SpaceCompact>
+          </cc-sider>
+          <cc-content>Page content</cc-content>
+        </cc-layout>
+        <cc-footer>Site footer</cc-footer>
+      </cc-layout>
+      <cc-space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></cc-space>
+      <cc-space-compact><cc-button>Compact A</cc-button><cc-button>Compact B</cc-button></cc-space-compact>
       <output data-testid="sider-collapsed">{{ siderCollapsed }}</output>
+    </section>
+
+    <section data-testid="reading-layout" style="width: min(600px, 80vw); padding: 0; border: 0">
+      <cc-splitter style="height: 180px">
+        <cc-panel default-size="30%" min="20%" max="50%" :ui="{ root: 'left-pane' }">Notes</cc-panel>
+        <cc-panel>
+          <cc-content>
+            <cc-flex wrap :gap="8"
+              ><span style="width: 100px">Actions</span><span style="width: 100px">History</span></cc-flex
+            >
+            <cc-paragraph :ellipsis="{ rows: 2, expandable: true }">{{ 'longword'.repeat(50) }}</cc-paragraph>
+          </cc-content>
+        </cc-panel>
+      </cc-splitter>
     </section>
 
     <section data-testid="display-loading">
@@ -152,12 +167,12 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-typography">
-      <Typography>
-        <Title :level="3">Typography title</Title>
-        <Text strong>Strong text</Text>
-        <Paragraph code>const answer = 42</Paragraph>
-        <Link href="#display-target" target="_self">Documentation link</Link>
-      </Typography>
+      <cc-typography>
+        <cc-title :level="3">Typography title</cc-title>
+        <cc-text strong>Strong text</cc-text>
+        <cc-paragraph code>const answer = 42</cc-paragraph>
+        <cc-link href="#display-target" target="_self">Documentation link</cc-link>
+      </cc-typography>
     </section>
 
     <section id="display-target" data-testid="display-watermark">

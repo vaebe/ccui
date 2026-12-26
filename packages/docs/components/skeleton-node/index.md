@@ -10,14 +10,14 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 
 ```vue
 <template>
-  <c-space>
+  <cc-space>
     <c-skeleton-node active>
       <svg viewBox="0 0 1024 1024" width="48" height="48" fill="currentColor">
         <path d="M512 64L128 256l384 192 384-192L512 64zM128 768l384 192 384-192V384L512 576 128 384v384z" />
       </svg>
     </c-skeleton-node>
     <c-skeleton-node :width="200" :height="200" />
-  </c-space>
+  </cc-space>
 </template>
 ```
 
@@ -31,10 +31,10 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 
 ```vue
 <template>
-  <c-space direction="vertical">
+  <cc-space direction="vertical">
     <c-skeleton-node width="100%" height="120px" active />
     <c-skeleton-node :width="240" :height="80" />
-  </c-space>
+  </cc-space>
 </template>
 ```
 

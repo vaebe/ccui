@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { CSSProperties, ExtractPropTypes, PropType } from 'vue'
 
 export type SiderTheme = 'light' | 'dark'
@@ -18,17 +19,27 @@ export const SIDER_BREAKPOINT_PX: Record<SiderBreakpoint, number> = {
 }
 
 export const layoutProps = {
+  ...uiProps(),
+
   hasSider: {
     type: Boolean,
     default: undefined,
   },
 } as const
 
-export const headerProps = {} as const
-export const footerProps = {} as const
-export const contentProps = {} as const
+export const headerProps = {
+  ...uiProps(),
+} as const
+export const footerProps = {
+  ...uiProps(),
+} as const
+export const contentProps = {
+  ...uiProps(),
+} as const
 
 export const siderProps = {
+  ...uiProps<'children' | 'trigger'>(),
+
   width: {
     type: [Number, String] as PropType<number | string>,
     default: 200,
