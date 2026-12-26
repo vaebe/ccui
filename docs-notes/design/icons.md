@@ -35,15 +35,45 @@ CCUI 内部统一使用自研图标，应用仍可使用第三方图标。首阶
 4. 生成浅底、深底下 16、18、20、24 px 的批量预览，提供 28 px 工具栏和 36 px 默认按钮示例。优先自动检测裁切、断线等异常，人工只看异常项或用户点名的图形。
 5. 结构检查通过即可生成组件与导出清单，无需逐图等待视觉批准。以原始 SVG 为准，避免在生成物里单独改路径。
 
-### SVG 模板
+### 源图与批次
+
+[清单](../../packages/icons/scripts/plan.mjs)按文件名分组。根目录保留 06 的十二个样例，以下数字记录起步时的差额。每次构建重新统计，新增图形只放入对应子目录。
+
+| 目录  | 用途               | 计划 | 样例 | 待补 | 已有图形                                           |
+| ----- | ------------------ | ---: | ---: | ---: | -------------------------------------------------- |
+| `07/` | 操作与导航         |   70 |    6 |   64 | arrow-up、check、chevron-down、copy、retry、search |
+| `08/` | 对话、智能体与文件 |   70 |    5 |   65 | branch、chat-add、file-text、paperclip、stop       |
+| `09/` | 编辑、媒体与系统   |   60 |    1 |   59 | mic                                                |
+| 合计  |                    |  200 |   12 |  188 |                                                    |
+
+使用下方固定模板，多个子路径用 M 分隔。实心变体在文件名末尾加 `-filled`，path 仅保留 d 和 `fill="currentColor"`，与线性版合计一个语义。生成器检查路径指令、曲线边界和默认描边，按绝对坐标规范化后查重。
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="1em" height="1em">
-  <path d="M12 20V4M5 11L12 4L19 11" fill="none" stroke="currentColor"
-    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M12 20V4M5 11L12 4L19 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
 ```
 
-### 现有包的接入限制
+在项目根目录执行以下命令。构建会重建 packages/icons/src/generated 下的组件与导出清单。打开 packages/icons/preview.html 可查看实际组件的明暗底和按钮尺寸。
 
-[createIcon](../../packages/icons/src/create-icon.tsx) 默认使用 1024 画布和填充路径。接入时需显式指定 24 画布并支持描边属性，保留旧填充图标的渲染行为。当前样稿未接入发布包，既有 MDI 名称是否继续兼容待定。
+```sh
+pnpm --filter @vaebe/ccui-icons build
+pnpm --filter @vaebe/ccui-icons test
+pnpm --filter @vaebe/ccui-icons preview
+```
+
+### Vue 按钮示例
+
+独立入口使用短横线文件名，组件也可以从包根具名导入。线性图标支持 `strokeWidth`，单位为 24 画布单位。`size` 数值按像素处理，省略时使用当前字号。旧版 `createIcon` 默认仍为 1024 画布填充图形。第三方 Vue 图标可直接替换按钮子组件，或传给现有 Icon 的 `component` 属性。
+
+```vue
+<script setup>
+import { ArrowUp } from '@vaebe/ccui-icons/icons/arrow-up'
+import { Copy } from '@vaebe/ccui-icons'
+</script>
+
+<template>
+  <button type="button" aria-label="发送"><ArrowUp :size="20" :stroke-width="2" /></button>
+  <button type="button"><Copy :size="16" />复制回复</button>
+</template>
+```
