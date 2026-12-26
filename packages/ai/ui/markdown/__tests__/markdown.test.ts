@@ -37,3 +37,14 @@ it('renders untrusted links, HTML and remote images without activating them', ()
   expect(live.text()).toContain('替代文字')
   expect(live.text()).toContain('<script>alert(1)</script>')
 })
+
+it('keeps formula and code rendering local to each message', () => {
+  const content = '$x^2$\n\n~~~js\nhello\n~~~'
+  const plain = mount(CcMarkdown, { props: { content } })
+  const rich = mount(CcMarkdown, { props: { content, math: true }, slots: { code: () => 'custom code' } })
+  expect(plain.text()).toContain('$x^2$')
+  expect(plain.find('.ccui-math').exists()).toBe(false)
+  expect(plain.get('code').text()).toBe('hello')
+  expect(rich.get('.ccui-math').attributes('data-inline')).toBeTruthy()
+  expect(rich.text()).toContain('custom code')
+})

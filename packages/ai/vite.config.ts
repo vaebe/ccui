@@ -28,7 +28,7 @@ export default defineConfig({
       external: [
         'mermaid',
         'katex',
-        '@incremark/core',
+        'markstream-vue',
         'highlight.js/lib/common',
         /^vue$/,
         /^@vaebe\/ccui(?:-icons)?(?:\/|$)/,

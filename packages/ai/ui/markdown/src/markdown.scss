@@ -8,16 +8,22 @@
     overflow-wrap: normal;
     @include control.focus-ring;
   }
+  .table-node__resize-handle {
+    display: none;
+  }
   table {
     border-collapse: collapse;
   }
   &:where(:not([data-unstyled])) {
     color: var(--ccui-text);
     line-height: 1.7;
-    > :first-child {
+    .node-slot + .node-slot {
+      margin-block-start: var(--ccui-space-12);
+    }
+    .node-content > :first-child {
       margin-top: 0;
     }
-    > :last-child {
+    .node-content > :last-child {
       margin-bottom: 0;
     }
     th,
