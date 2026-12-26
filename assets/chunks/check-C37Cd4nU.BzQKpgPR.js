@@ -1,0 +1,1 @@
+import{t as e}from"./create-icon-Cly7n0xD.COZKf6tB.js";var t=e({name:`Check`,viewBox:`0 0 24 24`,path:`M4 12L9.5 17.5L20 6.5`,outlined:!0});export{t};

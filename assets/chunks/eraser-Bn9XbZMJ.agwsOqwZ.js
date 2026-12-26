@@ -1,0 +1,1 @@
+import{t as e}from"./create-icon-Cly7n0xD.COZKf6tB.js";var t=e({name:`Eraser`,viewBox:`0 0 24 24`,path:`M8 20L3 15Q2 14 3 13L13 3Q14 2 15 3L21 9Q22 10 21 11L12 20H8M12 20H21M7 9L15 17`,outlined:!0});export{t};

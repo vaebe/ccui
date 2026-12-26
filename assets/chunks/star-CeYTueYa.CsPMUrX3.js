@@ -1,0 +1,1 @@
+import{t as e}from"./create-icon-Cly7n0xD.COZKf6tB.js";var t=e({name:`Star`,viewBox:`0 0 24 24`,path:`M12 2.5L15 8.7L21.8 9.6L16.9 14.4L18.1 21.2L12 18L5.9 21.2L7.1 14.4L2.2 9.6L9 8.7Z`,outlined:!0});export{t};
