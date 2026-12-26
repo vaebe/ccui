@@ -7,7 +7,7 @@ import { radioGroupInjectionKey, radioGroupProps } from './radio-types'
 import './radio-group.scss'
 
 export default defineComponent({
-  name: 'CRadioGroup',
+  name: 'CcRadioGroup',
   props: radioGroupProps,
   emits: ['change', 'update:modelValue'],
   setup(props: RadioGroupProps, { emit, slots }) {
@@ -68,6 +68,7 @@ export default defineComponent({
     }
 
     provide(radioGroupInjectionKey, {
+      appearance: props,
       modelValue: toRef(props, 'modelValue'),
       disabled: toRef(props, 'disabled'),
       name: groupName,
@@ -98,7 +99,8 @@ export default defineComponent({
     return () => {
       return (
         <div
-          class={radioGroupClass.value}
+          class={[radioGroupClass.value, props.ui?.root]}
+          data-unstyled={props.unstyled || undefined}
           role="radiogroup"
           aria-disabled={props.disabled ? true : undefined}
           aria-invalid={formItem?.validateStatus.value === 'error' ? true : undefined}

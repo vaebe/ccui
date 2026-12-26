@@ -7,7 +7,7 @@ import { switchProps } from './switch-types'
 import './switch.scss'
 
 export default defineComponent({
-  name: 'CSwitch',
+  name: 'CcSwitch',
   inheritAttrs: false,
   props: switchProps,
   emits: ['update:modelValue', 'change', 'click', 'blur'],
@@ -26,7 +26,7 @@ export default defineComponent({
       [ns.m('checked')]: checked.value,
       [ns.m('disabled')]: props.disabled,
       [ns.m('loading')]: props.loading,
-      [ns.m(props.size)]: props.size === 'small',
+      [ns.m(props.size)]: true,
     }))
 
     // 任何会改变本次决策语义的动态属性都会让旧异步结果失效，避免 ABA 回滚。
@@ -121,13 +121,17 @@ export default defineComponent({
           aria-describedby={ariaDescribedBy}
           autofocus={props.autofocus}
           disabled={props.disabled}
-          class={[cls.value, rootClass]}
+          class={[cls.value, props.ui?.root, rootClass]}
+          data-unstyled={props.unstyled || undefined}
           style={rootStyle}
           onClick={toggle}
+          onKeydown={(event: KeyboardEvent) => {
+            if (event.repeat && event.key === 'Enter') event.preventDefault()
+          }}
           onBlur={handleBlur}
         >
-          {props.loading && <span class={ns.e('loading')} />}
-          <span class={ns.e('inner')}>
+          {props.loading && <span class={[ns.e('loading'), props.ui?.loading]} />}
+          <span class={[ns.e('inner'), props.ui?.inner]}>
             {checked.value
               ? slots.checkedChildren
                 ? slots.checkedChildren()
@@ -136,7 +140,7 @@ export default defineComponent({
                 ? slots.uncheckedChildren()
                 : props.uncheckedChildren && <span>{props.uncheckedChildren}</span>}
           </span>
-          <span class={ns.e('handle')} />
+          <span class={[ns.e('handle'), props.ui?.handle]} />
         </button>
       )
     }

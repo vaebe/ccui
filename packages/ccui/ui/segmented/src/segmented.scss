@@ -1,20 +1,17 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
+@use '../../shared/styles/choice';
 
-.#{$cls-prefix}-segmented {
+.ccui-segmented {
   display: inline-block;
-  padding: 2px;
-  color: $ccui-color-text-secondary;
-  background-color: $ccui-color-fill-tertiary;
-  border-radius: $ccui-border-radius;
-  transition: all $ccui-motion-duration-mid;
-
+  &--block {
+    display: flex;
+    min-width: max-content;
+  }
   &__group {
     display: flex;
-    align-items: stretch;
-    justify-items: flex-start;
     width: 100%;
   }
-
   &__item {
     position: relative;
     display: inline-flex;
@@ -22,78 +19,42 @@
     justify-content: center;
     flex: 1;
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
-
-    &:hover {
-      color: $ccui-color-text;
-    }
-
-    &--selected {
-      color: $ccui-color-text;
-      background: $ccui-color-bg-elevated;
-      border-radius: $ccui-border-radius-sm;
-      box-shadow: $ccui-box-shadow-tertiary;
-    }
-
-    &--disabled {
-      color: $ccui-color-text-disabled;
+    user-select: none;
+    @include choice.focus;
+    &:has(> input:disabled) {
       cursor: not-allowed;
     }
   }
-
   &__input {
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    opacity: 0;
-    pointer-events: none;
+    @include choice.input;
   }
-
   &__label {
     display: inline-flex;
     align-items: center;
-    min-height: 28px;
-    padding: 0 11px;
-    line-height: 28px;
+    gap: 6px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
-
-  &__icon {
-    margin-inline-end: 6px;
-  }
-
-  &--small &__label {
-    min-height: 24px;
-    padding: 0 7px;
-    font-size: $ccui-font-size-sm;
-    line-height: 24px;
-  }
-
-  &--large &__label {
-    min-height: 36px;
-    padding: 0 11px;
-    font-size: $ccui-font-size-lg;
-    line-height: 36px;
-  }
-
-  &--block {
-    display: flex;
-    // block 模式至少占满可用宽度，选项更宽时由完整内容撑开根元素。
-    min-width: max-content;
-
-    .#{$cls-prefix}-segmented__group {
-      width: 100%;
+  &:where(:not([data-unstyled])) {
+    @include control.sizes(ccui-segmented);
+    padding: 3px;
+    color: var(--ccui-text-muted);
+    background: var(--ccui-hover);
+    border-radius: var(--_radius);
+    font-size: var(--_font);
+    .ccui-segmented__item {
+      min-height: calc(var(--_height) - 6px);
+      padding-inline: var(--_padding);
+      border-radius: calc(var(--_radius) - 2px);
+      &:hover {
+        color: var(--ccui-text);
+      }
+      &--selected {
+        background: var(--ccui-segmented-selected, var(--ccui-input));
+        color: var(--ccui-text);
+      }
+      &:has(> input:disabled) {
+        color: var(--ccui-text-disabled);
+      }
     }
-  }
-
-  &--disabled {
-    color: $ccui-color-text-disabled;
-    cursor: not-allowed;
   }
 }

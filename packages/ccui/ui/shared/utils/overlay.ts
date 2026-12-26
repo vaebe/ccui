@@ -99,3 +99,11 @@ export function activateOverlay(entry: OverlayEntry): () => void {
     if (overlayStack.length === 0) document.removeEventListener('keydown', handleOverlayKeydown)
   }
 }
+
+/** A dialog finishing its leave animation must not steal focus from a newer one. */
+export function restoreOverlayFocus(trigger: HTMLElement | null): void {
+  if (!trigger?.isConnected) return
+  const active = overlayStack.at(-1)
+  if (active && !active.container.contains(trigger)) return
+  trigger.focus({ preventScroll: true })
+}

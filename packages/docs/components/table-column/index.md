@@ -109,7 +109,7 @@ export default defineComponent({
 
 <template>
   <c-space direction="vertical">
-    <c-switch v-model="showRole" /> 显示角色列
+    <cc-switch v-model="showRole" /> 显示角色列
     <c-table :data-source="data">
       <c-table-column title="姓名" data-index="name" column-key="name" />
       <c-table-column title="年龄" data-index="age" column-key="age" />

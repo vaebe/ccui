@@ -253,7 +253,7 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-tree-select v-model="value" :variant="variant" :tree-data="data" placeholder="请选择" />
 </template>

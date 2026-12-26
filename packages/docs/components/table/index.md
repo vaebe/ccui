@@ -405,7 +405,7 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
 ```vue
 <template>
   <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
-    <c-segmented v-model="size" :options="['small', 'middle', 'default']" />
+    <cc-segmented v-model="size" :options="['small', 'middle', 'default']" />
     <c-button @click="reload">刷新（模拟 loading）</c-button>
     <label style="margin-inline-start:8px;color:var(--ccui-color-text-secondary)">
       <input v-model="showHeader" type="checkbox" /> 显示表头
@@ -459,7 +459,7 @@ function reload() {
 ```vue
 <template>
   <div style="margin-bottom:8px">
-    <c-segmented
+    <cc-segmented
       v-model="mode"
       :options="[
         { label: '空数据', value: 'empty' },

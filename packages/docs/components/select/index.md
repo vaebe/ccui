@@ -447,7 +447,7 @@ const data = [
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-select v-model="value" :variant="variant" :options="opts" placeholder="切换 variant 观察样式" />
 </template>

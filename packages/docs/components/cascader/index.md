@@ -840,7 +840,7 @@ function splitForHighlight(label: string, q: string) {
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-cascader v-model="value" :variant="variant" :options="opts" placeholder="请选择" />
 </template>

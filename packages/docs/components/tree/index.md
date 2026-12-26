@@ -64,7 +64,7 @@ const data = [
 </script>
 
 <template>
-  <c-switch v-model="rowClick" checked-children="整行" unchecked-children="仅图标" />
+  <cc-switch v-model="rowClick" checked-children="整行" unchecked-children="仅图标" />
   <c-tree :data="data" :expand-action="rowClick ? 'click' : false" default-expand-all style="margin-top: 12px;" />
 </template>
 ```

@@ -1,6 +1,6 @@
-# Segmented 分段控制器
+# CcSegmented 分段控制器
 
-在两个或多个互斥选项之间切换，比 Radio 更紧凑。
+在两个或多个互斥选项之间切换，比 CcRadio 更紧凑。
 
 ## 何时使用
 
@@ -21,7 +21,7 @@ const v = ref('Daily')
 </script>
 
 <template>
-  <c-segmented v-model="v" :options="['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly']" />
+  <cc-segmented v-model="v" :options="['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly']" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前：{{ v }}</p>
 </template>
 ```
@@ -42,7 +42,7 @@ const v = ref('list')
 </script>
 
 <template>
-  <c-segmented
+  <cc-segmented
     v-model="v"
     :options="[
       { label: '列表', value: 'list' },
@@ -57,17 +57,17 @@ const v = ref('list')
 
 ## 不同尺寸
 
-`size`：`small` / `middle`（默认）/ `large`。
+`size` 支持 `xs`、`sm`、`md`、`lg` 和 `xl`。
 
 :::demo
 
 ```vue
 <template>
-  <c-segmented size="small" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <cc-segmented size="sm" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
   <br /><br />
-  <c-segmented :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <cc-segmented :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
   <br /><br />
-  <c-segmented size="large" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <cc-segmented size="lg" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
 </template>
 ```
 
@@ -81,7 +81,7 @@ const v = ref('list')
 
 ```vue
 <template>
-  <c-segmented block :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
+  <cc-segmented block :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
 </template>
 ```
 
@@ -95,7 +95,7 @@ const v = ref('list')
 
 ```vue
 <template>
-  <c-segmented disabled :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
+  <cc-segmented disabled :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
 </template>
 ```
 
@@ -120,7 +120,7 @@ function onChange(val) {
 </script>
 
 <template>
-  <c-segmented v-model="v" :options="['all', 'todo', 'done']" @change="onChange" />
+  <cc-segmented v-model="v" :options="['all', 'todo', 'done']" @change="onChange" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">最近 change：{{ log }}</p>
 </template>
 ```
@@ -141,7 +141,7 @@ const pageSize = ref(20)
 </script>
 
 <template>
-  <c-segmented v-model="pageSize" :options="[10, 20, 50, 100]" />
+  <cc-segmented v-model="pageSize" :options="[10, 20, 50, 100]" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">
     每页 {{ pageSize }} 条（typeof = {{ typeof pageSize }}）
   </p>
@@ -164,7 +164,7 @@ const view = ref('list')
 </script>
 
 <template>
-  <c-segmented
+  <cc-segmented
     v-model="view"
     :options="[
       { label: '列表', value: 'list', icon: 'icon-menu' },
@@ -197,7 +197,7 @@ const members = [
 </script>
 
 <template>
-  <c-segmented v-model="member" :options="members">
+  <cc-segmented v-model="member" :options="members">
     <template #default="{ option }">
       <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px">
         <span
@@ -218,7 +218,7 @@ const members = [
         <span>{{ option.label }}</span>
       </div>
     </template>
-  </c-segmented>
+  </cc-segmented>
 </template>
 ```
 
@@ -238,7 +238,7 @@ const level = ref('basic')
 </script>
 
 <template>
-  <c-segmented
+  <cc-segmented
     v-model="level"
     :options="[
       { label: '免费版', value: 'basic' },
@@ -265,7 +265,7 @@ const view = ref('list')
 </script>
 
 <template>
-  <c-segmented v-model="view" :options="['list', 'kanban', 'chart']" style="margin-bottom: 12px" />
+  <cc-segmented v-model="view" :options="['list', 'kanban', 'chart']" style="margin-bottom: 12px" />
   <div
     style="
       background: var(--ccui-area);
@@ -292,13 +292,13 @@ const view = ref('list')
 
 ### Props
 
-| 参数       | 类型                                      | 默认值     | 说明                   |
-| ---------- | ----------------------------------------- | ---------- | ---------------------- |
-| modelValue | `string \| number`                        | `''`       | 选中值，支持 `v-model` |
-| options    | `(SegmentedOption \| string \| number)[]` | `[]`       | 选项列表               |
-| block      | boolean                                   | `false`    | 撑满父容器             |
-| disabled   | boolean                                   | `false`    | 整组禁用               |
-| size       | `'small' \| 'middle' \| 'large'`          | `'middle'` | 尺寸                   |
+| 参数       | 类型                                                                     | 默认值     | 说明                   |
+| ---------- | ------------------------------------------------------------------------ | ---------- | ---------------------- |
+| modelValue | `string \| number`                                                       | `''`       | 选中值，支持 `v-model` |
+| options    | `(SegmentedOption \| string \| number)[]`                                | `[]`       | 选项列表               |
+| block      | boolean                                                                  | `false`    | 撑满父容器             |
+| disabled   | boolean                                                                  | `false`    | 整组禁用               |
+| size       | `xs` \| `sm` \| `md` \| `lg` \| `xl` \| `'small' \| 'middle' \| 'large'` | `'middle'` | 尺寸                   |
 
 ### 键盘与无障碍
 
@@ -318,3 +318,9 @@ const view = ref('list')
 | 事件名 | 回调签名                    | 说明       |
 | ------ | --------------------------- | ---------- |
 | change | `(value: string \| number)` | 切换时触发 |
+
+## 键盘与样式定制
+
+方向键切换选项，Home 和 End 分别跳到第一个和最后一个可选项。支持 `ui.root`、`ui.group`、`ui.item`、`ui.input`、`ui.label` 和 `ui.icon`。可用 `--ccui-segmented-selected` 修改选中背景。
+
+`size` 支持 `xs`、`sm`、`md`、`lg` 和 `xl`，默认使用中号。根节点可直接传 `class`。设置 `unstyled` 可关闭默认配色和装饰，保留布局、交互和键盘焦点。

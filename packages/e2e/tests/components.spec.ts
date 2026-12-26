@@ -164,7 +164,7 @@ test('[Form,FormItem] change and blur triggers select different validation rules
   await expect(fixture.getByTestId('trigger-validation-event')).toHaveText('value:false:Blur requires a value')
 })
 
-test('[Modal,Drawer] shares scroll locking and moves focus into the top overlay', async ({ page }) => {
+test('[CcModal,CcDrawer] shares scroll locking and moves focus into the top overlay', async ({ page }) => {
   await page.getByTestId('open-overlays').click()
   const drawer = page.getByRole('dialog', { name: 'E2E drawer' })
   await expect(drawer).toBeVisible()
@@ -172,7 +172,7 @@ test('[Modal,Drawer] shares scroll locking and moves focus into the top overlay'
   await expect.poll(() => drawer.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
-test('[Modal,Drawer] closes only the top overlay on Escape and preserves underlying state', async ({ page }) => {
+test('[CcModal,CcDrawer] closes only the top overlay on Escape and preserves underlying state', async ({ page }) => {
   await page.getByTestId('open-overlays').click()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'E2E drawer' })).toBeHidden()
@@ -514,4 +514,12 @@ test('[Splitter] separator remains keyboard focusable at panel boundaries', asyn
   await expect(separator).toHaveAttribute('tabindex', '0')
   await separator.focus()
   await expect(separator).toBeFocused()
+})
+
+test('[CcModal,CcDrawer] closing the lower dialog keeps focus inside the active drawer', async ({ page }) => {
+  await page.getByTestId('open-overlays').click()
+  const action = page.getByTestId('close-underlying-modal')
+  await action.click()
+  await expect(page.locator('.ccui-modal__content')).toHaveCount(0)
+  await expect(action).toBeFocused()
 })

@@ -17,14 +17,14 @@ test('[CcConfigProvider] applies the compact control height token', async ({ pag
   await expect(page.locator('.ccui-config-provider')).toHaveCSS('--ccui-control-height', '24px')
 })
 
-test('[Modal] opens with dialog semantics and an accessible title', async ({ page }) => {
+test('[CcModal] opens with dialog semantics and an accessible title', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   const dialog = page.getByRole('dialog', { name: 'Basic modal' })
   await expect(dialog).toBeVisible()
   await expect(dialog).toHaveAttribute('aria-modal', 'true')
 })
 
-test('[Modal] exposes title and body through labelledby and describedby', async ({ page }) => {
+test('[CcModal] exposes title and body through labelledby and describedby', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   const dialog = page.getByRole('dialog', { name: 'Basic modal' })
   const labelledBy = await dialog.getAttribute('aria-labelledby')
@@ -33,63 +33,63 @@ test('[Modal] exposes title and body through labelledby and describedby', async 
   await expect(page.locator(`#${describedBy}`)).toContainText('Modal first action')
 })
 
-test('[Modal] updates v-model when the close button is used', async ({ page }) => {
+test('[CcModal] updates v-model when the close button is used', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   await page.getByRole('dialog', { name: 'Basic modal' }).getByLabel('Close').click()
   await expect(page.getByTestId('modal-visible')).toHaveText('false')
 })
 
-test('[Modal] emits ok from the primary footer action', async ({ page }) => {
+test('[CcModal] emits ok from the primary footer action', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   await page.getByRole('button', { name: 'Save modal' }).click()
   await expect(page.getByTestId('modal-result')).toHaveText('ok')
 })
 
-test('[Modal] emits cancel from the secondary footer action', async ({ page }) => {
+test('[CcModal] emits cancel from the secondary footer action', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   await page.getByRole('button', { name: 'Cancel modal' }).click()
   await expect(page.getByTestId('modal-result')).toHaveText('cancel')
 })
 
-test('[Modal] closes when its mask is clicked', async ({ page }) => {
+test('[CcModal] closes when its mask is clicked', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   await page.locator('.ccui-modal__mask').click({ position: { x: 4, y: 4 } })
   await expect(page.getByRole('dialog', { name: 'Basic modal' })).toBeHidden()
 })
 
-test('[Modal] ignores mask clicks when maskClosable is false', async ({ page }) => {
+test('[CcModal] ignores mask clicks when maskClosable is false', async ({ page }) => {
   await page.getByTestId('open-strict-modal').click()
   await page.locator('.ccui-modal__mask').click({ position: { x: 4, y: 4 } })
   await expect(page.getByRole('dialog', { name: 'Strict modal' })).toBeVisible()
 })
 
-test('[Modal] ignores Escape when closeOnEsc is false', async ({ page }) => {
+test('[CcModal] ignores Escape when closeOnEsc is false', async ({ page }) => {
   await page.getByTestId('open-strict-modal').click()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'Strict modal' })).toBeVisible()
 })
 
-test('[Modal] hides both the close button and footer when configured', async ({ page }) => {
+test('[CcModal] hides both the close button and footer when configured', async ({ page }) => {
   await page.getByTestId('open-strict-modal').click()
   const dialog = page.getByRole('dialog', { name: 'Strict modal' })
   await expect(dialog.getByLabel('Close')).toHaveCount(0)
   await expect(dialog.locator('.ccui-modal__footer')).toHaveCount(0)
 })
 
-test('[Modal] destroyOnClose removes child state from the DOM', async ({ page }) => {
+test('[CcModal] destroyOnClose removes child state from the DOM', async ({ page }) => {
   await page.getByTestId('open-destroy-modal').click()
   await page.getByTestId('destroy-modal-input').fill('ephemeral')
   await page.getByRole('button', { name: 'Close destroy modal' }).click()
   await expect(page.getByTestId('destroy-modal-input')).toHaveCount(0)
 })
 
-test('[Modal] moves focus into the newly opened dialog', async ({ page }) => {
+test('[CcModal] moves focus into the newly opened dialog', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   const dialog = page.getByRole('dialog', { name: 'Basic modal' })
   await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
-test('[Modal] traps forward Tab navigation inside the dialog', async ({ page }) => {
+test('[CcModal] traps forward Tab navigation inside the dialog', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   const dialog = page.getByRole('dialog', { name: 'Basic modal' })
   await dialog.getByRole('button', { name: 'Save modal' }).focus()
@@ -97,21 +97,21 @@ test('[Modal] traps forward Tab navigation inside the dialog', async ({ page }) 
   await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
-test('[Modal] restores focus to a marked trigger after close', async ({ page }) => {
+test('[CcModal] restores focus to a marked trigger after close', async ({ page }) => {
   const trigger = page.getByTestId('open-basic-modal')
   await trigger.click()
   await page.getByRole('dialog', { name: 'Basic modal' }).getByLabel('Close').click()
   await expect(trigger).toBeFocused()
 })
 
-test('[Modal] locks and restores body scrolling', async ({ page }) => {
+test('[CcModal] locks and restores body scrolling', async ({ page }) => {
   await page.getByTestId('open-basic-modal').click()
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('hidden')
   await page.getByRole('dialog', { name: 'Basic modal' }).getByLabel('Close').click()
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('')
 })
 
-test('[Modal] Escape closes only the top child dialog', async ({ page }) => {
+test('[CcModal] Escape closes only the top child dialog', async ({ page }) => {
   await page.getByTestId('open-parent-modal').click()
   await page.getByRole('button', { name: 'Open child modal' }).click()
   await page.keyboard.press('Escape')
@@ -119,83 +119,83 @@ test('[Modal] Escape closes only the top child dialog', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Parent modal' })).toBeVisible()
 })
 
-test('[Modal] nested dialogs keep body scroll locked after the child closes', async ({ page }) => {
+test('[CcModal] nested dialogs keep body scroll locked after the child closes', async ({ page }) => {
   await page.getByTestId('open-parent-modal').click()
   await page.getByRole('button', { name: 'Open child modal' }).click()
   await page.keyboard.press('Escape')
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('hidden')
 })
 
-test('[Drawer] opens with dialog semantics and an accessible title', async ({ page }) => {
+test('[CcDrawer] opens with dialog semantics and an accessible title', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await expect(page.getByRole('dialog', { name: 'Basic drawer' })).toHaveAttribute('aria-modal', 'true')
 })
 
-test('[Drawer] applies its left placement modifier', async ({ page }) => {
+test('[CcDrawer] applies its left placement modifier', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await expect(page.getByRole('dialog', { name: 'Basic drawer' })).toHaveClass(/ccui-drawer--left/)
 })
 
-test('[Drawer] renders string footer content', async ({ page }) => {
+test('[CcDrawer] renders string footer content', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await expect(page.getByRole('dialog', { name: 'Basic drawer' }).locator('.ccui-drawer__footer')).toHaveText(
     'Drawer footer',
   )
 })
 
-test('[Drawer] updates v-model when the close button is used', async ({ page }) => {
+test('[CcDrawer] updates v-model when the close button is used', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await page.getByRole('dialog', { name: 'Basic drawer' }).getByLabel('Close').click()
   await expect(page.getByTestId('drawer-visible')).toHaveText('false')
 })
 
-test('[Drawer] closes when its mask is clicked', async ({ page }) => {
+test('[CcDrawer] closes when its mask is clicked', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await page.locator('.ccui-drawer__mask').click({ position: { x: 1200, y: 20 } })
   await expect(page.getByRole('dialog', { name: 'Basic drawer' })).toBeHidden()
 })
 
-test('[Drawer] ignores mask clicks when maskClosable is false', async ({ page }) => {
+test('[CcDrawer] ignores mask clicks when maskClosable is false', async ({ page }) => {
   await page.getByTestId('open-strict-drawer').click()
   // 右侧抽屉会覆盖遮罩右侧区域，应点击真实暴露的左侧遮罩。
   await page.locator('.ccui-drawer__mask').click({ position: { x: 20, y: 20 } })
   await expect(page.getByRole('dialog', { name: 'Strict drawer' })).toBeVisible()
 })
 
-test('[Drawer] ignores Escape when closeOnEsc is false', async ({ page }) => {
+test('[CcDrawer] ignores Escape when closeOnEsc is false', async ({ page }) => {
   await page.getByTestId('open-strict-drawer').click()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'Strict drawer' })).toBeVisible()
 })
 
-test('[Drawer] hides both close affordance and footer when configured', async ({ page }) => {
+test('[CcDrawer] hides both close affordance and footer when configured', async ({ page }) => {
   await page.getByTestId('open-strict-drawer').click()
   const dialog = page.getByRole('dialog', { name: 'Strict drawer' })
   await expect(dialog.getByLabel('Close')).toHaveCount(0)
   await expect(dialog.locator('.ccui-drawer__footer')).toHaveCount(0)
 })
 
-test('[Drawer] destroyOnClose removes child state from the DOM', async ({ page }) => {
+test('[CcDrawer] destroyOnClose removes child state from the DOM', async ({ page }) => {
   await page.getByTestId('open-destroy-drawer').click()
   await page.getByTestId('destroy-drawer-input').fill('ephemeral')
   await page.getByRole('button', { name: 'Close destroy drawer' }).click()
   await expect(page.getByTestId('destroy-drawer-input')).toHaveCount(0)
 })
 
-test('[Drawer] moves focus into the newly opened panel', async ({ page }) => {
+test('[CcDrawer] moves focus into the newly opened panel', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   const dialog = page.getByRole('dialog', { name: 'Basic drawer' })
   await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
-test('[Drawer] locks and restores body scrolling', async ({ page }) => {
+test('[CcDrawer] locks and restores body scrolling', async ({ page }) => {
   await page.getByTestId('open-basic-drawer').click()
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('hidden')
   await page.getByRole('dialog', { name: 'Basic drawer' }).getByLabel('Close').click()
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('')
 })
 
-test('[Drawer] Escape closes only the top nested drawer', async ({ page }) => {
+test('[CcDrawer] Escape closes only the top nested drawer', async ({ page }) => {
   await page.getByTestId('open-parent-drawer').click()
   await page.getByRole('button', { name: 'Open child drawer' }).click()
   await page.keyboard.press('Escape')
@@ -203,7 +203,7 @@ test('[Drawer] Escape closes only the top nested drawer', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'Parent drawer' })).toBeVisible()
 })
 
-test('[Drawer] nested drawers retain body scroll lock after child close', async ({ page }) => {
+test('[CcDrawer] nested drawers retain body scroll lock after child close', async ({ page }) => {
   await page.getByTestId('open-parent-drawer').click()
   await page.getByRole('button', { name: 'Open child drawer' }).click()
   await page.keyboard.press('Escape')
@@ -603,4 +603,46 @@ test('[CcPopconfirm] uses local colors and returns focus from its keyboard actio
   await page.keyboard.press('Enter')
   await expect(panel).toHaveCount(0)
   await expect(trigger).toBeFocused()
+})
+
+test('[CcModal,CcDrawer] teleported dialogs preserve local themes and return keyboard focus', async ({ page }) => {
+  for (const [kind, mode, palette] of [
+    ['modal', 'dark', 'clay'],
+    ['drawer', 'light', 'graphite'],
+  ]) {
+    const trigger = page.getByTestId('open-basic-' + kind)
+    await trigger.focus()
+    await trigger.press('Enter')
+    const dialog = page.locator('body > [role="dialog"]')
+    await expect(dialog).toHaveAttribute('data-mode', mode)
+    await expect(dialog).toHaveAttribute('data-palette', palette)
+    if (kind === 'modal') {
+      await expect(dialog).toHaveClass(/sample-modal/)
+      await expect(dialog.locator('.actions')).toHaveCSS('justify-content', 'flex-end')
+    }
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+    await expect(page.locator('body')).not.toHaveAttribute('data-ccui-overlay-count')
+  }
+})
+
+test('[CcModal] short confirmations pair equal actions and clean up after each choice', async ({ page }) => {
+  const trigger = page.getByTestId('confirm-short')
+  for (const [choice, result] of [
+    ['Go back', 'cancelled'],
+    ['Continue now', 'confirmed'],
+  ]) {
+    await trigger.click()
+    const dialog = page.getByRole('dialog', { name: 'Continue?' })
+    const left = await dialog.getByRole('button', { name: 'Go back' }).boundingBox()
+    const right = await dialog.getByRole('button', { name: 'Continue now' }).boundingBox()
+    expect(left!.width).toBe(right!.width)
+    expect(left!.y).toBe(right!.y)
+    expect(right!.x - left!.x - left!.width).toBe(8)
+    await dialog.getByRole('button', { name: choice }).click()
+    await expect(page.getByTestId('modal-result')).toHaveText(result)
+    await expect(trigger).toBeFocused()
+    await expect(page.locator('.ccui-modal-confirm-host, .ccui-modal__mask')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+  }
 })
