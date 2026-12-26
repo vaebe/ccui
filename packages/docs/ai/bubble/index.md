@@ -1,6 +1,6 @@
 # Bubble 消息气泡
 
-用一条消息展示提问、助手回复或系统提示。应用负责提供内容、保存记录和处理底部操作。
+展示用户提问、助手回复或系统提示。点击“查看详情”展开回复中的安排。
 
 ## 一问一答
 
@@ -8,6 +8,7 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcBubble } from '@vaebe/ccui-ai'
 
@@ -29,26 +30,39 @@ const expanded = ref(false)
 
 :::
 
-## 按需使用
+## API
+
+### 按需引入
 
 ```ts
-import { CcBubble, type BubbleProps, type BubbleRole } from '@vaebe/ccui-ai/bubble'
+import { CcBubble, type BubbleProps } from '@vaebe/ccui-ai/bubble'
 import '@vaebe/ccui/style.css'
 import '@vaebe/ccui-ai/style.css'
 ```
 
-也可从 `@vaebe/ccui-ai` 按名导入，或用默认导出的插件一次注册全部 AI 组件。配置 `Vue3CCUIResolver()` 后可直接使用 `<cc-bubble>`。语言和主题沿用外层 `CcConfigProvider`。
+### Props
 
-## 属性
+| 属性      | 类型         | 默认值        | 说明                                                          |
+| --------- | ------------ | ------------- | ------------------------------------------------------------- |
+| role      | `BubbleRole` | `'assistant'` | 决定消息的布局和默认角色名称。                                |
+| roleLabel | `string`     | —             | 自定义角色的无障碍名称。                                      |
+| content   | `string`     | —             | 纯文本正文。                                                  |
+| ui        | `object`     | —             | 为 `root`、`avatar`、`header`、`content`、`footer` 指定类名。 |
+| unstyled  | `boolean`    | `false`       | 关闭组件的默认外观。                                          |
 
-| 名称      | 类型                                                | 说明                             |
-| --------- | --------------------------------------------------- | -------------------------------- |
-| role      | `'user' \| 'assistant' \| 'system'`                 | 消息角色，默认为 `assistant`     |
-| roleLabel | `string`                                            | 自定义无障碍名称，默认随语言切换 |
-| content   | `string`                                            | 纯文本，保留换行                 |
-| ui        | `Ui<'avatar' \| 'header' \| 'content' \| 'footer'>` | 为内部区域和 root 传入类名       |
-| unstyled  | `boolean`                                           | 关闭默认外观，保留布局           |
+### Slots
 
-## 插槽
+| 插槽    | 作用域参数 | 说明                        |
+| ------- | ---------- | --------------------------- |
+| default | —          | 替换正文，可嵌入 Markdown。 |
+| header  | —          | 显示名称和时间。            |
+| avatar  | —          | 显示头像。                  |
+| footer  | —          | 放置消息操作。              |
 
-默认插槽替代 `content`。用 `avatar` 放头像、`header` 放名称和时间、`footer` 放操作。用户消息背景可用 `--ccui-bubble-bg` 调整。
+### 相关类型
+
+```ts
+type BubbleRole = 'assistant' | 'user' | 'system'
+```
+
+用户消息背景可用 `--ccui-bubble-bg` 调整。主题与语言沿用外层 `CcConfigProvider`。

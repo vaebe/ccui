@@ -1,17 +1,28 @@
 # Artifact 生成内容
 
+点击标题查看完整周报，再收起预览。正文支持换行，应用可以通过默认插槽自定义展示方式。
+
 :::demo
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcArtifact, type ArtifactItem } from '@vaebe/ccui-ai'
-const artifact: ArtifactItem = { id: 'report', title: '项目周报', content: '周五上线' }
+const artifact: ArtifactItem = {
+  id: 'report',
+  title: '项目周报',
+  content: '新版计划周五上线。\n测试团队将在周四完成回归测试。',
+}
 const selected = ref<ArtifactItem>()
 </script>
 <template>
   <cc-artifact :artifact="artifact" @open="selected = $event" />
-  <output>{{ selected?.id }}</output>
+  <section v-if="selected" aria-label="周报预览">
+    <strong>{{ selected.title }} · 本周安排</strong>
+    <p>周三完成开发，周四回归测试，周五发布。发布后由值班同事跟进用户反馈。</p>
+    <cc-button size="sm" @click="selected = undefined">收起预览</cc-button>
+  </section>
 </template>
 ```
 
@@ -19,8 +30,36 @@ const selected = ref<ArtifactItem>()
 
 ## API
 
-必填属性 `artifact` 接收 `ArtifactItem`。`id` 为字符串或数字，`title` 为标题。可选的 `content` 是保留换行的纯文本，内容更新时直接刷新。
+### 按需引入
 
-点击标题触发 `open(artifact)`，返回完整记录。默认插槽接收 `{ artifact }`，替换正文。
+```ts
+import { CcArtifact, type ArtifactProps } from '@vaebe/ccui-ai/artifact'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai` 导入 `ArtifactProps`。用 `ui` 为 root、title、content 添加类名，`unstyled` 关闭默认外观。
+### Props
+
+| 属性     | 类型           | 默认值  | 说明                                      |
+| -------- | -------------- | ------- | ----------------------------------------- |
+| artifact | `ArtifactItem` | 必填    | 生成的内容。更新 content 时正文同步刷新。 |
+| ui       | `object`       | —       | 为 `root`、`title`、`content` 指定类名。  |
+| unstyled | `boolean`      | `false` | 关闭组件的默认外观。                      |
+
+### Events
+
+| 事件 | 回调参数                 | 触发时机                 |
+| ---- | ------------------------ | ------------------------ |
+| open | `artifact: ArtifactItem` | 点击标题时返回完整记录。 |
+
+### Slots
+
+| 插槽    | 作用域参数                 | 说明                         |
+| ------- | -------------------------- | ---------------------------- |
+| default | `{artifact: ArtifactItem}` | 替换正文，默认以纯文本展示。 |
+
+### 相关类型
+
+```ts
+type ArtifactItem = { id: string | number; title: string; content?: string }
+```

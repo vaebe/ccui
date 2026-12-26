@@ -1,5 +1,7 @@
 # Prompts 推荐问题
 
+点击推荐问题将文字填入草稿，发送时机由应用决定。
+
 :::demo
 
 ```vue
@@ -15,7 +17,7 @@ const selected = ref('')
 
 <template>
   <cc-prompts :items="items" @select="selected = $event.label" />
-  <p>草稿：{{ selected }}</p>
+  <p v-if="selected" role="status">草稿为「{{ selected }}」</p>
 </template>
 ```
 
@@ -23,8 +25,36 @@ const selected = ref('')
 
 ## API
 
-必传 `items: readonly PromptItem[]`。每项包含唯一的 `id: string | number` 和 `label: string`，可用 `disabled: true` 禁用。用 `item` 插槽的 `{ item }` 定制按钮内容。
+### 按需引入
 
-`select` 事件返回所选的 `PromptItem`。应用决定填入草稿或直接发送。
+```ts
+import { CcPrompts, type PromptsProps } from '@vaebe/ccui-ai/prompts'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai/prompts` 或包根导入组件和 `PromptsProps`。用 `ui` 为 root、button 传入类名，`unstyled` 关闭默认外观并保留布局。
+### Props
+
+| 属性     | 类型                    | 默认值  | 说明                                   |
+| -------- | ----------------------- | ------- | -------------------------------------- |
+| items    | `readonly PromptItem[]` | 必填    | 按展示顺序传入选项，每项使用唯一标识。 |
+| ui       | `object`                | —       | 为 `root`、`button` 指定类名。         |
+| unstyled | `boolean`               | `false` | 关闭组件的默认外观。                   |
+
+### Events
+
+| 事件   | 回调参数           | 触发时机                     |
+| ------ | ------------------ | ---------------------------- |
+| select | `item: PromptItem` | 激活可用选项时返回完整记录。 |
+
+### Slots
+
+| 插槽 | 作用域参数           | 说明           |
+| ---- | -------------------- | -------------- |
+| item | `{item: PromptItem}` | 替换选项内容。 |
+
+### 相关类型
+
+```ts
+type PromptItem = { id: string | number; label: string; disabled?: boolean }
+```

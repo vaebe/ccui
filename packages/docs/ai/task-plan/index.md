@@ -6,13 +6,20 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcTaskPlan } from '@vaebe/ccui-ai'
 const steps = ref(['读取记录', '撰写摘要'])
 </script>
 <template>
   <cc-task-plan call-id="A" :steps="steps" />
-  <button @click="steps = ['提取标题', '保存摘要']">调整计划</button>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+    <cc-button
+      size="sm"
+      @click="steps = steps.length === 2 ? ['读取记录', '提取标题', '保存摘要'] : ['读取记录', '撰写摘要']"
+      >调整计划</cc-button
+    >
+  </div>
 </template>
 ```
 
@@ -20,10 +27,20 @@ const steps = ref(['读取记录', '撰写摘要'])
 
 ## API
 
-从 `@vaebe/ccui-ai/task-plan` 或主入口导入 `CcTaskPlan` 和 `TaskPlanProps`。
+### 按需引入
 
-必填字符串 `callId` 标识本次调用。`steps` 必填，类型为 `readonly string[]`，按数组顺序展示。
+```ts
+import { CcTaskPlan, type TaskPlanProps } from '@vaebe/ccui-ai/task-plan'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-可用字符串 `label` 替换默认标题。`ui` 支持 root、step 区域的类名，`unstyled` 关闭默认外观。无插槽。
+### Props
 
-无事件。仅供阅读，无键盘操作。
+| 属性     | 类型                | 默认值     | 说明                         |
+| -------- | ------------------- | ---------- | ---------------------------- |
+| callId   | `string`            | 必填       | 关联的调用标识。             |
+| steps    | `readonly string[]` | 必填       | 计划步骤，按数组顺序编号。   |
+| label    | `string`            | `任务计划` | 标题文字。                   |
+| ui       | `object`            | —          | 为 `root`、`step` 指定类名。 |
+| unstyled | `boolean`           | `false`    | 关闭组件的默认外观。         |

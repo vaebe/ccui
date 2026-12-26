@@ -27,13 +27,31 @@ const selected = ref<string | number>()
 
 ## API
 
-从 `@vaebe/ccui-ai/agent-card` 或主入口导入 `CcAgentCard`、`AgentCardProps` 和 `AgentCardItem`。
+### 按需引入
 
-| 属性     | 类型                                     | 说明                                                                                                                        |
-| -------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| item     | `AgentCardItem \| null`                  | 提供唯一 id（字符串或数字）、标题 title、可选说明 description 和禁用标记 disabled。缺少条目或标题为空白时展示占位，禁止选择 |
-| selected | `boolean`                                | 由应用控制是否选中，默认为 false                                                                                            |
-| ui       | `Ui<'kind' \| 'title' \| 'description'>` | 自定义 root、类型、标题和说明的类名                                                                                         |
-| unstyled | `boolean`                                | 关闭默认外观，保留布局和键盘焦点                                                                                            |
+```ts
+import { CcAgentCard, type AgentCardProps } from '@vaebe/ccui-ai/agent-card'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-点击或按 Enter、空格会触发 `select(id: string | number)`。标题和说明按原文显示，内置类型和状态跟随 CcConfigProvider 的语言设置。
+### Props
+
+| 属性     | 类型                    | 默认值  | 说明                                                 |
+| -------- | ----------------------- | ------- | ---------------------------------------------------- |
+| item     | `AgentCardItem \| null` | —       | 卡片内容。没有记录或标题为空时显示占位内容并禁用。   |
+| selected | `boolean`               | `false` | 当前是否选中，由应用更新。                           |
+| ui       | `object`                | —       | 为 `root`、`kind`、`title`、`description` 指定类名。 |
+| unstyled | `boolean`               | `false` | 关闭组件的默认外观。                                 |
+
+### Events
+
+| 事件   | 回调参数               | 触发时机                 |
+| ------ | ---------------------- | ------------------------ |
+| select | `id: string \| number` | 激活可用卡片时返回标识。 |
+
+### 相关类型
+
+```ts
+type AgentCardItem = { id: string | number; title: string; description?: string; disabled?: boolean }
+```

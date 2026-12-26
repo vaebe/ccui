@@ -1,9 +1,12 @@
 # BubbleList 消息列表
 
+按消息顺序展示对话。每条消息使用稳定的 id，追加回答时保留既有消息的标识。
+
 :::demo
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcBubbleList, type BubbleListItem } from '@vaebe/ccui-ai'
 const items = ref<BubbleListItem[]>([{ id: 7, role: 'user', content: '什么时候发布？' }])
@@ -21,8 +24,34 @@ const items = ref<BubbleListItem[]>([{ id: 7, role: 'user', content: '什么时�
 
 ## API
 
-必传 `items: readonly BubbleListItem[]`。每条提供稳定且唯一的 `id: string | number` 和 `content: string`。可选 `role: BubbleRole`（默认 assistant）和 `roleLabel: string`。按输入顺序展示，支持原位追加文本。应用管理滚动位置与数据流。
+### 按需引入
 
-`avatar`、`header`、`content` 和 `footer` 插槽接收 `{ item, index }`。可在正文插槽渲染富文本，或在底部插槽放 CcMessageActions。
+```ts
+import { CcBubbleList, type BubbleListProps } from '@vaebe/ccui-ai/bubble-list'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai/bubble-list` 或包根导入组件和 `BubbleListProps`。用 `ui` 为 root、item 传入类名，`unstyled` 关闭默认外观并保留布局。
+### Props
+
+| 属性     | 类型                        | 默认值  | 说明                                         |
+| -------- | --------------------------- | ------- | -------------------------------------------- |
+| items    | `readonly BubbleListItem[]` | 必填    | 按顺序展示消息，省略 role 时使用 assistant。 |
+| ui       | `object`                    | —       | 为 `root`、`item` 指定类名。                 |
+| unstyled | `boolean`                   | `false` | 关闭组件的默认外观。                         |
+
+### Slots
+
+| 插槽    | 作用域参数                              | 说明           |
+| ------- | --------------------------------------- | -------------- |
+| header  | `{item: BubbleListItem, index: number}` | 消息头部。     |
+| content | `{item: BubbleListItem, index: number}` | 替换正文。     |
+| footer  | `{item: BubbleListItem, index: number}` | 消息底部操作。 |
+| avatar  | `{item: BubbleListItem, index: number}` | 消息头像。     |
+
+### 相关类型
+
+```ts
+type BubbleRole = 'assistant' | 'user' | 'system'
+type BubbleListItem = { id: string | number; role?: BubbleRole; content: string; roleLabel?: string }
+```

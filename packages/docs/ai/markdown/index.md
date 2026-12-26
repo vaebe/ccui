@@ -9,6 +9,7 @@
 ```vue
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
+import { CcButton } from '@vaebe/ccui'
 import { CcMarkdown } from '@vaebe/ccui-ai'
 
 const content = ref('**会议纪要**\n\n~~~js\nconst done = true')

@@ -47,15 +47,27 @@ import { CcTokenUsage } from '@vaebe/ccui-ai'
 
 ## API
 
-| 属性                                | 说明                                                                |
-| ----------------------------------- | ------------------------------------------------------------------- |
-| input、output                       | 输入和输出的 Token 数。传入任一项即可在浮层中显示明细               |
-| total                               | 优先使用传入的总量。未传时，仅在输入和输出都已知时求和              |
-| limit                               | 正整数上限。总量和上限都已知时显示圆环，超出时保留真实百分比        |
-| label                               | 浮层标题和无障碍名称                                                |
-| inputLabel、outputLabel、totalLabel | 自定义用量明细标题                                                  |
-| ui、unstyled                        | 支持 root、ring、popover、input、output、total 区域，或关闭默认外观 |
+### 按需引入
 
-数量须为非负安全整数，未知值显示为 `—`，实际零值显示为 `0`。展示上下文窗口时，传入应用提供的实际占用量和模型上限。单次请求的输入与输出之和未必等于当前上下文占用。
+```ts
+import { CcTokenUsage, type TokenUsageProps } from '@vaebe/ccui-ai/token-usage'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai/token-usage` 或包根导入 `CcTokenUsage` 和类型 `TokenUsageProps`。
+### Props
+
+| 属性        | 类型      | 默认值       | 说明                                                                |
+| ----------- | --------- | ------------ | ------------------------------------------------------------------- |
+| input       | `number`  | —            | 输入 Token 数。                                                     |
+| output      | `number`  | —            | 输出 Token 数。                                                     |
+| total       | `number`  | —            | 优先使用传入值。省略时仅在输入和输出都已知时相加。                  |
+| limit       | `number`  | —            | 上限为正整数且总量已知时显示圆环，超出上限仍显示实际百分比。        |
+| label       | `string`  | `Token 用量` | 自定义标题。                                                        |
+| inputLabel  | `string`  | `输入`       | 输入量名称。                                                        |
+| outputLabel | `string`  | `输出`       | 输出量名称。                                                        |
+| totalLabel  | `string`  | `合计`       | 总量名称。                                                          |
+| ui          | `object`  | —            | 为 `root`、`input`、`output`、`total`、`ring`、`popover` 指定类名。 |
+| unstyled    | `boolean` | `false`      | 关闭组件的默认外观。                                                |
+
+数量须为非负安全整数。未知值显示 `—`，零值显示 `0`。展示上下文窗口时应传入实际占用量，单次请求的输入与输出之和未必等于上下文占用。

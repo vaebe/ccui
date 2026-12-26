@@ -6,6 +6,7 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcToolCall, CcApproval, CcToolResult, type ToolCallStatus, type ApprovalDecision } from '@vaebe/ccui-ai'
 const status = ref<ToolCallStatus>('approval')
@@ -29,9 +30,37 @@ function decide(event: ApprovalDecision) {
 
 ## API
 
-从 `@vaebe/ccui-ai/tool-call` 导入 `CcToolCall`、`ToolInvocation`、`ToolCallProps` 和 `ToolCallStatus`。
+### 按需引入
 
-- `ToolInvocation` 包含必填的 `callId`（字符串或数字）、`operation` 和 `target`（字符串）。每次尝试使用独立标识。
-- `status` 默认为 approval。approval、running、finished 分别显示 approval、progress、result 插槽，插槽参数为当前调用。cancelled 只显示操作、目标和取消状态。
-- `label` 可覆盖状态文字。`ui` 可设置 root、operation、target、status 类名。`unstyled` 关闭默认外观。
-- 无自定义事件和快捷键。操作由插槽中的控件提供。
+```ts
+import { CcToolCall, type ToolCallProps } from '@vaebe/ccui-ai/tool-call'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性      | 类型               | 默认值       | 说明                                                  |
+| --------- | ------------------ | ------------ | ----------------------------------------------------- |
+| callId    | `string \| number` | 必填         | 本次调用的唯一标识。重试时使用新标识。                |
+| operation | `string`           | 必填         | 操作名称。                                            |
+| target    | `string`           | 必填         | 操作对象，例如文件路径。                              |
+| status    | `ToolCallStatus`   | `'approval'` | 控制当前显示的插槽。取消后仅显示调用信息和状态。      |
+| label     | `string`           | —            | 覆盖当前状态文案。                                    |
+| ui        | `object`           | —            | 为 `root`、`operation`、`target`、`status` 指定类名。 |
+| unstyled  | `boolean`          | `false`      | 关闭组件的默认外观。                                  |
+
+### Slots
+
+| 插槽     | 作用域参数       | 说明             |
+| -------- | ---------------- | ---------------- |
+| approval | `ToolInvocation` | 等待授权时显示。 |
+| progress | `ToolInvocation` | 执行中显示。     |
+| result   | `ToolInvocation` | 执行结束后显示。 |
+
+### 相关类型
+
+```ts
+type ToolInvocation = { callId: string | number; operation: string; target: string }
+type ToolCallStatus = 'approval' | 'running' | 'cancelled' | 'finished'
+```

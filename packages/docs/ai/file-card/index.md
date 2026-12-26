@@ -1,5 +1,7 @@
 # FileCard 文件卡片
 
+点击文件名选中文件。文件权限检查、预览和下载由应用处理。
+
 :::demo
 
 ```vue
@@ -11,7 +13,7 @@ const selected = ref<FileInfo>()
 </script>
 <template>
   <cc-file-card :file="file" @open="selected = $event" />
-  <output>{{ selected?.id }}</output>
+  <p v-if="selected" role="status">已选择 {{ selected.name }}（{{ selected.size }}）</p>
 </template>
 ```
 
@@ -19,8 +21,36 @@ const selected = ref<FileInfo>()
 
 ## API
 
-必填属性 `file` 接收 `FileInfo`。`id` 为字符串或数字，`name` 为文件名。可选的 `size` 和 `description` 是应用格式化好的字符串。下载、预览和权限检查由应用处理。
+### 按需引入
 
-点击文件名触发 `open(file)`，返回完整记录。默认插槽接收 `{ file }`，替换描述。
+```ts
+import { CcFileCard, type FileCardProps } from '@vaebe/ccui-ai/file-card'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai` 导入 `FileCardProps`。用 `ui` 为 root、title、content、detail 添加类名，`unstyled` 关闭默认外观。
+### Props
+
+| 属性     | 类型       | 默认值  | 说明                                               |
+| -------- | ---------- | ------- | -------------------------------------------------- |
+| file     | `FileInfo` | 必填    | 文件名称、大小和说明。大小传入格式化后的字符串。   |
+| ui       | `object`   | —       | 为 `root`、`title`、`content`、`detail` 指定类名。 |
+| unstyled | `boolean`  | `false` | 关闭组件的默认外观。                               |
+
+### Events
+
+| 事件 | 回调参数         | 触发时机                   |
+| ---- | ---------------- | -------------------------- |
+| open | `file: FileInfo` | 点击文件名时返回文件信息。 |
+
+### Slots
+
+| 插槽    | 作用域参数         | 说明           |
+| ------- | ------------------ | -------------- |
+| default | `{file: FileInfo}` | 替换文件说明。 |
+
+### 相关类型
+
+```ts
+type FileInfo = { id: string | number; name: string; size?: string; description?: string }
+```

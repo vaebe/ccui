@@ -29,9 +29,45 @@ function choose(item: SuggestionItem) {
 
 ## API
 
-从 `@vaebe/ccui-ai/suggestion` 导入 `CcSuggestion`、`SuggestionProps`、`SuggestionItem` 和 `SuggestionHandle`。
+### 按需引入
 
-- `items` 必填。每项包含 `trigger`（`@` 或 `/`）、显示文字 `label` 和可选的插入文字 `value`。Sender 默认插入触发符和 label。
-- `v-model:active` 绑定高亮项下标，默认 0。`select(item)` 返回原始选项，`cancel()` 通知应用取消。
-- 默认插槽接收 `{ item }`。可指定列表 `id` 和无障碍名称 `label`，通过组件实例的 `keydown(event)` 转交外部编辑器的键盘事件。
-- `ui` 支持 root、option。`unstyled` 关闭默认外观。
+```ts
+import { CcSuggestion, type SuggestionProps } from '@vaebe/ccui-ai/suggestion'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性     | 类型                        | 默认值     | 说明                                                             |
+| -------- | --------------------------- | ---------- | ---------------------------------------------------------------- |
+| items    | `readonly SuggestionItem[]` | 必填       | 建议项列表。Sender 插入触发符与 value，省略 value 时使用 label。 |
+| active   | `number`                    | `0`        | 用 `v-model:active` 绑定高亮项下标，从 0 开始。                  |
+| id       | `string`                    | —          | 列表的 DOM 标识，默认自动生成。                                  |
+| label    | `string`                    | `输入建议` | 列表的无障碍名称。                                               |
+| ui       | `object`                    | —          | 为 `root`、`option` 指定类名。                                   |
+| unstyled | `boolean`                   | `false`    | 关闭组件的默认外观。                                             |
+
+### Events
+
+| 事件          | 回调参数               | 触发时机                        |
+| ------------- | ---------------------- | ------------------------------- |
+| update:active | `index: number`        | 高亮项变化时更新下标。          |
+| select        | `item: SuggestionItem` | 点击或按 Enter 时返回原始选项。 |
+| cancel        | —                      | 按 Esc 时请求关闭。             |
+
+### Slots
+
+| 插槽    | 作用域参数               | 说明               |
+| ------- | ------------------------ | ------------------ |
+| default | `{item: SuggestionItem}` | 替换单个选项内容。 |
+
+### 相关类型
+
+```ts
+type SuggestionItem = { trigger: '@' | '/'; label: string; value?: string }
+```
+
+### Exposes
+
+通过组件实例的 `keydown(event: KeyboardEvent)` 转交外部编辑器的键盘事件。实例类型为 `SuggestionHandle`。

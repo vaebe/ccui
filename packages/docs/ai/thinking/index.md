@@ -6,12 +6,13 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcThinking } from '@vaebe/ccui-ai'
 const active = ref(true)
 </script>
 <template>
-  <cc-thinking :generating="active" summary="正在整理会议记录中的待办事项。" />
+  <cc-thinking :generating="active" :summary="active ? '正在整理会议记录中的待办事项。' : '已整理出三条待办事项。'" />
   <cc-button @click="active = !active">切换生成状态</cc-button>
 </template>
 ```
@@ -20,8 +21,26 @@ const active = ref(true)
 
 ## API
 
-从 `@vaebe/ccui-ai/thinking` 导入 `CcThinking` 和类型 `ThinkingProps`。
+### 按需引入
 
-- `generating` 为布尔值，默认 false，表示已生成。`label` 可覆盖内置状态文字。
-- 字符串 `summary` 提供摘要，默认插槽优先。两者都没有时只显示状态。
-- `ui` 可设置 root、status、summary 的类名。`unstyled` 关闭默认外观，保留键盘焦点。无自定义事件。
+```ts
+import { CcThinking, type ThinkingProps } from '@vaebe/ccui-ai/thinking'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性       | 类型      | 默认值  | 说明                                           |
+| ---------- | --------- | ------- | ---------------------------------------------- |
+| generating | `boolean` | `false` | 切换生成中与完成状态。                         |
+| summary    | `string`  | —       | 可展开的摘要。没有摘要和默认插槽时仅显示状态。 |
+| label      | `string`  | —       | 覆盖当前状态文案。                             |
+| ui         | `object`  | —       | 为 `root`、`status`、`summary` 指定类名。      |
+| unstyled   | `boolean` | `false` | 关闭组件的默认外观。                           |
+
+### Slots
+
+| 插槽    | 作用域参数 | 说明           |
+| ------- | ---------- | -------------- |
+| default | —          | 替换摘要正文。 |

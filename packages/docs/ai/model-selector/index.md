@@ -41,8 +41,35 @@ import { CcModelSelector } from '@vaebe/ccui-ai'
 
 ## API
 
-`v-model` 绑定模型的字符串标识。`options` 接收 `readonly ModelOption[]`，每项包含唯一非空字符串 `value`、展示名称 `label` 和可选的 `disabled` 布尔值。列表为空或全部不可用时自动禁用，也可设置 `disabled` 禁用整个选择器。
+### 按需引入
 
-`placeholder` 设置未选中时的提示，`label` 设置无障碍名称。选择时 `update:modelValue` 返回 `value`，`select` 返回对应的完整 `ModelOption`。
+```ts
+import { CcModelSelector, type ModelSelectorProps } from '@vaebe/ccui-ai/model-selector'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-从 `@vaebe/ccui-ai/model-selector` 或 `@vaebe/ccui-ai` 导入 `CcModelSelector` 和类型 `ModelSelectorProps`、`ModelOption`。`ui` 支持为 root、option 传入类名。`unstyled` 关闭默认外观，保留结构与交互。
+### Props
+
+| 属性        | 类型                     | 默认值  | 说明                                                      |
+| ----------- | ------------------------ | ------- | --------------------------------------------------------- |
+| modelValue  | `string`                 | —       | 用 `v-model` 绑定模型的 value。                           |
+| options     | `readonly ModelOption[]` | —       | 每个 value 应为唯一的非空字符串。没有可选模型时自动禁用。 |
+| disabled    | `boolean`                | `false` | 禁止切换。                                                |
+| label       | `string`                 | `模型`  | 选择器的无障碍名称。                                      |
+| placeholder | `string`                 | —       | 有可选项时提示选择模型，否则提示暂无可用模型。            |
+| ui          | `object`                 | —       | 为 `root`、`option` 指定类名。                            |
+| unstyled    | `boolean`                | `false` | 关闭组件的默认外观。                                      |
+
+### Events
+
+| 事件              | 回调参数              | 触发时机                       |
+| ----------------- | --------------------- | ------------------------------ |
+| update:modelValue | `value: string`       | 选择其他可用模型时更新绑定值。 |
+| select            | `option: ModelOption` | 返回新选中的完整模型记录。     |
+
+### 相关类型
+
+```ts
+type ModelOption = { value: string; label: string; disabled?: boolean }
+```

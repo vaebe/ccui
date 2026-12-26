@@ -1,11 +1,12 @@
 # Approval 授权选择
 
-先展示操作与目标，再让用户选择。这个示例用手动回传模拟等待，期间两个按钮都会锁定。
+先展示操作与目标，再让用户选择。选择后两个按钮都会锁定。点击“模拟应用确认”移除操作区，再次授权时应使用新的调用标识。
 
 :::demo
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcApproval, type ApprovalDecision } from '@vaebe/ccui-ai'
 const choice = ref<ApprovalDecision>()
@@ -29,9 +30,36 @@ const confirmed = ref(false)
 
 ## API
 
-从 `@vaebe/ccui-ai/approval` 导入 `CcApproval`、`ApprovalProps` 和 `ApprovalDecision`。
+### 按需引入
 
-- 必填 `callId`（字符串或数字）、`operation`（操作文字）、`target`（目标文字）。`pending` 为布尔值，默认 false，可用于恢复等待中的界面。
-- `decide` 事件携带三个必填字段和 `decision: 'approve' | 'reject'`。同一实例对每个调用只发送一次。应用确认后移除选择区，重新授权时使用新调用标识。
-- `labels` 对象可覆盖 approve、reject、waiting 文案。Tab 聚焦，Enter 或空格提交。无插槽。
-- `ui` 可设置 root、actions、approve、reject、waiting 的类名。`unstyled` 关闭默认外观。
+```ts
+import { CcApproval, type ApprovalProps } from '@vaebe/ccui-ai/approval'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性      | 类型               | 默认值  | 说明                                                            |
+| --------- | ------------------ | ------- | --------------------------------------------------------------- |
+| callId    | `string \| number` | 必填    | 本次调用的唯一标识。重试时使用新标识。                          |
+| operation | `string`           | 必填    | 操作名称。                                                      |
+| target    | `string`           | 必填    | 操作对象，例如文件路径。                                        |
+| pending   | `boolean`          | `false` | 恢复等待确认的状态，暂时禁止操作。                              |
+| labels    | `Labels`           | —       | 覆盖同意、拒绝和等待文案。                                      |
+| ui        | `object`           | —       | 为 `root`、`actions`、`approve`、`reject`、`waiting` 指定类名。 |
+| unstyled  | `boolean`          | `false` | 关闭组件的默认外观。                                            |
+
+### Events
+
+| 事件   | 回调参数                     | 触发时机                                               |
+| ------ | ---------------------------- | ------------------------------------------------------ |
+| decide | `decision: ApprovalDecision` | 用户同意或拒绝时触发，每个调用在同一实例中只提交一次。 |
+
+### 相关类型
+
+```ts
+type ToolInvocation = { callId: string | number; operation: string; target: string }
+type ApprovalDecision = ToolInvocation & { decision: 'approve' | 'reject' }
+type Labels = Partial<Record<'approve' | 'reject' | 'waiting', string>>
+```

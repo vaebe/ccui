@@ -38,9 +38,46 @@ const opened = ref(false)
 
 ## API
 
-从 `@vaebe/ccui-ai/tool-result` 导入 `CcToolResult`、`ToolResultProps` 和 `ToolResultStatus`。
+### 按需引入
 
-- 必填 `callId`（字符串或数字）、`operation` 和 `target`（字符串），以及 `status`（success、failed 或 stopped）。
-- 默认插槽接收调用信息，优先于字符串 `content`，未提供时显示目标。停止后仍可传入已有结果。
-- `openable` 和 `retryable` 默认 false。成功时可启用查看按钮触发 `open`，失败时可启用重试按钮触发 `retry`。事件均携带 callId、operation、target。每个调用在当前实例仅能请求一次重试。用 Tab 聚焦，Enter 或空格操作。
-- `labels` 对象可覆盖 success、failed、stopped、open、retry、waiting 文案。`ui` 可设置 root、status、content、action 的类名。`unstyled` 关闭默认外观。
+```ts
+import { CcToolResult, type ToolResultProps } from '@vaebe/ccui-ai/tool-result'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性      | 类型               | 默认值  | 说明                                                |
+| --------- | ------------------ | ------- | --------------------------------------------------- |
+| callId    | `string \| number` | 必填    | 本次调用的唯一标识。重试时使用新标识。              |
+| operation | `string`           | 必填    | 操作名称。                                          |
+| target    | `string`           | 必填    | 操作对象，例如文件路径。                            |
+| status    | `ToolResultStatus` | 必填    | 本次执行的最终状态。                                |
+| content   | `string`           | —       | 结果正文，未传时显示 target。                       |
+| retryable | `boolean`          | `false` | 失败时显示重试按钮。                                |
+| openable  | `boolean`          | `false` | 成功时显示查看按钮。                                |
+| labels    | `Labels`           | —       | 覆盖状态、操作和等待文案。                          |
+| ui        | `object`           | —       | 为 `root`、`status`、`content`、`action` 指定类名。 |
+| unstyled  | `boolean`          | `false` | 关闭组件的默认外观。                                |
+
+### Events
+
+| 事件  | 回调参数               | 触发时机                                     |
+| ----- | ---------------------- | -------------------------------------------- |
+| retry | `call: ToolInvocation` | 请求重试。同一实例对每个调用只发出一次请求。 |
+| open  | `call: ToolInvocation` | 查看成功的执行结果。                         |
+
+### Slots
+
+| 插槽    | 作用域参数       | 说明           |
+| ------- | ---------------- | -------------- |
+| default | `ToolInvocation` | 替换结果正文。 |
+
+### 相关类型
+
+```ts
+type ToolInvocation = { callId: string | number; operation: string; target: string }
+type ToolResultStatus = 'success' | 'failed' | 'stopped'
+type Labels = Partial<Record<ToolResultStatus | 'retry' | 'open' | 'waiting', string>>
+```

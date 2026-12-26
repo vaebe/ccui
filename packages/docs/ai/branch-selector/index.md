@@ -35,15 +35,35 @@ function switchReply({ messageId, branchId }: BranchChange) {
 
 ## API
 
-从 `@vaebe/ccui-ai/branch-selector` 或主入口导入 `CcBranchSelector`、`BranchSelectorProps` 和 `BranchChange`。下表中的 ID 可以是字符串或数字，数字 1 与字符串 '1' 表示不同分支。
+### 按需引入
 
-| 属性      | 类型                                     | 说明                                           |
-| --------- | ---------------------------------------- | ---------------------------------------------- |
-| messageId | ID                                       | 必填，当前消息的标识                           |
-| branchIds | 只读 ID 数组或 null                      | 按显示顺序提供唯一标识。列表为空时禁用两侧按钮 |
-| currentId | ID 或 null                               | 当前分支。未匹配时位置显示为 —，禁止切换       |
-| disabled  | boolean                                  | 禁止切换，默认 false                           |
-| ui        | `Ui<'previous' \| 'position' \| 'next'>` | 自定义 root、上一分支、位置、下一分支的类名    |
-| unstyled  | boolean                                  | 关闭默认外观，保留布局和键盘焦点               |
+```ts
+import { CcBranchSelector, type BranchSelectorProps } from '@vaebe/ccui-ai/branch-selector'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-点击上一分支或下一分支触发 `change({ messageId, branchId }: BranchChange)`，其中 branchId 是目标分支的标识。到达首尾时对应按钮禁用。
+### Props
+
+| 属性      | 类型                                    | 默认值  | 说明                                                 |
+| --------- | --------------------------------------- | ------- | ---------------------------------------------------- |
+| messageId | `string \| number`                      | 必填    | 所属消息的唯一标识。                                 |
+| branchIds | `readonly (string \| number)[] \| null` | —       | 按展示顺序排列的唯一分支标识。空列表禁用切换。       |
+| currentId | `string \| number \| null`              | —       | 当前分支，找不到匹配项时显示破折号并禁用切换。       |
+| disabled  | `boolean`                               | `false` | 禁用两个方向的按钮。                                 |
+| ui        | `object`                                | —       | 为 `root`、`previous`、`next`、`position` 指定类名。 |
+| unstyled  | `boolean`                               | `false` | 关闭组件的默认外观。                                 |
+
+### Events
+
+| 事件   | 回调参数               | 触发时机                               |
+| ------ | ---------------------- | -------------------------------------- |
+| change | `target: BranchChange` | 点击上一分支或下一分支时返回目标标识。 |
+
+### 相关类型
+
+```ts
+type BranchChange = { messageId: string | number; branchId: string | number }
+```
+
+数字 `1` 和字符串 `'1'` 表示不同分支。到达首尾时，对应方向的按钮禁用。

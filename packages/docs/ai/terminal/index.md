@@ -6,13 +6,19 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcTerminal } from '@vaebe/ccui-ai'
-const output = ref('开始处理')
+const output = ref('开始处理会议记录')
 </script>
 <template>
   <cc-terminal call-id="A" :output="output" />
-  <button @click="output += '\n处理完毕'">追加输出</button>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
+    <cc-button size="sm" :disabled="output.includes('处理完毕')" @click="output += '\n提取 3 条待办\n处理完毕'"
+      >追加输出</cc-button
+    >
+    <cc-button size="sm" @click="output = '开始处理会议记录'">重置</cc-button>
+  </div>
 </template>
 ```
 
@@ -20,10 +26,20 @@ const output = ref('开始处理')
 
 ## API
 
-从 `@vaebe/ccui-ai/terminal` 或主入口导入 `CcTerminal` 和 `TerminalProps`。
+### 按需引入
 
-必填字符串 `callId` 标识本次调用。`output` 必填，类型为 `string`，保留换行。
+```ts
+import { CcTerminal, type TerminalProps } from '@vaebe/ccui-ai/terminal'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-可用字符串 `label` 替换默认标题。`ui` 支持 root、content 区域的类名，`unstyled` 关闭默认外观。无插槽。
+### Props
 
-无事件。按 Tab 聚焦文本区，用方向键滚动长内容。
+| 属性     | 类型      | 默认值     | 说明                                 |
+| -------- | --------- | ---------- | ------------------------------------ |
+| callId   | `string`  | 必填       | 关联的调用标识。                     |
+| output   | `string`  | 必填       | 终端输出的完整文本，保留空格与换行。 |
+| label    | `string`  | `终端输出` | 标题文字。                           |
+| ui       | `object`  | —          | 为 `root`、`content` 指定类名。      |
+| unstyled | `boolean` | `false`    | 关闭组件的默认外观。                 |

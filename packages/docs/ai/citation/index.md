@@ -1,5 +1,7 @@
 # Citation 引用标记
 
+正文引用和来源列表共用一份数据。点击任一条目，列表会高亮对应来源。
+
 :::demo
 
 ```vue
@@ -15,7 +17,7 @@ const active = ref<SourceItem>()
 <template>
   <p>本周五发布<cc-citation :source-id="2" :sources="sources" @select="active = $event" /></p>
   <cc-sources :sources="sources" :active-id="active?.id" @select="active = $event" />
-  <output>{{ active?.title }}</output>
+  <p v-if="active" role="status">当前来源为《{{ active.title }}》</p>
 </template>
 ```
 
@@ -23,10 +25,38 @@ const active = ref<SourceItem>()
 
 ## API
 
-必填属性 `sources` 是只读的 `SourceItem[]`。每项提供唯一的 `id`（字符串或数字）和 `title`（字符串），可选 `description` 与 `url`。引用和列表应共用同一个数组。
+### 按需引入
 
-必填属性 `sourceId` 按类型和值匹配来源，编号从 1 开始，随列表顺序更新。匹配失败时显示不可点击的提示，可用 `missingLabel` 替换。默认插槽自定义标记。
+```ts
+import { CcCitation, type CitationProps } from '@vaebe/ccui-ai/citation'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
 
-默认插槽接收 `{ source, number }`。点击引用触发 `select(source)`，由应用处理选中的记录。
+### Props
 
-从 `@vaebe/ccui-ai` 导入 `CitationProps`。用 `ui` 为 root、marker 添加类名，`unstyled` 关闭默认外观。
+| 属性         | 类型                    | 默认值     | 说明                                             |
+| ------------ | ----------------------- | ---------- | ------------------------------------------------ |
+| sources      | `readonly SourceItem[]` | 必填       | 参考资料列表，编号从 1 开始，按数组顺序生成。    |
+| sourceId     | `string \| number`      | 必填       | 按类型和值精确匹配来源标识，匹配失败时不可点击。 |
+| missingLabel | `string`                | `来源缺失` | 未匹配时显示的提示。                             |
+| ui           | `object`                | —          | 为 `root`、`marker` 指定类名。                   |
+| unstyled     | `boolean`               | `false`    | 关闭组件的默认外观。                             |
+
+### Events
+
+| 事件   | 回调参数             | 触发时机                     |
+| ------ | -------------------- | ---------------------------- |
+| select | `source: SourceItem` | 选中有效来源时返回原始记录。 |
+
+### Slots
+
+| 插槽    | 作用域参数                             | 说明                 |
+| ------- | -------------------------------------- | -------------------- |
+| default | `{source: SourceItem, number: number}` | 自定义行内引用标记。 |
+
+### 相关类型
+
+```ts
+type SourceItem = { id: string | number; title: string; url?: string; description?: string }
+```

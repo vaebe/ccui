@@ -6,9 +6,11 @@
 
 ```vue
 <script setup lang="ts">
+import { CcButton } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcAttachments } from '@vaebe/ccui-ai'
 
+const picker = ref<HTMLInputElement>()
 const files = ref<File[]>([])
 function pick(event: Event) {
   const input = event.target as HTMLInputElement
@@ -18,9 +20,10 @@ function pick(event: Event) {
 </script>
 
 <template>
-  <input type="file" multiple aria-label="选择文件" @change="pick" />
+  <input ref="picker" type="file" multiple hidden @change="pick" />
+  <cc-button size="sm" @click="picker?.click()">选择文件</cc-button>
   <p>已选择 {{ files.length }} 个文件</p>
-  <cc-attachments v-model="files" style="border: 1px dashed currentColor; padding: 12px" />
+  <cc-attachments v-model="files" style="border: 1px dashed var(--ccui-border); border-radius: 10px; padding: 12px" />
 </template>
 ```
 
@@ -28,9 +31,28 @@ function pick(event: Event) {
 
 ## API
 
-从 `@vaebe/ccui-ai/attachments` 导入 `CcAttachments` 和 `AttachmentsProps`。
+### 按需引入
 
-- `v-model` 绑定 `File[]`，默认空。拖放、粘贴或移除后通过 `update:modelValue` 返回新数组。
-- `preview(file)` 在打开图片预览时触发。`remove(file)` 返回被移除的文件。组件不上传或删除服务器文件。
-- `disabled` 禁止增删，仍可查看图片。`label` 设置附件组的无障碍名称。
-- `ui` 可为 root、item、preview、remove 指定类名。`unstyled` 关闭默认外观。
+```ts
+import { CcAttachments, type AttachmentsProps } from '@vaebe/ccui-ai/attachments'
+import '@vaebe/ccui/style.css'
+import '@vaebe/ccui-ai/style.css'
+```
+
+### Props
+
+| 属性       | 类型      | 默认值  | 说明                                              |
+| ---------- | --------- | ------- | ------------------------------------------------- |
+| modelValue | `File[]`  | `[]`    | 用 `v-model` 绑定本地文件列表。                   |
+| disabled   | `boolean` | `false` | 禁止增删，仍允许预览图片。                        |
+| label      | `string`  | `附件`  | 附件组的无障碍名称。                              |
+| ui         | `object`  | —       | 为 `root`、`item`、`preview`、`remove` 指定类名。 |
+| unstyled   | `boolean` | `false` | 关闭组件的默认外观。                              |
+
+### Events
+
+| 事件              | 回调参数        | 触发时机                           |
+| ----------------- | --------------- | ---------------------------------- |
+| update:modelValue | `files: File[]` | 拖入、粘贴或移除文件后返回新列表。 |
+| preview           | `file: File`    | 打开图片预览时触发。               |
+| remove            | `file: File`    | 返回被移除的文件，不操作服务器。   |
