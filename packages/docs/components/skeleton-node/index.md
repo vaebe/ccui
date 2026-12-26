@@ -1,4 +1,4 @@
-# CcSkeletonNode 自定义骨架
+# SkeletonNode 自定义骨架
 
 自定义形状的骨架占位容器，作为独立顶层组件存在（**不通过 Skeleton.Node 静态属性挂载**）。
 

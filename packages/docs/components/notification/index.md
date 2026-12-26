@@ -1,4 +1,4 @@
-# CcNotification 通知
+# Notification 通知
 
 四角弹出的通知提醒，比 Message 更适合带标题 + 描述的多行内容。默认 4.5 秒自动关闭，右上角弹出。
 

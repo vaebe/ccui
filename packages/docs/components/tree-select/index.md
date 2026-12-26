@@ -1,4 +1,4 @@
-# CcTreeSelect 树选择
+# TreeSelect 树选择
 
 把 `CcTree` 嵌进下拉浮层做为选项面板的选择器。`v-model` 在单选模式下是单值（节点 value），多选模式下是 value 数组。多选默认渲染 checkbox（`treeCheckable=true`），关闭后回退到 `cc-tree` 的 multiple selectable 模式。fieldNames 与 Cascader/Select 保持一致（`label/value/children/disabled`），内部映射到 `cc-tree` 的 `title/key/...`。
 

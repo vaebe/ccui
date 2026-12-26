@@ -40,14 +40,13 @@
     "build": "node generate.mjs && vp build && vue-tsc -p tsconfig.build.json && node prepare-styles.mjs"
   },
   "dependencies": {
+    "@incremark/core": "^1.0.2",
     "@vaebe/ccui-icons": "workspace:*",
     "highlight.js": "^11.13.0",
     "katex": "~0.16.47",
-    "markdown-it": "^14.4.0",
     "mermaid": "^11.17.2"
   },
   "devDependencies": {
-    "@types/markdown-it": "^14.1.2",
     "@types/node": "^22.19.0",
     "@vitejs/plugin-vue": "^6.0.6",
     "@vitejs/plugin-vue-jsx": "^5.1.5",

@@ -1,4 +1,4 @@
-# CcDrawer 抽屉
+# Drawer 抽屉
 
 从屏幕侧边滑入的浮层，承载较多详情或表单。相比 CcModal，CcDrawer 不打断当前页面纵深，更适合"补充信息"场景。
 

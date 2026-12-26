@@ -1,4 +1,4 @@
-# CcRangePicker 日期范围
+# RangePicker 日期范围
 
 选择一段连续的日期区间。双面板显示当前月与下一月，起 / 止两次点击完成选择，hover 期间高亮预览区间。复用 CcDatePicker 同款 dayjs 工具层与 `valueFormat` 三档。
 

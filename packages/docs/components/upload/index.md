@@ -1,4 +1,4 @@
-# CcUpload 上传
+# Upload 上传
 
 文件上传控件。提供文件选择、拖拽接收、文件列表、删除四个核心能力。可以通过 `customRequest` 或 `action` 执行上传；两者均未提供时，业务侧可通过 `update:fileList` 自行发请求并回写状态。
 

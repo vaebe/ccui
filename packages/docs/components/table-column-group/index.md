@@ -1,4 +1,4 @@
-# CcTableColumnGroup 表格列分组
+# TableColumnGroup 表格列分组
 
 表格列分组组件，作为 `<cc-table>` 的子组件，让 thead 多生成一行「分组标题」，子叶子列在 tbody 中被展平渲染（**不通过 CcTable.ColumnGroup 静态属性挂载**，平铺独立顶层组件）。
 

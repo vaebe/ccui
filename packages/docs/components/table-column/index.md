@@ -1,4 +1,4 @@
-# CcTableColumn 表格列
+# TableColumn 表格列
 
 模板式表格列声明，作为 `<cc-table>` 的子组件出现（**不通过 CcTable.Column 静态属性挂载**，平铺独立顶层组件）。
 

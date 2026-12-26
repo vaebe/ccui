@@ -1,4 +1,4 @@
-# CcSegmented 分段控制器
+# Segmented 分段控制器
 
 在两个或多个互斥选项之间切换，比 CcRadio 更紧凑。
 

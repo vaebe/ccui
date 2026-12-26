@@ -1,4 +1,4 @@
-# CcTimePicker 时间选择框
+# TimePicker 时间选择框
 
 输入或选择时间的控件。三列（时 / 分 / 秒）滚动选择，可控制各列显示与步长，支持 `disabledHours` / `disabledMinutes` / `disabledSeconds` 屏蔽，支持 `showNow` 与 `showOk` 控制 footer 行为。
 

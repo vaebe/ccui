@@ -1,4 +1,4 @@
-# CcButton3d 3D按钮
+# Button3d 3D按钮
 
 3D 效果按钮，基于 [Building a Magical 3D Button](https://www.joshwcomeau.com/animation/3d-button/) 实现。
 

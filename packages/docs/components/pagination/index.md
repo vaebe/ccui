@@ -1,4 +1,4 @@
-# CcPagination 分页
+# Pagination 分页
 
 切分大列表为多页展示。
 

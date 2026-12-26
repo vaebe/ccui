@@ -1,4 +1,4 @@
-# CcInputSearch 搜索框
+# InputSearch 搜索框
 
 带搜索按钮的输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
 

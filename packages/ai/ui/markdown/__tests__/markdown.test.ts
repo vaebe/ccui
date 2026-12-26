@@ -12,3 +12,28 @@ it('converges to the same safe document when an open fence closes', async () => 
   expect(live.get('td strong').text()).toBe('2')
   expect(live.find('img,a,b').exists()).toBe(false)
 })
+
+it('handles split tokens and discards the previous stream on replacement and clear', async () => {
+  const live = mount(CcMarkdown, { props: { content: '' } })
+  let content = ''
+  for (const chunk of ['# 标题\n\n', '**任', '务**\n\n', '- [x] 完成\n\n', '[链接](https://example.com)']) {
+    content += chunk
+    await live.setProps({ content })
+  }
+  expect(live.get('strong').text()).toBe('任务')
+  expect(live.get('input').element.checked).toBe(true)
+  expect(live.get('a').attributes('href')).toBe('https://example.com')
+  await live.setProps({ content: '新回答' })
+  expect(live.text()).toBe('新回答')
+  await live.setProps({ content: '' })
+  expect(live.text()).toBe('')
+})
+
+it('renders untrusted links, HTML and remote images without activating them', () => {
+  const content =
+    '[bad](javascript:alert) [data](data:text/html,x) ![替代文字](https://example.com/x)\n\n<script>alert(1)</script>'
+  const live = mount(CcMarkdown, { props: { content } })
+  expect(live.find('a,img,script').exists()).toBe(false)
+  expect(live.text()).toContain('替代文字')
+  expect(live.text()).toContain('<script>alert(1)</script>')
+})

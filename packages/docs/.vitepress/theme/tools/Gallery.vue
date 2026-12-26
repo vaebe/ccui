@@ -146,9 +146,6 @@ ${'</' + 'script>'}
   background: var(--ccui-hover);
 }
 header {
-  position: sticky;
-  top: calc(var(--vp-nav-height) + 48px);
-  z-index: 1;
   padding-block: 12px;
   background: var(--ccui-bg);
 }

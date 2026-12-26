@@ -1,4 +1,4 @@
-# CcInputNumber 数字输入框
+# InputNumber 数字输入框
 
 数字输入框组件，用于输入数字类型的数据。
 

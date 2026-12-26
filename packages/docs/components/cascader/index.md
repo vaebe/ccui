@@ -1,4 +1,4 @@
-# CcCascader 级联选择
+# Cascader 级联选择
 
 多级联动选择控件。每一列展示一级选项，点击非叶子节点自动展开下一级。`v-model` 是路径数组 `[v1, v2, v3]`，输入框默认按 `separator` 拼接每级 label。
 

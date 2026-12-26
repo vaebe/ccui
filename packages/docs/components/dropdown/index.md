@@ -1,4 +1,4 @@
-# CcDropdown 下拉菜单
+# Dropdown 下拉菜单
 
 点击或悬停后弹出的菜单。
 

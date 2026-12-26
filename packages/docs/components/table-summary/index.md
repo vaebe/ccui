@@ -1,4 +1,4 @@
-# CcTableSummary 表格汇总
+# TableSummary 表格汇总
 
 表格汇总行，在 `<cc-table>` 底部渲染 `<tfoot>` 汇总区（**不通过 CcTable.Summary 静态属性挂载**，平铺独立顶层组件）。
 

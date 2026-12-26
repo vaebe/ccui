@@ -1,4 +1,4 @@
-# CcProgress 进度条
+# Progress 进度条
 
 可视化操作的完成度。
 

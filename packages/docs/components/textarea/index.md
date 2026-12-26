@@ -1,4 +1,4 @@
-# CcTextarea 多行文本
+# Textarea 多行文本
 
 多行文本输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
 

@@ -1,4 +1,4 @@
-# CcImagePreview 图片预览
+# ImagePreview 图片预览
 
 多图预览组件，作为独立顶层组件存在（不挂在 CcImage 命名空间下）。
 

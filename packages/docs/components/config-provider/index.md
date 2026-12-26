@@ -1,4 +1,4 @@
-# CcConfigProvider 全局配置
+# ConfigProvider 全局配置
 
 为内部所有 ccui 组件提供统一的全局配置：尺寸、方向、品牌色、语言、类名前缀。
 

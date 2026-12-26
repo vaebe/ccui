@@ -50,7 +50,8 @@ function aiEntries(dir) {
 function inspectInstall(dir, archives, combined) {
   const lock = read(join(dir, 'pnpm-lock.yaml'))
   assert.doesNotMatch(lock, /workspace:|link:/)
-  if (!combined) assert.doesNotMatch(lock, /@vaebe\/ccui-ai|(?:markdown-it|katex|mermaid|highlight\.js)@/)
+  if (!combined)
+    assert.doesNotMatch(lock, /@vaebe\/ccui-ai|(?:@incremark\/core|markdown-it|katex|mermaid|highlight\.js)@/)
   const resolutions = lock.split('\npackages:\n')[1].split('\nsnapshots:')[0]
   assert.equal(resolutions.match(/^  '@vaebe\//gm)?.length, archives.length)
   return archives.map(({ name, version, filename, integrity }) => {

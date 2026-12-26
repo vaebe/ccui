@@ -1,4 +1,4 @@
-# CcTimeRangePicker 时间范围选择
+# TimeRangePicker 时间范围选择
 
 时间区间选择控件，`v-model` 是 `[start, end]` 元组。两端各自独立的 CcTimePicker 面板，支持独立 `disabled` / `allowEmpty` / `placeholder`，可配 `order` 自动保序。
 

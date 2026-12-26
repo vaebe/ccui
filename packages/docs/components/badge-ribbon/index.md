@@ -1,4 +1,4 @@
-# CcBadgeRibbon 缎带徽标
+# BadgeRibbon 缎带徽标
 
 带折角缎带的徽标，作为独立顶层组件存在（不挂在 CcBadge 命名空间下）。
 

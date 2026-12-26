@@ -1,4 +1,4 @@
-# CcForm 表单
+# Form 表单
 
 用于收集、校验和提交一组输入项，支持 `validateDebounce` / `normalize` 等高级字段配置。
 

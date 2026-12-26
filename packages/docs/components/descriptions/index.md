@@ -1,4 +1,4 @@
-# CcDescriptions 描述列表
+# Descriptions 描述列表
 
 成组展示多个只读字段，常用于详情页 / 资料卡。
 

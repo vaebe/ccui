@@ -1,4 +1,4 @@
-# CcCheckBox 多选框
+# CheckBox 多选框
 
 在一组备选项中可选多个。
 

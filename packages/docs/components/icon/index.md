@@ -1,4 +1,4 @@
-# CcIcon 图标
+# Icon 图标
 
 通过名称使用内置 SVG 图标。图标默认继承文字颜色和字号，支持 `FileText` 和 `file-text` 两种写法。
 

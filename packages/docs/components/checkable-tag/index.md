@@ -1,4 +1,4 @@
-# CcCheckableTag 可勾选标签
+# CheckableTag 可勾选标签
 
 可勾选切换的标签，作为独立顶层组件存在（不挂在 Tag 命名空间下）。配套 `CcCheckableTagGroup` 容器组件支持多选。
 

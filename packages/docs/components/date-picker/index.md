@@ -1,4 +1,4 @@
-# CcDatePicker 日期选择框
+# DatePicker 日期选择框
 
 输入或选择日期/周/月/年/季度的控件。支持 `picker` 切换 5 种粒度、面板逐级展开（date → month → year）、`weekStart` 周起始、CcConfigProvider 注入 locale 与周文案。
 
