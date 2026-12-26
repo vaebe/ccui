@@ -20,7 +20,7 @@ const ai = categories.map(([text, names]) => ({
     const file = new URL(`../../ai/${name}/index.md`, import.meta.url)
     if (!existsSync(file)) return []
     const title = readFileSync(file, 'utf8').match(/^# (.+)$/m)?.[1]
-    return [{ text: title ?? name, link: `/ai/${name}/` }]
+    return [{ text: title?.replace(/^Cc(?=[A-Z])/, '') ?? name, link: `/ai/${name}/` }]
   }),
 }))
 
