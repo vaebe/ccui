@@ -1,6 +1,6 @@
 # ccui 设计原则
 
-> 状态：**已采纳**
+> 状态：原设计原则供参考，新设计遵循[独立设计体系](../../docs/adr/0003-independent-design-system.md)。
 > 参考：[Ant Design 设计价值观](https://ant.design/docs/spec/values-cn)
 
 参考 Ant Design 提出的「自然 / 确定 / 意义 / 生长」四大原则，结合 ccui 作为「构建示例」型组件库的定位，我们采用同一价值观，但在执行细节上做相应裁剪。
