@@ -50,15 +50,27 @@ const logo = withBase('/logo.svg')
 <template>
   <div ref="frame" inert aria-hidden="true" class="preview" :data-preview="slug">
     <div ref="sample" class="sample vp-raw" :style="{ transform: 'scale(' + scale + ')' }">
-      <c-border-beam v-if="slug === 'border-beam'"><div class="tile">CCUI</div></c-border-beam>
+      <c-border-beam
+        v-if="slug === 'border-beam'"
+        class="tile"
+        :size="38"
+        :border-width="2"
+        :border-radius="10"
+        :duration="4"
+      >
+        CCUI
+      </c-border-beam>
       <c-space v-else-if="slug === 'button'"><c-button type="primary">确认</c-button><c-button>取消</c-button></c-space>
       <c-button-3d v-else-if="slug === 'button-3d'" type="primary">开始使用</c-button-3d>
       <c-space v-else-if="slug === 'checkable-tag'"
         ><c-checkable-tag checked>设计</c-checkable-tag><c-checkable-tag>开发</c-checkable-tag></c-space
       >
-      <c-dropdown v-else-if="slug === 'dropdown'" :items="menu" :teleported="false"
-        ><c-button>更多操作 <c-icon name="ChevronDown" /></c-button
-      ></c-dropdown>
+      <c-dropdown v-else-if="slug === 'dropdown'" :items="menu" :teleported="false">
+        <c-button icon-position="end">
+          更多操作
+          <template #icon><c-icon name="ChevronDown" :size="16" /></template>
+        </c-button>
+      </c-dropdown>
       <c-float-button v-else-if="slug === 'float-button'" style="position: relative; inset: auto"
         ><template #icon><c-icon name="HelpCircle" /></template
       ></c-float-button>
@@ -119,6 +131,7 @@ const logo = withBase('/logo.svg')
       <c-pagination v-else-if="slug === 'pagination'" :current="2" :total="30" />
       <c-steps
         v-else-if="slug === 'steps'"
+        size="small"
         style="width: 310px"
         :current="1"
         :items="[{ title: '创建' }, { title: '审核' }, { title: '完成' }]"
@@ -138,7 +151,7 @@ const logo = withBase('/logo.svg')
       <c-space v-else-if="slug === 'check-box'"
         ><c-check-box :model-value="true">设计</c-check-box><c-check-box>开发</c-check-box></c-space
       >
-      <c-color-picker v-else-if="slug === 'color-picker'" model-value="#5274cf" show-text />
+      <c-color-picker v-else-if="slug === 'color-picker'" show-text />
       <c-date-picker :clearable="false" v-else-if="slug === 'date-picker'" class="wide" model-value="2026-06-12" />
       <c-form v-else-if="slug === 'form'" :model="{ name: '小林' }" label-width="56px" style="width: 246px"
         ><c-form-item label="姓名"><c-input model-value="小林" /></c-form-item
@@ -350,7 +363,7 @@ const logo = withBase('/logo.svg')
 .tile {
   padding: 14px 36px;
   background: var(--ccui-input);
-  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--ccui-border);
 }
 .block {
   display: grid;

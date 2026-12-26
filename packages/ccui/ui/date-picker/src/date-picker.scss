@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/picker';
 @use '../../shared/styles/suggestion';
 @use '../../style-var/index.scss' as *;
@@ -43,6 +44,7 @@
     width: 56px;
     max-height: 216px;
     overflow-y: auto;
+    @include scrollbar.thin;
     list-style: none;
 
     & + & {
@@ -108,6 +110,7 @@
       border-right: 1px solid $ccui-color-border-secondary;
     }
     overflow-y: auto;
+    @include scrollbar.thin;
     max-height: 280px;
   }
 

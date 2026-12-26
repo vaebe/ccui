@@ -1,3 +1,7 @@
+import { LastPage } from '@vaebe/ccui-icons/icons/last-page'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { FirstPage } from '@vaebe/ccui-icons/icons/first-page'
 import { Calendar } from '@vaebe/ccui-icons/icons/calendar'
 import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Placement } from '@floating-ui/vue'
@@ -522,7 +526,7 @@ export default defineComponent({
                 aria-label={locale.value.prevYearLabel || '前一年'}
                 onClick={prevYear}
               >
-                «
+                <FirstPage size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -530,7 +534,7 @@ export default defineComponent({
                 aria-label={locale.value.prevMonthLabel || '上个月'}
                 onClick={prevMonth}
               >
-                ‹
+                <ChevronLeft size={16} aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -545,7 +549,7 @@ export default defineComponent({
                 aria-label={locale.value.nextMonthLabel || '下个月'}
                 onClick={nextMonth}
               >
-                ›
+                <ChevronRight size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -553,7 +557,7 @@ export default defineComponent({
                 aria-label={locale.value.nextYearLabel || '后一年'}
                 onClick={nextYear}
               >
-                »
+                <LastPage size={16} aria-hidden="true" />
               </button>
             </>
           ) : (

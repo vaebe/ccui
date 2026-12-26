@@ -1,3 +1,4 @@
+import { Retry } from '@vaebe/ccui-icons/icons/retry'
 import type { CSSProperties, VNode } from 'vue'
 import type { FlattenedTreeNode, TreeDropInfo, TreeDropPosition, TreeNodeKey, TreeProps } from './tree-types'
 import { computed, defineComponent, h, nextTick, onUnmounted, ref, shallowRef, toRef, watch } from 'vue'
@@ -380,7 +381,7 @@ export default defineComponent({
               }
             },
           },
-          '!',
+          h(Retry, { size: 14, 'aria-hidden': 'true' }),
         )
       }
       if (node.isLeaf && !node.hasChildren) {

@@ -1,0 +1,8 @@
+@use '../../../../ccui/ui/shared/styles/scrollbar';
+
+.VPSidebar,
+.VPDoc .aside-container,
+.vp-doc div[class*='language-'] pre,
+.vp-doc [class*='_example-showcase_'] {
+  @include scrollbar.thin;
+}

@@ -22,10 +22,10 @@
   &:where(:not([data-unstyled])) {
     font-size: $ccui-font-size;
     color: $ccui-color-text;
-    --_cell-padding: 12px 0;
+    --_cell-padding: 12px;
     --_bordered-padding: 16px 24px;
     &.ccui-descriptions--small {
-      --_cell-padding: 8px 0;
+      --_cell-padding: 8px;
       --_bordered-padding: 8px 16px;
     }
     &.ccui-descriptions--middle {
@@ -45,8 +45,10 @@
     }
 
     > .ccui-descriptions__view > table > tbody > tr {
-      > .ccui-descriptions__cell:where(:not([data-unstyled])) {
+      > :where(th, td):where(:not([data-unstyled])) {
         padding: var(--_cell-padding);
+      }
+      > .ccui-descriptions__cell:where(:not([data-unstyled])) {
         > .ccui-descriptions__label {
           margin-inline-end: 8px;
           color: $ccui-color-text-secondary;

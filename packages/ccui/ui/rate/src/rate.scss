@@ -4,6 +4,8 @@
 .#{$cls-prefix}-rate {
   display: inline-flex;
   align-items: center;
+  vertical-align: middle;
+  gap: 8px;
   &:where(:not([data-unstyled])) {
     color: $ccui-color-warning;
     font-size: 20px;
@@ -20,7 +22,7 @@
     position: relative;
     width: 20px;
     height: 20px;
-    margin-inline-end: 8px;
+    flex: none;
     @include control.focus-ring;
     :where(.ccui-rate:not([data-unstyled])) & {
       color: $ccui-color-fill;
@@ -60,7 +62,6 @@
   }
 
   &__info {
-    margin-inline-start: 8px;
     :where(.ccui-rate:not([data-unstyled])) & {
       color: $ccui-color-text;
     }

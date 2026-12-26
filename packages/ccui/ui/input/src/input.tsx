@@ -1,3 +1,4 @@
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { Eye } from '@vaebe/ccui-icons/icons/eye'
 import { EyeOff } from '@vaebe/ccui-icons/icons/eye-off'
 import { textComposition } from './text-composition'
@@ -204,7 +205,7 @@ export default defineComponent({
               onMousedown={(event: MouseEvent) => event.preventDefault()}
               onClick={clearInput}
             >
-              <span aria-hidden="true">×</span>
+              <CloseCircle size={14} aria-hidden="true" />
             </button>
           )}
           {hasPasswordToggle && (

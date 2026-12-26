@@ -48,27 +48,21 @@ describe('tabs', () => {
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
   })
 
-  it('applies correct classes based on tab position', async () => {
+  it('updates the layout and navigation orientation without losing the selected tab', async () => {
     const wrapper = mount(Tabs, {
-      props: {
-        tabPosition: 'bottom',
-      },
-      slots: {
-        default: `
-          <CTab name="tab1" label="Tab 1">
-            <div>Content 1</div>
-          </CTab>
-        `,
-      },
-      global: {
-        components: {
-          CTab: Tab,
-        },
-      },
+      props: { modelValue: 'tab1' },
+      slots: { default: () => h(Tab, { name: 'tab1', label: 'Tab 1' }, () => 'Content') },
     })
 
-    // 验证tabs容器类名
-    expect(wrapper.find(baseClass).classes()).toContain('ccui-tabs')
+    for (const tabPosition of ['left', 'right', 'bottom', 'top'] as const) {
+      await wrapper.setProps({ tabPosition })
+      expect(wrapper.attributes('data-position')).toBe(tabPosition)
+      const vertical = tabPosition === 'left' || tabPosition === 'right'
+      expect(wrapper.get('[role="tablist"]').attributes('aria-orientation')).toBe(vertical ? 'vertical' : 'horizontal')
+      expect(wrapper.get('[aria-selected="true"]').text()).toBe('Tab 1')
+      expect(wrapper.get('[role="tabpanel"]').text()).toBe('Content')
+    }
+    wrapper.unmount()
   })
 
   it('applies the legacy cssClass and customWidth props to the root', () => {

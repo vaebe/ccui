@@ -85,11 +85,11 @@ describe('input', () => {
   })
 
   it('clearable', async () => {
-    const wrapper = createShallowWrapper({ clearable: true, modelValue: 'test' })
+    const wrapper = createWrapper({ clearable: true, modelValue: 'test' })
     expect(wrapper.find(ns.e('clear')).exists()).toBeTruthy()
     expect(wrapper.find(ns.e('clear')).element.tagName).toBe('BUTTON')
     expect(wrapper.find(ns.e('clear')).attributes('aria-label')).toBe('清除输入')
-    expect(wrapper.find(ns.e('clear')).text()).toBe('×')
+    expect(wrapper.get(ns.e('clear')).find('svg').exists()).toBe(true)
     expect(wrapper.find(`${ns.e('clear')} [aria-hidden="true"]`).exists()).toBe(true)
   })
 

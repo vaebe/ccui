@@ -9,7 +9,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 </script>
 
@@ -59,7 +59,7 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 
 :::
 
-## 控制水平 / 垂直间距
+## 水平和垂直间距
 
 `gutter` 可传单值（同时控制 H/V）或 `[h, v]` 数组分别指定。
 
@@ -93,7 +93,7 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const cards = [
   { title: '日报', body: '第 14 周 项目进展……' },
   { title: '需求池', body: '本周提交 12 项需求，已排期 5 项。' },
@@ -122,7 +122,7 @@ Masonry 在子节点变化时会重新分列，方便做"加载更多"。
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const list = ref(Array.from({ length: 6 }, (_, i) => i + 1))
@@ -163,13 +163,17 @@ function reset() {
 
 ### Props
 
-| 参数       | 类型                                                  | 默认值  | 说明                                       |
-| ---------- | ----------------------------------------------------- | ------- | ------------------------------------------ |
-| columns    | `number \| { xs?, sm?, md?, lg?, xl?, xxl?: number }` | `3`     | 列数；对象形式按断点响应                   |
-| gutter     | `number \| [number, number]`                          | `16`    | 间距：单值 = H/V 同；数组 = `[水平, 垂直]` |
-| sequential | boolean                                               | `false` | 顺序填充（保持原序，不做高度平衡）         |
+| 属性名     | 说明                                                    | 类型                                                  | 默认值  |
+| ---------- | ------------------------------------------------------- | ----------------------------------------------------- | ------- |
+| columns    | 列数；对象形式按断点响应                                | `number \| { xs?, sm?, md?, lg?, xl?, xxl?: number }` | `3`     |
+| gutter     | 间距：单值 = H/V 同；数组 = `[水平, 垂直]`              | `number \| [number, number]`                          | `16`    |
+| sequential | 顺序填充（保持原序，不做高度平衡）                      | `boolean`                                             | `false` |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`column`、`item` | `Partial<Record<区域名, string>>`                     | —       |
+| unstyled   | 是否移除默认外观                                        | `boolean`                                             | `false` |
 
-### 断点对照（与 c-grid 一致）
+### Types
+
+#### 断点对照（与 c-grid 一致）
 
 | 断点 | 触发宽度（px） |
 | ---- | -------------- |
@@ -179,7 +183,3 @@ function reset() {
 | lg   | 992            |
 | xl   | 1200           |
 | xxl  | 1600           |
-
-## 外观定制
-
-通过 `ui` 为 `root`、`column`、`item` 添加类名。组件仅提供布局，`unstyled` 保留分列与间距。

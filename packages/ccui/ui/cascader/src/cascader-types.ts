@@ -178,7 +178,7 @@ export const cascaderProps = {
    */
   expandIcon: {
     type: [String, Object] as PropType<string | VNode>,
-    default: '›',
+    default: undefined,
   },
   /**
    * 自定义清除图标。接 string（Iconify name / CSS class）或 VNode；

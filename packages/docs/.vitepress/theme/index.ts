@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme'
 import ccui from '@vaebe/ccui/ui/vue-ccui'
 import Layout from './Layout.vue'
 import './styles/index.css'
+import './styles/scrollbar.scss'
 // 暗色主题：从 workspace 源码 (@vaebe/ccui-theme) 引入，规则用 `.dark`
 // 选择器作用域，与 VitePress 默认 html.dark 切换约定一致；替代了之前从
 // unpkg 拉的远程 CSS（无 SRI、易与 workspace 源码版本错位）。

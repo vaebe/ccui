@@ -9,7 +9,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function showInfo() {
@@ -27,10 +27,12 @@ function showError() {
 </script>
 
 <template>
-  <c-button @click="showInfo">Info</c-button>
-  <c-button type="primary" @click="showSuccess">Success</c-button>
-  <c-button @click="showWarning">Warning</c-button>
-  <c-button type="danger" @click="showError">Error</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="showInfo">Info</c-button>
+    <c-button type="primary" @click="showSuccess">Success</c-button>
+    <c-button @click="showWarning">Warning</c-button>
+    <c-button type="danger" @click="showError">Error</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -43,7 +45,7 @@ function showError() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function showLoading() {
@@ -73,7 +75,7 @@ function showLoading() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function shortToast() {
@@ -88,22 +90,24 @@ function msUnit() {
 </script>
 
 <template>
-  <c-button @click="shortToast">短 (1s)</c-button>
-  <c-button @click="longToast">长 (8s)</c-button>
-  <c-button @click="msUnit">毫秒 (5000)</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="shortToast">短 (1s)</c-button>
+    <c-button @click="longToast">长 (8s)</c-button>
+    <c-button @click="msUnit">毫秒 (5000)</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 多 placement
+## 弹出位置
 
 支持 6 个位置：`top` / `topLeft` / `topRight` / `bottom` / `bottomLeft` / `bottomRight`。默认 `top`。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 function pop(p) {
   Message.open({ content: `placement: ${p}`, placement: p, duration: 2 })
@@ -111,25 +115,27 @@ function pop(p) {
 </script>
 
 <template>
-  <c-button @click="pop('top')">top</c-button>
-  <c-button @click="pop('topLeft')">topLeft</c-button>
-  <c-button @click="pop('topRight')">topRight</c-button>
-  <c-button @click="pop('bottom')">bottom</c-button>
-  <c-button @click="pop('bottomLeft')">bottomLeft</c-button>
-  <c-button @click="pop('bottomRight')">bottomRight</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="pop('top')">top</c-button>
+    <c-button @click="pop('topLeft')">topLeft</c-button>
+    <c-button @click="pop('topRight')">topRight</c-button>
+    <c-button @click="pop('bottom')">bottom</c-button>
+    <c-button @click="pop('bottomLeft')">bottomLeft</c-button>
+    <c-button @click="pop('bottomRight')">bottomRight</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 全局配置 Message.config
+## 全局配置
 
 `Message.config(...)` 可一次性设定 `maxCount` / `stack` / `pauseOnHover` / `role` / `duration` / `top` / `bottom` / `getContainer` 等全局默认值。再次调用以覆盖前一次配置。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function setupStack() {
@@ -149,9 +155,11 @@ function reset() {
 </script>
 
 <template>
-  <c-button @click="setupStack">maxCount=3 + stack</c-button>
-  <c-button @click="setupOffset">top=100px</c-button>
-  <c-button @click="reset">还原</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="setupStack">maxCount=3 + stack</c-button>
+    <c-button @click="setupOffset">top=100px</c-button>
+    <c-button @click="reset">还原</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -164,7 +172,7 @@ function reset() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 import { ref } from 'vue'
 
@@ -185,21 +193,23 @@ function closeSticky() {
 </script>
 
 <template>
-  <c-button @click="openSticky">弹出常驻提示</c-button>
-  <c-button @click="closeSticky" :disabled="!handle">手动关闭</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="openSticky">弹出常驻提示</c-button>
+    <c-button @click="closeSticky" :disabled="!handle">手动关闭</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 显示关闭按钮 + 回调
+## 监听关闭操作
 
 `showClose` 显示关闭图标；`onClose` 在关闭（自动 / 主动）时触发，用于清理或埋点。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 import { ref } from 'vue'
 
@@ -207,7 +217,7 @@ const closedCount = ref(0)
 
 function withClose() {
   Message.open({
-    content: '5 秒后自动关，可点 × 提前关闭',
+    content: '5 秒后自动关，可点击关闭按钮提前关闭',
     type: 'info',
     duration: 5000,
     showClose: true,
@@ -219,8 +229,10 @@ function withClose() {
 </script>
 
 <template>
-  <c-button @click="withClose">弹出可关闭提示</c-button>
-  <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">已关闭：{{ closedCount }} 次</span>
+  <c-flex wrap align="center" :gap="12">
+    <c-button @click="withClose">弹出可关闭提示</c-button>
+    <span style="color: var(--ccui-color-text-secondary)">已关闭：{{ closedCount }} 次</span>
+  </c-flex>
 </template>
 ```
 
@@ -233,7 +245,7 @@ function withClose() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function spawnFive() {
@@ -247,14 +259,16 @@ function destroyAll() {
 </script>
 
 <template>
-  <c-button @click="spawnFive">连发 5 条</c-button>
-  <c-button type="danger" @click="destroyAll">全部清空</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="spawnFive">连发 5 条</c-button>
+    <c-button type="danger" @click="destroyAll">全部清空</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## useMessage composable
+## 在组件内使用 useMessage
 
 `useMessage()` 返回 `{ message, holder }` **对象**（**不是** React 的 `[modal, contextHolder]` 元组）。容器渲染在当前 Vue 子树里，自动继承父组件 provide 的 ConfigProvider / 主题等上下文——**与模块级 `message` 的最大差异**。
 
@@ -268,7 +282,7 @@ function destroyAll() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { useMessage } from '@vaebe/ccui'
 
 const { message, holder } = useMessage()
@@ -286,66 +300,6 @@ function show() {
 
 :::
 
-### UseMessageReturn
-
-| 字段    | 类型         | 说明                                                                              |
-| ------- | ------------ | --------------------------------------------------------------------------------- |
-| message | `MessageApi` | 与全局 `message` 同 API：`info/success/warning/error/loading/open/config/destroy` |
-| holder  | `Component`  | 必须挂到模板：`<component :is="holder" />`                                        |
-
-## API
-
-### message 命名空间
-
-| 方法                                  | 说明                                                    |
-| ------------------------------------- | ------------------------------------------------------- |
-| `Message.open(options)`               | 通用入口，传完整 `MessageOptions`，返回 `MessageHandle` |
-| `Message.info(content, duration?)`    | 信息（默认 3 秒），返回 `MessageHandle`                 |
-| `Message.success(content, duration?)` | 成功                                                    |
-| `Message.warning(content, duration?)` | 警告                                                    |
-| `Message.error(content, duration?)`   | 错误                                                    |
-| `Message.loading(content, duration?)` | 加载（带旋转图标）                                      |
-| `Message.config(cfg)`                 | 全局默认值配置                                          |
-| `Message.destroy()`                   | 关闭全部当前提示并卸载容器                              |
-
-### MessageOptions
-
-| 字段         | 类型                  | 默认      | 说明                                                                                 |
-| ------------ | --------------------- | --------- | ------------------------------------------------------------------------------------ |
-| content      | `string \| VNode`     | —         | 提示内容（必填）                                                                     |
-| type         | `MessageType`         | `'info'`  | 类型：`info` / `success` / `warning` / `error` / `loading`                           |
-| duration     | number                | `3`       | 停留时长。≤100 按秒，>100 按毫秒；`0` 不自动关闭                                     |
-| showClose    | boolean               | `false`   | 是否显示关闭按钮                                                                     |
-| icon         | string                | `''`      | 自定义 icon 名（覆盖默认类型图标）                                                   |
-| customClass  | string                | `''`      | 自定义类名，便于做样式覆盖                                                           |
-| onClose      | `() => void`          | —         | 关闭时回调（自动 / 主动 / destroy 都会触发）                                         |
-| key          | `string \| number`    | —         | 标识，便于以同一 key 替换已存在的提示                                                |
-| placement    | `MessagePlacement`    | `'top'`   | 6 位置之一：`top` / `topLeft` / `topRight` / `bottom` / `bottomLeft` / `bottomRight` |
-| role         | `'alert' \| 'status'` | `'alert'` | DOM `role` + `aria-live`（`alert` → `assertive`；`status` → `polite`）               |
-| pauseOnHover | boolean               | `true`    | 鼠标悬停暂停自动关闭计时器                                                           |
-
-### MessageGlobalConfig
-
-通过 `Message.config({...})` 设置；优先级低于单次 `open()` 选项。
-
-| 字段         | 类型                  | 默认       | 说明                                      |
-| ------------ | --------------------- | ---------- | ----------------------------------------- |
-| duration     | number                | `3`        | 默认停留时长（秒）                        |
-| maxCount     | number                | `Infinity` | 单 placement 最多并发条数，超出顶掉最旧   |
-| stack        | boolean               | `false`    | 视觉堆叠模式（容器加 `--stack` modifier） |
-| pauseOnHover | boolean               | `true`     | 全局默认 `pauseOnHover`                   |
-| role         | `'alert' \| 'status'` | `'alert'`  | 全局默认 `role`                           |
-| top          | `number \| string`    | —          | 顶部偏移（仅作用于 `top*` placement）     |
-| bottom       | `number \| string`    | —          | 底部偏移（仅作用于 `bottom*` placement）  |
-| getContainer | `() => HTMLElement`   | `body`     | 自定义挂载父节点                          |
-
-### MessageHandle
-
-| 字段   | 类型                                                          | 说明               |
-| ------ | ------------------------------------------------------------- | ------------------ |
-| update | `(patch: Partial<Omit<MessageOptions, 'placement'>>) => void` | 更新当前内容和状态 |
-| close  | `() => void`                                                  | 主动关闭该提示     |
-
 ## 原地更新
 
 全局方法和组合式函数都返回同一种句柄。更新保留原位置，设置新的时长会重新计时。调用 `handle.close()` 可立即移除。需要继承局部主题时，挂载 `useMessage()` 返回的 `holder`。
@@ -353,7 +307,7 @@ function show() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Message } from '@vaebe/ccui'
 
 function save() {
@@ -369,6 +323,68 @@ function save() {
 
 :::
 
-## 外观定制
+## API
 
-`ui` 可为`root`、`icon`、`content`、`close` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。
+### Methods
+
+| 方法名          | 说明                                                    | 类型                                  |
+| --------------- | ------------------------------------------------------- | ------------------------------------- |
+| Message.open    | 通用入口，传完整 `MessageOptions`，返回 `MessageHandle` | `Message.open(options)`               |
+| Message.info    | 信息（默认 3 秒），返回 `MessageHandle`                 | `Message.info(content, duration?)`    |
+| Message.success | 成功                                                    | `Message.success(content, duration?)` |
+| Message.warning | 警告                                                    | `Message.warning(content, duration?)` |
+| Message.error   | 错误                                                    | `Message.error(content, duration?)`   |
+| Message.loading | 加载（带旋转图标）                                      | `Message.loading(content, duration?)` |
+| Message.config  | 全局默认值配置                                          | `Message.config(cfg)`                 |
+| Message.destroy | 关闭全部当前提示并卸载容器                              | `Message.destroy()`                   |
+
+### Types
+
+#### UseMessageReturn
+
+| 字段    | 说明                                                                              | 类型         |
+| ------- | --------------------------------------------------------------------------------- | ------------ |
+| message | 与全局 `message` 同 API：`info/success/warning/error/loading/open/config/destroy` | `MessageApi` |
+| holder  | 必须挂到模板：`<component :is="holder" />`                                        | `Component`  |
+
+#### MessageOptions
+
+| 字段         | 说明                                                                                 | 类型                                     | 默认值    |
+| ------------ | ------------------------------------------------------------------------------------ | ---------------------------------------- | --------- |
+| content      | 提示内容（必填）                                                                     | `string \| VNode`                        | —         |
+| type         | 类型：`info` / `success` / `warning` / `error` / `loading`                           | `MessageType`                            | `'info'`  |
+| duration     | 停留时长。≤100 按秒，>100 按毫秒；`0` 不自动关闭                                     | `number`                                 | `3`       |
+| showClose    | 是否显示关闭按钮                                                                     | `boolean`                                | `false`   |
+| icon         | 自定义 icon 名（覆盖默认类型图标）                                                   | `string`                                 | `''`      |
+| customClass  | 自定义类名，便于做样式覆盖                                                           | `string`                                 | `''`      |
+| onClose      | 关闭时回调（自动 / 主动 / destroy 都会触发）                                         | `() => void`                             | —         |
+| key          | 标识，便于以同一 key 替换已存在的提示                                                | `string \| number`                       | —         |
+| placement    | 6 位置之一：`top` / `topLeft` / `topRight` / `bottom` / `bottomLeft` / `bottomRight` | `MessagePlacement`                       | `'top'`   |
+| role         | DOM `role` + `aria-live`（`alert` → `assertive`；`status` → `polite`）               | `'alert' \| 'status'`                    | `'alert'` |
+| pauseOnHover | 鼠标悬停暂停自动关闭计时器                                                           | `boolean`                                | `true`    |
+| classNames   | 为指定区域添加类名，可用区域为 `root`、`icon`、`content`                             | `Partial<Record<区域名, string>>`        | —         |
+| styles       | 设置与 `classNames` 相同区域的内联样式                                               | `Partial<Record<区域名, CSSProperties>>` | —         |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`icon`、`content`、`close`                    | `Partial<Record<区域名, string>>`        | —         |
+| unstyled     | 是否移除默认外观                                                                     | `boolean`                                | `false`   |
+
+#### MessageGlobalConfig
+
+通过 `Message.config({...})` 设置；优先级低于单次 `open()` 选项。
+
+| 字段         | 说明                                      | 类型                  | 默认值     |
+| ------------ | ----------------------------------------- | --------------------- | ---------- |
+| duration     | 默认停留时长（秒）                        | `number`              | `3`        |
+| maxCount     | 单 placement 最多并发条数，超出顶掉最旧   | `number`              | `Infinity` |
+| stack        | 视觉堆叠模式（容器加 `--stack` modifier） | `boolean`             | `false`    |
+| pauseOnHover | 全局默认 `pauseOnHover`                   | `boolean`             | `true`     |
+| role         | 全局默认 `role`                           | `'alert' \| 'status'` | `'alert'`  |
+| top          | 顶部偏移（仅作用于 `top*` placement）     | `number \| string`    | —          |
+| bottom       | 底部偏移（仅作用于 `bottom*` placement）  | `number \| string`    | —          |
+| getContainer | 自定义挂载父节点                          | `() => HTMLElement`   | `body`     |
+
+#### MessageHandle
+
+| 字段   | 说明               | 类型                                                          |
+| ------ | ------------------ | ------------------------------------------------------------- |
+| update | 更新当前内容和状态 | `(patch: Partial<Omit<MessageOptions, 'placement'>>) => void` |
+| close  | 主动关闭该提示     | `() => void`                                                  |

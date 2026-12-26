@@ -11,14 +11,13 @@
   &--line {
     display: flex;
     align-items: center;
+    gap: 8px;
   }
 
   &__outer {
     flex: 1;
-    display: inline-block;
-    width: 100%;
-    margin-inline-end: 8px;
-    padding-inline-end: 0;
+    display: flex;
+    min-width: 0;
   }
 
   &__inner {
@@ -51,8 +50,11 @@
   }
 
   &__text {
-    min-width: 2em;
-    margin-inline-start: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3em;
+    font-variant-numeric: tabular-nums;
     :where(.ccui-progress:not([data-unstyled])) & {
       color: $ccui-color-text-secondary;
       font-size: $ccui-font-size;

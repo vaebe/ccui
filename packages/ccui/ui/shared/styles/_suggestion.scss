@@ -1,3 +1,4 @@
+@use 'scrollbar';
 @use 'control';
 @use 'field';
 
@@ -117,6 +118,7 @@
   z-index: 1050;
   box-sizing: border-box;
   overflow: auto;
+  @include scrollbar.thin;
   max-width: calc(100vw - 16px);
   .#{$block}__options,
   .#{$block}__list {
@@ -199,6 +201,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  &:where(:not([data-unstyled])) .#{$block}__tags {
+    padding-block: var(--ccui-space-4, 4px);
   }
   &:where(:not([data-unstyled])) .#{$block}__tag {
     background: var(--ccui-hover);

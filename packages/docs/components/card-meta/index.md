@@ -1,11 +1,6 @@
 # CardMeta 卡片元信息
 
-卡片元信息组件，作为独立顶层组件存在（不挂在 Card 命名空间下）。
-
-## 何时使用
-
-- 卡片需要展示头像 + 标题 + 描述的标准元信息布局。
-- 列表项、详情卡片的头部信息块。
+在卡片中排列头像、标题和描述。
 
 ## 基本使用
 
@@ -43,7 +38,7 @@
 
 :::
 
-## title / description slot
+## 自定义标题和描述
 
 需要标题旁带图标或描述里带富文本时用 slot。
 
@@ -54,10 +49,10 @@
   <c-card style="width: 360px">
     <c-card-meta>
       <template #title>
-        <span>🔥 限时活动</span>
+        <span><c-icon name="Clock" :size="14" /> 限时活动</span>
       </template>
       <template #description>
-        <span>距结束还有 <b style="color: #f5222d">3 小时</b></span>
+        <span>距结束还有 <b style="color: var(--ccui-error)">3 小时</b></span>
       </template>
     </c-card-meta>
   </c-card>
@@ -66,23 +61,21 @@
 
 :::
 
-## CardMeta 参数
+## API
 
-| 参数        | 类型   | 默认 | 说明                  |
-| ----------- | ------ | ---- | --------------------- |
-| title       | string | ''   | 标题文字（slot 优先） |
-| description | string | ''   | 描述文字（slot 优先） |
+### Props
 
-## CardMeta 插槽
+| 属性名      | 说明                                                                              | 类型                              | 默认值  |
+| ----------- | --------------------------------------------------------------------------------- | --------------------------------- | ------- |
+| title       | 标题文字（slot 优先）                                                             | `string`                          | `''`    |
+| description | 描述文字（slot 优先）                                                             | `string`                          | `''`    |
+| ui          | 为指定区域添加类名，可用区域为 `root`、`avatar`、`detail`、`title`、`description` | `Partial<Record<区域名, string>>` | —       |
+| unstyled    | 是否移除默认外观                                                                  | `boolean`                         | `false` |
 
-| 插槽名      | 说明       |
-| ----------- | ---------- |
-| avatar      | 左侧头像区 |
-| title       | 标题区     |
-| description | 描述区     |
+### Slots
 
-## 样式定制
-
-通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
-
-- `CCardMeta` 支持 `root`、`avatar`、`detail`、`title`、`description`。
+| 插槽名      | 说明       | 作用域参数 |
+| ----------- | ---------- | ---------- |
+| avatar      | 左侧头像区 | —          |
+| title       | 标题区     | —          |
+| description | 描述区     | —          |

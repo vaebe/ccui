@@ -1,6 +1,6 @@
 # Carousel 走马灯
 
-旋转切换图像或卡片的容器组件。支持自动播放、循环、四向指示器、`scrollx` / `fade` 两种切换效果、前后切换箭头、键盘导航和触摸滑动手势。当一组同等内容需要在水平方向轮播展示时使用。
+在同一区域轮流展示图片或卡片，支持自动播放和手动切换。
 
 ## 基本使用
 
@@ -11,9 +11,21 @@
 ```vue
 <template>
   <c-carousel style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">第 1 帧</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">第 2 帧</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">第 3 帧</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      第 1 帧
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      第 2 帧
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      第 3 帧
+    </div>
   </c-carousel>
 </template>
 ```
@@ -29,9 +41,21 @@
 ```vue
 <template>
   <c-carousel autoplay :autoplay-speed="2000" style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">A</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      A
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      B
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      C
+    </div>
   </c-carousel>
 </template>
 ```
@@ -47,13 +71,19 @@
 ```vue
 <template>
   <c-carousel autoplay pause-on-hover :autoplay-speed="1500" style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
       鼠标移入即暂停 1
     </div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
       鼠标移入即暂停 2
     </div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
       鼠标移入即暂停 3
     </div>
   </c-carousel>
@@ -62,9 +92,11 @@
 
 :::
 
-## 多卡片展示（slidesToShow）
+## 同时展示多张卡片
 
 `slides-to-show` 让一次显示多张帧，常用于商品卡片墙 / 头像列表横向轮播。当 `total <= slidesToShow` 时只渲染 1 个指示器。
+
+所有卡片共用容器高度。需要根据屏幕宽度调整展示数量时，请动态传入 `slidesToShow`。
 
 :::demo
 
@@ -78,8 +110,8 @@
         height: '140px',
         margin: '0 6px',
         borderRadius: '8px',
-        background: '#f0f5ff',
-        color: '#1677ff',
+        background: 'var(--ccui-selected)',
+        color: 'var(--ccui-primary)',
         textAlign: 'center',
         lineHeight: '140px',
         fontSize: '20px',
@@ -93,7 +125,7 @@
 
 :::
 
-## 一次滚动多张（slidesToScroll）
+## 设置滚动数量
 
 搭配 `slides-to-show` 一起使用，`slides-to-scroll` 控制 next/prev/autoplay 每次推进的步幅。下例每屏 3 张、每次切 2 张，常用于「成组翻页」式横向列表。
 
@@ -109,8 +141,8 @@
         height: '140px',
         margin: '0 6px',
         borderRadius: '8px',
-        background: i % 2 ? '#fff7e6' : '#fff1f0',
-        color: '#d4380d',
+        background: i % 2 ? 'var(--ccui-surface)' : 'var(--ccui-selected)',
+        color: 'var(--ccui-text)',
         textAlign: 'center',
         lineHeight: '140px',
         fontSize: '20px',
@@ -132,14 +164,32 @@
 
 ```vue
 <template>
-  <c-carousel dot-position="top" style="height: 140px">
-    <div style="height: 140px; background: #1677ff; color: #fff; line-height: 140px; text-align: center">top</div>
-    <div style="height: 140px; background: #36ad6a; color: #fff; line-height: 140px; text-align: center">top</div>
-  </c-carousel>
-  <c-carousel dot-position="left" style="height: 140px; margin-top: 16px">
-    <div style="height: 140px; background: #1677ff; color: #fff; line-height: 140px; text-align: center">left</div>
-    <div style="height: 140px; background: #36ad6a; color: #fff; line-height: 140px; text-align: center">left</div>
-  </c-carousel>
+  <c-flex vertical :gap="16">
+    <c-carousel dot-position="top" style="height: 140px">
+      <div
+        style="height: 140px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 140px; text-align: center"
+      >
+        top
+      </div>
+      <div
+        style="height: 140px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 140px; text-align: center"
+      >
+        top
+      </div>
+    </c-carousel>
+    <c-carousel dot-position="left" style="height: 140px">
+      <div
+        style="height: 140px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 140px; text-align: center"
+      >
+        left
+      </div>
+      <div
+        style="height: 140px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 140px; text-align: center"
+      >
+        left
+      </div>
+    </c-carousel>
+  </c-flex>
 </template>
 ```
 
@@ -154,9 +204,9 @@
 ```vue
 <template>
   <c-carousel effect="fade" autoplay :autoplay-speed="2500" style="height: 160px">
-    <div style="height: 160px; background: linear-gradient(135deg, #1677ff, #69c0ff)" />
-    <div style="height: 160px; background: linear-gradient(135deg, #36ad6a, #95de64)" />
-    <div style="height: 160px; background: linear-gradient(135deg, #f7b500, #ffd666)" />
+    <div style="height: 160px; background: linear-gradient(135deg, var(--ccui-primary), var(--ccui-selected))" />
+    <div style="height: 160px; background: linear-gradient(135deg, var(--ccui-info), var(--ccui-surface))" />
+    <div style="height: 160px; background: linear-gradient(135deg, var(--ccui-success), var(--ccui-pressed))" />
   </c-carousel>
 </template>
 ```
@@ -172,9 +222,21 @@
 ```vue
 <template>
   <c-carousel arrows :infinite="false" style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">1</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">2</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">3</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      1
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      2
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      3
+    </div>
   </c-carousel>
 </template>
 ```
@@ -190,11 +252,21 @@
 ```vue
 <template>
   <c-carousel style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">
-      ← 左滑下一帧 / 右滑上一帧 →
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      向左滑动查看下一帧，向右滑动返回上一帧
     </div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      B
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      C
+    </div>
   </c-carousel>
 </template>
 ```
@@ -210,9 +282,21 @@
 ```vue
 <template>
   <c-carousel style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">1</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">2</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">3</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      1
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      2
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      3
+    </div>
     <template #customDot="{ index, isActive }">
       <span
         :style="{
@@ -220,7 +304,7 @@
           width: '20px',
           height: '20px',
           borderRadius: '50%',
-          background: isActive ? '#1677ff' : 'rgba(0,0,0,0.15)',
+          background: isActive ? 'var(--ccui-primary)' : 'var(--ccui-border)',
           cursor: 'pointer',
           transition: 'background 0.3s',
         }"
@@ -249,9 +333,21 @@ const active = ref(0)
 
 <template>
   <c-carousel v-model="active" style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">0</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">1</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">2</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      0
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      1
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      2
+    </div>
   </c-carousel>
   <div style="margin-top: 12px; display: flex; gap: 8px">
     <c-button @click="active = (active + 2) % 3">上一帧</c-button>
@@ -282,9 +378,21 @@ const carouselRef = ref<{
 
 <template>
   <c-carousel ref="carouselRef" style="height: 160px">
-    <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">A</div>
-    <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
-    <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
+    <div
+      style="height: 160px; background: var(--ccui-primary); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      A
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-info); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      B
+    </div>
+    <div
+      style="height: 160px; background: var(--ccui-success); color: var(--ccui-on-primary); line-height: 160px; text-align: center"
+    >
+      C
+    </div>
   </c-carousel>
   <div style="margin-top: 12px; display: flex; gap: 8px">
     <c-button @click="carouselRef?.prev()">prev()</c-button>
@@ -300,64 +408,46 @@ const carouselRef = ref<{
 
 ### Props
 
-| 参数           | 类型                                     | 默认值      | 说明                                               |
-| -------------- | ---------------------------------------- | ----------- | -------------------------------------------------- |
-| modelValue     | number                                   | --          | 当前激活索引，支持 `v-model`；不传则非受控         |
-| defaultActive  | number                                   | `0`         | 非受控初始索引                                     |
-| autoplay       | boolean                                  | `false`     | 是否自动播放                                       |
-| autoplaySpeed  | number                                   | `3000`      | 自动播放间隔（毫秒）                               |
-| dots           | boolean                                  | `true`      | 是否显示指示器                                     |
-| dotPosition    | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'`  | 指示器位置                                         |
-| effect         | `'scrollx' \| 'fade'`                    | `'scrollx'` | 切换动效。`scrollx` 横向位移；`fade` 透明度交替    |
-| infinite       | boolean                                  | `true`      | 是否循环；末尾点 next 回到 0、首位点 prev 跳到末尾 |
-| arrows         | boolean                                  | `false`     | 是否显示前后切换箭头                               |
-| pauseOnHover   | boolean                                  | `false`     | autoplay 模式下鼠标 hover 是否暂停                 |
-| slidesToShow   | number                                   | `1`         | 一次展示几张幻灯片，仅 `effect='scrollx'` 生效     |
-| slidesToScroll | number                                   | `1`         | 一次切换几张幻灯片，仅 `effect='scrollx'` 生效     |
-| duration       | number                                   | `500`       | 切换动画时长（毫秒），同时控制 transition-duration |
-| swipeable      | boolean                                  | `true`      | 是否启用触摸/指针 swipe 手势                       |
-| swipeThreshold | number                                   | `40`        | swipe 触发阈值（像素），滑动距离超过此值才切换     |
+| 属性名         | 说明                                                                     | 类型                                     | 默认值      |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------- | ----------- |
+| modelValue     | 当前激活索引，支持 `v-model`；不传则非受控                               | `number`                                 | —           |
+| defaultActive  | 非受控初始索引                                                           | `number`                                 | `0`         |
+| autoplay       | 是否自动播放                                                             | `boolean`                                | `false`     |
+| autoplaySpeed  | 自动播放间隔（毫秒）                                                     | `number`                                 | `3000`      |
+| dots           | 是否显示指示器                                                           | `boolean`                                | `true`      |
+| dotPosition    | 指示器位置                                                               | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'`  |
+| effect         | 切换动效。`scrollx` 横向位移；`fade` 透明度交替                          | `'scrollx' \| 'fade'`                    | `'scrollx'` |
+| infinite       | 是否循环；末尾点 next 回到 0、首位点 prev 跳到末尾                       | `boolean`                                | `true`      |
+| arrows         | 是否显示前后切换箭头                                                     | `boolean`                                | `false`     |
+| pauseOnHover   | autoplay 模式下鼠标 hover 是否暂停                                       | `boolean`                                | `false`     |
+| slidesToShow   | 一次展示几张幻灯片，仅 `effect='scrollx'` 生效                           | `number`                                 | `1`         |
+| slidesToScroll | 一次切换几张幻灯片，仅 `effect='scrollx'` 生效                           | `number`                                 | `1`         |
+| duration       | 切换动画时长（毫秒），同时控制 transition-duration                       | `number`                                 | `500`       |
+| swipeable      | 是否启用触摸/指针 swipe 手势                                             | `boolean`                                | `true`      |
+| swipeThreshold | swipe 触发阈值（像素），滑动距离超过此值才切换                           | `number`                                 | `40`        |
+| ui             | 为指定区域添加类名，可用区域为 `root`、`slide`、`arrow`、`dots`、`track` | `Partial<Record<区域名, string>>`        | —           |
+| unstyled       | 是否移除默认外观                                                         | `boolean`                                | `false`     |
 
 ### Events
 
-| 事件名            | 回调签名                          | 触发时机                    |
-| ----------------- | --------------------------------- | --------------------------- |
-| update:modelValue | `(value: number)`                 | 切换时（受控/非受控均触发） |
-| change            | `(current: number, prev: number)` | 实际切换帧时（动画开始）    |
-| afterChange       | `(current: number)`               | 切换动画结束后              |
+| 事件名            | 说明                        | 回调参数                          |
+| ----------------- | --------------------------- | --------------------------------- |
+| update:modelValue | 切换时（受控/非受控均触发） | `(value: number)`                 |
+| change            | 实际切换帧时（动画开始）    | `(current: number, prev: number)` |
+| afterChange       | 切换动画结束后              | `(current: number)`               |
 
 ### Slots
 
-| 插槽名    | 作用域                                 | 说明                                   |
+| 插槽名    | 说明                                   | 作用域参数                             |
 | --------- | -------------------------------------- | -------------------------------------- |
-| default   | --                                     | 每个直接子节点作为一帧                 |
-| customDot | `{ index: number, isActive: boolean }` | 自定义每个指示器内容，点击外层 li 跳转 |
+| default   | 每个直接子节点作为一帧                 | —                                      |
+| customDot | 自定义每个指示器内容，点击外层 li 跳转 | `{ index: number, isActive: boolean }` |
 
-### Exposed methods
+### Methods
 
-| 方法            | 签名                                             | 说明                                      |
-| --------------- | ------------------------------------------------ | ----------------------------------------- |
-| next            | `() => void`                                     | 切到下一帧（受 `infinite` 影响）          |
-| prev            | `() => void`                                     | 切到上一帧（受 `infinite` 影响）          |
-| goTo            | `(index: number, dontAnimate?: boolean) => void` | 跳到指定索引；`dontAnimate=true` 跳过动画 |
-| getCurrentIndex | `() => number`                                   | 获取当前激活索引                          |
-
-### 键盘导航
-
-组件容器 `tabindex=0`，聚焦后可用以下按键：
-
-| 按键                   | 操作         |
-| ---------------------- | ------------ |
-| ArrowRight / ArrowDown | 切到下一帧   |
-| ArrowLeft / ArrowUp    | 切到上一帧   |
-| Home                   | 跳到第一帧   |
-| End                    | 跳到最后一帧 |
-
-## 已知限制（未交付）
-
-- **adaptiveHeight**：当前所有帧共用容器高度，按内容自适应留给后续。
-- **responsive 断点配置**：暂未支持按断点动态切换 `slidesToShow` / `slidesToScroll`。
-
-## 外观定制
-
-通过 `ui` 为 `root`、`slide`、`arrow`、`dots`、`track` 添加类名。使用 `unstyled` 关闭默认装饰并保留结构。系统开启减少动效或配置 `motion=false` 时暂停自动播放，仍可手动切换。
+| 方法名          | 说明                                      | 类型                                             |
+| --------------- | ----------------------------------------- | ------------------------------------------------ |
+| next            | 切到下一帧（受 `infinite` 影响）          | `() => void`                                     |
+| prev            | 切到上一帧（受 `infinite` 影响）          | `() => void`                                     |
+| goTo            | 跳到指定索引；`dontAnimate=true` 跳过动画 | `(index: number, dontAnimate?: boolean) => void` |
+| getCurrentIndex | 获取当前激活索引                          | `() => number`                                   |

@@ -15,7 +15,7 @@
   @include form-control-variants-on('.#{$cls-prefix}-color-picker__trigger');
 
   &__trigger-wrap {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 4px;
   }

@@ -47,7 +47,9 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.ite
         </article>
       </div>
     </section>
-    <div v-if="!count" class="empty">没有匹配的组件 <button @click="search = ''">清空搜索</button></div>
+    <div v-if="!count" class="empty">
+      没有匹配的组件 <c-button type="link" size="sm" @click="search = ''">清空搜索</c-button>
+    </div>
   </div>
 </template>
 
@@ -137,10 +139,6 @@ span {
 .empty {
   text-align: center;
   padding: 40px 0;
-}
-.empty button {
-  text-decoration: underline;
-  margin-left: 10px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .catalog > article {

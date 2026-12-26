@@ -1114,7 +1114,7 @@ describe('table tree data', () => {
     // 有 children 的行显示展开图标
     const icons = wrapper.findAll(ns.e('tree-expand-icon'))
     expect(icons.length).toBe(1) // 只有 Parent 1 有 children
-    expect(icons[0].text()).toBe('+')
+    expect(icons[0].find('svg').exists()).toBe(true)
     expect(icons[0].element.tagName).toBe('BUTTON')
     expect(icons[0].attributes('aria-expanded')).toBe('false')
     expect(icons[0].attributes('aria-label')).toBe('Expand row')

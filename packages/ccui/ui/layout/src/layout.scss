@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
@@ -64,6 +65,7 @@
   &__children {
     height: 100%;
     overflow: auto;
+    @include scrollbar.thin;
     overflow-wrap: anywhere;
   }
   &--has-trigger {

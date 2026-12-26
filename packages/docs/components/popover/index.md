@@ -2,17 +2,6 @@
 
 用于在不打断用户流程的情况下展示补充信息和操作内容。支持标题 / 富文本内容 / 不同触发方式与位置控制。
 
-## 浮层主题与样式
-
-浮层默认挂到 `body`，跟随触发器所在的 `CConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
-根节点可传 `class`。通过 `:ui="{ popper: 'record-layer' }"` 单独设置浮层类名，支持 root、trigger、popper、arrow、header、content。使用 `unstyled` 可保留定位和交互，自行定义外观。
-
-## 何时使用
-
-- 需要在不打断用户流程的情况下展示补充信息和操作内容
-- 支持标题、富文本内容、不同触发方式与位置控制
-- 需要展示比 Tooltip 更复杂的内容和操作
-
 ## 基本使用
 
 最简单的用法，默认点击触发显示弹出框。
@@ -70,14 +59,14 @@
 
 :::
 
-## 12 个出现位置
+## 弹出位置
 
 通过 `placement` 控制方位。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const tops = ['top-start', 'top', 'top-end']
 const lefts = ['left-start', 'left', 'left-end']
 const rights = ['right-start', 'right', 'right-end']
@@ -140,7 +129,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 自定义背景色 color
+## 自定义背景色
 
 `color` 优先于 `effect`，接受任意 CSS color 字符串，常用于品牌色 / 警告色 / 渐变。
 
@@ -164,7 +153,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 显隐箭头 show-arrow
+## 显示箭头
 
 通过 `show-arrow` 控制箭头显示/隐藏。
 
@@ -185,7 +174,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 弹层宽度 width
+## 弹层宽度
 
 `width` 控制弹层固定宽度，常用于复杂内容场景避免内容塌缩。
 
@@ -238,7 +227,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 延迟显示 / 隐藏
+## 延迟显示与隐藏
 
 通过 `show-after` / `hide-after` 控制显隐延迟（ms）。
 
@@ -259,14 +248,14 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 受控显示 v-model:visible
+## 受控模式
 
 `visible` 配合 `v-model:visible` 双向同步。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const visible = ref(false)
 </script>
@@ -289,14 +278,14 @@ const visible = ref(false)
 
 :::
 
-## ref 调用 hide 方法
+## 手动关闭
 
 通过 ref 拿到组件实例后调用 `hide()` 可以在事件回调内主动关闭浮层，常用于「点确认后关闭」流程。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { Warning } from '@vaebe/ccui-icons'
 const popRef = ref(null)
@@ -312,7 +301,7 @@ function cancel() {
 <template>
   <c-popover ref="popRef" trigger="click" :width="280">
     <template #title>
-      <span style="color: #f5222d"><Warning /> 确认删除</span>
+      <span style="color: var(--ccui-error)"><Warning /> 确认删除</span>
     </template>
     <template #content>
       <p style="margin: 0 0 12px; color: var(--ccui-color-text-secondary)">此操作将永久删除该文件，是否继续？</p>
@@ -351,7 +340,7 @@ function cancel() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const triggerRef = ref()
@@ -383,7 +372,7 @@ const visible = ref(false)
   border-radius: 4px;
 }
 .virtual-trigger {
-  background: var(--ccui-area);
+  background: var(--ccui-surface);
   padding: 10px;
   border-radius: 4px;
   cursor: pointer;
@@ -397,121 +386,72 @@ const visible = ref(false)
 
 :::
 
-## 业务场景：用户卡片 hover
-
-用户列表上 hover 头像 / 名字时展示完整用户卡，是 IM / 协作工具最常见的悬浮卡片范式。
-
-:::demo
-
-```vue
-<script setup>
-const users = [
-  { value: 'alice', name: 'Alice', role: 'PM', desc: '负责需求评审与排期协调', color: '#1677ff' },
-  { value: 'bob', name: 'Bob', role: 'Frontend', desc: '专注组件库与可视化', color: '#52c41a' },
-  { value: 'carol', name: 'Carol', role: 'Backend', desc: '微服务与数据接口', color: '#fa8c16' },
-]
-</script>
-
-<template>
-  <div style="display: flex; gap: 16px">
-    <c-popover v-for="u in users" :key="u.value" trigger="hover" :width="240" placement="bottom-start">
-      <template #content>
-        <div style="display: flex; gap: 12px; align-items: flex-start">
-          <div
-            :style="{
-              width: '48px',
-              height: '48px',
-              borderRadius: '50%',
-              background: u.color,
-              color: 'var(--ccui-color-text-light-solid)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '20px',
-              flexShrink: 0,
-            }"
-          >
-            {{ u.name.charAt(0) }}
-          </div>
-          <div>
-            <strong>{{ u.name }}</strong>
-            <p style="margin: 4px 0; color: var(--ccui-color-text-tertiary); font-size: 12px">{{ u.role }}</p>
-            <p style="margin: 0; color: var(--ccui-color-text-secondary); font-size: 12px">{{ u.desc }}</p>
-          </div>
-        </div>
-      </template>
-      <a href="#" style="color: var(--ccui-color-primary)">{{ u.name }}</a>
-    </c-popover>
-  </div>
-</template>
-```
-
-:::
-
 ## API
 
-### Popover Props
+### Props
 
-| 参数                      | 说明                                       | 类型                                                         | 默认值            |
-| ------------------------- | ------------------------------------------ | ------------------------------------------------------------ | ----------------- |
-| title                     | 标题文本，也可以通过 `slot#title` 传入     | string                                                       | —                 |
-| content                   | 显示的内容，也可以通过 `slot#content` 传入 | string                                                       | —                 |
-| placement                 | Popover 的出现位置                         | 12 种方位字符串                                              | bottom            |
-| effect                    | 默认提供的主题                             | `'dark' \| 'light'`                                          | light             |
-| visible / v-model:visible | 受控显示状态                               | boolean                                                      | false             |
-| disabled                  | Popover 是否可用                           | boolean                                                      | false             |
-| color                     | 自定义背景色（覆盖 `effect`）              | string                                                       | —                 |
-| show-arrow                | 是否显示箭头                               | boolean                                                      | true              |
-| trigger                   | 触发方式                                   | `'hover' \| 'focus' \| 'click' \| 'manual' \| 'contextmenu'` | click             |
-| show-after                | 鼠标进入显示延迟（ms）                     | number                                                       | 0                 |
-| hide-after                | 鼠标离开隐藏延迟（ms）                     | number                                                       | 200               |
-| popper-class              | 浮层根节点 class                           | string                                                       | —                 |
-| fresh                     | 关闭后是否销毁内部内容                     | boolean                                                      | false             |
-| destroyTooltipOnHide      | 隐藏时销毁弹层节点                         | boolean                                                      | false             |
-| autoAdjustOverflow        | 自动调整方向避免溢出                       | boolean                                                      | true              |
-| align                     | floating-ui 微调对象                       | object                                                       | —                 |
-| offset                    | 出现位置的偏移量                           | number                                                       | 4                 |
-| raw-content               | 是否将 content 作为 HTML 字符串处理        | boolean                                                      | false             |
-| enterable                 | 鼠标是否可进入到 popover 中                | boolean                                                      | true              |
-| hide-on-click-outside     | 是否在点击外部时隐藏                       | boolean                                                      | true              |
-| close-on-esc              | 是否支持 ESC 键关闭                        | boolean                                                      | true              |
-| aria-label                | 屏幕阅读器标签                             | string                                                       | —                 |
-| width                     | 弹层宽度                                   | `number \| string`                                           | —                 |
-| transition                | 定义渐变动画                               | string                                                       | ccui-popover-fade |
-| auto-close                | 自动关闭时间，单位毫秒                     | number                                                       | 0                 |
-| tabindex                  | Popover 组件的 tabindex                    | `number \| string`                                           | 0                 |
-| teleported                | 是否 Teleport 到 body                      | boolean                                                      | true              |
-| persistent                | 是否持久化                                 | boolean                                                      | false             |
-| virtual-triggering        | 是否启用虚拟触发器                         | boolean                                                      | false             |
-| virtual-ref               | 虚拟触发器的参照元素                       | HTMLElement                                                  | —                 |
-| trigger-keys              | 键盘触发按键                               | string[]                                                     | `['Enter', ' ']`  |
-| role                      | 浮层的 ARIA role                           | string                                                       | dialog            |
-| aria-has-popup            | 触发器的 `aria-haspopup` 值                | string                                                       | dialog            |
+| 属性名                   | 说明                                                                                     | 类型                                                         | 默认值              |
+| ------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------- |
+| title                    | 标题文本，也可以通过 `slot#title` 传入                                                   | `string`                                                     | —                   |
+| content                  | 显示的内容，也可以通过 `slot#content` 传入                                               | `string`                                                     | —                   |
+| placement                | Popover 的出现位置                                                                       | 12 种方位字符串                                              | `bottom`            |
+| effect                   | 默认提供的主题                                                                           | `'dark' \| 'light'`                                          | `light`             |
+| visible / vModel:visible | 受控显示状态                                                                             | `boolean`                                                    | `false`             |
+| disabled                 | Popover 是否可用                                                                         | `boolean`                                                    | `false`             |
+| color                    | 自定义背景色（覆盖 `effect`）                                                            | `string`                                                     | —                   |
+| showArrow                | 是否显示箭头                                                                             | `boolean`                                                    | `true`              |
+| trigger                  | 触发方式                                                                                 | `'hover' \| 'focus' \| 'click' \| 'manual' \| 'contextmenu'` | `click`             |
+| showAfter                | 鼠标进入显示延迟（ms）                                                                   | `number`                                                     | `0`                 |
+| hideAfter                | 鼠标离开隐藏延迟（ms）                                                                   | `number`                                                     | `200`               |
+| popperClass              | 浮层根节点 class                                                                         | `string`                                                     | —                   |
+| fresh                    | 关闭后是否销毁内部内容                                                                   | `boolean`                                                    | `false`             |
+| destroyTooltipOnHide     | 隐藏时销毁弹层节点                                                                       | `boolean`                                                    | `false`             |
+| autoAdjustOverflow       | 自动调整方向避免溢出                                                                     | `boolean`                                                    | `true`              |
+| align                    | floating-ui 微调对象                                                                     | `object`                                                     | —                   |
+| offset                   | 出现位置的偏移量                                                                         | `number`                                                     | `4`                 |
+| rawContent               | 是否将 content 作为 HTML 字符串处理                                                      | `boolean`                                                    | `false`             |
+| enterable                | 鼠标是否可进入到 popover 中                                                              | `boolean`                                                    | `true`              |
+| hideOnClickOutside       | 是否在点击外部时隐藏                                                                     | `boolean`                                                    | `true`              |
+| closeOnEsc               | 是否支持 ESC 键关闭                                                                      | `boolean`                                                    | `true`              |
+| ariaLabel                | 屏幕阅读器标签                                                                           | `string`                                                     | —                   |
+| width                    | 弹层宽度                                                                                 | `number \| string`                                           | —                   |
+| transition               | 定义渐变动画                                                                             | `string`                                                     | `ccui-popover-fade` |
+| autoClose                | 自动关闭时间，单位毫秒                                                                   | `number`                                                     | `0`                 |
+| tabindex                 | Popover 组件的 tabindex                                                                  | `number \| string`                                           | `0`                 |
+| persistent               | 是否持久化                                                                               | `boolean`                                                    | `false`             |
+| virtualTriggering        | 是否启用虚拟触发器                                                                       | `boolean`                                                    | `false`             |
+| virtualRef               | 虚拟触发器的参照元素                                                                     | `HTMLElement`                                                | —                   |
+| triggerKeys              | 键盘触发按键                                                                             | `string[]`                                                   | `['Enter', ' ']`    |
+| role                     | 浮层的 ARIA role                                                                         | `string`                                                     | `dialog`            |
+| ariaHasPopup             | 触发器的 `aria-haspopup` 值                                                              | `string`                                                     | `dialog`            |
+| teleported               | 是否将浮层挂载到 `body`。浮层继承触发器所在区域的主题、方向和动效设置                    | `boolean`                                                    | `true`              |
+| ui                       | 为指定区域添加类名，可用区域为 `root`、`trigger`、`popper`、`arrow`、`header`、`content` | `Partial<Record<区域名, string>>`                            | —                   |
+| unstyled                 | 是否移除默认外观                                                                         | `boolean`                                                    | `false`             |
 
-### Popover Events
+### Events
 
-| 事件名         | 说明                 | 回调参数 |
-| -------------- | -------------------- | -------- |
-| before-show    | 显示前触发           | —        |
-| show           | 显示时触发           | —        |
-| before-hide    | 隐藏前触发           | —        |
-| hide           | 隐藏时触发           | —        |
-| update:visible | v-model:visible 同步 | visible  |
-| before-enter   | 显示动画播放前触发   | —        |
-| after-enter    | 显示动画播放后触发   | —        |
-| before-leave   | 隐藏动画播放前触发   | —        |
-| after-leave    | 隐藏动画播放后触发   | —        |
+| 事件名         | 说明                 | 回调参数  |
+| -------------- | -------------------- | --------- |
+| before-show    | 显示前触发           | —         |
+| show           | 显示时触发           | —         |
+| before-hide    | 隐藏前触发           | —         |
+| hide           | 隐藏时触发           | —         |
+| update:visible | v-model:visible 同步 | `visible` |
+| before-enter   | 显示动画播放前触发   | —         |
+| after-enter    | 显示动画播放后触发   | —         |
+| before-leave   | 隐藏动画播放前触发   | —         |
+| after-leave    | 隐藏动画播放后触发   | —         |
 
-### Popover Slots
+### Slots
 
-| 插槽名  | 说明                      |
-| ------- | ------------------------- |
-| default | Popover 触发 & 引用的元素 |
-| title   | 自定义标题                |
-| content | 自定义内容                |
+| 插槽名  | 说明                      | 作用域参数 |
+| ------- | ------------------------- | ---------- |
+| default | Popover 触发 & 引用的元素 | —          |
+| title   | 自定义标题                | —          |
+| content | 自定义内容                | —          |
 
-### Popover Exposes
+### Methods
 
-| 方法名 | 说明       | 类型       |
-| ------ | ---------- | ---------- |
-| hide   | 隐藏弹出框 | () => void |
+| 方法名 | 说明       | 类型         |
+| ------ | ---------- | ------------ |
+| hide   | 隐藏弹出框 | `() => void` |

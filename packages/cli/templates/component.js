@@ -162,50 +162,29 @@ test('${componentName} test', () => {
 export const createDocumentTemplate = ({ componentName, title }) => `\
 # ${bigCamelCase(componentName)} ${title}
 
-// todo 组件描述
+<!-- 用一两句话说明组件用途。 -->
 
-### 何时使用
+## 基本使用
 
-// todo 使用时机描述
+<!-- 说明示例中的关键属性和操作结果。 -->
 
-
-### 基本用法
-// todo 用法描述
 :::demo
 
 \`\`\`vue
 <template>
   <${UI_NAMESPACE}-${componentName} />
 </template>
-
 \`\`\`
 
 :::
 
-### ${UI_NAMESPACE}-${componentName}
+<!-- 按功能添加二级标题，每个示例只演示一个新用法。 -->
 
-${UI_NAMESPACE}-${componentName} 参数
+## API
 
-| 参数 | 类型 | 默认 | 说明 |
-| ---- | ---- | ---- | ---- |
-|      |      |      |      |
-|      |      |      |      |
-|      |      |      |      |
+### 公开接口
 
-${UI_NAMESPACE}-${componentName} 事件
+暂无自定义属性、事件、插槽或方法。
 
-| 事件 | 类型 | 说明 |
-| ---- | ---- | ---- |
-|      |      |      |
-|      |      |      |
-|      |      |      |
-
-${UI_NAMESPACE}-${componentName} 插槽
-
-| 插槽名 | 说明 |
-| ---- | ---- |
-|      |      |
-|      |      |
-|      |      |
-
+<!-- 添加接口后，将本节替换为对应的 Props、Events、Slots 或 Methods 表格。 -->
 `

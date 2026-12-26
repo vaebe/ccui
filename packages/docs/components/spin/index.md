@@ -2,12 +2,6 @@
 
 加载状态的占位指示器。
 
-## 何时使用
-
-- 异步加载需要 0.5 – 2 秒，给用户一个"正在处理"的反馈。
-- 区块级 loading：在表格 / 卡片 / 表单上覆盖加载态。
-- 全屏 loading：路由切换或重要异步任务。
-
 ## 基本使用
 
 不带任何参数即可显示一个旋转指示。
@@ -48,9 +42,10 @@
 
 ```vue
 <template>
-  <c-spin tip="加载中…" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <c-spin size="large" tip="正在打包，请稍候" />
+  <c-space wrap>
+    <c-spin tip="加载中…" />
+    <c-spin size="large" tip="正在打包，请稍候" />
+  </c-space>
 </template>
 ```
 
@@ -63,7 +58,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const loading = ref(true)
@@ -71,7 +66,7 @@ const loading = ref(true)
 
 <template>
   <c-spin :spinning="loading">
-    <div style="padding: 30px; background: var(--ccui-area); border-radius: 4px">
+    <div style="padding: 30px; background: var(--ccui-surface); border-radius: 4px">
       <h4 style="margin-top: 0">面板标题</h4>
       <p style="margin: 0">这块内容会被遮罩盖住，加载结束后浮现。</p>
     </div>
@@ -89,7 +84,7 @@ const loading = ref(true)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const loading = ref(false)
@@ -106,7 +101,7 @@ function slow() {
 
 <template>
   <c-spin :spinning="loading" :delay="500">
-    <div style="padding: 30px; background: var(--ccui-area); border-radius: 4px">
+    <div style="padding: 30px; background: var(--ccui-surface); border-radius: 4px">
       <p style="margin: 0">delay=500ms：仅当请求 ≥ 500ms 才出现 loading</p>
     </div>
   </c-spin>
@@ -126,7 +121,7 @@ function slow() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const visible = ref(false)
@@ -147,7 +142,7 @@ function trigger() {
 
 ## 自定义指示器
 
-`#indicator` slot 完全接管旋转图形，可以用 emoji、纯文字、或任何带动画的 VNode。
+用 `#indicator` 插槽替换加载图标。给图标添加 `spin` 即可开启旋转动画。
 
 :::demo
 
@@ -156,24 +151,16 @@ function trigger() {
   <div style="display: flex; gap: 32px; align-items: center">
     <c-spin tip="加载中">
       <template #indicator>
-        <span style="font-size: 28px; display: inline-block; animation: spin 1s linear infinite">⏳</span>
+        <c-icon name="Refresh" :size="28" spin />
       </template>
     </c-spin>
-    <c-spin tip="拼命计算">
+    <c-spin tip="计算中">
       <template #indicator>
-        <span style="font-size: 24px">🧠💭</span>
+        <c-icon name="Brain" :size="24" />
       </template>
     </c-spin>
   </div>
 </template>
-
-<style scoped>
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-</style>
 ```
 
 :::
@@ -185,7 +172,7 @@ function trigger() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const loading = ref(false)
@@ -208,14 +195,14 @@ const loading = ref(false)
 
 :::
 
-## 异步请求业务
+## 异步加载
 
 实际请求里用 `try/finally` 把 loading 复位，保证异常路径也能解开。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const loading = ref(false)
@@ -253,108 +240,23 @@ async function reload() {
 
 :::
 
-## 包裹表格
-
-表格上方放 toolbar、外层套 Spin，是后台管理最常见的写法。
-
-:::demo
-
-```vue
-<script setup>
-import { ref } from 'vue'
-
-const loading = ref(true)
-const rows = [
-  { id: 1, name: '张三', dept: '设计' },
-  { id: 2, name: '李四', dept: '研发' },
-  { id: 3, name: '王五', dept: '产品' },
-]
-</script>
-
-<template>
-  <c-button style="margin-bottom: 12px" @click="loading = !loading">切换 loading</c-button>
-  <c-spin :spinning="loading">
-    <table style="width: 100%; border-collapse: collapse; background: var(--ccui-color-bg-container)">
-      <thead>
-        <tr style="background: var(--ccui-area)">
-          <th style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary); text-align: left">ID</th>
-          <th style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary); text-align: left">姓名</th>
-          <th style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary); text-align: left">部门</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="row in rows" :key="row.id">
-          <td style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary)">{{ row.id }}</td>
-          <td style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary)">{{ row.name }}</td>
-          <td style="padding: 8px; border: 1px solid var(--ccui-color-border-secondary)">{{ row.dept }}</td>
-        </tr>
-      </tbody>
-    </table>
-  </c-spin>
-</template>
-```
-
-:::
-
-## 多 Spin 互不干扰
-
-每个 Spin 都是独立挂载，可以在网格里分别控制——单独刷新某张卡片不会让相邻卡片闪一下。
-
-:::demo
-
-```vue
-<script setup>
-import { ref } from 'vue'
-
-const cards = ref([
-  { id: 1, title: '日活跃用户', value: '12,345', loading: false },
-  { id: 2, title: '本月订单', value: '¥ 28,900', loading: true },
-  { id: 3, title: '客单价', value: '¥ 156', loading: false },
-])
-
-function refresh(card) {
-  card.loading = true
-  setTimeout(() => (card.loading = false), 1000)
-}
-</script>
-
-<template>
-  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
-    <c-spin v-for="card in cards" :key="card.id" :spinning="card.loading">
-      <div
-        style="background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); border-radius: 6px; padding: 16px; cursor: pointer"
-        @click="refresh(card)"
-      >
-        <p style="margin: 0; color: var(--ccui-color-text-tertiary); font-size: 12px">{{ card.title }}</p>
-        <p style="margin: 6px 0 0; font-size: 20px; font-weight: 600">{{ card.value }}</p>
-        <p style="margin: 6px 0 0; color: var(--ccui-color-primary); font-size: 12px">点击刷新</p>
-      </div>
-    </c-spin>
-  </div>
-</template>
-```
-
-:::
-
 ## API
 
 ### Props
 
-| 参数       | 类型                                                                      | 默认值      | 说明                             |
-| ---------- | ------------------------------------------------------------------------- | ----------- | -------------------------------- |
-| spinning   | boolean                                                                   | `true`      | 是否显示                         |
-| size       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'` | 尺寸                             |
-| tip        | string                                                                    | —           | 指示器下方的说明                 |
-| delay      | number                                                                    | `0`         | 延迟显示（毫秒），避免快任务闪屏 |
-| fullscreen | boolean                                                                   | `false`     | 全屏覆盖                         |
+| 属性名     | 说明                                                                               | 类型                                                                      | 默认值      |
+| ---------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------- |
+| spinning   | 是否显示                                                                           | `boolean`                                                                 | `true`      |
+| size       | 尺寸                                                                               | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'` |
+| tip        | 指示器下方的说明                                                                   | `string`                                                                  | —           |
+| delay      | 延迟显示（毫秒），避免快任务闪屏                                                   | `number`                                                                  | `0`         |
+| fullscreen | 全屏覆盖                                                                           | `boolean`                                                                 | `false`     |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`indicator`、`text`、`container`、`overlay` | `Partial<Record<区域名, string>>`                                         | —           |
+| unstyled   | 是否移除默认外观                                                                   | `boolean`                                                                 | `false`     |
 
 ### Slots
 
-| 名称      | 说明                               |
-| --------- | ---------------------------------- |
-| default   | 被包裹的内容（容器内嵌模式）       |
-| indicator | 自定义旋转图形（替代内置四点动画） |
-
-## 外观定制
-
-`ui` 可为`root`、`indicator`、`text`、`container`、`overlay` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。
+| 插槽名    | 说明                               | 作用域参数 |
+| --------- | ---------------------------------- | ---------- |
+| default   | 被包裹的内容（容器内嵌模式）       | —          |
+| indicator | 自定义旋转图形（替代内置四点动画） | —          |

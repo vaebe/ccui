@@ -84,6 +84,11 @@ describe('color util conversions', () => {
 })
 
 describe('color-picker rendering', () => {
+  it('uses clay when no color is supplied', () => {
+    const wrapper = mountCP({ showText: true })
+    expect(wrapper.find(ns.e('value-text')).text()).toBe('#954628')
+  })
+
   it('renders a trigger button with the current color swatch', () => {
     const wrapper = mountCP({ defaultValue: '#ff5500' })
     const fg = wrapper.find(ns.e('swatch-fg'))
@@ -393,9 +398,9 @@ describe('color-picker controlled / uncontrolled', () => {
 
   it('normalizes an invalid controlled color consistently instead of exposing invalid text', async () => {
     const wrapper = mountCP({ modelValue: 'not-a-color', showText: true })
-    expect(wrapper.find(ns.e('value-text')).text()).toBe('#1677FF')
+    expect(wrapper.find(ns.e('value-text')).text()).toBe('#954628')
     await openPanel(wrapper)
-    expect((wrapper.find(ns.e('hex-input')).element as HTMLInputElement).value).toBe('1677FF')
+    expect((wrapper.find(ns.e('hex-input')).element as HTMLInputElement).value).toBe('954628')
   })
 })
 

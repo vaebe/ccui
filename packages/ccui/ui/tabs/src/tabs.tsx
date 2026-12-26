@@ -54,6 +54,7 @@ export default defineComponent({
       return (
         <div
           class={[ns.b(), props.cssClass, props.ui?.root]}
+          data-position={props.tabPosition}
           data-unstyled={props.unstyled || undefined}
           style={props.customWidth ? { width: props.customWidth } : undefined}
         >

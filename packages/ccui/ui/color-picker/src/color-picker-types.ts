@@ -1,3 +1,4 @@
+import { DEFAULT_COLOR_HEX } from '../../shared/utils/color'
 import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
@@ -34,7 +35,7 @@ export const colorPickerProps = {
   // 非受控默认值
   defaultValue: {
     type: String,
-    default: '#1677ff',
+    default: DEFAULT_COLOR_HEX,
   },
   // 显示与输出格式
   format: {

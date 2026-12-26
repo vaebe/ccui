@@ -1,3 +1,5 @@
+import { Remove } from '@vaebe/ccui-icons/icons/remove'
+import { Add } from '@vaebe/ccui-icons/icons/add'
 import type { CSSProperties, Slot, VNode, VNodeChild } from 'vue'
 import type {
   TableCellRenderProps,
@@ -738,7 +740,7 @@ export default defineComponent({
                     toggleExpand(record, key)
                   },
                 },
-                expanded ? '−' : '+',
+                h(expanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
               )
             : null,
         ],
@@ -1011,7 +1013,7 @@ export default defineComponent({
                               toggleExpand(record, key)
                             },
                           },
-                          isTreeExpanded ? '−' : '+',
+                          h(isTreeExpanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
                         )
                       : h('span', { style: { width: '14px', display: 'inline-block' } }),
                     cellContent,

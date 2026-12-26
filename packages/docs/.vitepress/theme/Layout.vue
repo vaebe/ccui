@@ -40,8 +40,9 @@ function togglePalette() {
   <ConfigProvider :theme="{ palette, mode }">
     <DefaultTheme.Layout>
       <template #nav-bar-content-after>
-        <button
-          type="button"
+        <c-button
+          type="text"
+          size="sm"
           class="palette"
           role="switch"
           aria-label="暖灰陶土"
@@ -49,8 +50,9 @@ function togglePalette() {
           :title="palette === 'clay' ? '切换至中性石墨' : '切换至暖灰陶土'"
           @click="togglePalette"
         >
-          <Palette :size="18" />{{ palette === 'clay' ? '陶土' : '石墨' }}
-        </button>
+          <template #icon><Palette :size="18" /></template>
+          {{ palette === 'clay' ? '陶土' : '石墨' }}
+        </c-button>
       </template>
     </DefaultTheme.Layout>
   </ConfigProvider>
@@ -58,18 +60,6 @@ function togglePalette() {
 
 <style scoped>
 .palette {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   margin-inline-start: 12px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 13px;
-  white-space: nowrap;
-  color: var(--ccui-primary);
-  background: var(--ccui-surface);
-}
-.palette:hover {
-  background: var(--ccui-hover);
 }
 </style>

@@ -1,3 +1,4 @@
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { textComposition } from '../../input/src/text-composition'
 import type { CSSProperties, VNode } from 'vue'
 import type {
@@ -235,7 +236,7 @@ export default defineComponent({
             onClick={clearValue}
             aria-label="清除输入"
           >
-            ×
+            <CloseCircle size={14} aria-hidden="true" />
           </button>
         )
       }

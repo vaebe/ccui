@@ -2,11 +2,6 @@
 
 代表用户或对象的图标，支持图片、文字、自定义文本。
 
-## 何时使用
-
-- 用户列表、评论、消息中显示用户身份
-- 当头像没有图片时，用文字首字母替代
-
 ## 基本使用
 
 最简单的方式 —— 传 `name`，组件按规则提取最后/前两个字符。
@@ -15,13 +10,12 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" />
-  &nbsp;
-  <c-avatar name="李四" />
-  &nbsp;
-  <c-avatar name="lihua" />
-  &nbsp;
-  <c-avatar name="hua li" />
+  <c-space wrap>
+    <c-avatar name="张三" />
+    <c-avatar name="李四" />
+    <c-avatar name="lihua" />
+    <c-avatar name="hua li" />
+  </c-space>
 </template>
 ```
 
@@ -35,13 +29,12 @@
 
 ```vue
 <template>
-  <c-avatar :width="24" :height="24" name="张三" />
-  &nbsp;
-  <c-avatar :width="32" :height="32" name="张三" />
-  &nbsp;
-  <c-avatar :width="40" :height="40" name="张三" />
-  &nbsp;
-  <c-avatar :width="56" :height="56" name="张三" />
+  <c-space wrap>
+    <c-avatar :width="24" :height="24" name="张三" />
+    <c-avatar :width="32" :height="32" name="张三" />
+    <c-avatar :width="40" :height="40" name="张三" />
+    <c-avatar :width="56" :height="56" name="张三" />
+  </c-space>
 </template>
 ```
 
@@ -55,9 +48,10 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" :is-round="false" />
-  &nbsp;
-  <c-avatar :width="40" :height="40" name="hua li" :is-round="false" />
+  <c-space wrap>
+    <c-avatar name="张三" :is-round="false" />
+    <c-avatar :width="40" :height="40" name="hua li" :is-round="false" />
+  </c-space>
 </template>
 ```
 
@@ -71,15 +65,15 @@
 
 ```vue
 <template>
-  <c-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
-  &nbsp;
-  <c-avatar
-    name="刘武"
-    fit="contain"
-    img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
-  />
-  &nbsp;
-  <c-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
+  <c-space wrap>
+    <c-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
+    <c-avatar
+      name="刘武"
+      fit="contain"
+      img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
+    />
+    <c-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
+  </c-space>
 </template>
 ```
 
@@ -93,9 +87,10 @@
 
 ```vue
 <template>
-  <c-avatar name="李六" custom-text="王二" />
-  &nbsp;
-  <c-avatar name="anything" custom-text="VIP" />
+  <c-space wrap>
+    <c-avatar name="李六" custom-text="王二" />
+    <c-avatar name="anything" custom-text="VIP" />
+  </c-space>
 </template>
 ```
 
@@ -109,33 +104,30 @@
 
 ```vue
 <template>
-  <c-avatar name="女用户" gender="female" />
-  &nbsp;
-  <c-avatar name="男用户" gender="male" />
-  &nbsp;
-  <c-avatar name="未知" />
+  <c-space wrap>
+    <c-avatar name="女用户" gender="female" />
+    <c-avatar name="男用户" gender="male" />
+    <c-avatar name="未知" />
+  </c-space>
 </template>
 ```
 
 :::
 
-## 单字符 / Emoji 头像
+## 自定义头像文字
 
-`custom-text` 可放任意字符（emoji / 符号 / 单汉字），适合代表「身份徽章」「机器人 / 系统」「VIP」等。
+使用 `custom-text` 显示姓名首字母、团队简称或身份标记。
 
 :::demo
 
 ```vue
 <template>
-  <c-avatar custom-text="👤" gender="male" />
-  &nbsp;
-  <c-avatar custom-text="🤖" />
-  &nbsp;
-  <c-avatar custom-text="VIP" gender="female" />
-  &nbsp;
-  <c-avatar custom-text="管" gender="male" />
-  &nbsp;
-  <c-avatar custom-text="🎉" :width="48" :height="48" />
+  <c-space>
+    <c-avatar custom-text="林" gender="male" />
+    <c-avatar custom-text="AI" />
+    <c-avatar custom-text="VIP" gender="female" />
+    <c-avatar custom-text="设计" :width="48" :height="48" />
+  </c-space>
 </template>
 ```
 
@@ -149,69 +141,11 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" img-src="https://invalid-url.example/x.png" />
-  &nbsp;
-  <c-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
-  &nbsp;
-  <c-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
-</template>
-```
-
-:::
-
-## 用户列表场景
-
-头像 + 姓名 + 描述的典型列表项排版。
-
-:::demo
-
-```vue
-<template>
-  <div style="display: grid; gap: 12px">
-    <div
-      v-for="u in [
-        { name: '张三', gender: 'male', desc: '前端工程师 · 上海' },
-        { name: '王芳', gender: 'female', desc: '产品经理 · 北京' },
-        { name: 'Alex Liu', desc: 'Tech Lead · 杭州' },
-      ]"
-      :key="u.name"
-      style="display: flex; align-items: center; gap: 12px"
-    >
-      <c-avatar :name="u.name" :gender="u.gender" />
-      <div>
-        <div style="font-weight: 600">{{ u.name }}</div>
-        <div style="font-size: 12px; color: var(--ccui-color-text-tertiary)">{{ u.desc }}</div>
-      </div>
-    </div>
-  </div>
-</template>
-```
-
-:::
-
-## 评论头像
-
-评论场景下头像在左、内容在右的典型布局。
-
-:::demo
-
-```vue
-<template>
-  <div
-    style="display: flex; gap: 12px; padding: 12px; border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px"
-  >
-    <c-avatar name="李四" gender="male" :width="40" :height="40" />
-    <div style="flex: 1">
-      <div style="font-weight: 600">
-        李四
-        <span
-          style="color: var(--ccui-color-text-tertiary); font-weight: 400; margin-inline-start: 8px; font-size: 12px"
-          >2 小时前</span
-        >
-      </div>
-      <div style="margin-top: 4px; color: var(--ccui-color-text-secondary)">很好用的组件库，文档示例齐全！</div>
-    </div>
-  </div>
+  <c-space wrap>
+    <c-avatar name="张三" img-src="https://invalid-url.example/x.png" />
+    <c-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
+    <c-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
+  </c-space>
 </template>
 ```
 
@@ -230,23 +164,19 @@
 
 ### Props
 
-| 参数       | 类型                                                       | 默认值  | 说明                                       |
-| ---------- | ---------------------------------------------------------- | ------- | ------------------------------------------ |
-| name       | string                                                     | -       | 用于生成头像文字（可不传，回退到默认占位） |
-| gender     | `'male' \| 'female' \| string`                             | -       | 影响默认背景色                             |
-| width      | number                                                     | `36`    | 宽度（px）                                 |
-| height     | number                                                     | `36`    | 高度（px）                                 |
-| isRound    | boolean                                                    | `true`  | 是否圆形                                   |
-| imgSrc     | string                                                     | -       | 自定义图片                                 |
-| customText | string                                                     | -       | 自定义文字（不做提取）                     |
-| fit        | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `cover` | 图片填充方式                               |
+| 属性名     | 说明                                                           | 类型                                                       | 默认值  |
+| ---------- | -------------------------------------------------------------- | ---------------------------------------------------------- | ------- |
+| name       | 用于生成头像文字（可不传，回退到默认占位）                     | `string`                                                   | —       |
+| gender     | 影响默认背景色                                                 | `'male' \| 'female' \| string`                             | —       |
+| width      | 宽度（px）                                                     | `number`                                                   | `36`    |
+| height     | 高度（px）                                                     | `number`                                                   | `36`    |
+| isRound    | 是否圆形                                                       | `boolean`                                                  | `true`  |
+| imgSrc     | 自定义图片                                                     | `string`                                                   | —       |
+| customText | 自定义文字（不做提取）                                         | `string`                                                   | —       |
+| fit        | 图片填充方式                                                   | `'fill' \| 'contain' \| 'cover' \| 'none' \| 'scale-down'` | `cover` |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`image`、`text`、`icon` | `Partial<Record<区域名, string>>`                          | —       |
+| unstyled   | 是否移除默认外观                                               | `boolean`                                                  | `false` |
+| classNames | 为指定区域添加类名，可用区域为 `root`、`image`、`text`         | `Partial<Record<区域名, string>>`                          | —       |
+| styles     | 设置与 `classNames` 相同区域的内联样式                         | `Partial<Record<区域名, CSSProperties>>`                   | —       |
 
 `customText` 会原样显示，适合短文本或 Emoji。图片的 `alt` 优先采用 `customText`，其次采用 `name`；需要更具体的无障碍名称时，可直接向组件传入 `aria-label`。
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`image`、`text`。
-
-## 样式定制
-
-用 `class` 设置根节点，用 `ui` 分别指定 `root`、`image`、`text`、`icon` 的类名。设置 `unstyled` 可关闭默认装饰，保留布局和键盘焦点。

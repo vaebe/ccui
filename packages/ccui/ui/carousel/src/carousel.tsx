@@ -1,3 +1,5 @@
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
 import { useConfig } from '../../config-provider/src/config-provider'
 import type { CSSProperties, VNode } from 'vue'
 import type { CarouselExpose, CarouselProps } from './carousel-types'
@@ -355,7 +357,7 @@ export default defineComponent({
             'aria-label': 'Previous slide',
             onClick: prev,
           },
-          '‹',
+          h(ChevronLeft, { size: 18, 'aria-hidden': 'true' }),
         ),
         h(
           'button',
@@ -365,7 +367,7 @@ export default defineComponent({
             'aria-label': 'Next slide',
             onClick: next,
           },
-          '›',
+          h(ChevronRight, { size: 18, 'aria-hidden': 'true' }),
         ),
       ]
     }

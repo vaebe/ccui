@@ -1,36 +1,44 @@
 # Grid 栅格
 
-24 等分的响应式栅格系统。`<c-row>` 是行容器，`<c-col>` 是列；列的 `span` 之和满 24 即填满一行。
-
-## 何时使用
-
-- 需要在多列之间对齐内容。
-- 不同屏幕宽度下要切换列数。
+一行分为 24 格。用 `c-row` 创建行，用 `c-col` 的 `span` 指定每列占几格。
 
 ## 基本使用
 
-`gutter` 控制列与列的间距（px）。
+每列占 6 格，四列刚好填满一行。`gutter` 设为 16，列与列之间就会留出 16px。
 
 :::demo
 
 ```vue
 <template>
   <c-row :gutter="16">
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
+    <c-col v-for="i in 4" :key="i" :span="6">
+      <div class="g-block">6</div>
+    </c-col>
   </c-row>
 </template>
 
 <style>
 .g-block {
-  background: #1677ff;
-  color: #fff;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 4px;
+  border-radius: var(--ccui-radius-control);
+  background: var(--ccui-selected);
+  color: var(--ccui-primary);
+  font-size: var(--ccui-font);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  padding: 8px 0;
-  border-radius: 4px;
-  margin-bottom: 8px;
+}
+.g-block-strong {
+  background: var(--ccui-primary);
+  color: var(--ccui-on-primary);
+}
+.g-block-muted {
+  background: var(--ccui-surface);
+  color: var(--ccui-text-secondary);
 }
 </style>
 ```
@@ -39,15 +47,15 @@
 
 ## 不等分
 
-不同 `span` 拼成一行，剩余的列若不足 24 不会拉伸。
+左列占 16 格，右列占 8 格，宽度比为 2∶1。两列合计不足 24 格时，剩余空间留空。
 
 :::demo
 
 ```vue
 <template>
   <c-row :gutter="16">
-    <c-col :span="16"><div class="g-block">col-16</div></c-col>
-    <c-col :span="8"><div class="g-block">col-8</div></c-col>
+    <c-col :span="16"><div class="g-block g-block-strong">16</div></c-col>
+    <c-col :span="8"><div class="g-block">8</div></c-col>
   </c-row>
 </template>
 ```
@@ -63,8 +71,8 @@
 ```vue
 <template>
   <c-row :gutter="16" justify="center" align="middle">
-    <c-col :span="8"><div class="g-block" style="height: 60px; line-height: 60px">col-8</div></c-col>
-    <c-col :span="8" :offset="4"><div class="g-block">col-8 offset-4</div></c-col>
+    <c-col :span="8"><div class="g-block" style="min-height: 64px">8</div></c-col>
+    <c-col :span="8" :offset="4"><div class="g-block">偏移 4 格</div></c-col>
   </c-row>
 </template>
 ```
@@ -73,26 +81,25 @@
 
 ## 响应式列数
 
-`xs` / `sm` / `md` / `lg` / `xl` / `xxl` 按断点切换列数。
+缩放浏览器窗口，观察每行的列数。默认每行 1 列，从 `sm`、`md`、`lg` 开始分别显示 2、3、4 列。
 
 :::demo
 
 ```vue
 <template>
-  <c-row :gutter="16">
+  <c-row :gutter="[16, 12]">
     <c-col v-for="i in 4" :key="i" :xs="24" :sm="12" :md="8" :lg="6">
-      <div class="g-block">xs=24 sm=12 md=8 lg=6</div>
+      <div class="g-block">第 {{ i }} 列</div>
     </c-col>
   </c-row>
-  <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">缩窄浏览器观察列数变化</p>
 </template>
 ```
 
 :::
 
-## 响应式间距
+## 水平与垂直间距
 
-`gutter` 也支持 `[h, v]` 二元组或 `{ xs, sm, md, lg, xl }` 对象。
+`:gutter="[24, 12]"` 表示水平间距 24px、垂直间距 12px。也可以传入断点对象，按窗口宽度调整水平间距。
 
 :::demo
 
@@ -100,7 +107,7 @@
 <template>
   <c-row :gutter="[24, 12]">
     <c-col v-for="i in 6" :key="i" :span="8">
-      <div class="g-block">col-8</div>
+      <div class="g-block">8</div>
     </c-col>
   </c-row>
 </template>
@@ -110,42 +117,42 @@
 
 ## 列排序
 
-`order` 改变列在视觉上的顺序，常用于响应式下"内容前置 / 侧栏后置"。
+`order` 越小，列越靠前。下面将第 1 到第 4 列倒序排列，源码顺序保持不变。
 
 :::demo
 
 ```vue
 <template>
   <c-row :gutter="16">
-    <c-col :span="6" :order="4"><div class="g-block">DOM-1 / order=4</div></c-col>
-    <c-col :span="6" :order="3"><div class="g-block">DOM-2 / order=3</div></c-col>
-    <c-col :span="6" :order="2"><div class="g-block">DOM-3 / order=2</div></c-col>
-    <c-col :span="6" :order="1"><div class="g-block">DOM-4 / order=1</div></c-col>
+    <c-col :span="6" :order="4"><div class="g-block">第 1 列</div></c-col>
+    <c-col :span="6" :order="3"><div class="g-block">第 2 列</div></c-col>
+    <c-col :span="6" :order="2"><div class="g-block">第 3 列</div></c-col>
+    <c-col :span="6" :order="1"><div class="g-block">第 4 列</div></c-col>
   </c-row>
 </template>
 ```
 
 :::
 
-## flex 简写
+## 弹性宽度
 
-`flex="1"` / `flex="0 0 200px"` 让列脱离 24 栅格，按 flex 行为分配空间。
+`flex` 可以指定固定宽度，也可以让中间列自动占满剩余空间。
 
 :::demo
 
 ```vue
 <template>
   <c-row :gutter="16">
-    <c-col flex="120px"><div class="g-block">120px</div></c-col>
-    <c-col flex="auto"><div class="g-block">auto（撑满）</div></c-col>
-    <c-col flex="80px"><div class="g-block">80px</div></c-col>
+    <c-col flex="0 0 120px"><div class="g-block">120px</div></c-col>
+    <c-col flex="auto"><div class="g-block">auto</div></c-col>
+    <c-col flex="0 0 80px"><div class="g-block">80px</div></c-col>
   </c-row>
 </template>
 ```
 
 :::
 
-## push / pull 移位
+## 列偏移
 
 `push` 把列向右推，`pull` 把列向左拉。常用「侧栏代码先写 / 视觉右置」之类的反转布局。
 
@@ -154,8 +161,8 @@
 ```vue
 <template>
   <c-row :gutter="16">
-    <c-col :span="6" :push="18"><div class="g-block">DOM-1（push 18，视觉在最右）</div></c-col>
-    <c-col :span="18" :pull="6"><div class="g-block">DOM-2（pull 6，视觉在左）</div></c-col>
+    <c-col :span="6" :push="18"><div class="g-block g-block-strong">侧栏</div></c-col>
+    <c-col :span="18" :pull="6"><div class="g-block">正文</div></c-col>
   </c-row>
 </template>
 ```
@@ -164,48 +171,22 @@
 
 ## 嵌套行
 
-Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时内 Row 通常也加 `gutter`，与外层独立。
+外层按 8 格和 16 格分栏。右侧再分成两行，每一行都重新按 24 格计算。
 
 :::demo
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="8"><div class="g-block">外层 col-8</div></c-col>
+  <c-row :gutter="16" align="stretch">
+    <c-col :span="8"><div class="g-block g-block-strong" style="height: 100%">外层 8</div></c-col>
     <c-col :span="16">
-      <c-row :gutter="8">
-        <c-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></c-col>
-        <c-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></c-col>
-      </c-row>
-      <c-row :gutter="8">
-        <c-col :span="24"><div class="g-block" style="background: #fa8c16">内层 col-24</div></c-col>
+      <c-row :gutter="[8, 8]">
+        <c-col :span="12"><div class="g-block">内层 12</div></c-col>
+        <c-col :span="12"><div class="g-block">内层 12</div></c-col>
+        <c-col :span="24"><div class="g-block g-block-muted">内层 24</div></c-col>
       </c-row>
     </c-col>
   </c-row>
-</template>
-```
-
-:::
-
-## 业务双栏布局
-
-「侧栏 6 / 主内容 18」是后台管理最常见的双栏比例；配合响应式断点，移动端自动堆叠。
-
-:::demo
-
-```vue
-<template>
-  <c-row :gutter="16">
-    <c-col :xs="24" :md="6">
-      <div class="g-block" style="height: 160px">侧栏（xs=24 md=6）</div>
-    </c-col>
-    <c-col :xs="24" :md="18">
-      <div class="g-block" style="height: 160px; background: #52c41a">主内容（xs=24 md=18）</div>
-    </c-col>
-  </c-row>
-  <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">
-    缩窄到 md（&lt;768px）以下时，侧栏与主内容会堆叠为单列
-  </p>
 </template>
 ```
 
@@ -213,20 +194,19 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ## 关闭换行
 
-`wrap="false"` 强制 Row 单行展示，超出宽度的列会按 flex 缩压；常用于横向滚动条 / 关键指标条。
+设置 `:wrap="false"` 后所有列保持在一行。这里每列固定为 200px，可横向滚动查看。
 
 :::demo
 
 ```vue
 <template>
-  <div style="overflow-x: auto; padding-bottom: 4px">
+  <div style="overflow-x: auto; padding: 0 6px 4px">
     <c-row :gutter="12" :wrap="false">
-      <c-col v-for="i in 8" :key="i" :flex="'200px'">
-        <div class="g-block">card-{{ i }}（固定 200px）</div>
+      <c-col v-for="i in 8" :key="i" flex="0 0 200px">
+        <div class="g-block">卡片 {{ i }}</div>
       </c-col>
     </c-row>
   </div>
-  <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">8 张卡片强制一行，超出横向滚动</p>
 </template>
 ```
 
@@ -234,21 +214,21 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ## 响应式对象配置
 
-`xs / sm / md / lg / xl / xxl` 不仅可以传数字（span 简写），还可以传 `{ span, offset, order }` 完整对象，按断点分别配置。
+每个断点都可以单独配置 `span`、`offset` 和 `order`。从 `lg` 开始，B 排在最前，A 左侧空出 3 格。
 
 :::demo
 
 ```vue
 <template>
-  <c-row :gutter="16">
+  <c-row :gutter="[16, 12]">
     <c-col :xs="{ span: 24 }" :md="{ span: 8, offset: 0 }" :lg="{ span: 6, offset: 3, order: 2 }">
-      <div class="g-block">A（lg 起 offset=3 order=2）</div>
+      <div class="g-block">A</div>
     </c-col>
     <c-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 1 }">
-      <div class="g-block" style="background: #52c41a">B（lg 起 order=1 视觉前置）</div>
+      <div class="g-block g-block-strong">B</div>
     </c-col>
     <c-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 3 }">
-      <div class="g-block" style="background: #fa8c16">C（lg 起 order=3 后置）</div>
+      <div class="g-block g-block-muted">C</div>
     </c-col>
   </c-row>
 </template>
@@ -271,25 +251,25 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ### Row Props
 
-| 参数    | 类型                                                                                  | 默认值    | 说明     |
-| ------- | ------------------------------------------------------------------------------------- | --------- | -------- |
-| justify | `'start' \| 'end' \| 'center' \| 'space-around' \| 'space-between' \| 'space-evenly'` | `'start'` | 水平对齐 |
-| align   | `'top' \| 'middle' \| 'bottom' \| 'stretch'`                                          | `'top'`   | 垂直对齐 |
-| gutter  | `number \| [number, number] \| Record<Breakpoint, number>`                            | `0`       | 栅格间距 |
-| wrap    | boolean                                                                               | `true`    | 自动换行 |
+| 属性名   | 说明                                  | 类型                                                                                  | 默认值    |
+| -------- | ------------------------------------- | ------------------------------------------------------------------------------------- | --------- |
+| justify  | 水平对齐                              | `'start' \| 'end' \| 'center' \| 'space-around' \| 'space-between' \| 'space-evenly'` | `'start'` |
+| align    | 垂直对齐                              | `'top' \| 'middle' \| 'bottom' \| 'stretch'`                                          | `'top'`   |
+| gutter   | 栅格间距                              | `number \| [number, number] \| Record<Breakpoint, number>`                            | `0`       |
+| wrap     | 自动换行                              | `boolean`                                                                             | `true`    |
+| ui       | 为指定区域添加类名，可用区域为 `root` | `Partial<Record<区域名, string>>`                                                     | —         |
+| unstyled | 是否移除默认外观                      | `boolean`                                                                             | `false`   |
 
 ### Col Props
 
-| 参数               | 类型                                            | 默认值 | 说明                              |
-| ------------------ | ----------------------------------------------- | ------ | --------------------------------- |
-| span               | number                                          | —      | 占据的栅格数 0–24                 |
-| order              | number                                          | —      | 排序                              |
-| offset             | number                                          | —      | 左偏移                            |
-| push               | number                                          | —      | 向右推                            |
-| pull               | number                                          | —      | 向左拉                            |
-| flex               | `number \| string`                              | —      | flex 简写（脱离栅格按 flex 分配） |
-| xs/sm/md/lg/xl/xxl | `number \| { span, offset, order, push, pull }` | —      | 响应式配置                        |
-
-## 样式定制
-
-`CCol`、`CRow` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。
+| 属性名             | 说明                                  | 类型                                            | 默认值  |
+| ------------------ | ------------------------------------- | ----------------------------------------------- | ------- |
+| span               | 占据的栅格数 0–24                     | `number`                                        | —       |
+| order              | 排序                                  | `number`                                        | —       |
+| offset             | 左偏移                                | `number`                                        | —       |
+| push               | 向右推                                | `number`                                        | —       |
+| pull               | 向左拉                                | `number`                                        | —       |
+| flex               | flex 简写（脱离栅格按 flex 分配）     | `number \| string`                              | —       |
+| xs/sm/md/lg/xl/xxl | 响应式配置                            | `number \| { span, offset, order, push, pull }` | —       |
+| ui                 | 为指定区域添加类名，可用区域为 `root` | `Partial<Record<区域名, string>>`               | —       |
+| unstyled           | 是否移除默认外观                      | `boolean`                                       | `false` |

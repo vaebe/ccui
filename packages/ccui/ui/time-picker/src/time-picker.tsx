@@ -119,7 +119,7 @@ export default defineComponent({
       placement: placement as never,
       open,
       whileElementsMounted: autoUpdate,
-      middleware: [offset(4), flip(), shift({ padding: 8 })],
+      middleware: [offset(8), flip(), shift({ padding: 8 })],
       strategy: computed(() => (teleported.value ? 'fixed' : 'absolute')) as never,
     })
 
