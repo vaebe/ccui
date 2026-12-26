@@ -33,7 +33,7 @@ export default defineComponent({
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
   margin-bottom: 10px;
@@ -83,7 +83,7 @@ const count = ref(0)
   已触发 {{ count }} 次
 </template>
 
-<style>
+<style scoped>
 .custom-action {
   margin-inline: 12px;
   gap: 4px;
@@ -124,7 +124,7 @@ export default defineComponent({
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
   margin-bottom: 10px;
@@ -157,7 +157,7 @@ export default defineComponent({
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
 }
@@ -209,7 +209,7 @@ import { ArrowUp, Check, Copy } from '@vaebe/ccui-icons'
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
 }
@@ -243,7 +243,7 @@ export default defineComponent({
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
   margin-bottom: 10px;
@@ -288,7 +288,7 @@ export default defineComponent({
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
 }
@@ -326,7 +326,7 @@ import { Search } from '@vaebe/ccui-icons'
   </div>
 </template>
 
-<style>
+<style scoped>
 .ccui-button {
   margin-right: 10px;
   margin-bottom: 10px;
