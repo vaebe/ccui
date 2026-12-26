@@ -30,6 +30,7 @@ const rollupOptions = {
   output: {
     globals: { vue: 'Vue', '@floating-ui/dom': 'FloatingUIDOM' },
     exports: 'named',
+    minify: true,
   },
   onwarn(warning, warn) {
     if (warning.code === 'MIXED_EXPORTS') return
@@ -43,10 +44,27 @@ const rollupOptions = {
 // 与 resolver 的 cssBundlePath 三处保持一致。
 const LIB_CSS_FILE_NAME = 'style'
 
+// Only leaf builds can prune legacy defaults. Full CSS and theme SCSS retain the whole API.
+const pruneLegacyDefaults = {
+  postcssPlugin: 'ccui-leaf-theme',
+  Once(root) {
+    const defaults = []
+    const used = new Set()
+    root.walkDecls((decl) => {
+      if (decl.parent.selector === ':where(:root)' && decl.prop.startsWith('--ccui-')) defaults.push(decl)
+      for (const match of decl.value.matchAll(/var\(\s*(--ccui-[\w-]+)/g)) used.add(match[1])
+    })
+    for (const decl of defaults) {
+      if (!used.has(decl.prop)) decl.remove()
+    }
+  },
+}
+
 async function buildSingle(name) {
   await viteBuild(
     defineConfig({
       ...baseConfig,
+      css: { postcss: { plugins: [pruneLegacyDefaults] } },
       build: {
         rollupOptions,
         emptyOutDir: true,

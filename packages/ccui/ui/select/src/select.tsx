@@ -1,5 +1,5 @@
 import { suggestionWidth } from '../../shared/hooks/suggestion-width'
-import { useConfig } from '../../config-provider/src/config-provider'
+import { CONFIG_INJECT_KEY, type EffectiveConfig } from '../../config-provider/src/config-provider-types'
 import { Check } from '@vaebe/ccui-icons/icons/check'
 import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
 import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
@@ -60,7 +60,7 @@ export default defineComponent({
   emits: ['update:modelValue', 'change', 'search', 'visible-change', 'clear', 'focus', 'blur'],
   setup(props: SelectProps, { emit, slots }) {
     const ns = useNamespace('select')
-    const cfg = useConfig()
+    const cfg = inject<Pick<EffectiveConfig, 'scopeAttrs'>>(CONFIG_INJECT_KEY, { scopeAttrs: {} })
     const instance = getCurrentInstance()
     uniqueIdCounter += 1
     const uid = `${instance?.uid ?? uniqueIdCounter}-${uniqueIdCounter}`
