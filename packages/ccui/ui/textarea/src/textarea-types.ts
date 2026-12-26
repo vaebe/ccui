@@ -1,7 +1,8 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
-export type TextareaSize = 'large' | 'default' | 'small'
+export type TextareaSize = ControlSize | 'large' | 'default' | 'small'
 export type TextareaStatus = '' | 'error' | 'warning'
 
 /**
@@ -50,6 +51,7 @@ export interface TextareaShowCountObject {
 export type TextareaShowCount = boolean | TextareaShowCountObject
 
 export const textareaProps = {
+  ...uiProps<'textarea' | 'clear' | 'count' | 'suffix'>(),
   modelValue: {
     type: String,
     default: '',

@@ -5,19 +5,19 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'core', 'form-fixture')
 })
 
-test('[Input,Form] forwards native name and autocomplete attributes', async ({ page }) => {
+test('[CcInput,Form] forwards native name and autocomplete attributes', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).toHaveAttribute('name', 'email')
   await expect(input).toHaveAttribute('autocomplete', 'email')
 })
 
-test('[Input,Form] associates its visible label with the native control', async ({ page }) => {
+test('[CcInput,Form] associates its visible label with the native control', async ({ page }) => {
   const input = page.getByLabel('Email')
   await page.getByText('Email', { exact: true }).click()
   await expect(input).toBeFocused()
 })
 
-test('[Input,Form] exposes validation state and error descriptions after blur', async ({ page }) => {
+test('[CcInput,Form] exposes validation state and error descriptions after blur', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
@@ -29,7 +29,20 @@ test('[Input,Form] exposes validation state and error descriptions after blur', 
   }
 })
 
-test('[Input] keeps typed text through its controlled v-model binding', async ({ page }) => {
+test('[CcInput] follows the theme and focuses only the outer field', async ({ page }) => {
+  const input = page.getByLabel('Email')
+  const field = page.locator('.ccui-input').filter({ has: input })
+  await input.focus()
+  await expect(field).toHaveCSS('height', '36px')
+  await expect(field).toHaveCSS('border-radius', '8px')
+  await expect(field).toHaveCSS('outline-style', 'solid')
+  await expect(input).toHaveCSS('outline-style', 'none')
+  await field.evaluate((el) => el.style.setProperty('--ccui-input', 'rgb(44, 40, 38)'))
+  await expect(field).toHaveCSS('background-color', 'rgb(44, 40, 38)')
+  await expect(input).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
+test('[CcInput] keeps typed text through its controlled v-model binding', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.fill('person@example.com')
   await expect(input).toHaveValue('person@example.com')
@@ -37,13 +50,13 @@ test('[Input] keeps typed text through its controlled v-model binding', async ({
   await expect(input).not.toHaveAttribute('aria-invalid', 'true')
 })
 
-test('[Input,Form,FormItem] starts without an error description before interaction', async ({ page }) => {
+test('[CcInput,Form,FormItem] starts without an error description before interaction', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).not.toHaveAttribute('aria-invalid', /.+/)
   await expect(input).not.toHaveAttribute('aria-describedby', /.+/)
 })
 
-test('[Input,Form,FormItem] clears required validation after a valid value is entered', async ({ page }) => {
+test('[CcInput,Form,FormItem] clears required validation after a valid value is entered', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()

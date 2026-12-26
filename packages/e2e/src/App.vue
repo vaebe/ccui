@@ -6,7 +6,7 @@ import { computed, nextTick, reactive, ref } from 'vue'
 import { Button } from '@ccui/button'
 import { Drawer } from '@ccui/drawer'
 import { Form, FormItem } from '@ccui/form'
-import { Input } from '@ccui/input'
+import { CcInput } from '@ccui/input'
 import { Modal } from '@ccui/modal'
 import { Panel, Splitter } from '@ccui/splitter'
 import { Table } from '@ccui/table'
@@ -166,7 +166,7 @@ function controlledUploadState(file?: UploadFile) {
         <h2>Input and Form</h2>
         <Form :model="formModel" :rules="{ email: { required: true, message: 'Email is required' } }">
           <FormItem label="Email" name="email" html-for="email-input">
-            <Input id="email-input" v-model="formModel.email" name="email" autocomplete="email" />
+            <cc-input id="email-input" v-model="formModel.email" name="email" autocomplete="email" />
           </FormItem>
         </Form>
 
@@ -179,7 +179,7 @@ function controlledUploadState(file?: UploadFile) {
             @validate-failed="workflowFailureCount++"
           >
             <FormItem label="Workflow name" name="name" html-for="workflow-name-input">
-              <Input id="workflow-name-input" v-model="workflowFormModel.name" />
+              <cc-input id="workflow-name-input" v-model="workflowFormModel.name" />
             </FormItem>
             <Button native-type="submit">Submit workflow form</Button>
             <Button native-type="button" @click="workflowFormRef?.resetFields()">Reset workflow form</Button>
@@ -193,7 +193,7 @@ function controlledUploadState(file?: UploadFile) {
         <div data-testid="async-form-fixture">
           <Form :model="asyncFormModel" :rules="asyncFormRules" @validate="recordAsyncValidation">
             <FormItem label="Approval code" name="code" html-for="approval-code-input">
-              <Input id="approval-code-input" v-model="asyncFormModel.code" />
+              <cc-input id="approval-code-input" v-model="asyncFormModel.code" />
             </FormItem>
           </Form>
           <output data-testid="async-validation-event">{{ asyncValidationEvent }}</output>
@@ -202,7 +202,7 @@ function controlledUploadState(file?: UploadFile) {
         <div data-testid="trigger-form-fixture">
           <Form :model="triggerFormModel" :rules="triggerFormRules" @validate="recordTriggerValidation">
             <FormItem label="Triggered value" name="value" html-for="trigger-value-input">
-              <Input id="trigger-value-input" v-model="triggerFormModel.value" />
+              <cc-input id="trigger-value-input" v-model="triggerFormModel.value" />
             </FormItem>
           </Form>
           <output data-testid="trigger-validation-event">{{ triggerValidationEvent }}</output>
