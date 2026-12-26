@@ -1,0 +1,57 @@
+@use '../../shared/styles/control';
+.ccui-code-block {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  [role='status'] {
+    margin-inline-start: auto;
+  }
+  button {
+    @include control.reset-button;
+    flex: none;
+    min-height: 32px;
+  }
+  pre {
+    overflow: auto;
+    white-space: pre;
+    margin: 0;
+    @include control.focus-ring;
+    outline-offset: -2px;
+  }
+  &:where(:not([data-unstyled])) {
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-control);
+    background: var(--ccui-surface);
+    color: var(--ccui-text);
+    header {
+      padding: 4px 12px;
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font-sm);
+      border-bottom: 1px solid var(--ccui-border);
+    }
+    pre {
+      padding: 12px;
+      line-height: 1.6;
+    }
+    button,
+    .hljs-keyword,
+    .hljs-title {
+      color: var(--ccui-primary);
+      font-weight: 600;
+    }
+    .hljs-comment {
+      color: var(--ccui-text-secondary);
+      font-style: italic;
+    }
+    .hljs-string,
+    .hljs-number {
+      color: var(--ccui-success);
+    }
+  }
+}

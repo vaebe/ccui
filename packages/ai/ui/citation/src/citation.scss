@@ -1,0 +1,18 @@
+@use '../../shared/styles/control';
+.ccui-citation {
+  &__marker {
+    @include control.reset-button;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font-sm);
+    > button {
+      color: var(--ccui-primary);
+      padding-inline: var(--ccui-space-4);
+      border-radius: var(--ccui-radius-control);
+    }
+    > button:hover {
+      text-decoration: underline;
+    }
+  }
+}

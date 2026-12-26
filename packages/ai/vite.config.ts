@@ -24,6 +24,15 @@ export default defineConfig({
       formats: ['es'],
       cssFileName: 'style',
     },
-    rollupOptions: { external: [/^vue$/, /^@vaebe\/ccui(?:-icons)?(?:\/|$)/] },
+    rollupOptions: {
+      external: [
+        'mermaid',
+        'katex',
+        'markdown-it',
+        'highlight.js/lib/common',
+        /^vue$/,
+        /^@vaebe\/ccui(?:-icons)?(?:\/|$)/,
+      ],
+    },
   },
 })

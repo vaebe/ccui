@@ -1,0 +1,17 @@
+.ccui-math {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  &[data-inline] {
+    display: inline-block;
+    vertical-align: middle;
+  }
+  code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    line-height: 1.6;
+  }
+}
