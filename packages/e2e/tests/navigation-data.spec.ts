@@ -331,27 +331,27 @@ test('[Menu] expands the focused submenu with ArrowRight', async ({ page }) => {
   await expect(group).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[Pagination] marks the controlled current page in its navigation landmark', async ({ page }) => {
+test('[CcPagination] marks the controlled current page in its navigation landmark', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await expect(fixture.getByRole('navigation')).toBeVisible()
   await expect(fixture.getByRole('button', { name: '1', exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('[Pagination] updates controlled state when a page button is activated', async ({ page }) => {
+test('[CcPagination] updates controlled state when a page button is activated', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '3', exact: true }).click()
   await expect(fixture.getByTestId('pagination-value')).toHaveText('3')
   await expect(fixture.getByRole('button', { name: '3', exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('[Pagination] exposes disabled previous control at the first-page boundary', async ({ page }) => {
+test('[CcPagination] exposes disabled previous control at the first-page boundary', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   const previous = fixture.getByRole('button', { name: '上一页' })
   await expect(previous).toHaveAttribute('aria-disabled', 'true')
   await expect(previous).toHaveAttribute('tabindex', '-1')
 })
 
-test('[Pagination] next and previous controls synchronize the current page', async ({ page }) => {
+test('[CcPagination] next and previous controls synchronize the current page', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '下一页' }).click()
   await expect(fixture.getByTestId('pagination-value')).toHaveText('2')
@@ -359,7 +359,7 @@ test('[Pagination] next and previous controls synchronize the current page', asy
   await expect(fixture.getByTestId('pagination-value')).toHaveText('1')
 })
 
-test('[Pagination] disables next at the final page boundary', async ({ page }) => {
+test('[CcPagination] disables next at the final page boundary', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '5', exact: true }).click()
   const next = fixture.getByRole('button', { name: '下一页' })
@@ -367,7 +367,7 @@ test('[Pagination] disables next at the final page boundary', async ({ page }) =
   await expect(next).toHaveAttribute('tabindex', '-1')
 })
 
-test('[Pagination] page-size selection updates controlled size and page count', async ({ page }) => {
+test('[CcPagination] page-size selection updates controlled size and page count', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.locator('.ccui-pagination__size-select').selectOption('20')
   await expect(fixture.getByTestId('pagination-size')).toHaveText('20')
@@ -375,7 +375,7 @@ test('[Pagination] page-size selection updates controlled size and page count', 
   await expect(fixture.getByRole('button', { name: '4', exact: true })).toHaveCount(0)
 })
 
-test('[Pagination] quick jumper clamps values to the final page', async ({ page }) => {
+test('[CcPagination] quick jumper clamps values to the final page', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   const jumper = fixture.locator('.ccui-pagination__jumper-input')
   await jumper.fill('99')
@@ -384,13 +384,13 @@ test('[Pagination] quick jumper clamps values to the final page', async ({ page 
   await expect(jumper).toHaveValue('5')
 })
 
-test('[Table] renders body rows from its data source', async ({ page }) => {
+test('[CcTable] renders body rows from its data source', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await expect(fixture.locator('tbody tr')).toHaveCount(3)
   await expect(fixture.locator('tbody tr').first()).toContainText('AliceAdams30')
 })
 
-test('[Table] sorts rows and updates aria-sort through its sortable header', async ({ page }) => {
+test('[CcTable] sorts rows and updates aria-sort through its sortable header', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   const age = fixture.getByRole('columnheader', { name: 'Age' })
   await age.click()
@@ -398,32 +398,32 @@ test('[Table] sorts rows and updates aria-sort through its sortable header', asy
   await expect(fixture.locator('tbody tr').first()).toContainText('BobBrown10')
 })
 
-test('[TableColumn] renders each leaf declaration as a column header', async ({ page }) => {
+test('[CcTableColumn] renders each leaf declaration as a column header', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await expect(fixture.getByRole('columnheader', { name: 'First name' })).toBeVisible()
   await expect(fixture.getByRole('columnheader', { name: 'Last name' })).toBeVisible()
 })
 
-test('[TableColumn] resolves declared data indexes into cells', async ({ page }) => {
+test('[CcTableColumn] resolves declared data indexes into cells', async ({ page }) => {
   const row = page.getByTestId('declarative-table-fixture').locator('tbody tr').nth(1)
   await expect(row.locator('td')).toHaveText(['Bob', 'Brown', '10'])
 })
 
-test('[TableColumnGroup] spans its two declared child columns', async ({ page }) => {
+test('[CcTableColumnGroup] spans its two declared child columns', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: 'Person' })).toHaveAttribute('colspan', '2')
 })
 
-test('[TableColumnGroup] produces a two-row grouped table header', async ({ page }) => {
+test('[CcTableColumnGroup] produces a two-row grouped table header', async ({ page }) => {
   await expect(page.getByTestId('declarative-table-fixture').locator('thead tr')).toHaveCount(2)
 })
 
-test('[TableSummary] renders slotted summary content after body rows', async ({ page }) => {
+test('[CcTableSummary] renders slotted summary content after body rows', async ({ page }) => {
   const summary = page.getByTestId('table-summary-row')
   await expect(summary).toContainText('Total age60')
   await expect(summary.locator('td')).toHaveCount(2)
 })
 
-test('[TableSummary] remains stable when the body is sorted', async ({ page }) => {
+test('[CcTableSummary] remains stable when the body is sorted', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await fixture.getByRole('columnheader', { name: 'Age' }).click()
   await expect(fixture.getByTestId('table-summary-row')).toContainText('Total age60')
@@ -540,4 +540,18 @@ test('[CcTree] external controlled updates synchronize selection and checks', as
   await expect(selected).toHaveAttribute('aria-selected', 'true')
   await expect(checked).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
+})
+
+test('[CcTable] unstyled data and pagination keep keyboard interaction without borders', async ({ page }) => {
+  const bare = page.getByTestId('bare-grid')
+  const column = bare.getByRole('columnheader')
+  await expect(column).toHaveCSS('border-bottom-width', '0px')
+  await column.press('Enter')
+  await expect(column).toHaveAttribute('aria-sort', 'ascending')
+  const second = bare.getByRole('button', { name: '2', exact: true })
+  await second.press('Space')
+  await expect(second).toHaveAttribute('aria-current', 'page')
+  await expect(second).toHaveCSS('border-bottom-width', '0px')
+  await expect(second).toHaveCSS('outline-style', 'solid')
+  await expect(page.getByTestId('pagination-fixture').locator('[aria-current]')).toHaveCSS('border-bottom-width', '1px')
 })

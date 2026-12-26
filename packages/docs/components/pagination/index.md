@@ -1,4 +1,4 @@
-# Pagination 分页
+# CcPagination 分页
 
 切分大列表为多页展示。
 
@@ -16,7 +16,7 @@ const current = ref(1)
 </script>
 
 <template>
-  <c-pagination v-model:current="current" :total="100" />
+  <cc-pagination :ui="{ item: 'page-number' }" v-model:current="current" :total="100" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前第 {{ current }} 页</p>
 </template>
 ```
@@ -31,8 +31,8 @@ const current = ref(1)
 
 ```vue
 <template>
-  <c-pagination :total="500" :current="1" :page-size="20" show-total />
-  <c-pagination
+  <cc-pagination :total="500" :current="1" :page-size="20" show-total />
+  <cc-pagination
     style="margin-top: 12px"
     :total="500"
     :current="2"
@@ -59,7 +59,7 @@ const size = ref(20)
 </script>
 
 <template>
-  <c-pagination
+  <cc-pagination
     v-model:current="current"
     v-model:page-size="size"
     :total="500"
@@ -81,7 +81,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <c-pagination :total="800" :current="3" :page-size="20" show-quick-jumper show-total />
+  <cc-pagination :total="800" :current="3" :page-size="20" show-quick-jumper show-total />
 </template>
 ```
 
@@ -95,7 +95,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <c-pagination :total="200" :current="1" simple />
+  <cc-pagination :total="200" :current="1" simple />
 </template>
 ```
 
@@ -109,7 +109,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <c-pagination :total="100" :current="1" size="small" show-total />
+  <cc-pagination :total="100" :current="1" size="small" show-total />
 </template>
 ```
 
@@ -123,8 +123,8 @@ const size = ref(20)
 
 ```vue
 <template>
-  <c-pagination :total="100" :current="1" disabled />
-  <c-pagination :total="5" :page-size="10" hide-on-single-page />
+  <cc-pagination :total="100" :current="1" disabled />
+  <cc-pagination :total="5" :page-size="10" hide-on-single-page />
   <p style="color: var(--ccui-color-text-secondary)">↑ 上方 disabled，下方因只有 1 页被隐藏</p>
 </template>
 ```
@@ -135,19 +135,19 @@ const size = ref(20)
 
 ### Props
 
-| 参数             | 类型                                  | 默认值              | 说明                              |
-| ---------------- | ------------------------------------- | ------------------- | --------------------------------- |
-| current          | number                                | `1`                 | 当前页，支持 `v-model:current`    |
-| total            | number                                | `0`                 | 总条数                            |
-| pageSize         | number                                | `10`                | 每页条数，支持 `v-model:pageSize` |
-| pageSizeOptions  | `number[]`                            | `[10, 20, 50, 100]` | 切换 pageSize 的下拉选项          |
-| showSizeChanger  | boolean                               | `false`             | 显示每页条数切换器                |
-| showQuickJumper  | boolean                               | `false`             | 显示快速跳页输入                  |
-| showTotal        | `boolean \| (total, range) => string` | `false`             | 显示总数；传函数自定义文案        |
-| simple           | boolean                               | `false`             | 简洁模式                          |
-| disabled         | boolean                               | `false`             | 整体禁用                          |
-| hideOnSinglePage | boolean                               | `false`             | 只有 1 页时隐藏自身               |
-| size             | `'default' \| 'small'`                | `'default'`         | 尺寸                              |
+| 参数             | 类型                                                           | 默认值              | 说明                              |
+| ---------------- | -------------------------------------------------------------- | ------------------- | --------------------------------- |
+| current          | number                                                         | `1`                 | 当前页，支持 `v-model:current`    |
+| total            | number                                                         | `0`                 | 总条数                            |
+| pageSize         | number                                                         | `10`                | 每页条数，支持 `v-model:pageSize` |
+| pageSizeOptions  | `number[]`                                                     | `[10, 20, 50, 100]` | 切换 pageSize 的下拉选项          |
+| showSizeChanger  | boolean                                                        | `false`             | 显示每页条数切换器                |
+| showQuickJumper  | boolean                                                        | `false`             | 显示快速跳页输入                  |
+| showTotal        | `boolean \| (total, range) => string`                          | `false`             | 显示总数；传函数自定义文案        |
+| simple           | boolean                                                        | `false`             | 简洁模式                          |
+| disabled         | boolean                                                        | `false`             | 整体禁用                          |
+| hideOnSinglePage | boolean                                                        | `false`             | 只有 1 页时隐藏自身               |
+| size             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'default' \| 'small'` | `'default'`         | 尺寸                              |
 
 ### Events
 
@@ -156,3 +156,7 @@ const size = ref(20)
 | update:current  | `(page: number)`                   | 页码变化       |
 | update:pageSize | `(size: number)`                   | 每页条数变化   |
 | change          | `(page: number, pageSize: number)` | 页码或条数变化 |
+
+## 样式定制
+
+`ui` 可为 root、prev、next、item、total、sizeSelect、jumper、simpleInput 指定类名。设置 `unstyled` 可去除默认配色和装饰，保留分页布局与键盘焦点。

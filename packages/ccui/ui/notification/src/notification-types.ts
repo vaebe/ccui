@@ -1,3 +1,4 @@
+import { uiProps, type Ui } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -8,6 +9,8 @@ export type NotificationPlacement = 'top' | 'topRight' | 'topLeft' | 'bottom' | 
 export type NotificationAriaRole = 'alert' | 'status'
 
 export interface NotificationOptions {
+  ui?: Ui<'icon' | 'content' | 'close' | 'title' | 'description'>
+  unstyled?: boolean
   title?: string
   description?: string | VNode
   type?: NotificationType
@@ -39,6 +42,7 @@ export interface NotificationGlobalConfig {
 }
 
 export const notificationItemProps = {
+  ...uiProps<'icon' | 'content' | 'close' | 'title' | 'description'>(),
   id: {
     type: String,
     required: true,
@@ -99,5 +103,6 @@ export const notificationItemProps = {
 export type NotificationItemProps = ExtractPropTypes<typeof notificationItemProps>
 
 export interface NotificationHandle {
+  update: (patch: Partial<Omit<NotificationOptions, 'placement'>>) => void
   close: () => void
 }

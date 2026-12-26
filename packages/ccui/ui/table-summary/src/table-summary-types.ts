@@ -7,16 +7,16 @@ import type { TableSummaryFixed } from '../../table/src/table-types'
  * 用法：
  *
  * ```html
- * <c-table :data-source="data">
- *   <c-table-column title="名称" data-index="name" />
- *   <c-table-column title="数量" data-index="qty" />
- *   <c-table-summary>
+ * <cc-table :data-source="data">
+ *   <cc-table-column title="名称" data-index="name" />
+ *   <cc-table-column title="数量" data-index="qty" />
+ *   <cc-table-summary>
  *     <tr>
  *       <td>合计</td>
  *       <td>{{ total }}</td>
  *     </tr>
- *   </c-table-summary>
- * </c-table>
+ *   </cc-table-summary>
+ * </cc-table>
  * ```
  *
  * `fixed` 控制汇总行是否在垂直滚动时贴顶或贴底；`true` 等同于 `'bottom'`，

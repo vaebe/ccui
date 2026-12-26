@@ -5,7 +5,7 @@ import { tableSummaryCollectorKey } from '../../table/src/table-types'
 import { tableSummaryProps } from './table-summary-types'
 
 export default defineComponent({
-  name: 'CTableSummary',
+  name: 'CcTableSummary',
   inheritAttrs: false,
   props: {
     ...tableSummaryProps,
@@ -15,7 +15,7 @@ export default defineComponent({
   setup(props: TableSummaryProps & { __ccuiDeclarationOrder?: number }, { attrs, slots }) {
     const collector = inject(tableSummaryCollectorKey, null)
     const instance = getCurrentInstance()!
-    const id = Symbol('CTableSummary')
+    const id = Symbol('CcTableSummary')
     let currentDeclaredSlot: Slot | null = null
     let hasDefaultSlot = false
     let currentFixed = props.fixed
@@ -73,7 +73,7 @@ export default defineComponent({
       })
       onBeforeUnmount(() => collector.unregister(id))
     }
-    // 脱离 <c-table> 父级时静默渲染 null。
+    // 脱离 <cc-table> 父级时静默渲染 null。
 
     return () => null
   },

@@ -4,9 +4,9 @@ import { Button } from '@ccui/button'
 import { CcConfigProvider } from '@ccui/config-provider'
 import { CcDrawer } from '@ccui/drawer'
 import { CcDropdown } from '@ccui/dropdown'
-import { message } from '@ccui/message'
+import { CcMessage } from '@ccui/message'
 import { CcModal } from '@ccui/modal'
-import { notification } from '@ccui/notification'
+import { CcNotification } from '@ccui/notification'
 import { CcPopconfirm } from '@ccui/popconfirm'
 import { CcPopover } from '@ccui/popover'
 import { CcTooltip } from '@ccui/tooltip'
@@ -57,23 +57,23 @@ const dropdownItems = [
 ]
 
 function showMessage(type: 'info' | 'success' | 'warning' | 'error' | 'loading') {
-  message[type](`E2E ${type} message`, 0)
+  CcMessage[type](`E2E ${type} message`, 0)
 }
 
 function showMessagePlacements() {
-  message.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
-  message.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
+  CcMessage.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
+  CcMessage.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
 }
 
 function showMessageMaxCount() {
-  message.config({ maxCount: 2 })
-  message.info('Message oldest', 0)
-  message.info('Message middle', 0)
-  message.info('Message newest', 0)
+  CcMessage.config({ maxCount: 2 })
+  CcMessage.info('Message oldest', 0)
+  CcMessage.info('Message middle', 0)
+  CcMessage.info('Message newest', 0)
 }
 
 function showClosableMessage() {
-  message.open({
+  CcMessage.open({
     content: 'Closable message',
     duration: 0,
     showClose: true,
@@ -82,15 +82,15 @@ function showClosableMessage() {
 }
 
 function showStatusMessage() {
-  message.open({ content: 'Polite message', duration: 0, role: 'status' })
+  CcMessage.open({ content: 'Polite message', duration: 0, role: 'status' })
 }
 
 function showSavedMessage() {
-  savedMessage = message.info('Saved handle message', 0)
+  savedMessage = CcMessage.info('Saved handle message', 0)
 }
 
 function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
-  notification[type]({
+  CcNotification[type]({
     title: `E2E ${type} notification`,
     description: `${type} notification body`,
     duration: 0,
@@ -98,19 +98,19 @@ function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
 }
 
 function showNotificationPlacements() {
-  notification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
-  notification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
+  CcNotification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
+  CcNotification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
 }
 
 function showNotificationMaxCount() {
-  notification.config({ maxCount: 2 })
-  notification.info({ title: 'Notification oldest', duration: 0 })
-  notification.info({ title: 'Notification middle', duration: 0 })
-  notification.info({ title: 'Notification newest', duration: 0 })
+  CcNotification.config({ maxCount: 2 })
+  CcNotification.info({ title: 'Notification oldest', duration: 0 })
+  CcNotification.info({ title: 'Notification middle', duration: 0 })
+  CcNotification.info({ title: 'Notification newest', duration: 0 })
 }
 
 function showClosableNotification() {
-  notification.info({
+  CcNotification.info({
     title: 'Closable notification',
     duration: 0,
     onClose: () => (notificationCloseResult.value = 'closed'),
@@ -118,11 +118,11 @@ function showClosableNotification() {
 }
 
 function showStatusNotification() {
-  notification.open({ title: 'Polite notification', duration: 0, role: 'status' })
+  CcNotification.open({ title: 'Polite notification', duration: 0, role: 'status' })
 }
 
 function showSavedNotification() {
-  savedNotification = notification.info({ title: 'Saved handle notification', duration: 0 })
+  savedNotification = CcNotification.info({ title: 'Saved handle notification', duration: 0 })
 }
 
 function requestHandle() {
@@ -402,7 +402,7 @@ function uploadState(file?: UploadFile) {
       <Button native-type="button" @click="showStatusMessage">Show status message</Button>
       <Button native-type="button" @click="showSavedMessage">Show saved message</Button>
       <Button native-type="button" @click="savedMessage?.close()">Close saved message</Button>
-      <Button native-type="button" @click="message.destroy()">Destroy messages</Button>
+      <Button native-type="button" @click="CcMessage.destroy()">Destroy messages</Button>
       <output data-testid="message-close-result">{{ messageCloseResult }}</output>
     </div>
 
@@ -421,7 +421,7 @@ function uploadState(file?: UploadFile) {
       <Button native-type="button" @click="showStatusNotification">Show status notification</Button>
       <Button native-type="button" @click="showSavedNotification">Show saved notification</Button>
       <Button native-type="button" @click="savedNotification?.close()">Close saved notification</Button>
-      <Button native-type="button" @click="notification.destroy()">Destroy notifications</Button>
+      <Button native-type="button" @click="CcNotification.destroy()">Destroy notifications</Button>
       <output data-testid="notification-close-result">{{ notificationCloseResult }}</output>
     </div>
 

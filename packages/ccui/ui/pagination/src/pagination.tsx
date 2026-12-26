@@ -1,3 +1,5 @@
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { PaginationProps } from './pagination-types'
 import { computed, defineComponent, ref, watch } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
@@ -36,7 +38,7 @@ function buildPageList(current: number, totalPages: number): number[] {
 }
 
 export default defineComponent({
-  name: 'CPagination',
+  name: 'CcPagination',
   props: paginationProps,
   emits: ['update:current', 'update:pageSize', 'change'],
   setup(props: PaginationProps, { emit, slots }) {
@@ -90,7 +92,7 @@ export default defineComponent({
       [ns.b()]: true,
       [ns.m('disabled')]: props.disabled,
       [ns.m('simple')]: props.simple,
-      [ns.m('small')]: props.size === 'small',
+      [ns.m(props.size)]: props.size !== 'default',
     }))
 
     const goTo = (page: number) => {
@@ -157,13 +159,13 @@ export default defineComponent({
         const tpl = locale.value.total || '共 {total} 条'
         text = tpl.replace('{total}', String(props.total))
       }
-      return <li class={ns.e('total-text')}>{text}</li>
+      return <li class={[ns.e('total-text'), props.ui?.total]}>{text}</li>
     }
 
     const renderItem = (page: number) => {
       if (page === ELLIPSIS) {
         return (
-          <li class={[ns.e('item'), ns.em('item', 'ellipsis')]} aria-hidden>
+          <li class={[ns.e('item'), props.ui?.item, ns.em('item', 'ellipsis')]} aria-hidden>
             •••
           </li>
         )
@@ -172,7 +174,7 @@ export default defineComponent({
       return (
         <li
           key={page}
-          class={[ns.e('item'), active && ns.em('item', 'active')]}
+          class={[ns.e('item'), props.ui?.item, active && ns.em('item', 'active')]}
           role="button"
           tabindex={props.disabled ? -1 : 0}
           aria-current={active ? 'page' : undefined}
@@ -198,7 +200,8 @@ export default defineComponent({
       return (
         <li class={ns.e('size-changer')}>
           <select
-            class={ns.e('size-select')}
+            class={[ns.e('size-select'), props.ui?.sizeSelect]}
+            aria-label={locale.value.itemsPerPage || '条/页'}
             value={innerPageSize.value}
             disabled={props.disabled}
             onChange={handleSizeChange}
@@ -219,7 +222,8 @@ export default defineComponent({
         <li class={ns.e('jumper')}>
           {locale.value.jumpTo || '跳至'}
           <input
-            class={ns.e('jumper-input')}
+            class={[ns.e('jumper-input'), props.ui?.jumper]}
+            aria-label={locale.value.jumpTo || '跳至'}
             type="text"
             value={jumperValue.value}
             disabled={props.disabled}
@@ -242,10 +246,15 @@ export default defineComponent({
       const nextDisabled = innerCurrent.value >= totalPages.value || props.disabled
 
       return (
-        <ul class={cls.value} role="navigation" aria-label={locale.value.pagination || '分页'}>
+        <ul
+          class={[cls.value, props.ui?.root]}
+          data-unstyled={props.unstyled || undefined}
+          role="navigation"
+          aria-label={locale.value.pagination || '分页'}
+        >
           {renderTotal()}
           <li
-            class={[ns.e('prev'), prevDisabled && ns.is('disabled')]}
+            class={[ns.e('prev'), props.ui?.prev, prevDisabled && ns.is('disabled')]}
             role="button"
             tabindex={prevDisabled ? -1 : 0}
             onClick={handlePrev}
@@ -262,13 +271,20 @@ export default defineComponent({
             aria-disabled={prevDisabled}
             aria-label={locale.value.prevPage || '上一页'}
           >
-            {slots.prev ? slots.prev() : <span class={ns.e('arrow')}>‹</span>}
+            {slots.prev ? (
+              slots.prev()
+            ) : (
+              <span class={ns.e('arrow')}>
+                <ChevronLeft aria-hidden="true" />
+              </span>
+            )}
           </li>
 
           {props.simple ? (
             <li class={ns.e('simple-pager')}>
               <input
-                class={ns.e('simple-input')}
+                class={[ns.e('simple-input'), props.ui?.simpleInput]}
+                aria-label={locale.value.page || '页'}
                 type="text"
                 value={innerCurrent.value}
                 disabled={props.disabled}
@@ -287,7 +303,7 @@ export default defineComponent({
           )}
 
           <li
-            class={[ns.e('next'), nextDisabled && ns.is('disabled')]}
+            class={[ns.e('next'), props.ui?.next, nextDisabled && ns.is('disabled')]}
             role="button"
             tabindex={nextDisabled ? -1 : 0}
             onClick={handleNext}
@@ -304,7 +320,13 @@ export default defineComponent({
             aria-disabled={nextDisabled}
             aria-label={locale.value.nextPage || '下一页'}
           >
-            {slots.next ? slots.next() : <span class={ns.e('arrow')}>›</span>}
+            {slots.next ? (
+              slots.next()
+            ) : (
+              <span class={ns.e('arrow')}>
+                <ChevronRight aria-hidden="true" />
+              </span>
+            )}
           </li>
           {renderSizeChanger()}
           {renderJumper()}

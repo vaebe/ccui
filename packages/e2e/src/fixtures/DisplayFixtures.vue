@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Alert } from '@ccui/alert'
+import { CcAlert } from '@ccui/alert'
 import { Avatar } from '@ccui/avatar'
 import { Badge } from '@ccui/badge'
 import { BadgeRibbon } from '@ccui/badge-ribbon'
@@ -12,19 +12,19 @@ import { Card } from '@ccui/card'
 import { CardMeta } from '@ccui/card-meta'
 import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
 import { CcDivider } from '@ccui/divider'
-import { Empty } from '@ccui/empty'
+import { CcEmpty } from '@ccui/empty'
 import { CcFlex } from '@ccui/flex'
 import { CcCol, CcRow } from '@ccui/grid'
 import { CcIcon } from '@ccui/icon'
 import { CcContent, CcFooter, CcHeader, CcLayout, CcSider } from '@ccui/layout'
-import { Progress } from '@ccui/progress'
-import { Result } from '@ccui/result'
-import { Skeleton } from '@ccui/skeleton'
-import { SkeletonNode } from '@ccui/skeleton-node'
+import { CcProgress } from '@ccui/progress'
+import { CcResult } from '@ccui/result'
+import { CcSkeleton } from '@ccui/skeleton'
+import { CcSkeletonNode } from '@ccui/skeleton-node'
 import { CcPanel, CcSplitter } from '@ccui/splitter'
 import { CcSpace } from '@ccui/space'
 import { CcSpaceCompact } from '@ccui/space-compact'
-import { Spin } from '@ccui/spin'
+import { CcSpin } from '@ccui/spin'
 import { CcSteps } from '@ccui/steps'
 import { Tag } from '@ccui/tag'
 import { Timeline, TimelineItem } from '@ccui/timeline'
@@ -47,7 +47,7 @@ function widenBorderBeamHost(): void {
 <template>
   <section class="display-fixtures" data-testid="display-fixtures">
     <section data-testid="display-feedback">
-      <Alert
+      <CcAlert
         type="warning"
         message="Storage almost full"
         description="Remove unused files"
@@ -56,9 +56,9 @@ function widenBorderBeamHost(): void {
         @close="alertCloses++"
       />
       <output data-testid="alert-close-count">{{ alertCloses }}</output>
-      <Progress :percent="42" />
-      <Result status="success" title="Payment complete" sub-title="Receipt is ready" />
-      <Spin tip="Loading preview"><div>Preview content</div></Spin>
+      <CcProgress :percent="42" />
+      <CcResult status="success" title="Payment complete" sub-title="Receipt is ready" />
+      <CcSpin tip="Loading preview"><div>Preview content</div></CcSpin>
     </section>
 
     <section data-testid="display-identity">
@@ -126,7 +126,7 @@ function widenBorderBeamHost(): void {
         <DescriptionsItem label="Role">Admiral</DescriptionsItem>
       </Descriptions>
       <cc-divider>More content</cc-divider>
-      <Empty description="Nothing to display" />
+      <CcEmpty description="Nothing to display" />
     </section>
 
     <section data-testid="display-layout">
@@ -162,8 +162,8 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-loading">
-      <Skeleton active avatar :paragraph="{ rows: 2 }" />
-      <SkeletonNode active width="80px" height="24px"><span>Skeleton custom node</span></SkeletonNode>
+      <CcSkeleton active avatar :paragraph="{ rows: 2 }" />
+      <CcSkeletonNode active width="80px" height="24px"><span>CcSkeleton custom node</span></CcSkeletonNode>
     </section>
 
     <section data-testid="display-typography">

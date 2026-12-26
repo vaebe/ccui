@@ -5,13 +5,13 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'display', 'display-fixtures')
 })
 
-test('[Alert] renders warning message, description, and live alert semantics', async ({ page }) => {
+test('[CcAlert] renders warning message, description, and live alert semantics', async ({ page }) => {
   const alert = page.getByRole('alert')
   await expect(alert).toHaveClass(/ccui-alert--warning/)
   await expect(alert).toContainText('Storage almost fullRemove unused files')
 })
 
-test('[Alert] emits close and removes itself from the document', async ({ page }) => {
+test('[CcAlert] emits close and removes itself from the document', async ({ page }) => {
   // 精确匹配 Alert 的关闭按钮，避免同时命中“关闭标签”等其他控件。
   await page.getByRole('button', { name: '关闭', exact: true }).click()
   await expect(page.getByRole('alert')).toHaveCount(0)
@@ -167,11 +167,11 @@ test('[CcDivider] uses the default horizontal solid border', async ({ page }) =>
   await expect(divider).toHaveCSS('border-top-style', 'solid')
 })
 
-test('[Empty] renders an explicit empty-state description', async ({ page }) => {
+test('[CcEmpty] renders an explicit empty-state description', async ({ page }) => {
   await expect(page.locator('.ccui-empty')).toContainText('Nothing to display')
 })
 
-test('[Empty] supplies a decorative default illustration', async ({ page }) => {
+test('[CcEmpty] supplies a decorative default illustration', async ({ page }) => {
   await expect(page.locator('.ccui-empty svg')).toHaveAttribute('aria-hidden', 'true')
 })
 
@@ -272,11 +272,11 @@ test('[CcSider] preserves controlled state at a narrow responsive breakpoint', a
   await expect(page.getByTestId('sider-collapsed')).toHaveText('false')
 })
 
-test('[Progress] renders its numeric percentage information', async ({ page }) => {
+test('[CcProgress] renders its numeric percentage information', async ({ page }) => {
   await expect(page.locator('.ccui-progress__text')).toHaveText('42%')
 })
 
-test('[Progress] maps percent to line width geometry', async ({ page }) => {
+test('[CcProgress] maps percent to line width geometry', async ({ page }) => {
   const ratio = await page.locator('.ccui-progress__bg').evaluate((element) => {
     const inner = element.parentElement!
     return element.getBoundingClientRect().width / inner.getBoundingClientRect().width
@@ -284,33 +284,33 @@ test('[Progress] maps percent to line width geometry', async ({ page }) => {
   expect(ratio).toBeCloseTo(0.42, 2)
 })
 
-test('[Result] renders success title and subtitle', async ({ page }) => {
+test('[CcResult] renders success title and subtitle', async ({ page }) => {
   const result = page.locator('.ccui-result')
   await expect(result).toContainText('Payment complete')
   await expect(result).toContainText('Receipt is ready')
 })
 
-test('[Result] applies success state and renders its status icon', async ({ page }) => {
+test('[CcResult] applies success state and renders its status icon', async ({ page }) => {
   const result = page.locator('.ccui-result')
   await expect(result).toHaveClass(/ccui-result--success/)
   await expect(result.locator('svg')).toBeVisible()
 })
 
-test('[Skeleton] renders the requested avatar placeholder', async ({ page }) => {
+test('[CcSkeleton] renders the requested avatar placeholder', async ({ page }) => {
   await expect(page.locator('.ccui-skeleton__avatar')).toBeVisible()
 })
 
-test('[Skeleton] renders exactly two requested paragraph rows', async ({ page }) => {
+test('[CcSkeleton] renders exactly two requested paragraph rows', async ({ page }) => {
   await expect(page.locator('.ccui-skeleton__paragraph-row')).toHaveCount(2)
 })
 
-test('[SkeletonNode] exposes busy and decorative ARIA state', async ({ page }) => {
+test('[CcSkeletonNode] exposes busy and decorative ARIA state', async ({ page }) => {
   const node = page.locator('.ccui-skeleton-node')
   await expect(node).toHaveAttribute('aria-busy', 'true')
   await expect(node).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('[SkeletonNode] applies explicit width and height geometry', async ({ page }) => {
+test('[CcSkeletonNode] applies explicit width and height geometry', async ({ page }) => {
   const node = page.locator('.ccui-skeleton-node')
   await expect(node).toHaveCSS('width', '80px')
   await expect(node).toHaveCSS('height', '24px')
@@ -334,12 +334,12 @@ test('[CcSpaceCompact] preserves both compact child controls', async ({ page }) 
   await expect(page.locator('.ccui-space-compact').getByRole('button')).toHaveCount(2)
 })
 
-test('[Spin] exposes a polite status with configured tip', async ({ page }) => {
+test('[CcSpin] exposes a polite status with configured tip', async ({ page }) => {
   const spin = page.getByRole('status', { name: 'Loading preview' })
   await expect(spin).toHaveAttribute('aria-live', 'polite')
 })
 
-test('[Spin] marks nested content busy while spinning', async ({ page }) => {
+test('[CcSpin] marks nested content busy while spinning', async ({ page }) => {
   await expect(page.locator('.ccui-spin__container')).toHaveAttribute('aria-busy', 'true')
 })
 
@@ -476,4 +476,12 @@ test('[CcSplitter,CcPanel] percentage panes survive dragging and viewport change
   await reading.getByRole('button', { name: '展开' }).click({ timeout: 2000 })
   await expect(reading.getByRole('button', { name: '收起' })).toBeVisible()
   expect(await reading.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
+test('[CcSpin] keeps the loading tip readable with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const status = page.getByRole('status', { name: 'Loading preview' })
+  await expect(status.getByText('Loading preview')).toBeVisible()
+  await expect(status.locator('.ccui-spin__dot')).toHaveCSS('animation-iteration-count', '1')
+  await expect(page.locator('.ccui-skeleton__title')).toHaveCSS('animation-name', 'none')
 })

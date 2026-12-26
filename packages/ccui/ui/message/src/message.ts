@@ -1,3 +1,4 @@
+import { feedbackHandle, notifyClose } from '../../shared/utils/feedback'
 import type { Component } from 'vue'
 import type {
   MessageAriaRole,
@@ -71,7 +72,7 @@ function ensureContainer(placement: MessagePlacement) {
   containers.set(placement, el)
 
   const Container: Component = {
-    name: `CMessageContainer-${placement}`,
+    name: `CcMessageContainer-${placement}`,
     setup() {
       const onDestroy = (id: string) => {
         const arr = lists[placement]
@@ -91,9 +92,11 @@ function ensureContainer(placement: MessagePlacement) {
             customClass: it.options.customClass ?? '',
             role: it.options.role ?? globalConfig.role ?? 'alert',
             pauseOnHover: it.options.pauseOnHover ?? globalConfig.pauseOnHover ?? true,
+            ui: it.options.ui,
+            unstyled: it.options.unstyled,
             classNames: it.options.classNames,
             styles: it.options.styles,
-            onClose: () => it.options.onClose?.(),
+            onClose: () => notifyClose(it),
             onDestroy: () => onDestroy(it.id),
           }),
         )
@@ -109,24 +112,18 @@ function enforceMaxCount(placement: MessagePlacement) {
   const cap = globalConfig.maxCount ?? Infinity
   if (!isFinite(cap) || cap <= 0) return
   const arr = lists[placement]
-  while (arr.length > cap) arr.shift()
+  while (arr.length > cap) notifyClose(arr.shift())
 }
 
 function open(options: MessageOptions): MessageHandle {
-  if (!canUseDom()) return { close: () => {} }
+  if (!canUseDom()) return { close: () => {}, update: () => {} }
   const placement = options.placement ?? 'top'
   ensureContainer(placement)
   const id = `msg-${++counter}`
   lists[placement].push({ id, options })
   enforceMaxCount(placement)
 
-  return {
-    close: () => {
-      const arr = lists[placement]
-      const idx = arr.findIndex((it) => it.id === id)
-      if (idx !== -1) arr.splice(idx, 1)
-    },
-  }
+  return feedbackHandle(lists[placement], id)
 }
 
 function buildShortcut(type: MessageType) {
@@ -154,7 +151,7 @@ const message = {
   },
   destroy(): void {
     PLACEMENTS.forEach((p) => {
-      lists[p].splice(0, lists[p].length)
+      const removed = lists[p].splice(0)
       const inst = apps.get(p)
       const el = containers.get(p)
       if (inst) {
@@ -165,6 +162,7 @@ const message = {
         el.remove()
         containers.delete(p)
       }
+      removed.forEach(notifyClose)
     })
   },
 }

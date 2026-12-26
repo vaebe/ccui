@@ -3,6 +3,7 @@ import notification from './src/notification'
 import { useNotification } from './src/use-notification'
 
 export { notification, useNotification }
+export type { NotificationHandle, NotificationOptions } from './src/notification-types'
 export type { UseNotificationReturn } from './src/use-notification'
 export const Notification = notification
 

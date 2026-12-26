@@ -113,7 +113,7 @@
 
 传入 `locale` 把内部组件的默认文案换成对应语言。ccui 内置 `zhCN` / `enUS` / `jaJP` / `koKR` 四个语言包，可从 `@vaebe/ccui` 直接导出；未覆盖的 namespace 会自动回退到 `zhCN`。显式指定的文字优先，缺少的字段回退简体中文。切换语言不会改写插槽和输入内容。根配置同步全局 `dayjs.locale()`。
 
-下面用 Pagination 演示四语言切换：
+下面用 CcPagination 演示四语言切换：
 
 :::demo
 

@@ -1,11 +1,11 @@
-# TableColumnGroup 表格列分组
+# CcTableColumnGroup 表格列分组
 
-表格列分组组件，作为 `<c-table>` 的子组件，让 thead 多生成一行「分组标题」，子叶子列在 tbody 中被展平渲染（**不通过 Table.ColumnGroup 静态属性挂载**，平铺独立顶层组件）。
+表格列分组组件，作为 `<cc-table>` 的子组件，让 thead 多生成一行「分组标题」，子叶子列在 tbody 中被展平渲染（**不通过 CcTable.ColumnGroup 静态属性挂载**，平铺独立顶层组件）。
 
 ::: tip 使用前提
-TableColumnGroup 必须与 [`<c-table-column>`](/components/table-column/) 一起使用（模板式列声明）。
+CcTableColumnGroup 必须与 [`<cc-table-column>`](/components/table-column/) 一起使用（模板式列声明）。
 
-当前仅支持一层分组：Group 的直接子项应为 `<c-table-column>`，不支持在 Group 内继续嵌套 Group。
+当前仅支持一层分组：Group 的直接子项应为 `<cc-table-column>`，不支持在 Group 内继续嵌套 Group。
 :::
 
 ## 何时使用
@@ -35,14 +35,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-table :data-source="data">
-    <c-table-column-group title="姓名">
-      <c-table-column title="姓" data-index="firstName" column-key="firstName" />
-      <c-table-column title="名" data-index="lastName" column-key="lastName" />
-    </c-table-column-group>
-    <c-table-column title="年龄" data-index="age" column-key="age" />
-    <c-table-column title="角色" data-index="role" column-key="role" />
-  </c-table>
+  <cc-table :data-source="data">
+    <cc-table-column-group title="姓名">
+      <cc-table-column title="姓" data-index="firstName" column-key="firstName" />
+      <cc-table-column title="名" data-index="lastName" column-key="lastName" />
+    </cc-table-column-group>
+    <cc-table-column title="年龄" data-index="age" column-key="age" />
+    <cc-table-column title="角色" data-index="role" column-key="role" />
+  </cc-table>
 </template>
 ```
 
@@ -69,16 +69,16 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-table :data-source="data">
-    <c-table-column-group title="姓名">
-      <c-table-column title="姓" data-index="firstName" column-key="firstName" />
-      <c-table-column title="名" data-index="lastName" column-key="lastName" />
-    </c-table-column-group>
-    <c-table-column-group title="销售额">
-      <c-table-column title="Q1" data-index="q1" column-key="q1" />
-      <c-table-column title="Q2" data-index="q2" column-key="q2" />
-    </c-table-column-group>
-  </c-table>
+  <cc-table :data-source="data">
+    <cc-table-column-group title="姓名">
+      <cc-table-column title="姓" data-index="firstName" column-key="firstName" />
+      <cc-table-column title="名" data-index="lastName" column-key="lastName" />
+    </cc-table-column-group>
+    <cc-table-column-group title="销售额">
+      <cc-table-column title="Q1" data-index="q1" column-key="q1" />
+      <cc-table-column title="Q2" data-index="q2" column-key="q2" />
+    </cc-table-column-group>
+  </cc-table>
 </template>
 ```
 
@@ -107,19 +107,19 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-table :data-source="data">
-    <c-table-column title="姓名" data-index="name" column-key="name" />
-    <c-table-column-group title="销售额">
-      <c-table-column title="Q1" data-index="q1" column-key="q1" />
-      <c-table-column title="Q2" data-index="q2" column-key="q2" />
-    </c-table-column-group>
-  </c-table>
+  <cc-table :data-source="data">
+    <cc-table-column title="姓名" data-index="name" column-key="name" />
+    <cc-table-column-group title="销售额">
+      <cc-table-column title="Q1" data-index="q1" column-key="q1" />
+      <cc-table-column title="Q2" data-index="q2" column-key="q2" />
+    </cc-table-column-group>
+  </cc-table>
 </template>
 ```
 
 :::
 
-## TableColumnGroup 参数
+## CcTableColumnGroup 参数
 
 | 参数         | 类型                               | 默认 | 说明                                                                   |
 | ------------ | ---------------------------------- | ---- | ---------------------------------------------------------------------- |
@@ -128,8 +128,8 @@ export default defineComponent({
 | fixed        | `'left' \| 'right'`                | -    | 组固定方向（实际固定行为以子列为准）                                   |
 | onHeaderCell | `(column) => TableCellRenderProps` | -    | 组标题单元格 props 工厂；应用 `class` / `style`，跨度由 Group 自动计算 |
 
-## TableColumnGroup 插槽
+## CcTableColumnGroup 插槽
 
-| 插槽名  | 说明                         |
-| ------- | ---------------------------- |
-| default | 子 `<c-table-column>` 列声明 |
+| 插槽名  | 说明                          |
+| ------- | ----------------------------- |
+| default | 子 `<cc-table-column>` 列声明 |
