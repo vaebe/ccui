@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { Dayjs } from 'dayjs'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
@@ -6,6 +7,7 @@ import type { DateValue } from '../../shared/utils/date'
 export type CalendarValueFormat = 'string' | 'date' | 'number'
 
 export const calendarProps = {
+  ...uiProps<'header' | 'body' | 'cell'>(),
   /**
    * 选中日期。支持 string / Date / number(timestamp) / Dayjs / null。
    * 字符串按 `format` 解析；解析失败回退到今天。

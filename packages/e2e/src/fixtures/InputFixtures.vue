@@ -7,7 +7,7 @@ import { CcCheckBox } from '@ccui/check-box'
 import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
 import { CcConfigProvider } from '@ccui/config-provider'
 import { ColorPicker } from '@ccui/color-picker'
-import { DatePicker } from '@ccui/date-picker'
+import { CcDatePicker } from '@ccui/date-picker'
 import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcInputNumber } from '@ccui/input-number'
@@ -15,15 +15,15 @@ import { CcInputOtp } from '@ccui/input-otp'
 import { CcInputSearch } from '@ccui/input-search'
 import { CcMentions } from '@ccui/mentions'
 import { CcRadio, CcRadioGroup } from '@ccui/radio'
-import { RangePicker } from '@ccui/range-picker'
+import { CcRangePicker } from '@ccui/range-picker'
 import { Rate } from '@ccui/rate'
 import { CcSegmented } from '@ccui/segmented'
 import { CcSelect } from '@ccui/select'
 import { Slider } from '@ccui/slider'
 import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
-import { TimePicker } from '@ccui/time-picker'
-import { TimeRangePicker } from '@ccui/time-range-picker'
+import { CcTimePicker } from '@ccui/time-picker'
+import { CcTimeRangePicker } from '@ccui/time-range-picker'
 import { Transfer } from '@ccui/transfer'
 import { TreeSelect } from '@ccui/tree-select'
 
@@ -284,10 +284,10 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="date-fixture">
       <h2>Date pickers</h2>
-      <DatePicker v-model="dateValue" format="YYYY-MM-DD" clearable />
-      <RangePicker v-model="rangeValue" format="YYYY-MM-DD" clearable />
-      <DatePicker placeholder="Disabled date" disabled />
-      <RangePicker :placeholder="['Disabled start', 'Disabled end']" disabled />
+      <CcDatePicker v-model="dateValue" format="YYYY-MM-DD" clearable />
+      <CcRangePicker v-model="rangeValue" format="YYYY-MM-DD" clearable />
+      <CcDatePicker placeholder="Disabled date" disabled />
+      <CcRangePicker :placeholder="['Disabled start', 'Disabled end']" disabled />
       <Button data-testid="date-external" native-type="button" @click="dateValue = '2026-08-01'">Set date</Button>
       <Button data-testid="range-external" native-type="button" @click="rangeValue = ['2026-08-01', '2026-08-05']">
         Set range
@@ -434,10 +434,10 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="time-fixture">
       <h2>Time pickers</h2>
-      <TimePicker v-model="timeValue" clearable />
-      <TimeRangePicker v-model="timeRangeValue" clearable />
-      <TimePicker placeholder="Disabled time" disabled />
-      <TimeRangePicker placeholder="Disabled time range" disabled />
+      <CcTimePicker v-model="timeValue" clearable />
+      <CcTimeRangePicker v-model="timeRangeValue" clearable />
+      <CcTimePicker placeholder="Disabled time" disabled />
+      <CcTimeRangePicker placeholder="Disabled time range" disabled />
       <Button data-testid="time-external" native-type="button" @click="timeValue = '10:45:30'">Set time</Button>
       <Button data-testid="time-range-external" native-type="button" @click="timeRangeValue = ['08:00:00', '12:00:00']">
         Set time range

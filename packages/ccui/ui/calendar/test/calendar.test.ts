@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
-import { Button } from '../../button/index'
+import { CcButton } from '../../button/index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Calendar } from '../index'
+import { CcCalendar } from '../index'
 
 const ns = useNamespace('calendar', true)
 const baseClass = ns.b()
@@ -12,7 +12,7 @@ const headerClass = ns.e('header')
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(Calendar, {
+  return mount(CcCalendar, {
     props: {
       modelValue: new Date(),
       ...props,
@@ -20,7 +20,7 @@ function createWrapper(props = {}, slots = {}) {
     slots,
     global: {
       components: {
-        CButton: Button,
+        CcButton,
       },
     },
   })
@@ -70,17 +70,17 @@ describe('calendar', () => {
     const wrapper = createWrapper({ modelValue: testDate })
 
     // Test next month — header 走 zh-CN monthFormat 'YYYY 年 M 月'
-    let buttons = wrapper.find(headerClass).findAllComponents(Button)
+    let buttons = wrapper.find(headerClass).findAllComponents(CcButton)
     await buttons[2].trigger('click')
     expect(wrapper.find(headerClass).text()).toContain('2022 年 11 月')
 
     // Test previous month (from November back to October)
-    buttons = wrapper.find(headerClass).findAllComponents(Button)
+    buttons = wrapper.find(headerClass).findAllComponents(CcButton)
     await buttons[0].trigger('click')
     expect(wrapper.find(headerClass).text()).toContain('2022 年 10 月')
 
     // Test today button
-    buttons = wrapper.find(headerClass).findAllComponents(Button)
+    buttons = wrapper.find(headerClass).findAllComponents(CcButton)
     await buttons[1].trigger('click')
     const today = new Date()
     expect(wrapper.find(headerClass).text()).toContain(`${today.getFullYear()} 年 ${today.getMonth() + 1} 月`)
@@ -93,7 +93,7 @@ describe('calendar', () => {
       modelValue: '2026-03-15',
       disabledDate: (date: any) => date.date() === 1,
     })
-    const buttons = wrapper.find(headerClass).findAllComponents(Button)
+    const buttons = wrapper.find(headerClass).findAllComponents(CcButton)
     await buttons[2].trigger('click')
 
     expect(wrapper.find(headerClass).text()).toContain('2026 年 4 月')
@@ -236,7 +236,7 @@ describe('calendar', () => {
 
   it('header slot 的 changeMonth("nextMonth") 触发月份切换（默认 valueFormat=string 输出 YYYY-MM-01）', async () => {
     let capturedScope: any = null
-    const wrapper = mount(Calendar, {
+    const wrapper = mount(CcCalendar, {
       props: { modelValue: '2026-03-15' },
       slots: {
         header: (s: any) => {
@@ -244,7 +244,7 @@ describe('calendar', () => {
           return undefined as any
         },
       },
-      global: { components: { Button } },
+      global: { components: { CcButton } },
     })
     capturedScope.changeMonth('nextMonth')
     await wrapper.vm.$nextTick()
@@ -256,7 +256,7 @@ describe('calendar', () => {
 
   it('header slot 的 setDate 直接跳转到任意日期', async () => {
     let capturedScope: any = null
-    const wrapper = mount(Calendar, {
+    const wrapper = mount(CcCalendar, {
       props: { modelValue: '2026-03-15' },
       slots: {
         header: (s: any) => {
@@ -264,7 +264,7 @@ describe('calendar', () => {
           return undefined as any
         },
       },
-      global: { components: { Button } },
+      global: { components: { CcButton } },
     })
     capturedScope.setDate('2026-12-25')
     await wrapper.vm.$nextTick()
@@ -289,9 +289,9 @@ describe('calendar', () => {
 
   describe('XL-2 Dayjs 协议 + valueFormat', () => {
     it('modelValue 接收 string (YYYY-MM-DD)：解析并显示', () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: '2026-03-15' },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       expect(wrapper.find(headerClass).text()).toContain('2026 年 3 月')
       expect(wrapper.find(currentDateClass).text()).toBe('15')
@@ -299,9 +299,9 @@ describe('calendar', () => {
     })
 
     it('modelValue 接收 Date：解析并显示', () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: new Date(2026, 2, 15) },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       expect(wrapper.find(headerClass).text()).toContain('2026 年 3 月')
       expect(wrapper.find(currentDateClass).text()).toBe('15')
@@ -310,27 +310,27 @@ describe('calendar', () => {
 
     it('modelValue 接收 timestamp (number)：解析并显示', () => {
       const ts = new Date(2026, 2, 15).getTime()
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: ts },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       expect(wrapper.find(headerClass).text()).toContain('2026 年 3 月')
       wrapper.unmount()
     })
 
     it('modelValue=null：回退到今天', () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: null },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       expect(wrapper.find(currentDateClass).exists()).toBeTruthy()
       wrapper.unmount()
     })
 
     it('valueFormat="string" (默认)：emit YYYY-MM-DD 字符串', async () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: '2026-03-15' },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       const cells = wrapper.findAll(dayClass)
       const targetCell = cells.find((c) => c.text() === '20' && c.classes().includes('current-month'))!
@@ -340,9 +340,9 @@ describe('calendar', () => {
     })
 
     it('valueFormat="date"：emit Date 对象', async () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: '2026-03-15', valueFormat: 'date' },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       const cells = wrapper.findAll(dayClass)
       const targetCell = cells.find((c) => c.text() === '20' && c.classes().includes('current-month'))!
@@ -356,9 +356,9 @@ describe('calendar', () => {
     })
 
     it('valueFormat="number"：emit timestamp', async () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: '2026-03-15', valueFormat: 'number' },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       const cells = wrapper.findAll(dayClass)
       const targetCell = cells.find((c) => c.text() === '20' && c.classes().includes('current-month'))!
@@ -370,9 +370,9 @@ describe('calendar', () => {
     })
 
     it('自定义 format="YYYY/MM/DD"：双向解析与输出', async () => {
-      const wrapper = mount(Calendar, {
+      const wrapper = mount(CcCalendar, {
         props: { modelValue: '2026/03/15', format: 'YYYY/MM/DD' },
-        global: { components: { CButton: Button } },
+        global: { components: { CcButton } },
       })
       expect(wrapper.find(currentDateClass).text()).toBe('15')
       const cells = wrapper.findAll(dayClass)

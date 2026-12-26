@@ -38,13 +38,13 @@ test('[Anchor] activates and scrolls to a clicked local target', async ({ page }
     .toBeGreaterThan(100)
 })
 
-test('[Calendar] exposes the controlled initial month and selected date', async ({ page }) => {
+test('[CcCalendar] exposes the controlled initial month and selected date', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await expect(fixture.getByTestId('calendar-month')).toHaveText('2026-03')
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-03-15')
 })
 
-test('[Calendar] updates month and selected day through its header and grid', async ({ page }) => {
+test('[CcCalendar] updates month and selected day through its header and grid', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await fixture.getByTestId('calendar-next').click()
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-04-01')
