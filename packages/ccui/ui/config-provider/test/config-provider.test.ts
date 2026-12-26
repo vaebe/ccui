@@ -1,3 +1,6 @@
+import { CcSider } from '../../layout'
+import { CcSelect } from '../../select'
+import { CcTransfer } from '../../transfer'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
@@ -224,4 +227,52 @@ it('preserves nested root customization and forwards effective settings for port
   })
   expect(config.scopeAttrs.style['--ccui-color-primary']).not.toBe('#123456')
   expect(wrapper.get('.panel').classes()).toContain('workspace')
+})
+
+it('updates action labels and transfer text when locale changes, preserving explicit text', async () => {
+  const wrapper = mount(CcConfigProvider, {
+    props: { locale: enUS },
+    slots: {
+      default: () => [
+        h(CcSider, { collapsible: true }),
+        h(CcSelect, { multiple: true, clearable: true, modelValue: ['a'], options: [{ label: 'A', value: 'a' }] }),
+        h(CcTransfer, {
+          showSearch: true,
+          pagination: 1,
+          dataSource: [{ key: 'a' }, { key: 'b' }],
+          locale: { itemsUnit: 'records' },
+        }),
+      ],
+    },
+  })
+  const labels = () => wrapper.findAll('button,[role=button]').map((button) => button.attributes('aria-label'))
+  expect(labels()).toEqual(
+    expect.arrayContaining([
+      'Collapse sidebar',
+      'Remove',
+      'Clear',
+      'Previous Page',
+      'Next Page',
+      'Move right',
+      'Move left',
+    ]),
+  )
+  expect(wrapper.text()).toContain('2 records')
+  expect(wrapper.text()).toContain('No data')
+  const search = wrapper.get('.ccui-transfer input[placeholder]')
+  expect(search.attributes('placeholder')).toBe('Search')
+  await search.setValue('a')
+  expect(wrapper.text()).toContain('1 item')
+  await search.setValue('')
+  await wrapper.get('[aria-expanded][role=button]').trigger('click')
+  await wrapper.setProps({ locale: jaJP })
+  expect(labels()).toEqual(expect.arrayContaining(['サイドバーを展開', '削除', 'クリア', '前のページ', '次のページ']))
+  expect(wrapper.text()).toContain('2 records')
+  expect(wrapper.text()).toContain('データなし')
+  expect(search.attributes('placeholder')).toBe('検索')
+  await wrapper.setProps({ locale: koKR })
+  expect(search.attributes('placeholder')).toBe('검색')
+  await wrapper.setProps({ locale: { locale: 'custom' } })
+  expect(search.attributes('placeholder')).toBe('请输入搜索内容')
+  expect(labels()).toEqual(expect.arrayContaining(['展开侧边栏', '移除', '清除', '上一页', '下一页']))
 })

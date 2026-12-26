@@ -1,3 +1,4 @@
+import type { TransferLocale } from '../../transfer/src/transfer-types'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type ComponentSize = 'small' | 'middle' | 'large'
@@ -98,7 +99,9 @@ export interface Locale {
   Mentions?: SelectLocale
   Cascader?: SelectLocale
   TreeSelect?: SelectLocale
-  Select?: SelectLocale
+  Select?: SelectLocale & { removeLabel?: string; clearLabel?: string }
+  Layout?: { expandSidebar?: string; collapseSidebar?: string }
+  Transfer?: TransferLocale
   Pagination?: PaginationLocale
   Image?: ImageLocale
   DatePicker?: DatePickerLocale

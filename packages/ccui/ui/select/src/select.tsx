@@ -1,3 +1,4 @@
+import { selectZhCN } from '../../locale/zh-CN'
 import { suggestionWidth } from '../../shared/hooks/suggestion-width'
 import { CONFIG_INJECT_KEY, type EffectiveConfig } from '../../config-provider/src/config-provider-types'
 import { Check } from '@vaebe/ccui-icons/icons/check'
@@ -60,7 +61,10 @@ export default defineComponent({
   emits: ['update:modelValue', 'change', 'search', 'visible-change', 'clear', 'focus', 'blur'],
   setup(props: SelectProps, { emit, slots }) {
     const ns = useNamespace('select')
-    const cfg = inject<Pick<EffectiveConfig, 'scopeAttrs'>>(CONFIG_INJECT_KEY, { scopeAttrs: {} })
+    const cfg = inject<Pick<EffectiveConfig, 'scopeAttrs' | 'locale'>>(CONFIG_INJECT_KEY, {
+      scopeAttrs: {},
+      locale: undefined,
+    })
     const instance = getCurrentInstance()
     uniqueIdCounter += 1
     const uid = `${instance?.uid ?? uniqueIdCounter}-${uniqueIdCounter}`
@@ -490,7 +494,7 @@ export default defineComponent({
                 'button',
                 {
                   type: 'button',
-                  'aria-label': '移除',
+                  'aria-label': cfg.locale?.Select?.removeLabel || selectZhCN.removeLabel,
                   class: ns.e('tag-close'),
                   onClick: (event: MouseEvent) => onRemoveTag(option.value, event),
                 },
@@ -733,7 +737,12 @@ export default defineComponent({
             props.clearable && hasValue.value && !props.disabled
               ? h(
                   'button',
-                  { type: 'button', 'aria-label': '清除', class: ns.e('clear'), onClick: onClear },
+                  {
+                    type: 'button',
+                    'aria-label': cfg.locale?.Select?.clearLabel || selectZhCN.clearLabel,
+                    class: ns.e('clear'),
+                    onClick: onClear,
+                  },
                   slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(CloseCircle)),
                 )
               : h(

@@ -103,7 +103,12 @@
           height: 100%;
           border: 1px solid $ccui-color-primary;
           border-radius: 50%;
-          animation: ccuiBadgeProcessing 1.2s infinite ease-in-out;
+          @media (prefers-reduced-motion: no-preference) {
+            animation: ccuiBadgeProcessing 1.2s infinite ease-in-out;
+            [data-motion='off'] & {
+              animation: none;
+            }
+          }
           content: '';
         }
       }
@@ -124,12 +129,5 @@
   100% {
     transform: scale(2.4);
     opacity: 0;
-  }
-}
-
-// Processing is decorative feedback; users who reduce motion should see a stable dot.
-@media (prefers-reduced-motion: reduce) {
-  .#{$cls-prefix}-badge__status-dot--processing::after {
-    animation: none;
   }
 }

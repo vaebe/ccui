@@ -303,7 +303,7 @@ describe('splitter', () => {
   })
 })
 
-it('updates a controlled panel when the parent replaces its percentage with a pixel width', async () => {
+it('updates panel width when the size prop changes from 40% to 240px', async () => {
   const wrapper = mount({
     components: { CcSplitter, CcPanel },
     data: () => ({ size: '40%' as string | number }),

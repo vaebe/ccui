@@ -1,3 +1,4 @@
+import { renderExecutionOutput } from '../../shared/execution-output'
 import { defineComponent, type ExtractPublicPropTypes } from 'vue'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
 
@@ -20,16 +21,6 @@ export const CcTerminal = defineComponent({
       'ko-KR': { label: '터미널 출력' },
     })
 
-    return () => {
-      const label = t('label', props.label) + ' · ' + props.callId
-      return (
-        <section aria-label={label} class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
-          <header>{label}</header>
-          <pre tabindex="0" aria-label={label} class={[ns.e('content'), props.ui?.content]}>
-            {props.output}
-          </pre>
-        </section>
-      )
-    }
+    return () => renderExecutionOutput(ns, props, t('label', props.label), props.output)
   },
 })

@@ -2,12 +2,13 @@ import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
 import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
-import type { TransferDirection, TransferItem, TransferProps } from './transfer-types'
+import type { TransferDirection, TransferItem, TransferLocale, TransferProps } from './transfer-types'
 import { computed, defineComponent, h, inject, shallowRef } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { DEFAULT_LOCALE, transferProps } from './transfer-types'
+import { useConfig } from '../../config-provider/src/config-provider'
+import { transferProps } from './transfer-types'
 import './transfer.scss'
 
 interface PartitionResult {
@@ -59,7 +60,10 @@ export default defineComponent({
 
     const partitioned = computed(() => partition(props.dataSource, props.targetKeys))
 
-    const locale = computed(() => ({ ...DEFAULT_LOCALE, ...props.locale }))
+    const cfg = useConfig()
+    function text(key: keyof TransferLocale) {
+      return props.locale[key] || cfg.locale?.Transfer?.[key]
+    }
 
     function applyFilter(items: TransferItem[], keyword: string): TransferItem[] {
       if (!keyword) return items
@@ -212,7 +216,7 @@ export default defineComponent({
       const indeterminate = direction === 'left' ? someLeftSelected.value : someRightSelected.value
       const selectedCount = direction === 'left' ? leftSelected.value.length : rightSelected.value.length
       const title = direction === 'left' ? props.titles[0] : props.titles[1]
-      const unit = total === 1 ? locale.value.itemUnit : locale.value.itemsUnit
+      const unit = total === 1 ? text('itemUnit') : text('itemsUnit')
       const countText = selectedCount > 0 ? `${selectedCount}/${total} ${unit}` : `${total} ${unit}`
       return (
         <div class={[ns.e('header'), props.ui?.header]}>
@@ -252,7 +256,7 @@ export default defineComponent({
             class={ns.e('search-input')}
             type="text"
             value={value}
-            placeholder={locale.value.searchPlaceholder}
+            placeholder={text('searchPlaceholder')}
             disabled={props.disabled}
             onInput={(e: Event) => onSearch(direction, (e.target as HTMLInputElement).value)}
           />
@@ -276,7 +280,7 @@ export default defineComponent({
           <button
             type="button"
             class={ns.e('page-btn')}
-            aria-label="上一页"
+            aria-label={text('prevPage')}
             disabled={props.disabled || current <= 1}
             onClick={() => setPage(current - 1)}
           >
@@ -288,7 +292,7 @@ export default defineComponent({
           <button
             type="button"
             class={ns.e('page-btn')}
-            aria-label="下一页"
+            aria-label={text('nextPage')}
             disabled={props.disabled || current >= pages}
             onClick={() => setPage(current + 1)}
           >
@@ -307,7 +311,7 @@ export default defineComponent({
           {renderListHeader(direction, allItems)}
           {renderSearchBox(direction)}
           {allItems.length === 0 ? (
-            <div class={ns.e('empty')}>{locale.value.notFoundContent}</div>
+            <div class={ns.e('empty')}>{text('notFoundContent')}</div>
           ) : (
             <ul class={[ns.e('list'), props.ui?.list]} role="listbox" aria-multiselectable="true">
               {items.map((item) => {
@@ -356,7 +360,7 @@ export default defineComponent({
           <button
             type="button"
             class={[ns.e('operation'), props.ui?.operation, ns.em('operation', 'right')]}
-            aria-label={props.operations[0] || '移到右侧'}
+            aria-label={props.operations[0] || text('moveRight')}
             disabled={props.disabled || leftSelected.value.length === 0}
             onClick={() => move('right')}
           >
@@ -365,7 +369,7 @@ export default defineComponent({
           <button
             type="button"
             class={[ns.e('operation'), props.ui?.operation, ns.em('operation', 'left')]}
-            aria-label={props.operations[1] || '移到左侧'}
+            aria-label={props.operations[1] || text('moveLeft')}
             disabled={props.disabled || rightSelected.value.length === 0}
             onClick={() => move('left')}
           >

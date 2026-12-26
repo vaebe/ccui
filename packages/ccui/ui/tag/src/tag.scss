@@ -98,7 +98,12 @@
         margin-inline-end: 6px;
         border-radius: 50%;
         background: $ccui-color-primary;
-        animation: ccui-tag-processing-pulse 1.6s $ccui-motion-ease-in-out-circ infinite;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: ccui-tag-processing-pulse 1.6s $ccui-motion-ease-in-out-circ infinite;
+          [data-motion='off'] & {
+            animation: none;
+          }
+        }
       }
     }
 
@@ -151,12 +156,7 @@
 @media (prefers-reduced-motion: reduce) {
   .#{$cls-prefix}-tag,
   .#{$cls-prefix}-tag__close {
-    // 标签动画只用于装饰，遵循减少动画偏好可避免非必要的视觉扰动。
     transition: none;
-  }
-
-  .#{$cls-prefix}-tag--processing::before {
-    animation: none;
   }
 }
 

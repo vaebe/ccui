@@ -39,6 +39,7 @@ const currentStep = ref(1)
 const iconClicks = ref(0)
 const siderCollapsed = ref(false)
 const tagClosed = ref(false)
+const motion = ref(true)
 
 /** 直接修改祖先 class，确保 BorderBeam 只能通过真实 border-box 变化感知边框更新。 */
 function widenBorderBeamHost(): void {
@@ -66,6 +67,11 @@ function widenBorderBeamHost(): void {
     <section data-testid="display-identity">
       <cc-avatar name="Ada Lovelace" :width="48" :height="48" />
       <cc-badge :count="120"><span>Inbox</span></cc-badge>
+      <button @click="motion = false">Disable motion</button>
+      <cc-config-provider :motion="motion">
+        <cc-tag color="processing">Processing</cc-tag>
+        <cc-badge status="processing" />
+      </cc-config-provider>
       <cc-badge-ribbon text="Featured" placement="end"><div>Ribbon content</div></cc-badge-ribbon>
       <cc-border-beam color="#1677ff"><div>Beam content</div></cc-border-beam>
       <cc-border-beam as-child :count="3" border-width="2px">

@@ -373,14 +373,14 @@ test('[CcSteps] stacks navigation items without title overlap on narrow screens'
 })
 
 test('[CcTag] applies success and outlined state classes', async ({ page }) => {
-  const tag = page.locator('.ccui-tag')
+  const tag = page.locator('.ccui-tag').filter({ hasText: 'Stable' })
   await expect(tag).toHaveClass(/success/)
   await expect(tag).toHaveClass(/outlined/)
 })
 
 test('[CcTag] emits close and allows its controlled removal', async ({ page }) => {
   await page.locator('.ccui-tag__close').click()
-  await expect(page.locator('.ccui-tag')).toHaveCount(0)
+  await expect(page.locator('.ccui-tag').filter({ hasText: 'Stable' })).toHaveCount(0)
 })
 
 test('[CcTimeline] renders a timeline root containing all entries', async ({ page }) => {
@@ -494,4 +494,19 @@ test('[CcCard] local theme and unstyled mode apply independently of body customi
   await expect(card).toHaveCSS('border-top-width', '0px')
   await expect(card).toHaveCSS('box-shadow', 'none')
   await expect(card.locator('.release-body')).toHaveCSS('padding-top', '0px')
+})
+
+test('[CcTag] [CcBadge] processing pulses respect system and provider motion preferences', async ({ page }) => {
+  const pulses = () =>
+    page.evaluate(() => [
+      getComputedStyle(document.querySelector('.ccui-tag--processing')!, '::before').animationName,
+      getComputedStyle(document.querySelector('.ccui-badge__status-dot--processing')!, '::after').animationName,
+    ])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  expect(await pulses()).toEqual(['ccui-tag-processing-pulse', 'ccuiBadgeProcessing'])
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect.soft(await pulses()).toEqual(['none', 'none'])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.getByText('Disable motion').click()
+  expect(await pulses()).toEqual(['none', 'none'])
 })

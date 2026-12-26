@@ -1,5 +1,7 @@
 import type { Locale } from '../config-provider/src/config-provider-types'
 
+export const selectZhCN = { removeLabel: '移除', clearLabel: '清除', notFoundContent: '暂无数据' }
+
 const zhCN: Locale = {
   locale: 'zh-CN',
   Modal: {
@@ -18,7 +20,18 @@ const zhCN: Locale = {
   Mentions: { notFoundContent: '暂无数据' },
   Cascader: { notFoundContent: '暂无数据' },
   TreeSelect: { notFoundContent: '暂无数据', searchPlaceholder: '搜索' },
-  Select: { notFoundContent: '暂无数据' },
+  Layout: { expandSidebar: '展开侧边栏', collapseSidebar: '收起侧边栏' },
+  Transfer: {
+    itemUnit: '项',
+    itemsUnit: '项',
+    notFoundContent: '列表为空',
+    searchPlaceholder: '请输入搜索内容',
+    moveRight: '移到右侧',
+    moveLeft: '移到左侧',
+    prevPage: '上一页',
+    nextPage: '下一页',
+  },
+  Select: selectZhCN,
   Pagination: {
     itemsPerPage: '条/页',
     jumpTo: '跳至',

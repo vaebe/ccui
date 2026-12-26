@@ -3,6 +3,7 @@ import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { CSSProperties } from 'vue'
 import type { LayoutContext, SiderProps } from './layout-types'
 import { computed, defineComponent, inject, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { useConfig } from '../../config-provider/src/config-provider'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import {
   contentProps,
@@ -95,6 +96,7 @@ export const Sider = defineComponent({
   props: siderProps,
   emits: ['update:collapsed', 'collapse', 'breakpoint'],
   setup(props: SiderProps, { slots, emit }) {
+    const cfg = useConfig()
     const ns = useNamespace('layout-sider')
     const id = ++siderId
     const ctx = inject<LayoutContext | null>(LAYOUT_INJECT_KEY, null)
@@ -195,7 +197,13 @@ export const Sider = defineComponent({
           style={triggerStyle}
           role="button"
           tabindex={0}
-          aria-label={slots.trigger ? undefined : isCollapsed.value ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={
+            slots.trigger
+              ? undefined
+              : isCollapsed.value
+                ? cfg.locale?.Layout?.expandSidebar
+                : cfg.locale?.Layout?.collapseSidebar
+          }
           aria-expanded={!isCollapsed.value}
           onClick={toggle}
           onKeydown={(e: KeyboardEvent) => {
