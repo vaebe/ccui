@@ -1,27 +1,21 @@
-@use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
+@use '../../image-preview/src/viewer';
 
-.#{$cls-prefix}-image {
-  position: relative;
+.ccui-image {
   display: inline-block;
   overflow: hidden;
   vertical-align: middle;
-
+  position: relative;
   &__inner {
     width: 100%;
     height: 100%;
     display: block;
-    transition: opacity $ccui-motion-duration-mid;
-
     &--preview {
       cursor: zoom-in;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $ccui-color-primary;
-      outline-offset: 2px;
+      @include control.focus-ring;
+      --ccui-focus-offset: -3px;
     }
   }
-
   &__placeholder,
   &__error {
     display: flex;
@@ -31,75 +25,17 @@
     height: 100%;
     min-width: 80px;
     min-height: 80px;
-    background-color: $ccui-color-fill-tertiary;
-    color: $ccui-color-text-disabled;
-    font-size: $ccui-font-size-sm;
   }
-
-  &__loading {
-    color: $ccui-color-text-disabled;
-  }
-
-  &__preview-mask {
-    position: fixed;
-    inset: 0;
-    z-index: 1080;
-    background-color: rgba(0, 0, 0, 0.85);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-out;
-  }
-
-  &__preview-img {
-    max-width: 90vw;
-    max-height: 90vh;
-    transition: transform $ccui-motion-duration-mid;
-    user-select: none;
-  }
-
-  &__preview-toolbar {
-    position: absolute;
-    top: 24px;
-    right: 24px;
-    display: flex;
-    gap: 8px;
-    z-index: 1;
-
-    button {
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.16);
-      border: 0;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-      transition: background-color $ccui-motion-duration-mid;
-
-      &:hover {
-        background: rgba(255, 255, 255, 0.32);
-      }
+  &:where(:not([data-unstyled])) {
+    .ccui-image__placeholder,
+    .ccui-image__error {
+      background: var(--ccui-image-bg, var(--ccui-hover));
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font-sm);
     }
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .#{$cls-prefix}-image__inner,
-  .#{$cls-prefix}-image__preview-img,
-  .#{$cls-prefix}-image-preview-fade-enter-active,
-  .#{$cls-prefix}-image-preview-fade-leave-active {
-    transition: none;
+  &__preview-mask {
+    @include viewer.viewer('.ccui-image__preview-toolbar', '.ccui-image__preview-img');
+    z-index: 1080;
   }
-}
-
-.#{$cls-prefix}-image-preview-fade-enter-active,
-.#{$cls-prefix}-image-preview-fade-leave-active {
-  transition: opacity $ccui-motion-duration-mid;
-}
-
-.#{$cls-prefix}-image-preview-fade-enter-from,
-.#{$cls-prefix}-image-preview-fade-leave-to {
-  opacity: 0;
 }

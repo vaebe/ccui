@@ -1,25 +1,22 @@
-@use '../../style-var/index.scss' as *;
-
-.#{$cls-prefix}-avatar {
+.ccui-avatar {
   display: inline-block;
   vertical-align: middle;
-
   &__style {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: $ccui-color-text-light-solid;
-    background-color: $ccui-color-fill;
-    text-align: center;
-    line-height: 1;
     overflow: hidden;
+    vertical-align: middle;
+    line-height: 1;
   }
-
-  &--background-0 {
-    background-color: #f56a00;
-  }
-
-  &--background-1 {
-    background-color: $ccui-color-primary;
+  &:where(:not([data-unstyled])) {
+    .ccui-avatar__style {
+      background: var(--ccui-avatar-bg, var(--ccui-hover));
+      color: var(--ccui-avatar-color, var(--ccui-text));
+    }
+    .ccui-avatar--background-1 {
+      background: var(--ccui-avatar-bg, var(--ccui-primary));
+      color: var(--ccui-avatar-color, var(--ccui-on-primary));
+    }
   }
 }

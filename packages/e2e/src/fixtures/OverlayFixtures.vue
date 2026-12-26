@@ -10,7 +10,7 @@ import { CcNotification } from '@ccui/notification'
 import { CcPopconfirm } from '@ccui/popconfirm'
 import { CcPopover } from '@ccui/popover'
 import { CcTooltip } from '@ccui/tooltip'
-import { Upload } from '@ccui/upload'
+import { CcUpload } from '@ccui/upload'
 import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-types'
 
 const dropdownSelection = ref('none')
@@ -427,7 +427,7 @@ function uploadState(file?: UploadFile) {
 
     <div class="fixture-group" data-testid="advanced-upload-fixtures">
       <div data-testid="successful-upload-fixture">
-        <Upload
+        <cc-upload
           accept=".txt,text/plain"
           :custom-request="successfulUploadRequest"
           @update:file-list="successfulUploadFiles = $event"
@@ -437,17 +437,17 @@ function uploadState(file?: UploadFile) {
       </div>
 
       <div data-testid="failed-upload-fixture">
-        <Upload :custom-request="failedUploadRequest" @update:file-list="failedUploadFiles = $event" />
+        <cc-upload :custom-request="failedUploadRequest" @update:file-list="failedUploadFiles = $event" />
         <output data-testid="failed-upload-state">{{ uploadState(failedUploadFiles[0]) }}</output>
       </div>
 
       <div data-testid="progressing-upload-fixture">
-        <Upload :custom-request="progressingUploadRequest" @update:file-list="progressingUploadFiles = $event" />
+        <cc-upload :custom-request="progressingUploadRequest" @update:file-list="progressingUploadFiles = $event" />
         <output data-testid="progressing-upload-state">{{ uploadState(progressingUploadFiles[0]) }}</output>
       </div>
 
       <div data-testid="guarded-upload-fixture">
-        <Upload
+        <cc-upload
           v-model:file-list="guardedUploadFiles"
           multiple
           :before-upload="allowUpload"
@@ -458,13 +458,13 @@ function uploadState(file?: UploadFile) {
       </div>
 
       <div data-testid="limited-upload-fixture">
-        <Upload v-model:file-list="limitedUploadFiles" multiple :max-count="2" @reject="recordLimitedUploadReject" />
+        <cc-upload v-model:file-list="limitedUploadFiles" multiple :max-count="2" @reject="recordLimitedUploadReject" />
         <output data-testid="limited-upload-count">{{ limitedUploadFiles.length }}</output>
         <output data-testid="limited-upload-reject">{{ limitedUploadReject }}</output>
       </div>
 
       <div data-testid="accepted-upload-fixture">
-        <Upload v-model:file-list="acceptedUploadFiles" accept="image/png,.txt" multiple />
+        <cc-upload v-model:file-list="acceptedUploadFiles" accept="image/png,.txt" multiple />
         <output data-testid="accepted-upload-types">
           {{ acceptedUploadFiles.map((file) => file.type).join(',') }}
         </output>

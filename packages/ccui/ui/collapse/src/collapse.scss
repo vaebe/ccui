@@ -1,144 +1,100 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-collapse {
-  background-color: $ccui-color-fill-quaternary;
-  border: 1px solid $ccui-color-border;
-  border-radius: $ccui-border-radius;
-  border-bottom: 0;
-
-  &__item {
-    border-bottom: 1px solid $ccui-color-border;
-  }
-
-  &__item:first-child &__header {
-    border-top-left-radius: $ccui-border-radius;
-    border-top-right-radius: $ccui-border-radius;
-  }
-
+.ccui-collapse {
   &__header {
-    position: relative;
+    @include control.focus-ring;
+    --ccui-focus-offset: -2px;
     display: flex;
     align-items: center;
-    flex-wrap: nowrap;
-    padding: 12px 16px;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
     cursor: pointer;
     user-select: none;
-    transition: background-color $ccui-motion-duration-mid;
-
-    &:hover {
-      background-color: $ccui-color-fill-quaternary;
-    }
-
-    &:focus-visible {
-      outline: 2px solid $ccui-color-primary;
-      outline-offset: -2px;
+    &[aria-disabled] {
+      cursor: not-allowed;
     }
   }
-
   &__header-text {
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   &__arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
-    margin-inline-end: 12px;
-    font-size: 16px;
-    line-height: 1;
-    color: $ccui-color-text-secondary;
-    transition: transform $ccui-motion-duration-mid;
-
     &--active {
       transform: rotate(90deg);
     }
   }
-
   &__wrapper {
     overflow: hidden;
-    will-change: height;
-    transition: height $ccui-motion-duration-mid ease;
   }
 
-  &__content {
-    padding: 16px;
-    background-color: $ccui-color-bg-container;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
-    border-top: 1px solid $ccui-color-border;
-  }
+  &:where(:not([data-unstyled])) {
+    background-color: $ccui-color-fill-quaternary;
+    border: 1px solid $ccui-color-border;
+    border-radius: $ccui-border-radius;
+    border-bottom: 0;
 
-  &__item--disabled &__header {
-    color: $ccui-color-text-disabled;
-    cursor: not-allowed;
-
-    &:hover {
-      background-color: transparent;
+    &.ccui-collapse--borderless {
+      border: 0;
+      border-radius: 0;
     }
-  }
 
-  &--icon-end &__header {
-    flex-direction: row;
-  }
-
-  &--icon-end &__arrow {
-    margin-inline-end: 0;
-    margin-inline-start: 12px;
-
-    &--active {
-      transform: rotate(-90deg);
-    }
-  }
-
-  &--borderless {
-    border: 0;
-    border-radius: 0;
-
-    .#{$cls-prefix}-collapse__item:last-child {
+    > .ccui-collapse__item:where(:not([data-unstyled])) {
       border-bottom: 1px solid $ccui-color-border;
+      &:first-child > .ccui-collapse__header {
+        border-start-start-radius: $ccui-border-radius;
+        border-start-end-radius: $ccui-border-radius;
+      }
+      > .ccui-collapse__header {
+        padding: 12px 16px;
+        gap: 12px;
+        color: $ccui-color-text;
+        font-size: $ccui-font-size;
+        line-height: $ccui-line-height-base;
+        &:hover {
+          background-color: $ccui-color-fill-quaternary;
+        }
+        &[aria-disabled] {
+          color: $ccui-color-text-disabled;
+          background-color: transparent;
+        }
+        > .ccui-collapse__arrow {
+          font-size: 16px;
+          color: $ccui-color-text-secondary;
+        }
+      }
+      > .ccui-collapse__wrapper > .ccui-collapse__content {
+        padding: 16px;
+        background-color: $ccui-color-bg-container;
+        color: $ccui-color-text;
+        font-size: $ccui-font-size;
+        line-height: $ccui-line-height-base;
+        border-top: 1px solid $ccui-color-border;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        > .ccui-collapse__header {
+          transition: background-color $ccui-motion-duration-mid;
+          > .ccui-collapse__arrow {
+            transition: transform $ccui-motion-duration-mid;
+          }
+        }
+        > .ccui-collapse__wrapper {
+          transition: height $ccui-motion-duration-mid ease;
+        }
+      }
     }
-  }
-
-  &--ghost {
-    background-color: transparent;
-    border: 0;
-
-    .#{$cls-prefix}-collapse__item {
-      border-bottom: 0;
-    }
-
-    .#{$cls-prefix}-collapse__content {
-      border-top: 0;
+    &.ccui-collapse--ghost {
       background-color: transparent;
+      border: 0;
+      > .ccui-collapse__item:where(:not([data-unstyled])) {
+        border-bottom: 0;
+        > .ccui-collapse__wrapper > .ccui-collapse__content {
+          border-top: 0;
+          background-color: transparent;
+        }
+      }
     }
-  }
-}
-
-.#{$cls-prefix}-collapse-enter-active,
-.#{$cls-prefix}-collapse-leave-active {
-  transition: height $ccui-motion-duration-mid ease;
-}
-
-.#{$cls-prefix}-collapse-enter-from,
-.#{$cls-prefix}-collapse-leave-to {
-  height: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  // Collapse still mounts/unmounts content, but avoids a height animation for motion-sensitive users.
-  .#{$cls-prefix}-collapse__header,
-  .#{$cls-prefix}-collapse__arrow,
-  .#{$cls-prefix}-collapse__wrapper,
-  .#{$cls-prefix}-collapse-enter-active,
-  .#{$cls-prefix}-collapse-leave-active {
-    transition-duration: 0.01ms;
   }
 }

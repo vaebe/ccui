@@ -3,7 +3,12 @@ import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { UploadFile, UploadProps, UploadRequestHandle } from './upload-types'
 import { computed, defineComponent, h, inject, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { Close } from '@vaebe/ccui-icons/icons/close'
+import { Loading } from '@vaebe/ccui-icons/icons/loading'
+import { Warning } from '@vaebe/ccui-icons/icons/warning'
+import { CheckCircle } from '@vaebe/ccui-icons/icons/check-circle'
+import { CloudUpload } from '@vaebe/ccui-icons/icons/cloud-upload'
+
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { fileToUploadFile, uploadProps } from './upload-types'
 import './upload.scss'
@@ -50,7 +55,7 @@ interface RequestRecord {
 }
 
 export default defineComponent({
-  name: 'CUpload',
+  name: 'CcUpload',
   props: uploadProps,
   emits: ['update:fileList', 'change', 'remove', 'reject', 'drop', 'preview', 'download'],
   setup(props: UploadProps, { emit, slots }) {
@@ -342,12 +347,17 @@ export default defineComponent({
 
     function renderTrigger(): VNode {
       if (slots.default && !props.drag)
-        return h('div', { class: ns.e('trigger'), onClick: openPicker }, slots.default())
+        return h('div', { class: [ns.e('trigger'), props.ui?.trigger], onClick: openPicker }, slots.default())
 
       if (props.drag) {
         return (
           <div
-            class={[ns.e('drag'), dragOver.value ? ns.is('dragover') : '', props.disabled ? ns.is('disabled') : '']}
+            class={[
+              ns.e('drag'),
+              props.ui?.trigger,
+              dragOver.value ? ns.is('dragover') : '',
+              props.disabled ? ns.is('disabled') : '',
+            ]}
             role="button"
             tabindex={props.disabled ? -1 : 0}
             aria-label={props.dragText}
@@ -359,7 +369,9 @@ export default defineComponent({
             onDrop={onDrop}
             onKeydown={onTriggerKeydown}
           >
-            <div class={ns.e('drag-icon')}>📁</div>
+            <div class={ns.e('drag-icon')}>
+              <CloudUpload />
+            </div>
             <div class={ns.e('drag-text')}>{props.dragText}</div>
           </div>
         )
@@ -368,7 +380,7 @@ export default defineComponent({
       return (
         <button
           type="button"
-          class={[ns.e('trigger'), props.disabled ? ns.is('disabled') : '']}
+          class={[ns.e('trigger'), props.ui?.trigger, props.disabled ? ns.is('disabled') : '']}
           disabled={props.disabled}
           onClick={openPicker}
         >
@@ -382,12 +394,11 @@ export default defineComponent({
       const isCard = props.listType === 'picture-card'
       const cls = [
         ns.e('item'),
+        props.ui?.item,
         ns.em('item', `status-${item.status ?? 'done'}`),
         ns.em('item', `list-${props.listType}`),
       ]
-      const iconName =
-        item.status === 'uploading' ? 'mdi:loading' : item.status === 'error' ? 'mdi:alert-circle' : 'mdi:check-circle'
-      const icon = renderIconNode(iconName)
+      const icon = item.status === 'uploading' ? <Loading /> : item.status === 'error' ? <Warning /> : <CheckCircle />
       const thumbSrc = item.thumbUrl || item.url
       const showThumb = (props.listType === 'picture' || isCard) && thumbSrc
       const displayedPercent = normalizePercent(item.percent)
@@ -401,13 +412,18 @@ export default defineComponent({
             aria-busy={item.status === 'uploading' ? true : undefined}
           >
             <div class={ns.e('item-card-inner')}>
-              {showThumb ? (
-                <button type="button" class={ns.e('item-card-preview')} onClick={() => emit('preview', item)}>
+              <button
+                type="button"
+                aria-label={item.name}
+                class={[ns.e('item-card-preview'), props.ui?.preview]}
+                onClick={() => emit('preview', item)}
+              >
+                {showThumb ? (
                   <img class={ns.e('item-card-thumb')} src={thumbSrc} alt={item.name} />
-                </button>
-              ) : (
-                <span class={ns.e('item-card-icon')}>{icon}</span>
-              )}
+                ) : (
+                  <span class={ns.e('item-card-icon')}>{icon}</span>
+                )}
+              </button>
               {item.status === 'uploading' && (
                 <span
                   class={ns.e('item-card-percent')}
@@ -424,11 +440,11 @@ export default defineComponent({
                 {!props.disabled && (
                   <button
                     type="button"
-                    class={ns.e('item-card-remove')}
+                    class={[ns.e('item-card-remove'), props.ui?.remove]}
                     aria-label={`${props.removeText} ${item.name}`}
                     onClick={() => removeItem(item)}
                   >
-                    ✕
+                    <Close />
                   </button>
                 )}
               </div>
@@ -454,7 +470,7 @@ export default defineComponent({
           ) : (
             <span class={ns.e('item-icon')}>{icon}</span>
           )}
-          <button type="button" class={ns.e('item-name')} onClick={() => emit('preview', item)}>
+          <button type="button" class={[ns.e('item-name'), props.ui?.preview]} onClick={() => emit('preview', item)}>
             {item.name}
           </button>
           {item.size !== undefined && <span class={ns.e('item-size')}>{formatSize(item.size)}</span>}
@@ -473,11 +489,11 @@ export default defineComponent({
           {!props.disabled && (
             <button
               type="button"
-              class={ns.e('item-remove')}
+              class={[ns.e('item-remove'), props.ui?.remove]}
               aria-label={`${props.removeText} ${item.name}`}
               onClick={() => removeItem(item)}
             >
-              ✕
+              <Close />
             </button>
           )}
         </li>
@@ -490,14 +506,18 @@ export default defineComponent({
       if (list.length === 0) return null
       const isCard = props.listType === 'picture-card'
       return (
-        <ul class={[ns.e('list'), isCard && ns.em('list', 'picture-card')]} role="list">
+        <ul class={[ns.e('list'), props.ui?.list, isCard && ns.em('list', 'picture-card')]} role="list">
           {list.map((item) => renderItem(item))}
         </ul>
       )
     }
 
     return () => (
-      <div class={[ns.b(), props.disabled ? ns.is('disabled') : '']} onFocusout={onFocusout}>
+      <div
+        data-unstyled={props.unstyled || undefined}
+        class={[ns.b(), props.ui?.root, props.disabled ? ns.is('disabled') : '']}
+        onFocusout={onFocusout}
+      >
         <input
           ref={inputRef}
           type="file"

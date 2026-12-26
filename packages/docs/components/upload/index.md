@@ -1,4 +1,4 @@
-# Upload 上传
+# CcUpload 上传
 
 文件上传控件。提供文件选择、拖拽接收、文件列表、删除四个核心能力。可以通过 `customRequest` 或 `action` 执行上传；两者均未提供时，业务侧可通过 `update:fileList` 自行发请求并回写状态。
 
@@ -16,7 +16,7 @@ const list = ref<Array<{ uid: string; name: string; status?: string }>>([])
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" />
+  <cc-upload v-model:fileList="list" />
   <pre style="margin-top: 12px; font-size: 12px">{{ list }}</pre>
 </template>
 ```
@@ -36,7 +36,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" drag />
+  <cc-upload v-model:fileList="list" drag />
 </template>
 ```
 
@@ -44,23 +44,40 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 
 ## 照片墙 listType="picture-card"
 
-`listType="picture-card"` 把列表渲染成网格卡片（104×104），适合相册 / 头像批量上传 / 产品图等场景。有 `url` 字段时渲染缩略图，否则渲染占位图标；hover 卡片右上角显示删除按钮，点缩略图触发 `preview` 事件。
+`listType="picture-card"` 把列表渲染成网格卡片（104×104），适合相册 / 头像批量上传 / 产品图等场景。有 `url` 字段时渲染缩略图，否则渲染占位图标；点击卡片或按 Enter 触发 `preview`，点击右上角的关闭按钮移除。示例只使用本地文件，关闭预览后会释放临时地址。
 
 :::demo
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onBeforeUnmount, watch } from 'vue'
 
-const list = ref([
-  { uid: '1', name: 'cover.jpg', status: 'done', url: 'https://picsum.photos/seed/cover/200' },
-  { uid: '2', name: 'banner.png', status: 'done', url: 'https://picsum.photos/seed/banner/200' },
-  { uid: '3', name: 'logo.svg', status: 'done' },
-])
+const localUrl = ref('')
+const previewState = ref({ visible: false, current: 0 })
+function clearPhoto() {
+  if (localUrl.value) URL.revokeObjectURL(localUrl.value)
+  localUrl.value = ''
+}
+function previewPhoto(file: { raw?: File }) {
+  clearPhoto()
+  if (file.raw) localUrl.value = URL.createObjectURL(file.raw)
+  previewState.value = { visible: true, current: 0 }
+}
+onBeforeUnmount(clearPhoto)
+watch(
+  () => previewState.value.visible,
+  (visible) => {
+    if (!visible) clearPhoto()
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" list-type="picture-card" multiple accept="image/*" trigger-text="+ 上传" />
+  <cc-upload list-type="picture-card" multiple accept="image/*" trigger-text="选择照片" @preview="previewPhoto" />
+  <cc-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]">
+    <span />
+  </cc-image-preview>
 </template>
 ```
 
@@ -79,7 +96,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" multiple accept="image/*" />
+  <cc-upload v-model:fileList="list" multiple accept="image/*" />
 </template>
 ```
 
@@ -108,7 +125,7 @@ function checkExt(file: File) {
 </script>
 
 <template>
-  <c-upload
+  <cc-upload
     v-model:fileList="list"
     multiple
     :max-count="3"
@@ -147,7 +164,7 @@ function onChange(file: { uid: string }, next: typeof list.value) {
 </script>
 
 <template>
-  <c-upload :fileList="list" default-status="uploading" @change="onChange" />
+  <cc-upload :fileList="list" default-status="uploading" @change="onChange" />
 </template>
 ```
 
@@ -166,9 +183,9 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <c-upload v-model:fileList="list">
-    <c-button type="primary">📤 上传文件</c-button>
-  </c-upload>
+  <cc-upload v-model:fileList="list">
+    <cc-button type="primary">上传文件</cc-button>
+  </cc-upload>
 </template>
 ```
 
@@ -187,17 +204,17 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" multiple>
+  <cc-upload v-model:fileList="list" multiple>
     <template #itemRender="{ item, remove }">
       <li
         style="display:flex;align-items:center;gap:8px;padding:6px;background:var(--ccui-color-bg-container);border:1px solid var(--ccui-color-border-secondary);border-radius:4px;margin-top:6px"
       >
         <span>📄</span>
         <span style="flex:1">{{ item.name }}</span>
-        <c-button size="small" @click="remove">移除</c-button>
+        <cc-button size="small" @click="remove">移除</cc-button>
       </li>
     </template>
-  </c-upload>
+  </cc-upload>
 </template>
 ```
 
@@ -216,7 +233,7 @@ const list = ref([{ uid: '1', name: 'preset.txt', status: 'done' }])
 </script>
 
 <template>
-  <c-upload :fileList="list" disabled />
+  <cc-upload :fileList="list" disabled />
 </template>
 ```
 
@@ -271,7 +288,7 @@ const list = ref([{ uid: '1', name: 'preset.txt', status: 'done' }])
 | remove          | `(file: UploadFile)`                                                                        | 用户点 × 移除              |
 | reject          | `(file: File, reason: 'accept' \| 'beforeUpload' \| 'maxCount' \| 'maxSize' \| 'multiple')` | 文件被拒收                 |
 | drop            | `(e: DragEvent)`                                                                            | 拖拽放下（仅 `drag=true`） |
-| preview         | `(file: UploadFile)`                                                                        | 点击文件名时触发           |
+| preview         | `(file: UploadFile)`                                                                        | 点击文件名或照片卡片时触发 |
 
 ### Slots
 
@@ -285,3 +302,7 @@ const list = ref([{ uid: '1', name: 'preset.txt', status: 'done' }])
 - **进度条**：`percent` 字段已支持渲染百分比文字，但没有彩色进度条 UI；后续接入 `c-progress`。
 - **chunk 分片上传 / 断点续传**：复杂场景，留长尾。
 - **directory 目录选择**：input.webkitdirectory 暂未透传。
+
+## 样式定制
+
+用 `class` 设置根节点，用 `ui` 分别指定 `root`、`trigger`、`list`、`item`、`preview`、`remove` 的类名。设置 `unstyled` 可关闭默认装饰，保留布局和键盘焦点。

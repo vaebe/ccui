@@ -18,31 +18,31 @@ test('[CcAlert] emits close and removes itself from the document', async ({ page
   await expect(page.getByTestId('alert-close-count')).toHaveText('1')
 })
 
-test('[Avatar] derives initials from a multi-part name', async ({ page }) => {
+test('[CcAvatar] derives initials from a multi-part name', async ({ page }) => {
   await expect(page.locator('.ccui-avatar')).toContainText('AL')
 })
 
-test('[Avatar] applies requested square geometry to its text surface', async ({ page }) => {
+test('[CcAvatar] applies requested square geometry to its text surface', async ({ page }) => {
   const avatar = page.locator('.ccui-avatar__style')
   await expect(avatar).toHaveCSS('width', '48px')
   await expect(avatar).toHaveCSS('height', '48px')
 })
 
-test('[Badge] truncates counts above overflowCount', async ({ page }) => {
+test('[CcBadge] truncates counts above overflowCount', async ({ page }) => {
   await expect(page.locator('.ccui-badge').filter({ hasText: 'Inbox' })).toContainText('99+')
 })
 
-test('[Badge] preserves the exact count as an accessible title', async ({ page }) => {
+test('[CcBadge] preserves the exact count as an accessible title', async ({ page }) => {
   await expect(page.locator('.ccui-badge__sup')).toHaveAttribute('title', '120')
 })
 
-test('[BadgeRibbon] renders ribbon and wrapped slot content', async ({ page }) => {
+test('[CcBadgeRibbon] renders ribbon and wrapped slot content', async ({ page }) => {
   const ribbon = page.locator('.ccui-badge-ribbon')
   await expect(ribbon).toContainText('Featured')
   await expect(page.getByText('Ribbon content')).toBeVisible()
 })
 
-test('[BadgeRibbon] applies end placement state', async ({ page }) => {
+test('[CcBadgeRibbon] applies end placement state', async ({ page }) => {
   await expect(page.locator('.ccui-badge-ribbon')).toHaveClass(/end/)
 })
 
@@ -121,40 +121,40 @@ test('[CcButton3d] applies the success visual state and button semantics', async
   await expect(button).toBeEnabled()
 })
 
-test('[Card] renders configured header and default body slots', async ({ page }) => {
+test('[CcCard] renders configured header and default body slots', async ({ page }) => {
   const card = page.locator('.ccui-card')
   await expect(card.locator('.ccui-card__header')).toHaveText('Release notes')
   await expect(card.locator('.ccui-card__body')).toContainText('Version 2')
 })
 
-test('[Card] applies the default always-shadow state', async ({ page }) => {
+test('[CcCard] applies the default always-shadow state', async ({ page }) => {
   await expect(page.locator('.ccui-card')).toHaveClass(/ccui-card--always-shadow/)
 })
 
-test('[CardMeta] renders its title slot surface', async ({ page }) => {
+test('[CcCardMeta] renders its title slot surface', async ({ page }) => {
   await expect(page.locator('.ccui-card-meta__title')).toHaveText('Version 2')
 })
 
-test('[CardMeta] renders its description surface', async ({ page }) => {
+test('[CcCardMeta] renders its description surface', async ({ page }) => {
   await expect(page.locator('.ccui-card-meta__description')).toHaveText('A stable release')
 })
 
-test('[Descriptions] renders title and bordered state', async ({ page }) => {
+test('[CcDescriptions] renders title and bordered state', async ({ page }) => {
   const descriptions = page.locator('.ccui-descriptions')
   await expect(descriptions).toHaveClass(/bordered/)
   await expect(descriptions.locator('.ccui-descriptions__title')).toHaveText('User profile')
 })
 
-test('[Descriptions] lays out supplied data in a semantic table', async ({ page }) => {
+test('[CcDescriptions] lays out supplied data in a semantic table', async ({ page }) => {
   await expect(page.locator('.ccui-descriptions table')).toBeVisible()
   await expect(page.locator('.ccui-descriptions__row')).toHaveCount(1)
 })
 
-test('[DescriptionsItem] exposes Name through a row header', async ({ page }) => {
+test('[CcDescriptionsItem] exposes Name through a row header', async ({ page }) => {
   await expect(page.getByRole('rowheader', { name: 'Name' })).toBeVisible()
 })
 
-test('[DescriptionsItem] renders the matching item value in a cell', async ({ page }) => {
+test('[CcDescriptionsItem] renders the matching item value in a cell', async ({ page }) => {
   await expect(page.getByRole('cell', { name: 'Grace Hopper' })).toBeVisible()
 })
 
@@ -372,33 +372,33 @@ test('[Steps] stacks navigation items without title overlap on narrow screens', 
   expect(boxes[2].top).toBeGreaterThanOrEqual(boxes[1].bottom)
 })
 
-test('[Tag] applies success and outlined state classes', async ({ page }) => {
+test('[CcTag] applies success and outlined state classes', async ({ page }) => {
   const tag = page.locator('.ccui-tag')
   await expect(tag).toHaveClass(/success/)
   await expect(tag).toHaveClass(/outlined/)
 })
 
-test('[Tag] emits close and allows its controlled removal', async ({ page }) => {
+test('[CcTag] emits close and allows its controlled removal', async ({ page }) => {
   await page.locator('.ccui-tag__close').click()
   await expect(page.locator('.ccui-tag')).toHaveCount(0)
 })
 
-test('[Timeline] renders a timeline root containing all entries', async ({ page }) => {
+test('[CcTimeline] renders a timeline root containing all entries', async ({ page }) => {
   await expect(page.locator('.ccui-timeline')).toContainText('Project createdReview requested')
 })
 
-test('[Timeline] preserves the declared item order', async ({ page }) => {
+test('[CcTimeline] preserves the declared item order', async ({ page }) => {
   await expect(page.locator('.ccui-timeline-item')).toHaveText(['Project created', 'Review requested'])
 })
 
-test('[TimelineItem] applies a custom green dot color', async ({ page }) => {
+test('[CcTimelineItem] applies a custom green dot color', async ({ page }) => {
   await expect(page.locator('.ccui-timeline-item').first().locator('.ccui-timeline-item__node')).toHaveCSS(
     'border-color',
     'rgb(0, 128, 0)',
   )
 })
 
-test('[TimelineItem] applies warning type state', async ({ page }) => {
+test('[CcTimelineItem] applies warning type state', async ({ page }) => {
   await expect(page.locator('.ccui-timeline-item').nth(1).locator('.ccui-timeline-item__node')).toHaveClass(/warning/)
 })
 
@@ -484,4 +484,14 @@ test('[CcSpin] keeps the loading tip readable with reduced motion', async ({ pag
   await expect(status.getByText('Loading preview')).toBeVisible()
   await expect(status.locator('.ccui-spin__dot')).toHaveCSS('animation-iteration-count', '1')
   await expect(page.locator('.ccui-skeleton__title')).toHaveCSS('animation-name', 'none')
+})
+
+test('[CcCard] local theme and unstyled mode apply independently of body customization', async ({ page }) => {
+  const card = page.locator('.ccui-card')
+  await expect(card).toHaveCSS('color', 'rgb(237, 237, 171)')
+  await expect(card).toHaveCSS('border-top-width', '1px')
+  await page.getByRole('button', { name: 'Toggle card style' }).click()
+  await expect(card).toHaveCSS('border-top-width', '0px')
+  await expect(card).toHaveCSS('box-shadow', 'none')
+  await expect(card.locator('.release-body')).toHaveCSS('padding-top', '0px')
 })

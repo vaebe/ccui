@@ -1,12 +1,26 @@
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-badge-ribbon {
-  // 缎带主体
+  &__wrapper {
+    position: relative;
+    display: inline-block;
+  }
   position: absolute;
   top: 8px;
+  &--end {
+    right: -8px;
+  }
+  &--start {
+    left: -8px;
+  }
+}
+
+.ccui-badge-ribbon__wrapper:where(:not([data-unstyled])) > .ccui-badge-ribbon {
+  // 缎带主体
+
   height: 22px;
   padding: 0 8px;
-  color: $ccui-color-white;
+  color: var(--ccui-on-primary);
   line-height: 22px;
   font-size: $ccui-font-size-sm;
   white-space: nowrap;
@@ -14,11 +28,6 @@
   border-radius: $ccui-border-radius-sm;
   user-select: none;
   z-index: 1;
-
-  &__wrapper {
-    position: relative;
-    display: inline-block;
-  }
 
   &__text {
     color: inherit;
@@ -38,7 +47,6 @@
 
   // 右上（默认）
   &--end {
-    right: -8px;
     border-bottom-right-radius: 0;
 
     .#{$cls-prefix}-badge-ribbon__corner {
@@ -49,7 +57,6 @@
 
   // 左上
   &--start {
-    left: -8px;
     border-bottom-left-radius: 0;
 
     .#{$cls-prefix}-badge-ribbon__corner {

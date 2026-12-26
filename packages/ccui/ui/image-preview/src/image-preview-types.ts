@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface ImagePreviewItem {
@@ -17,6 +18,7 @@ export interface ImagePreviewControl {
 }
 
 export const imagePreviewProps = {
+  ...uiProps<'thumb' | 'mask' | 'toolbar' | 'image' | 'counter'>(),
   /**
    * 图片数组。
    *

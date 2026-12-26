@@ -11,7 +11,7 @@ import { CcModal } from '@ccui/modal'
 import { CcPanel, CcSplitter } from '@ccui/splitter'
 import { CcTable } from '@ccui/table'
 import { CcTab, CcTabs } from '@ccui/tabs'
-import { Upload } from '@ccui/upload'
+import { CcUpload } from '@ccui/upload'
 import DisplayFixtures from './fixtures/DisplayFixtures.vue'
 import InputFixtures from './fixtures/InputFixtures.vue'
 import NavigationDataFixtures from './fixtures/NavigationDataFixtures.vue'
@@ -289,11 +289,11 @@ function controlledUploadState(file?: UploadFile) {
       <section v-if="showFixture('core')" class="fixture" data-testid="upload-fixture">
         <h2>Upload</h2>
         <div data-testid="basic-upload-fixture">
-          <Upload :custom-request="uploadRequest" />
+          <cc-upload :custom-request="uploadRequest" />
           <p class="fixture-output" data-testid="upload-abort-count">{{ uploadAbortCount }}</p>
         </div>
         <div data-testid="controlled-upload-fixture">
-          <Upload v-model:file-list="controlledUploadFiles" :custom-request="controlledUploadRequest" />
+          <cc-upload v-model:file-list="controlledUploadFiles" :custom-request="controlledUploadRequest" />
           <output data-testid="controlled-upload-state">{{ controlledUploadState(controlledUploadFiles[0]) }}</output>
         </div>
       </section>
