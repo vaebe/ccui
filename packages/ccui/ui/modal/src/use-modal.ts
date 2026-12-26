@@ -1,6 +1,6 @@
 import type { Component } from 'vue'
 import type { ModalFuncOptions, ModalFuncReturn } from './confirm-types'
-import { defineComponent, getCurrentInstance } from 'vue'
+import { defineComponent, getCurrentInstance, onBeforeUnmount } from 'vue'
 import { modalFunc } from './confirm'
 
 export interface UseModalReturn {
@@ -19,7 +19,7 @@ export interface UseModalReturn {
  *
  * - `holder` 是 Vue 组件，必须挂到模板中：`<component :is="holder" />`
  * - `modal.confirm({...})` 等命令式调用会继承调用组件树的 provide / ConfigProvider / 主题 / locale 等 inject
- * - 与全局 `Modal.confirm` 的最大差异：全局版走独立 `createApp`，拿不到调用方 app 的 inject 链
+ * - 与全局 `CcModal.confirm` 的最大差异：全局版走独立 `createApp`，拿不到调用方 app 的 inject 链
  *
  * @example
  * ```vue
@@ -45,14 +45,21 @@ export function useModal(): UseModalReturn {
     | (NonNullable<ReturnType<typeof getCurrentInstance>> & { provides?: Record<string | symbol, unknown> })
     | null
 
-  const callWithCtx = (options: ModalFuncOptions, type?: ModalFuncOptions['type']) =>
-    modalFunc(
-      { ...(type ? { type } : {}), ...options },
+  const owned = new Set<() => void>()
+  if (inst)
+    onBeforeUnmount(() => {
+      for (const dispose of owned) dispose()
+    })
+  const callWithCtx = (options: ModalFuncOptions, type: ModalFuncOptions['type']) => {
+    return modalFunc(
+      { type, ...options },
       {
         provides: inst?.provides,
+        owned,
         appContext: inst?.appContext,
       },
     )
+  }
 
   const modal = {
     confirm: (options: ModalFuncOptions = {}) => callWithCtx(options, 'confirm'),
@@ -65,7 +72,7 @@ export function useModal(): UseModalReturn {
   // holder 本身不渲染任何 DOM。useModal 在 setup 阶段已经通过 getCurrentInstance 捕获了父链 provides，
   // 后续 confirm 调用都共享该闭包；按 API 形状统一仍要求用户挂 <component :is="holder" />（与 useMessage / useNotification 一致）。
   const holder = defineComponent({
-    name: 'CModalHolder',
+    name: 'CcModalHolder',
     setup() {
       return () => null
     },
