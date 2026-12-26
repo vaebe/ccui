@@ -1,4 +1,4 @@
-# CcModelSelector 模型选择
+# ModelSelector 模型选择
 
 模型列表由应用提供，选择后应用决定如何切换模型。可用键盘输入名称首字母选择。
 

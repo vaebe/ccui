@@ -1,4 +1,4 @@
-# CcContextUsage 上下文占用
+# ContextUsage 上下文占用
 
 查看当前上下文已占用的 Token 和模型上限。超出上限时保留真实用量。
 

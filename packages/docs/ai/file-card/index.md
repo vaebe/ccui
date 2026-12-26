@@ -1,4 +1,4 @@
-# CcFileCard 文件卡片
+# FileCard 文件卡片
 
 :::demo
 

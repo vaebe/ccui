@@ -1,4 +1,4 @@
-# CcArtifact 生成内容
+# Artifact 生成内容
 
 :::demo
 

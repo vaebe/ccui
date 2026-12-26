@@ -1,4 +1,4 @@
-# CcAudioWaveform 音频波形
+# AudioWaveform 音频波形
 
 用应用提供的振幅绘制波形。点击“录音”加载一组模拟数据，点击“清除”恢复空状态。
 

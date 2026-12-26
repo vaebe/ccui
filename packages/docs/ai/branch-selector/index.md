@@ -1,4 +1,4 @@
-# CcBranchSelector 消息分支
+# BranchSelector 消息分支
 
 组件显示当前回复的位置。切换时只发出请求，应用可以等新回复加载成功后再更新当前分支。
 

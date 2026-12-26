@@ -1,4 +1,4 @@
-# CcAttachments 附件
+# Attachments 附件
 
 将文件拖到下方区域，或聚焦后粘贴文件。点击图片名称打开本地预览，按 Esc 关闭。
 

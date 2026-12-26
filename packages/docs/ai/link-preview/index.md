@@ -1,4 +1,4 @@
-# CcLinkPreview 链接预览
+# LinkPreview 链接预览
 
 :::demo
 

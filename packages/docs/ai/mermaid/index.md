@@ -1,4 +1,4 @@
-# CcMermaid 图表
+# Mermaid 图表
 
 :::demo
 

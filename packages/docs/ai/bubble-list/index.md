@@ -1,4 +1,4 @@
-# CcBubbleList 消息列表
+# BubbleList 消息列表
 
 :::demo
 

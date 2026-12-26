@@ -1,4 +1,4 @@
-# CcMath 公式
+# Math 公式
 
 :::demo
 

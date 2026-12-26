@@ -1,4 +1,4 @@
-# CcSuggestion 输入建议
+# Suggestion 输入建议
 
 单独使用时，聚焦列表后用方向键切换，按 Enter 或点击选择，按 Esc 取消。需要在输入框内自动触发时，使用 [CcSender](../sender/) 的 `suggestions`。
 

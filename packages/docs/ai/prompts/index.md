@@ -1,4 +1,4 @@
-# CcPrompts 推荐问题
+# Prompts 推荐问题
 
 :::demo
 

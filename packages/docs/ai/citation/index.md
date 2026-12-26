@@ -1,4 +1,4 @@
-# CcCitation 引用标记
+# Citation 引用标记
 
 :::demo
 

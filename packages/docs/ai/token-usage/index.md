@@ -1,4 +1,4 @@
-# CcTokenUsage Token 用量
+# TokenUsage Token 用量
 
 把指针移到模型名称旁的圆环上，或用 Tab 聚焦，查看占用比例和具体用量。切换模型可以比较同一份上下文在不同窗口中的占比。
 
