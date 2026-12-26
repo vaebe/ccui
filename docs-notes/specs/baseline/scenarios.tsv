@@ -1,0 +1,433 @@
+location	title	result
+components.spec.ts:8	[Input,Form] forwards native name and autocomplete attributes	passed
+components.spec.ts:14	[Input,Form] associates its visible label with the native control	passed
+components.spec.ts:20	[Input,Form] exposes validation state and error descriptions after blur	passed
+components.spec.ts:32	[Input] keeps typed text through its controlled v-model binding	passed
+components.spec.ts:40	[Input,Form,FormItem] starts without an error description before interaction	passed
+components.spec.ts:46	[Input,Form,FormItem] clears required validation after a valid value is entered	passed
+components.spec.ts:57	[Form,FormItem] revalidates when a previously valid field is cleared	passed
+components.spec.ts:66	[Form,FormItem] error message is exposed as an alert after validation	passed
+components.spec.ts:73	[Form,FormItem] label for points at the concrete input id	passed
+components.spec.ts:78	[Form,FormItem] failed submit exposes validation DOM and failure events	passed
+components.spec.ts:89	[Form,FormItem] successful submit emits valid with the current model	passed
+components.spec.ts:100	[Form,FormItem] resetFields restores the initial model and clears validation DOM	passed
+components.spec.ts:113	[Form,FormItem] clearValidate removes error DOM without changing the model	passed
+components.spec.ts:126	[Form,FormItem] async rule reports rejection and later success through DOM and events	passed
+components.spec.ts:141	[Form,FormItem] change and blur triggers select different validation rules	passed
+components.spec.ts:154	[Modal,Drawer] shares scroll locking and moves focus into the top overlay	passed
+components.spec.ts:162	[Modal,Drawer] closes only the top overlay on Escape and preserves underlying state	passed
+components.spec.ts:170	[Table] sortable header starts with aria-sort none	passed
+components.spec.ts:176	[Table] Enter sorts ascending and orders rows at the lower boundary first	passed
+components.spec.ts:185	[Table] repeated keyboard sorting reaches descending order	passed
+components.spec.ts:195	[Table] third sort activation resets order and row sequence	passed
+components.spec.ts:206	[Table] renders the configured header columns	passed
+components.spec.ts:213	[Table] renders one body row for every data source record	passed
+components.spec.ts:217	[Table] preserves record-to-cell text mapping	passed
+components.spec.ts:224	[Table] mouse activation follows the same ascending sort contract	passed
+components.spec.ts:230	[Table] controlled row selection updates checkbox DOM, row state, and change payload	passed
+components.spec.ts:239	[Table] controlled row expansion renders details and emits record state	passed
+components.spec.ts:248	[Table] custom empty state is rendered in the table body	passed
+components.spec.ts:256	[Table] loading overlay coexists with rows and can be removed	passed
+components.spec.ts:266	[Table] controlled sorter updates aria, row order, and emitted sorter model	passed
+components.spec.ts:281	[Table] fixed columns and scroll dimensions reach sticky component DOM	passed
+components.spec.ts:295	[Tabs] disabled tabs remain unavailable and cannot activate	passed
+components.spec.ts:304	[Tabs] ArrowRight skips a disabled tab and updates the panel	passed
+components.spec.ts:313	[Tabs] external model changes update selected tab and roving tabindex	passed
+components.spec.ts:322	[Tabs,Tab] exposes a tablist containing every declared tab	passed
+components.spec.ts:328	[Tabs,Tab] associates the selected tab with its tabpanel	passed
+components.spec.ts:336	[Tabs,Tab] End moves selection to the last enabled tab	passed
+components.spec.ts:343	[Tabs,Tab] clicking an enabled tab updates selected and panel state	passed
+components.spec.ts:350	[Upload] native file selection exposes the active file in the list	passed
+components.spec.ts:361	[Upload] removing a file aborts its active custom request	passed
+components.spec.ts:373	[Upload] custom request success updates component DOM and emitted file model	passed
+components.spec.ts:386	[Upload] custom request failure exposes error DOM and response state	passed
+components.spec.ts:398	[Upload] custom request progress updates visible percentage and emitted model state	passed
+components.spec.ts:412	[Upload] beforeUpload rejection emits its reason and excludes the blocked file	passed
+components.spec.ts:425	[Upload] maxCount keeps accepted files and emits the rejected overflow file	passed
+components.spec.ts:439	[Upload] forwards accept and multiple while preserving selected MIME types	passed
+components.spec.ts:453	[Upload] controlled fileList survives synchronous custom request state callbacks	passed
+components.spec.ts:464	[Splitter,Panel] separator exposes orientation and numeric range semantics	passed
+components.spec.ts:472	[Splitter,Panel] ArrowRight performs a keyboard resize step	passed
+components.spec.ts:481	[Splitter] Home clamps the leading panel to its minimum boundary	passed
+components.spec.ts:490	[Splitter] End clamps the leading panel to its maximum boundary	passed
+components.spec.ts:499	[Splitter] separator remains keyboard focusable at panel boundaries	passed
+display.spec.ts:8	[Alert] renders warning message, description, and live alert semantics	passed
+display.spec.ts:14	[Alert] emits close and removes itself from the document	passed
+display.spec.ts:21	[Avatar] derives initials from a multi-part name	passed
+display.spec.ts:25	[Avatar] applies requested square geometry to its text surface	passed
+display.spec.ts:31	[Badge] truncates counts above overflowCount	passed
+display.spec.ts:35	[Badge] preserves the exact count as an accessible title	passed
+display.spec.ts:39	[BadgeRibbon] renders ribbon and wrapped slot content	passed
+display.spec.ts:45	[BadgeRibbon] applies end placement state	passed
+display.spec.ts:49	[BorderBeam] renders its decorative layer as hidden from assistive technology	passed
+display.spec.ts:53	[BorderBeam] exposes configured animation geometry and content	passed
+display.spec.ts:59	[BorderBeam] keeps evenly delayed effects inside a clipping asChild host	passed
+display.spec.ts:68	[BorderBeam] refreshes inferred inset when an ancestor class changes the border box	passed
+display.spec.ts:79	[Breadcrumb] renders a labelled navigation landmark	passed
+display.spec.ts:83	[Breadcrumb] renders separators between supplied items	passed
+display.spec.ts:88	[BreadcrumbItem] renders linked items with their href	passed
+display.spec.ts:92	[BreadcrumbItem] marks the terminal item as the current page	passed
+display.spec.ts:96	[Button] emits a click through the native button surface	passed
+display.spec.ts:101	[Button] maps disabled state to native semantics	passed
+display.spec.ts:105	[ButtonGroup] wraps its two related buttons	passed
+display.spec.ts:109	[ButtonGroup] propagates the small size to grouped buttons	passed
+display.spec.ts:113	[Button3d] emits click events from the front control	passed
+display.spec.ts:118	[Button3d] applies the success visual state and button semantics	passed
+display.spec.ts:124	[Card] renders configured header and default body slots	passed
+display.spec.ts:130	[Card] applies the default always-shadow state	passed
+display.spec.ts:134	[CardMeta] renders its title slot surface	passed
+display.spec.ts:138	[CardMeta] renders its description surface	passed
+display.spec.ts:142	[Descriptions] renders title and bordered state	passed
+display.spec.ts:148	[Descriptions] lays out supplied data in a semantic table	passed
+display.spec.ts:153	[DescriptionsItem] exposes Name through a row header	passed
+display.spec.ts:157	[DescriptionsItem] renders the matching item value in a cell	passed
+display.spec.ts:161	[Divider] renders slotted divider content	passed
+display.spec.ts:165	[Divider] uses the default horizontal solid border	passed
+display.spec.ts:170	[Empty] renders an explicit empty-state description	passed
+display.spec.ts:174	[Empty] supplies a decorative default illustration	passed
+display.spec.ts:178	[Flex] applies flex layout and requested justification	passed
+display.spec.ts:184	[Flex] applies numeric gap geometry	passed
+display.spec.ts:188	[Row] renders both provided grid columns	passed
+display.spec.ts:192	[Row] applies half-gutter negative inline margins	passed
+display.spec.ts:198	[Col] maps span values to modifier classes	passed
+display.spec.ts:203	[Col] inherits half of the Row gutter as padding	passed
+display.spec.ts:207	[Icon] exposes labelled noninteractive icons as images	passed
+display.spec.ts:213	[Icon] supports keyboard activation when clickable	passed
+display.spec.ts:220	[Layout] renders nested layout sections	passed
+display.spec.ts:224	[Layout] detects its registered Sider child	passed
+display.spec.ts:228	[Header] renders a semantic header element	passed
+display.spec.ts:232	[Header] remains inside the outer Layout	passed
+display.spec.ts:236	[Content] renders a semantic main element	passed
+display.spec.ts:240	[Content] occupies the nested content branch	passed
+display.spec.ts:244	[Footer] renders a semantic footer element	passed
+display.spec.ts:248	[Footer] remains inside the outer Layout	passed
+display.spec.ts:252	[Sider] uses configured expanded width and expansion ARIA	passed
+display.spec.ts:258	[Sider] keeps default dark content readable	passed
+display.spec.ts:262	[Sider] preserves controlled state at a narrow responsive breakpoint	passed
+display.spec.ts:272	[Progress] renders its numeric percentage information	passed
+display.spec.ts:276	[Progress] maps percent to line width geometry	passed
+display.spec.ts:284	[Result] renders success title and subtitle	passed
+display.spec.ts:290	[Result] applies success state and renders its status icon	passed
+display.spec.ts:296	[Skeleton] renders the requested avatar placeholder	passed
+display.spec.ts:300	[Skeleton] renders exactly two requested paragraph rows	passed
+display.spec.ts:304	[SkeletonNode] exposes busy and decorative ARIA state	passed
+display.spec.ts:310	[SkeletonNode] applies explicit width and height geometry	passed
+display.spec.ts:316	[Space] wraps each slotted child in an item	passed
+display.spec.ts:320	[Space] applies vertical direction and numeric row gap	passed
+display.spec.ts:326	[SpaceCompact] renders a compact grouping root	passed
+display.spec.ts:330	[SpaceCompact] preserves both compact child controls	passed
+display.spec.ts:334	[Spin] exposes a polite status with configured tip	passed
+display.spec.ts:339	[Spin] marks nested content busy while spinning	passed
+display.spec.ts:343	[Steps] identifies the controlled current step	passed
+display.spec.ts:347	[Steps] updates controlled state through keyboard activation	passed
+display.spec.ts:354	[Steps] stacks navigation items without title overlap on narrow screens	passed
+display.spec.ts:372	[Tag] applies success and outlined state classes	passed
+display.spec.ts:378	[Tag] emits close and allows its controlled removal	passed
+display.spec.ts:383	[Timeline] renders a timeline root containing all entries	passed
+display.spec.ts:387	[Timeline] preserves the declared item order	passed
+display.spec.ts:391	[TimelineItem] applies a custom green dot color	passed
+display.spec.ts:398	[TimelineItem] applies warning type state	passed
+display.spec.ts:402	[Typography] renders its article landmark wrapper	passed
+display.spec.ts:406	[Typography] groups all four typography subcomponents	passed
+display.spec.ts:410	[Title] maps level three to an h3 element	passed
+display.spec.ts:414	[Title] retains the shared typography class	passed
+display.spec.ts:418	[Text] renders strong decoration around its content	passed
+display.spec.ts:422	[Text] uses an inline span host	passed
+display.spec.ts:426	[Paragraph] renders the paragraph variant host	passed
+display.spec.ts:430	[Paragraph] wraps content in code decoration	passed
+display.spec.ts:434	[Link] renders its configured target href	passed
+display.spec.ts:438	[Link] preserves an explicit same-context target	passed
+display.spec.ts:442	[Watermark] inserts a noninteractive overlay above slotted content	passed
+display.spec.ts:448	[Watermark] repairs its overlay after external DOM removal	passed
+inputs.spec.ts:16	[AutoComplete] exposes combobox defaults	passed
+inputs.spec.ts:22	[AutoComplete] filters and selects with the keyboard	passed
+inputs.spec.ts:31	[AutoComplete] closes suggestions with Escape	passed
+inputs.spec.ts:39	[AutoComplete] follows an external controlled update	passed
+inputs.spec.ts:46	[AutoComplete] disables native editing	passed
+inputs.spec.ts:50	[Cascader] renders a controlled label path	passed
+inputs.spec.ts:54	[Cascader] opens and exposes expanded state	passed
+inputs.spec.ts:61	[Cascader] clears a selected path	passed
+inputs.spec.ts:68	[Cascader] follows an external reset	passed
+inputs.spec.ts:76	[Cascader] prevents opening while disabled	passed
+inputs.spec.ts:88	[CheckBox] toggles its controlled boolean	passed
+inputs.spec.ts:94	[CheckBox] reflects checked ARIA state	passed
+inputs.spec.ts:102	[CheckBox] preserves state while disabled	passed
+inputs.spec.ts:113	[CheckableTag] toggles on pointer activation	passed
+inputs.spec.ts:121	[CheckableTag] toggles with Space	passed
+inputs.spec.ts:127	[CheckableTag] exposes disabled semantics	passed
+inputs.spec.ts:133	[CheckableTagGroup] renders the controlled initial selection	passed
+inputs.spec.ts:139	[CheckableTagGroup] appends another option	passed
+inputs.spec.ts:145	[CheckableTagGroup] rejects a disabled option	passed
+inputs.spec.ts:155	[ColorPicker] opens an accessible color dialog	passed
+inputs.spec.ts:163	[ColorPicker] changes hue with an arrow key	passed
+inputs.spec.ts:173	[ColorPicker] clears a controlled color	passed
+inputs.spec.ts:179	[ColorPicker] follows an external color update	passed
+inputs.spec.ts:186	[ColorPicker] disables its trigger	passed
+inputs.spec.ts:190	[DatePicker] displays a formatted controlled date	passed
+inputs.spec.ts:194	[DatePicker] opens and closes with Escape	passed
+inputs.spec.ts:202	[DatePicker] clears a date	passed
+inputs.spec.ts:209	[DatePicker] follows an external date update	passed
+inputs.spec.ts:215	[DatePicker] disables date entry	passed
+inputs.spec.ts:219	[RangePicker] displays both controlled endpoints	passed
+inputs.spec.ts:225	[RangePicker] exposes two date comboboxes	passed
+inputs.spec.ts:232	[RangePicker] clears both endpoints	passed
+inputs.spec.ts:239	[RangePicker] follows an external range update	passed
+inputs.spec.ts:248	[RangePicker] disables both endpoints	passed
+inputs.spec.ts:253	[FormList] initializes a stable first row	passed
+inputs.spec.ts:259	[FormList] edits a nested list value	passed
+inputs.spec.ts:265	[FormList] appends a row	passed
+inputs.spec.ts:272	[FormList] inserts at index zero	passed
+inputs.spec.ts:278	[FormList] removes and reindexes rows	passed
+inputs.spec.ts:286	[FormList] moves a row without losing its value	passed
+inputs.spec.ts:293	[FormProvider] receives a named form finish	passed
+inputs.spec.ts:299	[FormProvider] receives a child value change	passed
+inputs.spec.ts:307	[FormProvider] does not finish an invalid child form	passed
+inputs.spec.ts:315	[FormProvider] submits externally updated child values	passed
+inputs.spec.ts:322	[InputNumber] increments with ArrowUp	passed
+inputs.spec.ts:328	[InputNumber] decrements with ArrowDown	passed
+inputs.spec.ts:334	[InputNumber] clamps typed input at maximum	passed
+inputs.spec.ts:342	[InputNumber] follows an external maximum update	passed
+inputs.spec.ts:348	[InputNumber] distinguishes disabled and readonly inputs	passed
+inputs.spec.ts:354	[InputOtp] labels every OTP cell	passed
+inputs.spec.ts:363	[InputOtp] fills and emits the complete code	passed
+inputs.spec.ts:374	[InputOtp] advances focus after input	passed
+inputs.spec.ts:380	[InputOtp] follows an external code update	passed
+inputs.spec.ts:387	[InputOtp] disables every OTP cell	passed
+inputs.spec.ts:392	[InputSearch] searches with Enter	passed
+inputs.spec.ts:400	[InputSearch] searches with its button	passed
+inputs.spec.ts:407	[InputSearch] clears its value and emits an empty search	passed
+inputs.spec.ts:416	[InputSearch] disables search input and button	passed
+inputs.spec.ts:421	[Textarea] updates multiline controlled text	passed
+inputs.spec.ts:427	[Textarea] enforces maxlength and reports count	passed
+inputs.spec.ts:435	[Textarea] clears entered text	passed
+inputs.spec.ts:443	[Textarea] follows an external update	passed
+inputs.spec.ts:449	[Textarea] prevents editing while readonly	passed
+inputs.spec.ts:455	[Mentions] exposes combobox ARIA	passed
+inputs.spec.ts:461	[Mentions] filters and inserts a mention	passed
+inputs.spec.ts:470	[Mentions] closes its listbox on an outside pointer	passed
+inputs.spec.ts:478	[Mentions] follows an external controlled update	passed
+inputs.spec.ts:484	[Mentions] disables the textarea	passed
+inputs.spec.ts:488	[Radio] activates a standalone radio	passed
+inputs.spec.ts:494	[Radio] exposes native checked state	passed
+inputs.spec.ts:501	[RadioGroup] renders the initial group selection	passed
+inputs.spec.ts:507	[RadioGroup] changes group selection	passed
+inputs.spec.ts:514	[RadioGroup] rejects a disabled radio	passed
+inputs.spec.ts:523	[Rate] selects a star rating	passed
+inputs.spec.ts:529	[Rate] follows an external rating update	passed
+inputs.spec.ts:538	[Rate] marks readonly stars as disabled	passed
+inputs.spec.ts:544	[Segmented] renders an initial checked option	passed
+inputs.spec.ts:549	[Segmented] switches options by visible label	passed
+inputs.spec.ts:555	[Segmented] disables an individual option	passed
+inputs.spec.ts:561	[Segmented] follows an external selected value	passed
+inputs.spec.ts:567	[Select] exposes collapsed combobox semantics	passed
+inputs.spec.ts:573	[Select] opens and selects an option	passed
+inputs.spec.ts:582	[Select] rejects a disabled option	passed
+inputs.spec.ts:593	[Select] follows an external controlled update	passed
+inputs.spec.ts:600	[Select] clears a selected option	passed
+inputs.spec.ts:608	[Select] prevents focus interaction while disabled	passed
+inputs.spec.ts:614	[Select] navigates enabled options with the keyboard	passed
+inputs.spec.ts:627	[Select] filters searchable options and commits the result	passed
+inputs.spec.ts:639	[Select] keeps multiple user selections in its controlled array	passed
+inputs.spec.ts:650	[Slider] exposes value and range ARIA	passed
+inputs.spec.ts:657	[Slider] increments by step with ArrowRight	passed
+inputs.spec.ts:663	[Slider] decrements by step with ArrowLeft	passed
+inputs.spec.ts:669	[Slider] follows external boundary updates	passed
+inputs.spec.ts:689	[Slider] exposes disabled semantics	passed
+inputs.spec.ts:694	[Switch] toggles checked state	passed
+inputs.spec.ts:702	[Switch] toggles with Space	passed
+inputs.spec.ts:708	[Switch] follows an external update	passed
+inputs.spec.ts:714	[Switch] disables native activation	passed
+inputs.spec.ts:718	[TimePicker] displays a controlled time	passed
+inputs.spec.ts:722	[TimePicker] opens and closes with Escape	passed
+inputs.spec.ts:736	[TimePicker] clears a selected time	passed
+inputs.spec.ts:743	[TimePicker] follows an external update	passed
+inputs.spec.ts:749	[TimePicker] disables time entry	passed
+inputs.spec.ts:753	[TimeRangePicker] displays both controlled endpoints	passed
+inputs.spec.ts:759	[TimeRangePicker] exposes a separator between endpoints	passed
+inputs.spec.ts:769	[TimeRangePicker] clears both endpoints	passed
+inputs.spec.ts:776	[TimeRangePicker] follows an external update	passed
+inputs.spec.ts:785	[TimeRangePicker] disables both endpoint inputs	passed
+inputs.spec.ts:792	[Transfer] exposes listbox semantics for its populated side	passed
+inputs.spec.ts:800	[Transfer] selects and moves an item right	passed
+inputs.spec.ts:808	[Transfer] moves a chosen item back left	passed
+inputs.spec.ts:817	[Transfer] follows an external target update	passed
+inputs.spec.ts:826	[Transfer] prevents selecting a disabled item	passed
+inputs.spec.ts:833	[Transfer] filters the available list with search	passed
+inputs.spec.ts:843	[Transfer] selects every enabled available item from the header	passed
+inputs.spec.ts:853	[Transfer] preserves lists models and events while disabled	passed
+inputs.spec.ts:870	[TreeSelect] displays a controlled tree label	passed
+inputs.spec.ts:874	[TreeSelect] opens an accessible tree popup	passed
+inputs.spec.ts:881	[TreeSelect] selects another tree node	passed
+inputs.spec.ts:888	[TreeSelect] clears a selected node	passed
+inputs.spec.ts:895	[TreeSelect] follows an external controlled update	passed
+inputs.spec.ts:901	[TreeSelect] exposes disabled control semantics	passed
+inputs.spec.ts:905	[TreeSelect] prevents selecting a disabled node	passed
+inputs.spec.ts:917	[Cascader] selects a complete leaf path through columns	passed
+inputs.spec.ts:928	[DatePicker] marks the controlled day selected in its grid	passed
+inputs.spec.ts:936	[RangePicker] renders the configured separator	passed
+inputs.spec.ts:942	[Select] closes its listbox with Escape	passed
+inputs.spec.ts:950	[TimePicker] renders hour minute and second listboxes	passed
+inputs.spec.ts:960	[TimeRangePicker] gives both endpoints dialog popup semantics	passed
+inputs.spec.ts:967	[RangePicker] keeps its dual calendar panel inside a narrow viewport	passed
+inputs.spec.ts:988	[Cascader] keeps all three menu levels accessible inside a narrow viewport	passed
+inputs.spec.ts:1011	[TimeRangePicker] shrinks to the available width in a narrow form column	passed
+inputs.spec.ts:1031	[Transfer] disables move operations until an item is selected	passed
+inputs.spec.ts:1038	[Transfer] stacks its columns within the available narrow width	passed
+inputs.spec.ts:1070	[DatePicker] selects a new day and commits input plus model	passed
+inputs.spec.ts:1083	[RangePicker] selects a new complete range and commits both inputs	passed
+inputs.spec.ts:1101	[TimePicker] selects a new time and commits input plus model	passed
+inputs.spec.ts:1115	[TimeRangePicker] selects a new start time and commits both endpoints	passed
+navigation-data.spec.ts:8	[Affix] starts in normal flow before its target scrolls	passed
+navigation-data.spec.ts:14	[Affix] pins to the viewport after crossing the configured offset	passed
+navigation-data.spec.ts:25	[Anchor] renders configured destinations as links	passed
+navigation-data.spec.ts:31	[Anchor] activates and scrolls to a clicked local target	passed
+navigation-data.spec.ts:41	[Calendar] exposes the controlled initial month and selected date	passed
+navigation-data.spec.ts:47	[Calendar] updates month and selected day through its header and grid	passed
+navigation-data.spec.ts:55	[Carousel] exposes region, tabs, and the initial visible panel	passed
+navigation-data.spec.ts:64	[Carousel] advances and synchronizes its controlled model	passed
+navigation-data.spec.ts:74	[Carousel] wraps to the previous slide from the controlled first slide	passed
+navigation-data.spec.ts:84	[Carousel] indicator activation selects a specific slide	passed
+navigation-data.spec.ts:93	[Carousel] supports ArrowRight and Home keyboard navigation	passed
+navigation-data.spec.ts:103	[Collapse] exposes collapsed headers as accessible buttons	passed
+navigation-data.spec.ts:109	[Collapse] keeps a keyboard-expanded item controlled and visible	passed
+navigation-data.spec.ts:117	[CollapseItem] links each item header to its panel	passed
+navigation-data.spec.ts:127	[CollapseItem] reveals slotted item content after activation	passed
+navigation-data.spec.ts:133	[Collapse] accordion mode closes the previous item	passed
+navigation-data.spec.ts:144	[CollapseItem] disabled item ignores pointer and keyboard activation	passed
+navigation-data.spec.ts:153	[Collapse] external model updates replace the expanded set	passed
+navigation-data.spec.ts:161	[FloatButton] renders its description and badge count	passed
+navigation-data.spec.ts:167	[FloatButton] emits clicks through its button semantics	passed
+navigation-data.spec.ts:173	[BackTop] remains hidden below its visibility threshold	passed
+navigation-data.spec.ts:177	[BackTop] becomes visible and restores its element scroll target	passed
+navigation-data.spec.ts:190	[Image] loads its data source with explicit dimensions and alt text	passed
+navigation-data.spec.ts:199	[Image] opens its own preview and supports toolbar zoom	passed
+navigation-data.spec.ts:207	[Image] replaces a failed source with the configured fallback image	passed
+navigation-data.spec.ts:215	[ImagePreview] opens at the selected item and reports its counter	passed
+navigation-data.spec.ts:221	[ImagePreview] supports keyboard navigation and Escape dismissal	passed
+navigation-data.spec.ts:230	[ImagePreview] renders every supplied item as a keyboard-reachable thumbnail	passed
+navigation-data.spec.ts:236	[ImagePreview] opens a thumbnail through Enter keyboard activation	passed
+navigation-data.spec.ts:243	[ImagePreview] resets zoom after toolbar zoom changes	passed
+navigation-data.spec.ts:251	[Masonry] distributes all items across configured columns	passed
+navigation-data.spec.ts:257	[Masonry] creates three distinct nonzero geometric columns	passed
+navigation-data.spec.ts:268	[Masonry] recomputes responsive columns after a narrow viewport resize	passed
+navigation-data.spec.ts:276	[Masonry] keeps item rectangles non-overlapping within each column	passed
+navigation-data.spec.ts:291	[Menu] exposes vertical menu orientation and initially unselected items	passed
+navigation-data.spec.ts:297	[Menu] synchronizes item selection and submenu expansion	passed
+navigation-data.spec.ts:305	[Menu] exposes disabled submenu items to assistive technology	passed
+navigation-data.spec.ts:311	[Menu] selects a top-level item and updates its controlled output	passed
+navigation-data.spec.ts:319	[Menu] moves keyboard focus between enabled top-level items	passed
+navigation-data.spec.ts:327	[Menu] expands the focused submenu with ArrowRight	passed
+navigation-data.spec.ts:334	[Pagination] marks the controlled current page in its navigation landmark	passed
+navigation-data.spec.ts:340	[Pagination] updates controlled state when a page button is activated	passed
+navigation-data.spec.ts:347	[Pagination] exposes disabled previous control at the first-page boundary	passed
+navigation-data.spec.ts:354	[Pagination] next and previous controls synchronize the current page	passed
+navigation-data.spec.ts:362	[Pagination] disables next at the final page boundary	passed
+navigation-data.spec.ts:370	[Pagination] page-size selection updates controlled size and page count	passed
+navigation-data.spec.ts:378	[Pagination] quick jumper clamps values to the final page	passed
+navigation-data.spec.ts:387	[Table] renders body rows from its data source	passed
+navigation-data.spec.ts:393	[Table] sorts rows and updates aria-sort through its sortable header	passed
+navigation-data.spec.ts:401	[TableColumn] renders each leaf declaration as a column header	passed
+navigation-data.spec.ts:407	[TableColumn] resolves declared data indexes into cells	passed
+navigation-data.spec.ts:412	[TableColumnGroup] spans its two declared child columns	passed
+navigation-data.spec.ts:416	[TableColumnGroup] produces a two-row grouped table header	passed
+navigation-data.spec.ts:420	[TableSummary] renders slotted summary content after body rows	passed
+navigation-data.spec.ts:426	[TableSummary] remains stable when the body is sorted	passed
+navigation-data.spec.ts:432	[Tree] exposes tree and collapsed root treeitem semantics	passed
+navigation-data.spec.ts:438	[Tree] expands by keyboard and synchronizes selected child state	passed
+navigation-data.spec.ts:448	[Tree] assigns correct hierarchy levels to roots and children	passed
+navigation-data.spec.ts:457	[Tree] omits expansion state from leaf nodes	passed
+navigation-data.spec.ts:464	[Tree] moves focus to the last visible node with End	passed
+navigation-data.spec.ts:471	[Tree] returns focus to the first node with Home	passed
+navigation-data.spec.ts:479	[Tree] moves into the first child when ArrowRight is pressed twice	passed
+navigation-data.spec.ts:488	[Tree] collapses an expanded parent with ArrowLeft	passed
+navigation-data.spec.ts:498	[Tree] checkable mode updates checked state and controlled keys	passed
+navigation-data.spec.ts:506	[Tree] disabled nodes ignore selection and checkbox operations	passed
+navigation-data.spec.ts:516	[Tree] lazy nodes load children on first expansion only	passed
+navigation-data.spec.ts:527	[Tree] filter predicate retains matching nodes and their ancestors	passed
+navigation-data.spec.ts:535	[Tree] external controlled updates synchronize selection and checks	passed
+overlays.spec.ts:8	[ConfigProvider] applies RTL direction to its subtree	passed
+overlays.spec.ts:12	[ConfigProvider] applies the configured primary color token	passed
+overlays.spec.ts:16	[ConfigProvider] applies the compact control height token	passed
+overlays.spec.ts:20	[Modal] opens with dialog semantics and an accessible title	passed
+overlays.spec.ts:27	[Modal] exposes title and body through labelledby and describedby	passed
+overlays.spec.ts:36	[Modal] updates v-model when the close button is used	passed
+overlays.spec.ts:42	[Modal] emits ok from the primary footer action	passed
+overlays.spec.ts:48	[Modal] emits cancel from the secondary footer action	passed
+overlays.spec.ts:54	[Modal] closes when its mask is clicked	passed
+overlays.spec.ts:60	[Modal] ignores mask clicks when maskClosable is false	passed
+overlays.spec.ts:66	[Modal] ignores Escape when closeOnEsc is false	passed
+overlays.spec.ts:72	[Modal] hides both the close button and footer when configured	passed
+overlays.spec.ts:79	[Modal] destroyOnClose removes child state from the DOM	passed
+overlays.spec.ts:86	[Modal] moves focus into the newly opened dialog	passed
+overlays.spec.ts:92	[Modal] traps forward Tab navigation inside the dialog	passed
+overlays.spec.ts:100	[Modal] restores focus to a marked trigger after close	passed
+overlays.spec.ts:107	[Modal] locks and restores body scrolling	passed
+overlays.spec.ts:114	[Modal] Escape closes only the top child dialog	passed
+overlays.spec.ts:122	[Modal] nested dialogs keep body scroll locked after the child closes	passed
+overlays.spec.ts:129	[Drawer] opens with dialog semantics and an accessible title	passed
+overlays.spec.ts:134	[Drawer] applies its left placement modifier	passed
+overlays.spec.ts:139	[Drawer] renders string footer content	passed
+overlays.spec.ts:146	[Drawer] updates v-model when the close button is used	passed
+overlays.spec.ts:152	[Drawer] closes when its mask is clicked	passed
+overlays.spec.ts:158	[Drawer] ignores mask clicks when maskClosable is false	passed
+overlays.spec.ts:165	[Drawer] ignores Escape when closeOnEsc is false	passed
+overlays.spec.ts:171	[Drawer] hides both close affordance and footer when configured	passed
+overlays.spec.ts:178	[Drawer] destroyOnClose removes child state from the DOM	passed
+overlays.spec.ts:185	[Drawer] moves focus into the newly opened panel	passed
+overlays.spec.ts:191	[Drawer] locks and restores body scrolling	passed
+overlays.spec.ts:198	[Drawer] Escape closes only the top nested drawer	passed
+overlays.spec.ts:206	[Drawer] nested drawers retain body scroll lock after child close	passed
+overlays.spec.ts:213	[Dropdown] exposes menu popup state from its trigger	passed
+overlays.spec.ts:221	[Dropdown] selects an item and closes its menu	passed
+overlays.spec.ts:228	[Dropdown] supports keyboard item selection	passed
+overlays.spec.ts:236	[Dropdown] exposes disabled menu items and refuses their selection	passed
+overlays.spec.ts:244	[Dropdown] disabled triggers do not open a menu	passed
+overlays.spec.ts:249	[Dropdown] hover trigger opens its menu	passed
+overlays.spec.ts:254	[Dropdown] hideOnClick false preserves the menu after selection	passed
+overlays.spec.ts:261	[Dropdown] Escape closes an open dropdown	passed
+overlays.spec.ts:267	[Popover] click trigger opens an accessible dialog	passed
+overlays.spec.ts:274	[Popover] follows dark-theme feedback overlay text tokens	passed
+overlays.spec.ts:286	[Popover] Escape closes a click popover	passed
+overlays.spec.ts:292	[Popover] outside click closes a click popover	passed
+overlays.spec.ts:298	[Popover] focus trigger opens and blur closes content	passed
+overlays.spec.ts:306	[Popover] disabled trigger never opens content	passed
+overlays.spec.ts:311	[Popover] manual v-model opens content	passed
+overlays.spec.ts:316	[Popover] manual v-model closes content on the second toggle	passed
+overlays.spec.ts:323	[Tooltip] hover exposes a tooltip role	passed
+overlays.spec.ts:328	[Tooltip] follows dark-theme feedback overlay text tokens	passed
+overlays.spec.ts:339	[Tooltip] trigger references the visible tooltip through describedby	passed
+overlays.spec.ts:348	[Tooltip] moving away hides hover content	passed
+overlays.spec.ts:354	[Tooltip] focus trigger opens a tooltip	passed
+overlays.spec.ts:359	[Tooltip] click trigger toggles a tooltip	passed
+overlays.spec.ts:367	[Tooltip] disabled trigger never opens content	passed
+overlays.spec.ts:372	[Tooltip] manual v-model controls visibility	passed
+overlays.spec.ts:380	[Popconfirm] opens with title and description	passed
+overlays.spec.ts:386	[Popconfirm] confirm action emits and closes	passed
+overlays.spec.ts:393	[Popconfirm] cancel action emits and closes	passed
+overlays.spec.ts:400	[Popconfirm] disabled trigger never opens confirmation	passed
+overlays.spec.ts:405	[Popconfirm] focus trigger confirms through its action	passed
+overlays.spec.ts:411	[Popconfirm] focus trigger cancels through its action	passed
+overlays.spec.ts:418	[Message] info shortcut renders its typed item	passed
+overlays.spec.ts:418	[Message] success shortcut renders its typed item	passed
+overlays.spec.ts:418	[Message] warning shortcut renders its typed item	passed
+overlays.spec.ts:418	[Message] error shortcut renders its typed item	passed
+overlays.spec.ts:418	[Message] loading shortcut renders its typed item	passed
+overlays.spec.ts:426	[Message] defaults to an assertive alert live region	passed
+overlays.spec.ts:432	[Message] supports a polite status live region	passed
+overlays.spec.ts:437	[Message] supports independent top-left and bottom-right placements	passed
+overlays.spec.ts:443	[Message] maxCount ejects the oldest item	passed
+overlays.spec.ts:449	[Message] close button invokes onClose and removes the item	passed
+overlays.spec.ts:457	[Message] returned handle closes only its own item	passed
+overlays.spec.ts:465	[Message] destroy removes all placement containers	passed
+overlays.spec.ts:472	[Notification] info shortcut renders title and description	passed
+overlays.spec.ts:472	[Notification] success shortcut renders title and description	passed
+overlays.spec.ts:472	[Notification] warning shortcut renders title and description	passed
+overlays.spec.ts:472	[Notification] error shortcut renders title and description	passed
+overlays.spec.ts:480	[Notification] defaults to an assertive atomic live region	passed
+overlays.spec.ts:487	[Notification] keeps symmetric inline margins on narrow screens	passed
+overlays.spec.ts:500	[Notification] supports a polite status live region	passed
+overlays.spec.ts:508	[Notification] supports top-left and bottom placements	passed
+overlays.spec.ts:514	[Notification] maxCount ejects the oldest item	passed
+overlays.spec.ts:520	[Notification] close button invokes onClose and removes the item	passed
+overlays.spec.ts:528	[Notification] returned handle closes only its own item	passed
+overlays.spec.ts:536	[Notification] destroy removes all placement containers	passed
