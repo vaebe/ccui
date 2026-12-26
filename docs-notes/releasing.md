@@ -29,19 +29,19 @@ node scripts/publish.mjs --use-current-version --resume    # 中断后续发
 2. **工作区与质量门禁** —— 除允许提前编辑的根 `CHANGELOG.md` 外，工作区必须干净；在修改版本文件前依次执行 `pnpm check`、`pnpm test`、`pnpm check:e2e-coverage`。
 3. **版本号 bump** —— 用 `bumpp` 同步更新四个公开包版本。
 4. **Changelog 检查** —— 根 `CHANGELOG.md` 必须存在 `## [目标版本]` 标题。它是唯一正式发布说明，会和四个版本文件一起进入 release commit。
-5. **本地 release commit** —— 构建和发包前固定源码版本；成功前不推送。
-6. **顺序构建**：
+5. **Registry 预检** —— 普通发布要求四个目标版本都不存在；只有显式 `--resume` 才能跳过已存在包。
+6. **本地 release commit** —— 构建和发包前固定源码版本；成功前不推送。
+7. **顺序构建**：
    - icons：`pnpm --filter @vaebe/ccui-icons build`（tsdown 出 `dist/`）
    - ccui：`cli generate:theme` → `cli create -t ccui` → `cli build` → `cli release`
    - ai：`pnpm --filter @vaebe/ccui-ai build`，使用基础包声明生成 AI 类型和样式
    - resolver：`pnpm --filter @vaebe/unplugin-vue-components-ccui build`
    - consumer fixture：验证主入口、组件 subpath、CSS 与 resolver 能被下游构建
-7. **固定 pack 产物** —— 四个包全部通过 `pnpm pack` 生成临时 tarball，发布阶段不再重新构建。
-8. **Registry 预检** —— 普通发布要求四个目标版本都不存在；只有显式 `--resume` 才能跳过已存在包。
+8. **固定 pack 产物** —— 四个包各生成一次临时 tarball，两个干净项目均从同一批归档安装。安装来源、类型、生产构建或 Chromium 交互任一失败即终止。发布阶段复用这批归档。
 9. **隔离发布** —— 先发布到 `release-<version>` 临时 dist-tag；四个包全部成功后，再统一提升到目标 `beta` / `latest`。
 10. **Git 收尾** —— 创建 annotated tag `v<version>`，最后 push release commit 与 tag。
 
-`pnpm release:dry` 会运行质量门禁、构建和 pack，但不会 fetch、bump、查询 registry、创建 commit/tag、修改 dist-tag 或 push。npm 的 `publish --dry-run` 仍会查询 registry 并对已发布版本报 E409，因此离线预演以四个固定 tarball 成功生成为完成标准。
+`pnpm release:dry` 会运行质量门禁、构建和 pack，但不会 fetch、bump、查询 registry、创建 commit/tag、修改 dist-tag 或 push。首次使用请执行 `pnpm e2e:install` 并按[消费示例](../examples/consumer/README.md)准备依赖缓存。预演离线安装，缺少缓存会直接失败。脚本将归档摘要、源码标识、安装记录和两份锁文件保存在 `test-results/release/<提交前12位>-*/`。成功或失败退出都会删除临时归档与安装目录。
 
 ## 2FA / 鉴权（重点）
 

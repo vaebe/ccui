@@ -469,7 +469,12 @@ if (!DRY_RUN && !USE_CURRENT_VERSION) createReleaseCommit(VERSION)
 buildPackages()
 const packedPackages = packPackages(VERSION)
 
-// npm publish --dry-run 仍会查询 registry 并对已发布版本报 E409；pack 成功即完成离线预演。
+step('验证同批归档的基础项目与 AI 组合项目')
+const { verifyArchives } = await import('../examples/consumer/verify.mjs')
+await verifyArchives(packedPackages, VERSION, {
+  head: gitText(['rev-parse', 'HEAD']),
+  changedPaths: changedPaths(),
+})
 if (DRY_RUN) {
   rl.close()
   warn('dry-run 完成：tarball 已验证；未查询 registry、未发布、未改 dist-tag、未创建 tag 或推送')

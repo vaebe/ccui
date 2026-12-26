@@ -116,3 +116,26 @@ app.use(CcButton)
 app.use(CcCard)
 CcMessage.success('保存成功')
 ```
+
+### 调整主题、局部样式与图标
+
+1. 将旧的 `theme.token.colorPrimary` 迁移到 `theme.token.primary`，自定义 CSS 使用 `var(--ccui-primary)` 和 `var(--ccui-on-primary)`。通过 `mode` 选择 light、dark 或 system，通过 `palette` 选择 graphite 或 clay。嵌套的 CcConfigProvider 只需指定要覆盖的值。
+2. 用组件文档列出的 `ui` 区域名设置 class，替换依赖内部 DOM 结构的选择器。需要自行编写外观时传入 `unstyled`。
+3. 直接使用图标的项目显式安装同版 `@vaebe/ccui-icons`，从图标子路径按名引入。以下示例把搜索图标放在按钮的 icon 插槽里。
+
+```vue
+<script setup lang="ts">
+import { CcButton, CcConfigProvider } from '@vaebe/ccui'
+import { Search } from '@vaebe/ccui-icons/icons/search'
+import '@vaebe/ccui/style.css'
+</script>
+
+<template>
+  <cc-config-provider :theme="{ palette: 'clay', mode: 'light', token: { primary: '#185538' } }">
+    <cc-button type="primary" :ui="{ content: 'search-label' }">
+      <template #icon><Search /></template>
+      搜索
+    </cc-button>
+  </cc-config-provider>
+</template>
+```

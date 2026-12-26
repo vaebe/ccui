@@ -8,7 +8,7 @@
     "build": "vp build --config vite.workspace.ts",
     "dev": "vp dev --config vite.workspace.ts",
     "preview": "vp preview",
-    "verify": "node verify.mjs"
+    "verify": "node pack.mjs"
   },
   "dependencies": {
     "@vaebe/ccui": "workspace:*",
