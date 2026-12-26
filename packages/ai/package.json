@@ -1,0 +1,63 @@
+{
+  "name": "@vaebe/ccui-ai",
+  "version": "2.2.0",
+  "description": "Vue 3 components for personal AI assistants",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaebe/ccui.git"
+  },
+  "style": "dist/style.css",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./ui/*": "./dist/ui/*",
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "latest"
+  },
+  "scripts": {
+    "generate": "node generate.mjs",
+    "test": "node generate.mjs && vp test run",
+    "build": "node generate.mjs && vp build && vue-tsc -p tsconfig.build.json && node prepare-styles.mjs"
+  },
+  "dependencies": {
+    "@vaebe/ccui-icons": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vitejs/plugin-vue-jsx": "^5.1.5",
+    "@vue/test-utils": "^2.4.6",
+    "jsdom": "^24.1.3",
+    "sass": "^1.93.3",
+    "typescript": "^5.9.3",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:",
+    "vue": "3.5.33",
+    "vue-tsc": "^3.2.7"
+  },
+  "peerDependencies": {
+    "@vaebe/ccui": "workspace:^",
+    "vue": "^3.5.0"
+  }
+}

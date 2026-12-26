@@ -47,3 +47,5 @@ test-results/
 .claude
 .codeflicker
 docs-notes/screenshots
+packages/ai/ui/index.ts
+packages/ai/ui/entries.json

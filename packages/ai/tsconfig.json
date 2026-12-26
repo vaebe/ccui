@@ -1,0 +1,8 @@
+{
+  "extends": "../ccui/tsconfig.json",
+  "compilerOptions": {
+    "jsxImportSource": "vue",
+    "paths": { "@vaebe/ccui": ["../ccui/ui/vue-ccui.ts"], "@vaebe/ccui-ai": ["./ui/index.ts"] }
+  },
+  "include": ["ui/**/*.ts", "ui/**/*.tsx", "ui/**/*.vue", "../ccui/env.d.ts", "../ccui/index.d.ts"]
+}
