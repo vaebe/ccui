@@ -187,10 +187,13 @@ dialog.ccui-overlay p {
   color: var(--ccui-text-secondary);
   margin: 0 0 var(--ccui-space-24);
 }
-dialog.ccui-overlay form {
+dialog.ccui-overlay form,
+.ccui-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(72px, 1fr);
+  width: fit-content;
+  margin-inline-start: auto;
   justify-content: flex-end;
   gap: var(--ccui-space-8);
-}
-dialog.ccui-overlay button {
-  min-width: 72px;
 }

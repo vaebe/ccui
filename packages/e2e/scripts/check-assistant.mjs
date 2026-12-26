@@ -7,6 +7,20 @@ try {
   await page.goto(new URL('../../../examples/preview/index.html', import.meta.url).href)
   const assistant = page.getByRole('region', { name: '会议助手' })
   const button = (name) => assistant.getByRole('button', { name, exact: true })
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    const actions = await Promise.all(
+      ['拒绝', '同意'].map((name) =>
+        button(name).evaluate((el) => {
+          const { width, height, y } = el.getBoundingClientRect()
+          const { borderWidth, lineHeight, padding } = getComputedStyle(el)
+          return { width, height, y, borderWidth, lineHeight, padding }
+        }),
+      ),
+    )
+    expect(actions[0]).toEqual(actions[1])
+    expect(actions[0].width).toBeGreaterThanOrEqual(72)
+  }
   const draft = assistant.getByRole('textbox')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await draft.fill('会议记录')
