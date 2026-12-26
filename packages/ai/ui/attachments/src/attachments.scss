@@ -1,0 +1,65 @@
+@use '../../shared/styles/control';
+.ccui-attachments {
+  @include control.focus-ring;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccui-space-8);
+  min-height: var(--ccui-height-sm);
+  button {
+    @include control.reset-button;
+  }
+  &__item {
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: var(--ccui-space-4);
+  }
+  &__name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  &__remove,
+  &__preview button {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--ccui-height-sm);
+    height: var(--ccui-height-sm);
+  }
+  &__preview {
+    button {
+      margin-inline-start: auto;
+    }
+    img {
+      display: block;
+      max-width: 80vw;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font-sm);
+    .ccui-attachments__item {
+      background: var(--ccui-surface);
+      padding-inline-start: var(--ccui-space-8);
+      border-radius: var(--ccui-radius-control);
+    }
+    button {
+      border-radius: var(--ccui-radius-small);
+      &:hover:enabled {
+        background: var(--ccui-hover);
+      }
+    }
+    button.ccui-attachments__name {
+      text-decoration: underline;
+    }
+    .ccui-attachments__preview {
+      background: var(--ccui-overlay);
+      color: inherit;
+      border: 0;
+      border-radius: var(--ccui-radius-dialog);
+    }
+  }
+}

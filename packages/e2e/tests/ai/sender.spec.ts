@@ -1,0 +1,95 @@
+import { expect, test } from '../support/test'
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/?ai=sender')
+})
+
+test('[CcSender] grows above the toolbar with one rounded focus ring', async ({ page }) => {
+  const editor = page.getByRole('textbox')
+  await editor.focus()
+  const root = page.locator('.composer')
+  await expect(root).toHaveCSS('outline-style', 'solid')
+  await expect(root).toHaveCSS('border-radius', '20px')
+  await expect(editor).toHaveCSS('outline-style', 'none')
+  const before = await editor.evaluate((el) => el.clientHeight)
+  await editor.fill('第一行')
+  await editor.press('Shift+Enter')
+  await editor.press('a')
+  await expect.poll(() => editor.evaluate((el) => el.clientHeight)).toBeGreaterThan(before)
+  await expect(page.getByText('会议记录')).toBeVisible()
+  await expect(page.getByRole('button', { name: '语音' })).toBeVisible()
+})
+
+test('[CcSender] keeps stopping pending until a reply arrives', async ({ page }) => {
+  const editor = page.getByRole('textbox')
+  await editor.fill('你好')
+  await editor.dispatchEvent('compositionstart')
+  await editor.press('Enter')
+  await editor.dispatchEvent('compositionend')
+  await expect(page.getByRole('status')).toHaveText('0 / 0')
+  await editor.press('Enter')
+  const stop = page.getByRole('button', { name: '停止' })
+  await stop.click()
+  await expect(stop).toBeDisabled()
+  await expect(page.getByRole('status')).toHaveText('1 / 1')
+  await page.getByText('回传').click()
+  await expect(page.getByRole('button', { name: '发送' })).toBeEnabled()
+})
+
+test('[CcSuggestion] cancels commands without losing a draft or sending', async ({ page }) => {
+  const input = page.getByRole('textbox')
+  await input.fill('先记录 /')
+  await expect(page.getByRole('option', { name: '摘要' })).toBeVisible()
+  await input.press('Escape')
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+  await expect(input).toHaveValue('先记录 /')
+  await expect(page.getByRole('status')).toHaveText('0 / 0')
+  await input.fill('/摘')
+  await input.press('Enter')
+  await expect(input).toHaveValue('/摘要 ')
+  await expect(page.getByRole('status')).toHaveText('0 / 0')
+})
+
+test('[CcSuggestion] selects a mention in the middle and retains the suffix', async ({ page }) => {
+  const input = page.getByRole('textbox')
+  await input.fill('请 明天确认')
+  await input.press('Home')
+  await input.press('ArrowRight')
+  await input.pressSequentially('@')
+  await input.press('ArrowDown')
+  await input.press('Enter')
+  await expect(input).toHaveValue('请@小李 明天确认')
+  await expect(page.getByRole('status')).toHaveText('0 / 0')
+})
+
+test('[CcAttachments] previews a pasted image locally and removes it without sending', async ({ page }) => {
+  const input = page.getByRole('textbox')
+  await input.fill('草稿')
+  await input.evaluate((el) => {
+    const data = new DataTransfer()
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"><circle cx="10" cy="10" r="10"/></svg>'
+    data.items.add(new File([svg], '图.svg', { type: 'image/svg+xml' }))
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }))
+  })
+  await page.getByRole('button', { name: '预览 图.svg' }).click({ timeout: 5000 })
+  const preview = page.getByRole('dialog')
+  await expect(preview).toBeVisible()
+  await expect.poll(() => preview.getByRole('img').evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(30)
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: '移除 图.svg' }).click()
+  await expect(page.getByText('图.svg')).toHaveCount(0)
+  await expect(input).toHaveValue('草稿')
+  await expect(page.getByRole('status')).toHaveText('0 / 0')
+})
+
+test('[CcAttachments] drops multiple files and sends only those kept', async ({ page }) => {
+  const input = page.getByRole('textbox')
+  await input.evaluate((el) => {
+    const data = new DataTransfer()
+    for (const name of ['first.txt', 'second.txt']) data.items.add(new File(['ok'], name))
+    el.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }))
+  })
+  await page.getByRole('button', { name: '移除 first.txt' }).click({ timeout: 5000 })
+  await page.getByRole('button', { name: '发送' }).click()
+  await expect(page.getByRole('status')).toHaveText('1 / 0 second.txt')
+})

@@ -1,0 +1,82 @@
+@use '../../shared/styles/control';
+.ccui-sender {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ccui-space-12);
+  min-width: 0;
+  &:has(> .ccui-sender__editor:focus) {
+    outline: 2px solid var(--ccui-focus, currentColor);
+    outline-offset: var(--ccui-focus-offset, 2px);
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+  &__editor {
+    width: 100%;
+    box-sizing: border-box;
+    resize: none;
+    field-sizing: content;
+    min-height: 1lh;
+    max-height: var(--ccui-sender-max-height, 8lh);
+    :where(&) {
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      border: 0;
+      padding: 0;
+    }
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+  &__toolbar,
+  &__tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--ccui-space-8);
+  }
+  &__actions {
+    gap: var(--ccui-space-8);
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+  }
+  &__attach,
+  &__action {
+    @include control.reset-button;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--ccui-height);
+    height: var(--ccui-height);
+  }
+  &:where(:not([data-unstyled])) {
+    padding: var(--ccui-space-16);
+    border-radius: var(--ccui-sender-radius, var(--ccui-radius-sender));
+    border: 1px solid var(--ccui-border);
+    color: var(--ccui-text);
+    background: var(--ccui-input);
+    font-size: var(--ccui-font);
+    line-height: var(--ccui-body-line-height);
+    .ccui-sender__editor::placeholder {
+      color: var(--ccui-text-placeholder);
+    }
+    .ccui-sender__attach {
+      border-radius: var(--ccui-radius-round);
+      &:hover:enabled {
+        background: var(--ccui-hover);
+      }
+    }
+    .ccui-sender__action {
+      border-radius: var(--ccui-radius-round);
+      background: var(--ccui-primary);
+      color: var(--ccui-on-primary);
+      &:disabled {
+        background: var(--ccui-disabled);
+        color: var(--ccui-text-disabled);
+      }
+    }
+  }
+}
