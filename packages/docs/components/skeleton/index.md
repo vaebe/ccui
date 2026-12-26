@@ -1,4 +1,4 @@
-# Skeleton 骨架屏
+# CcSkeleton 骨架屏
 
 在内容真正加载完成前先显示一个轮廓占位，缓解"白屏 + 跳动"的视觉割裂。
 
@@ -16,7 +16,7 @@
 
 ```vue
 <template>
-  <c-skeleton />
+  <cc-skeleton />
 </template>
 ```
 
@@ -30,7 +30,7 @@
 
 ```vue
 <template>
-  <c-skeleton active />
+  <cc-skeleton active />
 </template>
 ```
 
@@ -44,9 +44,9 @@
 
 ```vue
 <template>
-  <c-skeleton avatar />
+  <cc-skeleton avatar />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <c-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
+  <cc-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
 </template>
 ```
 
@@ -60,9 +60,9 @@
 
 ```vue
 <template>
-  <c-skeleton :paragraph="{ rows: 4 }" />
+  <cc-skeleton :paragraph="{ rows: 4 }" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <c-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
+  <cc-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
 </template>
 ```
 
@@ -76,9 +76,9 @@
 
 ```vue
 <template>
-  <c-skeleton :title="{ width: 240 }" :paragraph="false" />
+  <cc-skeleton :title="{ width: 240 }" :paragraph="false" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <c-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
+  <cc-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
 </template>
 ```
 
@@ -92,7 +92,7 @@
 
 ```vue
 <template>
-  <c-skeleton round active avatar :paragraph="{ rows: 3 }" />
+  <cc-skeleton round active avatar :paragraph="{ rows: 3 }" />
 </template>
 ```
 
@@ -120,7 +120,7 @@ refresh()
 </script>
 
 <template>
-  <c-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
+  <cc-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
     <div style="display: flex; gap: 12px">
       <div
         style="width: 48px; height: 48px; border-radius: 50%; background: #1677ff; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600"
@@ -132,8 +132,8 @@ refresh()
         <p style="margin: 4px 0; color: var(--ccui-color-text-secondary)">这里是异步取回的内容…</p>
       </div>
     </div>
-  </c-skeleton>
-  <c-button style="margin-top: 12px" @click="refresh">重新加载</c-button>
+  </cc-skeleton>
+  <cc-button style="margin-top: 12px" @click="refresh">重新加载</cc-button>
 </template>
 ```
 
@@ -157,3 +157,7 @@ refresh()
 | 名称    | 说明                               |
 | ------- | ---------------------------------- |
 | default | `loading=false` 时的真实内容渲染区 |
+
+## 外观定制
+
+`ui` 可为`root`、`avatar`、`title`、`content`、`paragraph`、`row` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

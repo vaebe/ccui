@@ -4,7 +4,9 @@
   margin: 0 8px;
   padding: 16px;
   text-align: center;
-  color: $ccui-color-text-disabled;
+  &:where(:not([data-unstyled])) {
+    color: $ccui-color-text-secondary;
+  }
 
   &__image {
     height: 100px;
@@ -20,8 +22,10 @@
   }
 
   &__description {
-    color: $ccui-color-text-disabled;
-    font-size: $ccui-font-size;
+    :where(.ccui-empty:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      font-size: $ccui-font-size;
+    }
   }
 
   &__footer {

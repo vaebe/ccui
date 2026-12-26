@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface SkeletonAvatarShape {
@@ -13,6 +14,7 @@ export interface SkeletonParagraphShape {
 }
 
 export const skeletonProps = {
+  ...uiProps<'avatar' | 'title' | 'content' | 'paragraph' | 'row'>(),
   active: {
     type: Boolean,
     default: false,
