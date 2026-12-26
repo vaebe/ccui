@@ -171,7 +171,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -185,14 +185,14 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="brand" label="品牌色" prop="brand">
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="brand" label="品牌色" prop="brand">
       <c-color-picker v-model="form.brand" show-text />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
       <c-button type="primary" @click="formRef?.validate()">校验</c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 

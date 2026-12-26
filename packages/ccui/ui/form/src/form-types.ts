@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ComputedRef, ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
 
 export type FormNamePath = string | number | Array<string | number>
@@ -97,6 +98,7 @@ export interface FormItemContext {
 }
 
 export interface FormContext {
+  unstyled: Ref<boolean>
   model: Ref<FormModel>
   rules: Ref<FormRules>
   initialValues: Ref<FormModel>
@@ -144,6 +146,7 @@ export interface FormListOperation {
 }
 
 export interface FormListContext {
+  keyAt: (index: number) => number | undefined
   prefixName: ComputedRef<Array<string | number>>
 }
 
@@ -178,6 +181,7 @@ export interface FormProviderContext {
 export const formProviderInjectionKey: InjectionKey<FormProviderContext> = Symbol('ccuiFormProvider')
 
 export const formProps = {
+  ...uiProps(),
   model: {
     type: Object as PropType<FormModel>,
     default: () => ({}),
@@ -258,6 +262,7 @@ export const formProps = {
 } as const
 
 export const formItemProps = {
+  ...uiProps<'label' | 'optional' | 'content' | 'control' | 'feedback' | 'message' | 'extra'>(),
   /**
    * 字段名，对应 Form `model` 的 key；嵌套用数组（如 `['user', 'email']`）。
    */

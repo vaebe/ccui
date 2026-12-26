@@ -188,7 +188,7 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -203,14 +203,14 @@ const options = [{ value: 'zhejiang', label: '浙江', children: [{ value: 'hang
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="region" label="地区" prop="region">
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="region" label="地区" prop="region">
       <cc-cascader v-model="form.region" :options="options" />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
       <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -399,7 +399,7 @@ const value = ref([])
 
 ## 校验状态 status
 
-`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<c-form-item>` 时会自动继承。
+`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<cc-form-item>` 时会自动继承。
 
 :::demo
 

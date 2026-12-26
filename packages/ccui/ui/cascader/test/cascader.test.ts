@@ -5,7 +5,7 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import { CcCascader } from '../index'
 import { settleCascaderLoadData } from '../src/cascader'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 
 const ns = useNamespace('cascader', true)
 const wrappers: VueWrapper[] = []
@@ -346,19 +346,19 @@ describe('cascader size and status', () => {
 })
 
 describe('cascader integrations', () => {
-  it('inherits validate status from FormItem', async () => {
+  it('inherits validate status from CcFormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ region: string[] | null }>({ region: null })
         const rules = { region: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  FormItem,
+                  CcFormItem,
                   { name: 'region', prop: 'region' },
                   { default: () => h(CcCascader, { options, modelValue: model.value.region }) },
                 ),
@@ -369,7 +369,7 @@ describe('cascader integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -380,19 +380,19 @@ describe('cascader integrations', () => {
     ).toBe(true)
   })
 
-  it('triggers FormItem blur validation when the input loses focus', async () => {
+  it('triggers CcFormItem blur validation when the input loses focus', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ region: string[] | null }>({ region: null })
         const rules = { region: [{ required: true, trigger: 'blur' as const, message: '请选择地区' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  FormItem,
+                  CcFormItem,
                   { name: 'region', prop: 'region' },
                   { default: () => h(CcCascader, { options, modelValue: model.value.region }) },
                 ),

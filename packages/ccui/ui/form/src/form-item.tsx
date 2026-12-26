@@ -8,7 +8,10 @@ import type {
   FormValidateTrigger,
 } from './form-types'
 import { computed, defineComponent, h, inject, onMounted, onUnmounted, provide, ref, watch } from 'vue'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { AlertCircle } from '@vaebe/ccui-icons/icons/alert-circle'
+import { CheckCircle } from '@vaebe/ccui-icons/icons/check-circle'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
+import { Loading } from '@vaebe/ccui-icons/icons/loading'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { formInjectionKey, formItemInjectionKey, formItemProps, formListInjectionKey } from './form-types'
 
@@ -43,7 +46,7 @@ import './form.scss'
 let formItemId = 0
 
 export default defineComponent({
-  name: 'CFormItem',
+  name: 'CcFormItem',
   props: formItemProps,
   setup(props: FormItemProps, { expose, slots }) {
     const ns = useNamespace('form-item')
@@ -319,10 +322,15 @@ export default defineComponent({
       form?.addField(fieldContext)
     })
 
+    // A list splice already removed this row. Its old path may now refer to the next row.
+    const rowIndex = normalizeNamePath(props.name)[0]
+    const rowKey = typeof rowIndex === 'number' ? formList?.keyAt(rowIndex) : undefined
     onUnmounted(() => {
       validationGeneration += 1
       cancelPendingDebouncedValidations()
       form?.removeField(fieldContext)
+      const index = normalizeNamePath(props.name)[0]
+      if (rowKey !== undefined && typeof index === 'number' && rowKey !== formList?.keyAt(index)) return
       const itemPreserve = props.preserve
       const formPreserve = form?.preserve.value ?? true
       const shouldPreserve = itemPreserve === undefined ? formPreserve : itemPreserve
@@ -361,13 +369,13 @@ export default defineComponent({
 
       const content = [
         slots.label?.() || props.label,
-        shouldShowOptional.value ? h('span', { class: ns.e('optional') }, ' (optional)') : null,
+        shouldShowOptional.value ? h('span', { class: [ns.e('optional'), props.ui?.optional] }, ' (optional)') : null,
       ]
 
       return h(
         'label',
         {
-          class: [ns.e('label'), mergedColon.value && ns.em('label', 'colon')],
+          class: [ns.e('label'), props.ui?.label, mergedColon.value && ns.em('label', 'colon')],
           style: labelStyle.value,
           for: props.htmlFor || undefined,
         },
@@ -380,21 +388,12 @@ export default defineComponent({
       if (!effectiveHasFeedback.value) return null
       const status = currentStatus.value
       if (!status) return null
-      const iconName =
-        status === 'success'
-          ? 'mdi:check-circle'
-          : status === 'error'
-            ? 'mdi:close-circle'
-            : status === 'warning'
-              ? 'mdi:alert-circle'
-              : ''
-      const fallback = status === 'validating' ? '◌' : ''
-      const content = iconName ? renderIconNode(iconName) : fallback
-      if (!content) return null
+      const icon = { success: CheckCircle, error: CloseCircle, warning: AlertCircle, validating: Loading }[status]
+      const content = h(icon)
       return h(
         'span',
         {
-          class: [ns.e('feedback'), ns.em('feedback', status)],
+          class: [ns.e('feedback'), props.ui?.feedback, ns.em('feedback', status)],
           'aria-hidden': 'true',
         },
         content,
@@ -402,15 +401,22 @@ export default defineComponent({
     }
 
     const renderContent = () =>
-      h('div', { class: ns.e('content'), style: wrapperStyle.value }, [
-        h('div', { class: [ns.e('control'), effectiveHasFeedback.value && ns.em('control', 'has-feedback')] }, [
-          slots.default?.(),
-          renderFeedbackIcon(),
-        ]),
+      h('div', { class: [ns.e('content'), props.ui?.content], style: wrapperStyle.value }, [
+        h(
+          'div',
+          {
+            class: [ns.e('control'), props.ui?.control, effectiveHasFeedback.value && ns.em('control', 'has-feedback')],
+          },
+          [slots.default?.(), renderFeedbackIcon()],
+        ),
         currentMessage.value
-          ? h('div', { id: messageId.value, class: ns.e('message'), role: 'alert' }, currentMessage.value)
+          ? h(
+              'div',
+              { id: messageId.value, class: [ns.e('message'), props.ui?.message], role: 'alert' },
+              currentMessage.value,
+            )
           : null,
-        props.extra ? h('div', { class: ns.e('extra') }, props.extra) : null,
+        props.extra ? h('div', { class: [ns.e('extra'), props.ui?.extra] }, props.extra) : null,
       ])
 
     return () =>
@@ -419,7 +425,8 @@ export default defineComponent({
             'div',
             {
               ref: itemRef,
-              class: cls.value,
+              class: [cls.value, props.ui?.root],
+              'data-unstyled': props.unstyled || form?.unstyled.value || undefined,
               'data-field': fieldKey.value || undefined,
               onChangeCapture,
               onFocusoutCapture,
@@ -430,7 +437,8 @@ export default defineComponent({
             'div',
             {
               ref: itemRef,
-              class: cls.value,
+              class: [cls.value, props.ui?.root],
+              'data-unstyled': props.unstyled || form?.unstyled.value || undefined,
               'data-field': fieldKey.value || undefined,
               'aria-invalid': currentStatus.value === 'error' ? 'true' : undefined,
               onChangeCapture,

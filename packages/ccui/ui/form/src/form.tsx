@@ -6,19 +6,19 @@ import type {
   FormValidateError,
   FormValidateTrigger,
 } from './form-types'
-import { computed, defineComponent, h, inject, onMounted, onUnmounted, provide, ref, toRef, watch } from 'vue'
+import { computed, defineComponent, h, inject, onMounted, onUnmounted, provide, shallowRef, toRef, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { formInjectionKey, formProps, formProviderInjectionKey } from './form-types'
 import { getPathKey } from './utils'
 import './form.scss'
 
 export default defineComponent({
-  name: 'CForm',
+  name: 'CcForm',
   props: formProps,
   emits: ['submit', 'validate', 'validate-failed', 'values-change'],
   setup(props: FormProps, { emit, expose, slots }) {
     const ns = useNamespace('form')
-    const fields = ref<FormItemContext[]>([])
+    const fields = shallowRef<FormItemContext[]>([])
     const provider = inject(formProviderInjectionKey, null)
 
     const getFieldList = (propsToHandle?: FormNamePath | FormNamePath[]) => {
@@ -166,6 +166,7 @@ export default defineComponent({
     })
 
     provide(formInjectionKey, {
+      unstyled: toRef(props, 'unstyled'),
       model: toRef(props, 'model'),
       rules: toRef(props, 'rules'),
       initialValues: toRef(props, 'initialValues'),
@@ -191,7 +192,8 @@ export default defineComponent({
       h(
         'form',
         {
-          class: cls.value,
+          class: [cls.value, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           novalidate: true,
           onSubmit: handleSubmit,
         },

@@ -240,7 +240,7 @@ const value = ref(4)
 
 ## 在表单中使用
 
-评分通常作为表单字段；与 `<c-form>` 协议无差异。
+评分通常作为表单字段；与 `<cc-form>` 协议无差异。
 
 :::demo
 
@@ -255,17 +255,17 @@ function submit() {
 </script>
 
 <template>
-  <c-form :model="form" label-width="80px" style="max-width: 480px">
-    <c-form-item label="评分" name="score">
+  <cc-form :model="form" label-width="80px" style="max-width: 480px">
+    <cc-form-item label="评分" name="score">
       <c-rate v-model="form.score" :allow-half="true" />
-    </c-form-item>
-    <c-form-item label="评论" name="comment">
+    </cc-form-item>
+    <cc-form-item label="评论" name="comment">
       <c-input v-model="form.comment" placeholder="说点什么吧（可选）" />
-    </c-form-item>
-    <c-form-item>
+    </cc-form-item>
+    <cc-form-item>
       <c-button type="primary" :disabled="form.score === 0" @click="submit">提交</c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 

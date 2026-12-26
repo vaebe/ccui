@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { CcAutoComplete } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
 const ns = useNamespace('auto-complete', true)
@@ -277,20 +277,20 @@ describe('auto-complete controlled / uncontrolled', () => {
 })
 
 describe('auto-complete form integration', () => {
-  it('inherits validate status from FormItem and triggers validate on change', async () => {
+  it('inherits validate status from CcFormItem and triggers validate on change', async () => {
     const value = ref<string | null>('')
     const Host = defineComponent({
-      components: { Form, FormItem, CcAutoComplete },
+      components: { CcForm, CcFormItem, CcAutoComplete },
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             {
               model: { brand: value.value },
               rules: { brand: [{ required: true, message: '请输入品牌', trigger: 'change' }] },
             },
             () => [
-              h(FormItem, { name: 'brand', prop: 'brand', label: 'brand' }, () =>
+              h(CcFormItem, { name: 'brand', prop: 'brand', label: 'brand' }, () =>
                 h(CcAutoComplete, {
                   modelValue: value.value,
                   options: SAMPLE,
@@ -391,7 +391,7 @@ describe('auto-complete trigger slot', () => {
     })
   })
 
-  describe('status（校验状态 + Form 联动）', () => {
+  describe('status（校验状态 + CcForm 联动）', () => {
     it('status="error" 加 __wrap--status-error 类', () => {
       const wrapper = mountAC({ status: 'error' })
       expect(wrapper.find(ns.em('wrap', 'status-error')).exists()).toBe(true)
@@ -402,7 +402,7 @@ describe('auto-complete trigger slot', () => {
       expect(wrapper.find(ns.em('wrap', 'status-warning')).exists()).toBe(true)
     })
 
-    it('inherits validateStatus from injected FormItem context', () => {
+    it('inherits validateStatus from injected CcFormItem context', () => {
       const validateStatus = ref<'' | 'error'>('error')
       const wrapper = mount(CcAutoComplete, {
         props: { options: SAMPLE },
@@ -537,7 +537,7 @@ describe('auto-complete composition and debounce lifecycle', () => {
 })
 
 describe('auto-complete focus, readonly, and dynamic option safety', () => {
-  it('closes on keyboard blur and validates FormItem blur once', async () => {
+  it('closes on keyboard blur and validates CcFormItem blur once', async () => {
     const validate = vi.fn(async () => true)
     const wrapper = mount(CcAutoComplete, {
       props: { options: SAMPLE },

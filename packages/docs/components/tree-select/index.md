@@ -186,7 +186,7 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -210,14 +210,14 @@ const treeData = [
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="owner" label="负责人" prop="owner">
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="owner" label="负责人" prop="owner">
       <c-tree-select v-model="form.owner" :tree-data="treeData" tree-default-expand-all />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
       <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 

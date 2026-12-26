@@ -5,7 +5,7 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import { ColorPicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { hexToRgb, hsvToRgb, hsvToString, rgbToHex, rgbToHsv, rgbToString } from '../../shared/utils/color'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
 const ns = useNamespace('color-picker', true)
@@ -400,20 +400,20 @@ describe('color-picker controlled / uncontrolled', () => {
 })
 
 describe('color-picker form integration', () => {
-  it('inherits validate status from FormItem and triggers validate on change', async () => {
+  it('inherits validate status from CcFormItem and triggers validate on change', async () => {
     const value = ref<string | null>('')
     const Host = defineComponent({
-      components: { Form, FormItem, ColorPicker },
+      components: { CcForm, CcFormItem, ColorPicker },
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             {
               model: { color: value.value },
               rules: { color: [{ required: true, message: '请选择颜色', trigger: 'change' }] },
             },
             () => [
-              h(FormItem, { name: 'color', prop: 'color', label: 'color' }, () =>
+              h(CcFormItem, { name: 'color', prop: 'color', label: 'color' }, () =>
                 h(ColorPicker, {
                   modelValue: value.value,
                   presets: ['#ff0000'],
