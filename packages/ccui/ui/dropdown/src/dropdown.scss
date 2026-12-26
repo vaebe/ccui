@@ -37,6 +37,9 @@
       border-radius: var(--ccui-radius-control);
       color: var(--ccui-text);
       --ccui-focus-offset: -2px;
+      & + :where(.ccui-dropdown__item) {
+        margin-block-start: var(--ccui-space-4, 4px);
+      }
       &:hover {
         background: var(--ccui-hover);
       }

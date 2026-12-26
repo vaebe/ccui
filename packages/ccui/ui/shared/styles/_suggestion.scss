@@ -140,6 +140,14 @@
     box-shadow: var(--ccui-box-shadow-secondary, 0 4px 16px rgb(0 0 0 / 12%));
     font-size: var(--ccui-font);
     line-height: 1.5;
+    .#{$block}__options,
+    .#{$block}__list,
+    .#{$block}__column {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      row-gap: var(--ccui-space-4, 4px);
+    }
     [role='option'] {
       padding: 5px 8px;
       border-radius: var(--ccui-radius-small);

@@ -605,7 +605,11 @@ export default defineComponent({
           left: 0,
           right: 0,
           top: `${top}px`,
-          height: `${props.virtualItemHeight}px`,
+          // Absolute rows bypass grid gaps. Reserve the gap within the fixed scroll step.
+          height:
+            props.unstyled || data.type === 'group'
+              ? `${props.virtualItemHeight}px`
+              : `calc(${props.virtualItemHeight}px - var(--ccui-space-4, 4px))`,
         }
         if (data.type === 'group' && data.group) {
           const indent = data.group.depth * 12
