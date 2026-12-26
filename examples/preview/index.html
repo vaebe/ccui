@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../../packages/theme/v3/tokens.css" />
     <link rel="stylesheet" href="preview.css" />
     <link rel="stylesheet" href="local-theme.css" />
+    <link rel="stylesheet" href="assistant.css" />
   </head>
   <body>
     <header class="ccui-row" id="appearance">
@@ -100,7 +101,64 @@
           <button id="toggle-generation">停止</button>
         </div>
       </section>
-      <div id="assistant"></div>
+      <section id="assistant" aria-labelledby="assistant-title">
+        <h2 id="assistant-title">会议助手</h2>
+        <p class="hint">本地模拟 · 仅展示固定示例，不上传输入或写入文件。</p>
+        <form>
+          <button type="button" id="tag" aria-label="移除摘要指令" hidden>/摘要 ×</button>
+          <textarea rows="2" aria-label="会议记录" placeholder="粘贴会议记录，输入 / 选择指令"></textarea>
+          <button type="button" id="command" hidden>/摘要</button>
+          <div class="ccui-row">
+            <span class="hint">Shift + Enter 换行</span>
+            <button class="ccui-primary" disabled>发送</button>
+          </div>
+        </form>
+        <div class="question" role="group" aria-label="你的消息">整理会议记录并保存摘要</div>
+        <div class="ccui-row">
+          <strong>助手</strong>
+          <span id="generation" class="hint">整理完成</span>
+        </div>
+        <details>
+          <summary>公开摘要</summary>
+          <p>已提取本周决策和责任人。</p>
+        </details>
+        <article aria-label="会议纪要">
+          <p>
+            周五发布前，先让两位同事试用新版会议记录。重点检查责任人和截止日期能否一眼找到，以及在窄窗口里能否读完排期表。
+          </p>
+          <button aria-expanded="false" aria-controls="minutes">展开完整纪要</button>
+          <div id="minutes" hidden></div>
+        </article>
+        <div id="save-summary" role="group" aria-label="保存摘要">
+          <div class="ccui-row">
+            <strong>写入文件 · 摘要.md</strong>
+            <span role="status">等待授权</span>
+          </div>
+          <p>整理会议记录并保存摘要</p>
+          <p class="draft" hidden>草稿 · 周五发布前完成试用。</p>
+          <progress aria-label="保存进度" max="100" hidden></progress>
+          <ol aria-label="操作记录"></ol>
+          <details hidden>
+            <summary>查看摘要.md</summary>
+            <p>周五发布前完成试用。</p>
+          </details>
+          <div class="ccui-row">
+            <label
+              >模拟结果<select>
+                <option>成功</option>
+                <option>失败</option>
+              </select></label
+            >
+            <button>拒绝</button>
+            <button class="ccui-primary">同意</button>
+            <button hidden>停止</button>
+            <button hidden>重试</button>
+            <button hidden>重新演示</button>
+          </div>
+        </div>
+      </section>
+      <script src="./node_modules/markdown-it/dist/markdown-it.min.js"></script>
+      <script src="assistant.js"></script>
     </main>
     <script src="local-theme.js"></script>
     <script src="preview.js"></script>
