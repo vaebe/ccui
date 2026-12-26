@@ -242,7 +242,7 @@ const value = ref('')
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<c-form-item>` 里且校验失败时，CcInput 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
+`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<cc-form-item>` 里且校验失败时，CcInput 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
 
 :::demo
 

@@ -173,7 +173,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 

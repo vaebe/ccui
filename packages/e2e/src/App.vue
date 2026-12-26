@@ -5,7 +5,7 @@ import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-t
 import { computed, nextTick, reactive, ref } from 'vue'
 import { Button } from '@ccui/button'
 import { CcDrawer } from '@ccui/drawer'
-import { Form, FormItem } from '@ccui/form'
+import { CcForm, CcFormItem } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcModal } from '@ccui/modal'
 import { CcPanel, CcSplitter } from '@ccui/splitter'
@@ -163,48 +163,48 @@ function controlledUploadState(file?: UploadFile) {
       <OverlayFixtures v-if="showFixture('overlays')" />
 
       <section v-if="showFixture('core')" class="fixture" data-testid="form-fixture">
-        <h2>Input and Form</h2>
-        <Form :model="formModel" :rules="{ email: { required: true, message: 'Email is required' } }">
-          <FormItem label="Email" name="email" html-for="email-input">
+        <h2>Input and CcForm</h2>
+        <cc-form :model="formModel" :rules="{ email: { required: true, message: 'Email is required' } }">
+          <cc-form-item label="Email" name="email" html-for="email-input">
             <cc-input id="email-input" v-model="formModel.email" name="email" autocomplete="email" />
-          </FormItem>
-        </Form>
+          </cc-form-item>
+        </cc-form>
 
         <div data-testid="workflow-form-fixture">
-          <Form
+          <cc-form
             ref="workflowFormRef"
             :model="workflowFormModel"
             :rules="{ name: { required: true, message: 'Name is required' } }"
             @submit="recordWorkflowSubmit"
             @validate-failed="workflowFailureCount++"
           >
-            <FormItem label="Workflow name" name="name" html-for="workflow-name-input">
+            <cc-form-item label="Workflow name" name="name" html-for="workflow-name-input">
               <cc-input id="workflow-name-input" v-model="workflowFormModel.name" />
-            </FormItem>
+            </cc-form-item>
             <Button native-type="submit">Submit workflow form</Button>
             <Button native-type="button" @click="workflowFormRef?.resetFields()">Reset workflow form</Button>
             <Button native-type="button" @click="workflowFormRef?.clearValidate()">Clear workflow validation</Button>
-          </Form>
+          </cc-form>
           <output data-testid="workflow-submit-result">{{ workflowSubmitResult }}</output>
           <output data-testid="workflow-failure-count">{{ workflowFailureCount }}</output>
           <output data-testid="workflow-model-name">{{ workflowFormModel.name }}</output>
         </div>
 
         <div data-testid="async-form-fixture">
-          <Form :model="asyncFormModel" :rules="asyncFormRules" @validate="recordAsyncValidation">
-            <FormItem label="Approval code" name="code" html-for="approval-code-input">
+          <cc-form :model="asyncFormModel" :rules="asyncFormRules" @validate="recordAsyncValidation">
+            <cc-form-item label="Approval code" name="code" html-for="approval-code-input">
               <cc-input id="approval-code-input" v-model="asyncFormModel.code" />
-            </FormItem>
-          </Form>
+            </cc-form-item>
+          </cc-form>
           <output data-testid="async-validation-event">{{ asyncValidationEvent }}</output>
         </div>
 
         <div data-testid="trigger-form-fixture">
-          <Form :model="triggerFormModel" :rules="triggerFormRules" @validate="recordTriggerValidation">
-            <FormItem label="Triggered value" name="value" html-for="trigger-value-input">
+          <cc-form :model="triggerFormModel" :rules="triggerFormRules" @validate="recordTriggerValidation">
+            <cc-form-item label="Triggered value" name="value" html-for="trigger-value-input">
               <cc-input id="trigger-value-input" v-model="triggerFormModel.value" />
-            </FormItem>
-          </Form>
+            </cc-form-item>
+          </cc-form>
           <output data-testid="trigger-validation-event">{{ triggerValidationEvent }}</output>
         </div>
       </section>

@@ -252,32 +252,32 @@ test('[CcRangePicker] disables both endpoints', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled end')).toBeDisabled()
 })
 
-test('[FormList] initializes a stable first row', async ({ page }) => {
+test('[CcFormList] initializes a stable first row', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await expect(fixture.getByTestId('form-list-row')).toHaveCount(1)
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"first"}]')
 })
 
-test('[FormList] edits a nested list value', async ({ page }) => {
+test('[CcFormList] edits a nested list value', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-row').locator('input').fill('edited')
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"edited"}]')
 })
 
-test('[FormList] appends a row', async ({ page }) => {
+test('[CcFormList] appends a row', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await expect(fixture.getByTestId('form-list-row')).toHaveCount(2)
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"first"},{"value":"new"}]')
 })
 
-test('[FormList] inserts at index zero', async ({ page }) => {
+test('[CcFormList] inserts at index zero', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-insert').click()
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"inserted"},{"value":"first"}]')
 })
 
-test('[FormList] removes and reindexes rows', async ({ page }) => {
+test('[CcFormList] removes and reindexes rows', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await fixture.getByRole('button', { name: 'Remove row 1' }).click()
@@ -285,20 +285,34 @@ test('[FormList] removes and reindexes rows', async ({ page }) => {
   await expect(fixture.getByRole('button', { name: 'Remove row 1' })).toBeVisible()
 })
 
-test('[FormList] moves a row without losing its value', async ({ page }) => {
+test('[CcFormList] moves a row without losing its value', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await fixture.getByTestId('form-list-move').click()
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"new"},{"value":"first"}]')
 })
 
-test('[FormProvider] receives a named form finish', async ({ page }) => {
+test('[CcFormProvider] only resets the sibling form after successful submission', async ({ page }) => {
+  const fixture = page.getByTestId('form-provider-fixture')
+  const draft = fixture.getByLabel('Sibling draft')
+  await draft.fill('Pending')
+  await fixture.getByTestId('provider-clear').click()
+  const submit = fixture.getByRole('button', { name: 'Submit provider form' })
+  await submit.click()
+  await expect(fixture.getByRole('alert')).toHaveText('Provider name required')
+  await expect(draft).toHaveValue('Pending')
+  await fixture.getByLabel('Provider name').fill('Ready')
+  await submit.click()
+  await expect(draft).toHaveValue('Original')
+})
+
+test('[CcFormProvider] receives a named form finish', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()
   await expect(fixture.getByTestId('provider-value')).toHaveText('profile:{"name":"Ready"}')
 })
 
-test('[FormProvider] receives a child value change', async ({ page }) => {
+test('[CcFormProvider] receives a child value change', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByLabel('Provider name').fill('Changed')
   await fixture.getByLabel('Provider name').press('Tab')
@@ -306,7 +320,7 @@ test('[FormProvider] receives a child value change', async ({ page }) => {
   await expect(fixture.getByTestId('provider-change')).toContainText('Changed')
 })
 
-test('[FormProvider] does not finish an invalid child form', async ({ page }) => {
+test('[CcFormProvider] does not finish an invalid child form', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByTestId('provider-clear').click()
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()
@@ -314,7 +328,7 @@ test('[FormProvider] does not finish an invalid child form', async ({ page }) =>
   await expect(fixture.getByRole('alert')).toHaveText('Provider name required')
 })
 
-test('[FormProvider] submits externally updated child values', async ({ page }) => {
+test('[CcFormProvider] submits externally updated child values', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByLabel('Provider name').fill('Browser')
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()

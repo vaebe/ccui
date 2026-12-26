@@ -8,7 +8,7 @@ import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
 import { CcConfigProvider } from '@ccui/config-provider'
 import { CcColorPicker } from '@ccui/color-picker'
 import { CcDatePicker } from '@ccui/date-picker'
-import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
+import { type FormFinishInfo, CcForm, CcFormItem, CcFormList, CcFormProvider } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcInputNumber } from '@ccui/input-number'
 import { CcInputOtp } from '@ccui/input-otp'
@@ -67,6 +67,7 @@ const disabledTransferSelectedKeys = ref<string[]>([])
 const disabledTransferChanges = ref(0)
 const disabledTransferSelectChanges = ref(0)
 const treeValue = ref<string | null>('leaf-a')
+const draftModel = reactive({ draft: 'Original' })
 const providerModel = reactive({ name: 'Ready' })
 const providerResult = ref('not-submitted')
 const providerChange = ref('not-changed')
@@ -117,9 +118,9 @@ const FormListHarness = defineComponent({
   setup() {
     const model = reactive<{ items: Array<{ value: string }> }>({ items: [{ value: 'first' }] })
     return () =>
-      h(Form, { model }, () =>
+      h(CcForm, { model }, () =>
         h(
-          FormList,
+          CcFormList,
           { name: 'items' },
           {
             default: (
@@ -179,7 +180,8 @@ const FormListHarness = defineComponent({
   },
 })
 
-function onProviderFinish(name: string, info: { values: Record<string, unknown> }) {
+function onProviderFinish(name: string, info: FormFinishInfo) {
+  info.forms.draft.resetFields()
   providerResult.value = `${name}:${JSON.stringify(info.values)}`
 }
 
@@ -297,24 +299,29 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
     </section>
 
     <section data-testid="form-list-fixture">
-      <h2>FormList</h2>
+      <h2>CcFormList</h2>
       <FormListHarness />
     </section>
 
     <section data-testid="form-provider-fixture">
-      <h2>FormProvider</h2>
-      <FormProvider @form-finish="onProviderFinish" @form-change="onProviderChange">
-        <Form
+      <h2>CcFormProvider</h2>
+      <cc-form-provider @form-finish="onProviderFinish" @form-change="onProviderChange">
+        <cc-form
           name="profile"
           :model="providerModel"
           :rules="{ name: { required: true, message: 'Provider name required' } }"
         >
-          <FormItem name="name" label="Provider name" html-for="provider-name">
+          <cc-form-item name="name" label="Provider name" html-for="provider-name">
             <cc-input id="provider-name" v-model="providerModel.name" />
-          </FormItem>
+          </cc-form-item>
           <Button native-type="submit">Submit provider form</Button>
-        </Form>
-      </FormProvider>
+        </cc-form>
+        <cc-form name="draft" :model="draftModel">
+          <cc-form-item name="draft" label="Sibling draft" html-for="provider-draft">
+            <cc-input id="provider-draft" v-model="draftModel.draft" />
+          </cc-form-item>
+        </cc-form>
+      </cc-form-provider>
       <Button data-testid="provider-clear" native-type="button" @click="providerModel.name = ''"
         >Clear provider name</Button
       >

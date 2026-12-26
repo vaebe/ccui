@@ -145,7 +145,7 @@ const opts = ['Apple', 'Banana', 'Cherry']
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -159,14 +159,14 @@ const rules = { keyword: [{ required: true, message: '请输入关键词', trigg
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="keyword" label="关键词" prop="keyword">
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="keyword" label="关键词" prop="keyword">
       <cc-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
       <c-button type="primary" @click="formRef?.validate()">校验</c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 

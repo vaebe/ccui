@@ -392,7 +392,7 @@ const value = ref(10)
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色。Form 联动会自动透传 —— 放进 `<c-form-item>` 内校验失败时自动加 `--status-error` 类。change / blur 都会触发 FormItem 校验。
+`status='error' | 'warning'` 控制边框 / focus 阴影色。Form 联动会自动透传 —— 放进 `<cc-form-item>` 内校验失败时自动加 `--status-error` 类。change / blur 都会触发 FormItem 校验。
 
 :::demo
 

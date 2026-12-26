@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { TreeSelect } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
 const ns = useNamespace('tree-select', true)
@@ -354,7 +354,7 @@ describe('tree-select size and status', () => {
 })
 
 describe('tree-select integrations', () => {
-  it('triggers FormItem.validate on blur', async () => {
+  it('triggers CcFormItem.validate on blur', async () => {
     const onValidate = vi.fn(async () => true)
     const wrapper = mount(TreeSelect, {
       props: { treeData },
@@ -374,19 +374,19 @@ describe('tree-select integrations', () => {
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
 
-  it('inherits validate status from FormItem', async () => {
+  it('inherits validate status from CcFormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ node: string | null }>({ node: null })
         const rules = { node: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  FormItem,
+                  CcFormItem,
                   { name: 'node', prop: 'node' },
                   { default: () => h(TreeSelect, { treeData, modelValue: model.value.node }) },
                 ),
@@ -397,7 +397,7 @@ describe('tree-select integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
