@@ -1,84 +1,55 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
+@use '../../shared/styles/field';
 
-.#{$cls-prefix}-input-otp {
+.ccui-input-otp {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: $ccui-font-size;
-
+  flex-wrap: wrap;
+  max-width: 100%;
+  vertical-align: middle;
   &__cell {
-    width: $ccui-size-md;
-    height: $ccui-size-md;
-    padding: 0;
+    @include field.editor;
+    flex: none;
+    width: 2em;
     text-align: center;
-    font: inherit;
-    font-family: inherit;
-    color: $ccui-color-text;
-    background-color: $ccui-color-bg-container;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius;
-    outline: none;
-    box-sizing: border-box;
-    transition:
-      border-color $ccui-motion-duration-mid,
-      box-shadow $ccui-motion-duration-mid;
-
-    &:hover {
-      border-color: $ccui-color-primary-hover;
-    }
-
     &:focus {
-      border-color: $ccui-color-primary;
-      box-shadow: 0 0 0 2px $ccui-control-outline;
-    }
-
-    &:disabled {
-      background-color: $ccui-disabled-bg;
-      border-color: $ccui-disabled-line;
-      color: $ccui-disabled-text;
-      cursor: not-allowed;
+      outline: 2px solid var(--ccui-focus, currentColor);
+      outline-offset: var(--ccui-focus-offset, 2px);
+      @media (forced-colors: active) {
+        outline-color: Highlight;
+      }
     }
   }
-
-  &--large &__cell {
-    width: $ccui-size-lg;
-    height: $ccui-size-lg;
-    font-size: $ccui-font-size-lg;
-  }
-
-  &--small &__cell {
-    width: $ccui-size-sm;
-    height: $ccui-size-sm;
-    font-size: $ccui-font-size-sm;
-  }
-
-  &--readonly &__cell {
-    cursor: default;
-  }
-
-  &--status-error &__cell {
-    border-color: $ccui-color-error;
-
-    &:hover {
-      border-color: $ccui-color-error-hover;
+  &:where(:not([data-unstyled])) {
+    @include control.sizes(ccui-input-otp);
+    --_line: var(--ccui-border);
+    --_surface: var(--ccui-input);
+    --_ink: var(--ccui-text);
+    gap: var(--ccui-space-8);
+    &.ccui-input-otp--status-warning {
+      --_line: var(--ccui-warning);
     }
-
-    &:focus {
-      border-color: $ccui-color-error;
-      box-shadow: 0 0 0 2px $ccui-control-outline-error;
+    &.ccui-input-otp--status-error {
+      --_line: var(--ccui-error);
     }
-  }
-
-  &--status-warning &__cell {
-    border-color: $ccui-color-warning;
-
-    &:hover {
-      border-color: $ccui-color-warning-hover;
+    &.ccui-input-otp--disabled {
+      --_surface: var(--ccui-disabled);
+      --_ink: var(--ccui-text-disabled);
     }
-
-    &:focus {
-      border-color: $ccui-color-warning;
-      box-shadow: 0 0 0 2px $ccui-control-outline-warning;
+    .ccui-input-otp__cell {
+      width: var(--ccui-field-height, var(--_height));
+      height: var(--ccui-field-height, var(--_height));
+      border-radius: var(--ccui-field-radius, var(--_radius));
+      background: var(--ccui-field-bg, var(--_surface));
+      border: 1px solid var(--ccui-field-border, var(--_line));
+      color: var(--ccui-field-color, var(--_ink));
+      font-size: var(--_font);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      &::selection {
+        background: var(--ccui-selected);
+        color: var(--ccui-text);
+      }
     }
   }
 }

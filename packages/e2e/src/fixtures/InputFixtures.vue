@@ -8,10 +8,10 @@ import { CheckableTag, CheckableTagGroup } from '@ccui/checkable-tag'
 import { ColorPicker } from '@ccui/color-picker'
 import { DatePicker } from '@ccui/date-picker'
 import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
-import { Input } from '@ccui/input'
-import { InputNumber } from '@ccui/input-number'
-import { InputOtp } from '@ccui/input-otp'
-import { InputSearch } from '@ccui/input-search'
+import { CcInput } from '@ccui/input'
+import { CcInputNumber } from '@ccui/input-number'
+import { CcInputOtp } from '@ccui/input-otp'
+import { CcInputSearch } from '@ccui/input-search'
 import { Mentions } from '@ccui/mentions'
 import { Radio, RadioGroup } from '@ccui/radio'
 import { RangePicker } from '@ccui/range-picker'
@@ -20,7 +20,7 @@ import { Segmented } from '@ccui/segmented'
 import { Select } from '@ccui/select'
 import { Slider } from '@ccui/slider'
 import { Switch } from '@ccui/switch'
-import { Textarea } from '@ccui/textarea'
+import { CcTextarea } from '@ccui/textarea'
 import { TimePicker } from '@ccui/time-picker'
 import { TimeRangePicker } from '@ccui/time-range-picker'
 import { Transfer } from '@ccui/transfer'
@@ -124,7 +124,7 @@ const FormListHarness = defineComponent({
               h('div', [
                 ...fields.map((field) =>
                   h('div', { key: field.key, 'data-testid': 'form-list-row' }, [
-                    h(Input, {
+                    h(CcInput, {
                       modelValue: model.items[field.name]?.value ?? '',
                       'onUpdate:modelValue': (value: string) => {
                         const item = model.items[field.name]
@@ -286,7 +286,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           :rules="{ name: { required: true, message: 'Provider name required' } }"
         >
           <FormItem name="name" label="Provider name" html-for="provider-name">
-            <Input id="provider-name" v-model="providerModel.name" />
+            <cc-input id="provider-name" v-model="providerModel.name" />
           </FormItem>
           <Button native-type="submit">Submit provider form</Button>
         </Form>
@@ -300,13 +300,13 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="number-otp-search-fixture">
       <h2>Number, OTP and Search</h2>
-      <InputNumber v-model="numberValue" :min="0" :max="5" aria-label="Quantity" />
-      <InputOtp v-model="otpValue" :length="4" />
-      <InputSearch v-model="searchValue" enter-button="Search" clearable @search="onSearch" />
-      <InputNumber :model-value="1" disabled aria-label="Disabled quantity" />
-      <InputNumber :model-value="1" readonly aria-label="Readonly quantity" />
-      <InputOtp model-value="" :length="4" disabled />
-      <InputSearch placeholder="Disabled search" disabled />
+      <cc-input-number v-model="numberValue" :min="0" :max="5" aria-label="Quantity" />
+      <cc-input-otp v-model="otpValue" :length="4" />
+      <cc-input-search v-model="searchValue" enter-button="Search" clearable @search="onSearch" />
+      <cc-input-number :model-value="1" disabled aria-label="Disabled quantity" />
+      <cc-input-number :model-value="1" readonly aria-label="Readonly quantity" />
+      <cc-input-otp model-value="" :length="4" disabled />
+      <cc-input-search placeholder="Disabled search" disabled />
       <Button data-testid="number-external" native-type="button" @click="numberValue = 5">Set maximum</Button>
       <Button data-testid="otp-external" native-type="button" @click="otpValue = '9876'">Set OTP</Button>
       <output data-testid="number-value">{{ numberValue }}</output>
@@ -316,9 +316,16 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="textarea-mentions-fixture">
       <h2>Textarea and Mentions</h2>
-      <Textarea v-model="textareaValue" placeholder="Write notes" :rows="2" :max-length="12" allow-clear show-count />
+      <cc-textarea
+        v-model="textareaValue"
+        placeholder="Write notes"
+        :rows="2"
+        :max-length="12"
+        allow-clear
+        show-count
+      />
       <Mentions v-model="mentionsValue" :options="['alice', 'bob']" placeholder="Mention a person" />
-      <Textarea placeholder="Readonly notes" model-value="fixed" readonly />
+      <cc-textarea placeholder="Readonly notes" model-value="fixed" readonly />
       <Mentions placeholder="Disabled mentions" :options="['nobody']" disabled />
       <Button data-testid="textarea-external" native-type="button" @click="textareaValue = 'external'"
         >Set notes</Button

@@ -1,211 +1,56 @@
-@use '../../style-var/index.scss' as *;
+@use '../../shared/styles/field';
 
-.#{$cls-prefix}-input {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  box-sizing: border-box;
-  background-color: $ccui-color-bg-container;
-  border: 1px solid $ccui-color-border;
-  border-radius: $ccui-border-radius;
-  color: $ccui-color-text;
-  font-size: $ccui-font-size;
-  transition:
-    border-color $ccui-motion-duration-mid,
-    box-shadow $ccui-motion-duration-mid;
-
-  &:hover {
-    border-color: $ccui-color-primary-hover;
+.ccui-input {
+  @include field.field(ccui-input);
+  > .ccui-input__wrapper {
+    @include field.row;
   }
-
-  &:focus-within {
-    border-color: $ccui-color-primary;
-    box-shadow: 0 0 0 2px $ccui-control-outline;
-  }
-
-  &--disabled {
-    background-color: $ccui-disabled-bg;
-    border-color: $ccui-disabled-line;
-    color: $ccui-disabled-text;
-    cursor: not-allowed;
-
-    &:hover {
-      border-color: $ccui-disabled-line;
-    }
-  }
-
-  // ── variant 形态（outlined / filled / borderless / underlined）──
-  // outlined 是默认；上面的边框 / 背景 / hover / focus 规则即 outlined 形态。
-  // 其余 3 个 variant 走共享 mixin（style-var/_form-control-variant.scss）。
-  @include form-control-variants;
-
-  // ── 校验状态（status='error'|'warning'）──
-  &--status-error {
-    border-color: $ccui-color-error;
-
-    &:hover {
-      border-color: $ccui-color-error-hover;
-    }
-
-    &:focus-within {
-      border-color: $ccui-color-error;
-      box-shadow: 0 0 0 2px $ccui-control-outline-error;
-    }
-  }
-
-  &--status-warning {
-    border-color: $ccui-color-warning;
-
-    &:hover {
-      border-color: $ccui-color-warning-hover;
-    }
-
-    &:focus-within {
-      border-color: $ccui-color-warning;
-      box-shadow: 0 0 0 2px $ccui-control-outline-warning;
-    }
-  }
-
-  // ── 字符计数 ────────────────────────────────────────
-  &__count {
-    margin-inline-start: 4px;
-    color: $ccui-color-text-tertiary;
-    font-size: $ccui-font-size-sm;
-    user-select: none;
-    pointer-events: none;
-  }
-
-  // 各 size 的 prefix/suffix 内边距同构，抽成 mixin 统一发射复合选择器
-  @mixin input-size-pad($pad) {
-    &.#{$cls-prefix}-input--prefix {
-      .#{$cls-prefix}-input__inner {
-        padding-left: $pad;
-      }
-    }
-
-    &.#{$cls-prefix}-input--suffix,
-    &.#{$cls-prefix}-input--clearable {
-      .#{$cls-prefix}-input__inner {
-        padding-right: $pad;
-      }
-    }
-  }
-
-  &--large {
-    height: $ccui-size-lg;
-    font-size: $ccui-font-size-lg;
-    @include input-size-pad(24px);
-  }
-
-  &--default {
-    height: $ccui-size-md;
-    font-size: $ccui-font-size-md;
-    @include input-size-pad(24px);
-  }
-
-  &--small {
-    height: $ccui-size-sm;
-    font-size: $ccui-font-size-sm;
-    @include input-size-pad(20px);
-  }
-
-  &__wrapper {
-    position: relative;
-    width: 100%;
-    padding: 0 8px;
-  }
-
+  &__suffix,
+  &__prefix,
   &__prepend,
   &__append {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    white-space: nowrap;
-    background-color: $ccui-area;
-    color: $ccui-text;
-    font-size: inherit;
-    line-height: 1;
-    height: 100%;
-    padding: 0 10px;
+    flex: none;
   }
-
-  &__prepend {
-    border-radius: $ccui-border-radius 0 0 $ccui-border-radius;
-    border-right: 1px solid $ccui-line;
-  }
-
-  &__append {
-    border-radius: 0 $ccui-border-radius $ccui-border-radius 0;
-    border-left: 1px solid $ccui-line;
-  }
-
-  &__inner {
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: inherit;
-    font-size: inherit;
-    font-family: inherit;
-    position: relative;
-    z-index: 0;
-    box-sizing: border-box;
-    padding: 4px 0;
-
-    &::placeholder {
-      color: $ccui-placeholder;
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-      color: $ccui-disabled-text;
-    }
-  }
-
-  &__prefix,
-  &__suffix {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: $ccui-placeholder;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  &__prefix {
-    left: 8px;
-  }
-
-  &__suffix {
-    right: 8px;
-  }
-
   &__clear,
   &__password-visible,
   &__password-hidden {
-    cursor: pointer;
-    pointer-events: auto;
-    color: $ccui-placeholder;
-    transition: color $ccui-animation-duration-base;
-
-    &:hover {
-      color: $ccui-text;
-    }
+    @include field.action;
   }
-
-  &__clear {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    font: inherit;
-    line-height: 1;
+  &:where(:not([data-unstyled])) {
+    &.ccui-input__wrapper,
+    > .ccui-input__wrapper {
+      gap: var(--ccui-space-8);
+      padding-inline: var(--_inset);
+    }
+    .ccui-input__suffix {
+      gap: var(--ccui-space-4);
+    }
+    .ccui-input__clear,
+    .ccui-input__password-visible,
+    .ccui-input__password-hidden {
+      @include field.action-style;
+      height: var(--_icon-size);
+      width: var(--_icon-size);
+      line-height: 1;
+    }
+    .ccui-input__prepend,
+    .ccui-input__append {
+      align-self: stretch;
+      padding-inline: var(--_inset);
+      color: var(--ccui-text-secondary);
+      background: var(--ccui-hover);
+    }
+    .ccui-input__prepend {
+      border-inline-end: 1px solid var(--ccui-border);
+      border-start-start-radius: inherit;
+      border-end-start-radius: inherit;
+    }
+    .ccui-input__append {
+      border-inline-start: 1px solid var(--ccui-border);
+      border-start-end-radius: inherit;
+      border-end-end-radius: inherit;
+    }
   }
 }

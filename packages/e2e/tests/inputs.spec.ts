@@ -319,19 +319,19 @@ test('[FormProvider] submits externally updated child values', async ({ page }) 
   await expect(fixture.getByTestId('provider-value')).toHaveText('profile:{"name":"Browser"}')
 })
 
-test('[InputNumber] increments with ArrowUp', async ({ page }) => {
+test('[CcInputNumber] increments with ArrowUp', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.locator('.ccui-input-number').first().locator('input').press('ArrowUp')
   await expect(fixture.getByTestId('number-value')).toHaveText('3')
 })
 
-test('[InputNumber] decrements with ArrowDown', async ({ page }) => {
+test('[CcInputNumber] decrements with ArrowDown', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.locator('.ccui-input-number').first().locator('input').press('ArrowDown')
   await expect(fixture.getByTestId('number-value')).toHaveText('1')
 })
 
-test('[InputNumber] clamps typed input at maximum', async ({ page }) => {
+test('[CcInputNumber] clamps typed input at maximum', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   const input = fixture.locator('.ccui-input-number').first().locator('input')
   await input.fill('99')
@@ -339,19 +339,19 @@ test('[InputNumber] clamps typed input at maximum', async ({ page }) => {
   await expect(fixture.getByTestId('number-value')).toHaveText('5')
 })
 
-test('[InputNumber] follows an external maximum update', async ({ page }) => {
+test('[CcInputNumber] follows an external maximum update', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.getByTestId('number-external').click()
   await expect(fixture.locator('.ccui-input-number').first().locator('input')).toHaveValue('5')
 })
 
-test('[InputNumber] distinguishes disabled and readonly inputs', async ({ page }) => {
+test('[CcInputNumber] distinguishes disabled and readonly inputs', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await expect(fixture.locator('.ccui-input-number').nth(1).locator('input')).toBeDisabled()
   await expect(fixture.locator('.ccui-input-number').nth(2).locator('input')).toHaveAttribute('readonly', '')
 })
 
-test('[InputOtp] labels every OTP cell', async ({ page }) => {
+test('[CcInputOtp] labels every OTP cell', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await expect(fixture.getByRole('group', { name: 'OTP input' }).first().locator('input')).toHaveCount(4)
   await expect(fixture.getByRole('textbox', { name: 'OTP input, cell 1 of 4', exact: true }).first()).toHaveAttribute(
@@ -360,7 +360,7 @@ test('[InputOtp] labels every OTP cell', async ({ page }) => {
   )
 })
 
-test('[InputOtp] fills and emits the complete code', async ({ page }) => {
+test('[CcInputOtp] fills and emits the complete code', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   for (let index = 1; index <= 4; index++) {
     await fixture
@@ -371,25 +371,25 @@ test('[InputOtp] fills and emits the complete code', async ({ page }) => {
   await expect(fixture.getByTestId('otp-value')).toHaveText('1234')
 })
 
-test('[InputOtp] advances focus after input', async ({ page }) => {
+test('[CcInputOtp] advances focus after input', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.getByRole('textbox', { name: 'OTP input, cell 1 of 4', exact: true }).first().fill('1')
   await expect(fixture.getByRole('textbox', { name: 'OTP input, cell 2 of 4', exact: true }).first()).toBeFocused()
 })
 
-test('[InputOtp] follows an external code update', async ({ page }) => {
+test('[CcInputOtp] follows an external code update', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.getByTestId('otp-external').click()
   await expect(fixture.getByTestId('otp-value')).toHaveText('9876')
   await expect(fixture.getByRole('textbox', { name: 'OTP input, cell 1 of 4', exact: true }).first()).toHaveValue('9')
 })
 
-test('[InputOtp] disables every OTP cell', async ({ page }) => {
+test('[CcInputOtp] disables every OTP cell', async ({ page }) => {
   const disabledGroup = page.getByTestId('number-otp-search-fixture').getByRole('group', { name: 'OTP input' }).nth(1)
   for (const input of await disabledGroup.locator('input').all()) await expect(input).toBeDisabled()
 })
 
-test('[InputSearch] searches with Enter', async ({ page }) => {
+test('[CcInputSearch] searches with Enter', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   const input = fixture.locator('.ccui-input-search').first().locator('input')
   await input.fill('browser tests')
@@ -397,14 +397,14 @@ test('[InputSearch] searches with Enter', async ({ page }) => {
   await expect(fixture.getByTestId('search-value')).toHaveText('browser tests')
 })
 
-test('[InputSearch] searches with its button', async ({ page }) => {
+test('[CcInputSearch] searches with its button', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   await fixture.locator('.ccui-input-search').first().locator('input').fill('button query')
   await fixture.getByRole('button', { name: 'Search', exact: true }).click()
   await expect(fixture.getByTestId('search-value')).toHaveText('button query')
 })
 
-test('[InputSearch] clears its value and emits an empty search', async ({ page }) => {
+test('[CcInputSearch] clears its value and emits an empty search', async ({ page }) => {
   const fixture = page.getByTestId('number-otp-search-fixture')
   const input = fixture.locator('.ccui-input-search').first().locator('input')
   await input.fill('clear me')
@@ -413,18 +413,18 @@ test('[InputSearch] clears its value and emits an empty search', async ({ page }
   await expect(fixture.getByTestId('search-value')).toHaveText('')
 })
 
-test('[InputSearch] disables search input and button', async ({ page }) => {
+test('[CcInputSearch] disables search input and button', async ({ page }) => {
   const search = page.getByTestId('number-otp-search-fixture').locator('.ccui-input-search').nth(1)
   await expect(search.locator('input')).toBeDisabled()
 })
 
-test('[Textarea] updates multiline controlled text', async ({ page }) => {
+test('[CcTextarea] updates multiline controlled text', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   await fixture.getByPlaceholder('Write notes').fill('one\ntwo')
   await expect(fixture.getByTestId('textarea-value')).toHaveText('one\ntwo')
 })
 
-test('[Textarea] enforces maxlength and reports count', async ({ page }) => {
+test('[CcTextarea] enforces maxlength and reports count', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   const textarea = fixture.getByPlaceholder('Write notes')
   await textarea.fill('123456789012345')
@@ -432,7 +432,7 @@ test('[Textarea] enforces maxlength and reports count', async ({ page }) => {
   await expect(fixture.locator('.ccui-textarea__count')).toHaveText('12 / 12')
 })
 
-test('[Textarea] clears entered text', async ({ page }) => {
+test('[CcTextarea] clears entered text', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   await fixture.getByPlaceholder('Write notes').fill('clear')
   await fixture.locator('.ccui-textarea').first().hover()
@@ -440,13 +440,13 @@ test('[Textarea] clears entered text', async ({ page }) => {
   await expect(fixture.getByTestId('textarea-value')).toHaveText('')
 })
 
-test('[Textarea] follows an external update', async ({ page }) => {
+test('[CcTextarea] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   await fixture.getByTestId('textarea-external').click()
   await expect(fixture.getByPlaceholder('Write notes')).toHaveValue('external')
 })
 
-test('[Textarea] prevents editing while readonly', async ({ page }) => {
+test('[CcTextarea] prevents editing while readonly', async ({ page }) => {
   const textarea = page.getByPlaceholder('Readonly notes')
   await expect(textarea).toHaveAttribute('readonly', '')
   await expect(textarea).toHaveValue('fixed')
@@ -1124,4 +1124,24 @@ test('[TimeRangePicker] selects a new start time and commits both endpoints', as
   await expect(range.locator('.ccui-time-range-picker__start input')).toHaveValue('10:00:00')
   await expect(range.locator('.ccui-time-range-picker__end input')).toHaveValue('18:00:00')
   await expect(fixture.getByTestId('time-range-value')).toHaveText('["10:00:00","18:00:00"]')
+})
+
+test('[CcInputSearch] shows a single focus ring around the entire control', async ({ page }) => {
+  const root = page.locator('.ccui-input-search').first()
+  const input = root.getByRole('textbox')
+  await input.focus()
+  await expect(root).toHaveCSS('height', '36px')
+  await expect(root).toHaveCSS('outline-style', 'solid')
+  await expect(input).toHaveCSS('outline-style', 'none')
+  await input.press('Tab')
+  await expect(root.getByRole('button', { name: 'Search', exact: true })).toBeFocused()
+})
+
+test('[CcInputNumber,CcTextarea] highlights the shell without a second native outline', async ({ page }) => {
+  for (const root of [page.locator('.ccui-input-number').first(), page.locator('.ccui-textarea').first()]) {
+    const field = root.locator('input,textarea')
+    await field.focus()
+    await expect(field).toHaveCSS('outline-style', 'none')
+    await expect(root).toHaveCSS('outline-style', 'solid')
+  }
 })
