@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { AutoComplete } from '../index'
+import { CcAutoComplete } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { Form, FormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
@@ -19,7 +19,7 @@ const SAMPLE: Array<string | { value: string; label?: string; disabled?: boolean
 ]
 
 function mountAC(props: Record<string, unknown> = {}) {
-  const wrapper = mount(AutoComplete, {
+  const wrapper = mount(CcAutoComplete, {
     props: { options: SAMPLE, ...props },
     attachTo: document.body,
   })
@@ -255,7 +255,7 @@ describe('auto-complete controlled / uncontrolled', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(AutoComplete, {
+          h(CcAutoComplete, {
             modelValue: value.value,
             options: SAMPLE,
             'onUpdate:modelValue': (v: string) => {
@@ -280,7 +280,7 @@ describe('auto-complete form integration', () => {
   it('inherits validate status from FormItem and triggers validate on change', async () => {
     const value = ref<string | null>('')
     const Host = defineComponent({
-      components: { Form, FormItem, AutoComplete },
+      components: { Form, FormItem, CcAutoComplete },
       setup() {
         return () =>
           h(
@@ -291,7 +291,7 @@ describe('auto-complete form integration', () => {
             },
             () => [
               h(FormItem, { name: 'brand', prop: 'brand', label: 'brand' }, () =>
-                h(AutoComplete, {
+                h(CcAutoComplete, {
                   modelValue: value.value,
                   options: SAMPLE,
                   'onUpdate:modelValue': (v: string) => (value.value = v),
@@ -350,7 +350,7 @@ describe('auto-complete backfill', () => {
 
 describe('auto-complete trigger slot', () => {
   it('renders custom trigger via slot', async () => {
-    const wrapper = mount(AutoComplete, {
+    const wrapper = mount(CcAutoComplete, {
       props: { options: SAMPLE },
       slots: {
         trigger: (props: any) =>
@@ -404,7 +404,7 @@ describe('auto-complete trigger slot', () => {
 
     it('inherits validateStatus from injected FormItem context', () => {
       const validateStatus = ref<'' | 'error'>('error')
-      const wrapper = mount(AutoComplete, {
+      const wrapper = mount(CcAutoComplete, {
         props: { options: SAMPLE },
         attachTo: document.body,
         global: {
@@ -424,7 +424,7 @@ describe('auto-complete trigger slot', () => {
 
   describe('M-A4 clearIcon 钩子', () => {
     it('clearIcon prop（CSS 类名）渲染 <i> 替代默认 ✕', () => {
-      const wrapper = mount(AutoComplete, {
+      const wrapper = mount(CcAutoComplete, {
         props: { modelValue: 'hello', allowClear: true, clearIcon: 'my-clear' },
         global: { provide: { [formItemInjectionKey as any]: null } },
       })
@@ -434,7 +434,7 @@ describe('auto-complete trigger slot', () => {
     })
 
     it('clearIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(AutoComplete, {
+      const wrapper = mount(CcAutoComplete, {
         props: { modelValue: 'hello', allowClear: true, clearIcon: 'my-clear' },
         slots: { clearIcon: () => h('span', { class: 'slot-clear' }, 'X') },
         global: { provide: { [formItemInjectionKey as any]: null } },
@@ -539,7 +539,7 @@ describe('auto-complete composition and debounce lifecycle', () => {
 describe('auto-complete focus, readonly, and dynamic option safety', () => {
   it('closes on keyboard blur and validates FormItem blur once', async () => {
     const validate = vi.fn(async () => true)
-    const wrapper = mount(AutoComplete, {
+    const wrapper = mount(CcAutoComplete, {
       props: { options: SAMPLE },
       attachTo: document.body,
       global: {
@@ -620,7 +620,7 @@ describe('auto-complete focus, readonly, and dynamic option safety', () => {
   })
 
   it('blocks custom-trigger input events while readonly', async () => {
-    const wrapper = mount(AutoComplete, {
+    const wrapper = mount(CcAutoComplete, {
       props: { options: SAMPLE, readonly: true },
       slots: {
         trigger: (slotProps: any) =>

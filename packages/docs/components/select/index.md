@@ -1,4 +1,4 @@
-# Select 选择器
+# CcSelect 选择器
 
 从一组选项中选择一个或多个值，支持分组（含嵌套）、字段名映射、自定义渲染、远程搜索、tags、popup 定位、Teleport 容器、虚拟列表、完整 ARIA、键盘导航、labelInValue、maxCount、命中高亮和 FormItem 校验联动。
 
@@ -19,7 +19,7 @@ const options = [
 </script>
 
 <template>
-  <c-select v-model="value" :options="options" placeholder="请选择成员" />
+  <cc-select size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" placeholder="请选择成员" />
 </template>
 ```
 
@@ -44,7 +44,7 @@ const options = [
 </script>
 
 <template>
-  <c-select v-model="value" mode="multiple" clearable :options="options" placeholder="请选择成员" />
+  <cc-select v-model="value" mode="multiple" clearable :options="options" placeholder="请选择成员" />
 </template>
 ```
 
@@ -69,7 +69,7 @@ const options = [
 </script>
 
 <template>
-  <c-select v-model="value" mode="tags" filterable clearable :options="options" placeholder="按 Enter 添加新 tag" />
+  <cc-select v-model="value" mode="tags" filterable clearable :options="options" placeholder="按 Enter 添加新 tag" />
 </template>
 ```
 
@@ -107,7 +107,7 @@ function onSearch(keyword: string) {
 </script>
 
 <template>
-  <c-select
+  <cc-select
     v-model="value"
     filterable
     clearable
@@ -125,7 +125,7 @@ function onSearch(keyword: string) {
 也可以传函数自定义匹配逻辑：
 
 ```vue
-<c-select
+<cc-select
   v-model="value"
   filterable
   :options="options"
@@ -163,7 +163,7 @@ const options = [
 </script>
 
 <template>
-  <c-select v-model="value" :options="options" placeholder="选择技术栈" />
+  <cc-select v-model="value" :options="options" placeholder="选择技术栈" />
 </template>
 ```
 
@@ -193,7 +193,7 @@ const data = [
 </script>
 
 <template>
-  <c-select
+  <cc-select
     v-model="value"
     :options="data"
     :field-names="{ label: 'name', value: 'id', disabled: 'locked', options: 'items' }"
@@ -223,7 +223,7 @@ const options = [
 </script>
 
 <template>
-  <c-select v-model="value" mode="multiple" clearable :options="options">
+  <cc-select v-model="value" mode="multiple" clearable :options="options">
     <template #option="{ option, selected }">
       <span>{{ option.raw.avatar }} {{ option.label }}</span>
       <c-icon v-if="selected" name="mdi:check" style="margin-left: 8px;" />
@@ -237,7 +237,7 @@ const options = [
     <template #empty>
       <div>没有匹配的人</div>
     </template>
-  </c-select>
+  </cc-select>
 </template>
 ```
 
@@ -248,7 +248,7 @@ const options = [
 `placement` 控制下拉位置（`bottom`/`top`/`auto`，基于 [@floating-ui](https://floating-ui.com/) 自动 flip）。`popupClassName` 给浮层挂自定义类。
 
 ```vue
-<c-select v-model="value" :options="options" placement="top" popup-class-name="my-select-popup" />
+<cc-select v-model="value" :options="options" placement="top" popup-class-name="my-select-popup" />
 ```
 
 ## 虚拟列表（大数据量）
@@ -264,7 +264,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 </script>
 
 <template>
-  <c-select
+  <cc-select
     v-model="value"
     filterable
     :options="options"
@@ -280,7 +280,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 `options` 数组里的 group 节点可以再嵌套 group：
 
 ```vue
-<c-select
+<cc-select
   :options="[
     {
       label: '前端',
@@ -310,7 +310,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 `highlightMatch` 让 filterable 模式下命中的子串包在 `<mark class="ccui-select__highlight">` 里：
 
 ```vue
-<c-select v-model="value" filterable highlight-match :options="options" />
+<cc-select v-model="value" filterable highlight-match :options="options" />
 ```
 
 ## Teleport 浮层
@@ -319,10 +319,10 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 
 ```vue
 <!-- 挂到 body -->
-<c-select v-model="value" :options="options" popup-append-to-body />
+<cc-select v-model="value" :options="options" popup-append-to-body />
 
 <!-- 挂到自定义容器 -->
-<c-select v-model="value" :options="options" :get-popup-container="() => myRef" />
+<cc-select v-model="value" :options="options" :get-popup-container="() => myRef" />
 ```
 
 ## labelInValue 模式
@@ -340,8 +340,8 @@ const multi = ref([])
 </script>
 
 <template>
-  <c-select v-model="single" label-in-value :options="options" />
-  <c-select v-model="multi" mode="multiple" label-in-value :options="options" />
+  <cc-select v-model="single" label-in-value :options="options" />
+  <cc-select v-model="multi" mode="multiple" label-in-value :options="options" />
 </template>
 ```
 
@@ -350,7 +350,7 @@ const multi = ref([])
 `maxCount` 限制 multiple / tags 模式下最多可选数：
 
 ```vue
-<c-select v-model="value" mode="multiple" :max-count="3" :options="options" />
+<cc-select v-model="value" mode="multiple" :max-count="3" :options="options" />
 ```
 
 到达上限后再点选项或按 Enter 创建 tag 都不会触发 update。
@@ -383,7 +383,7 @@ const data = [
 </script>
 
 <template>
-  <c-select :options="data" option-label-prop="short" />
+  <cc-select :options="data" option-label-prop="short" />
 </template>
 ```
 
@@ -394,7 +394,7 @@ const data = [
 `showSearch` 等价于 `filterable`，与其他社区库 API 对齐：
 
 ```vue
-<c-select :options="options" show-search :filter-option="false" @search="onSearch" />
+<cc-select :options="options" show-search :filter-option="false" @search="onSearch" />
 ```
 
 ## 自定义浮层动画
@@ -402,7 +402,7 @@ const data = [
 通过 `transitionName` 设置 Vue Transition 名（默认 `ccui-select-fade`，淡入 + 4px 上滑）。给浮层换一个动画只需提供匹配的 CSS：
 
 ```vue
-<c-select :options="options" transition-name="my-zoom" />
+<cc-select :options="options" transition-name="my-zoom" />
 <style>
 .my-zoom-enter-active,
 .my-zoom-leave-active {
@@ -423,7 +423,7 @@ const data = [
 `tagsDraggable` 启用后，多选 / tags 模式下用户可以拖拽 tag 调整顺序：
 
 ```vue
-<c-select v-model="value" mode="multiple" tags-draggable :options="options" />
+<cc-select v-model="value" mode="multiple" tags-draggable :options="options" />
 ```
 
 被拖中的 tag 会降透明，drop 目标会高亮边框，松开后 `update:modelValue` 直接给出新顺序。
@@ -449,7 +449,7 @@ const data = [
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-select v-model="value" :variant="variant" :options="opts" placeholder="切换 variant 观察样式" />
+  <cc-select v-model="value" :variant="variant" :options="opts" placeholder="切换 variant 观察样式" />
 </template>
 
 <script setup>
@@ -483,7 +483,7 @@ const opts = [
 | disabled                 | `boolean`                                             | `false`            | 是否禁用                                        |
 | clearable                | `boolean`                                             | `false`            | 是否可清空                                      |
 | loading                  | `boolean`                                             | `false`            | 加载中                                          |
-| size                     | `'large' / 'default' / 'small'`                       | `'default'`        | 尺寸                                            |
+| size                     | `xs / sm / md / lg / xl`                              | `'default'`        | 尺寸                                            |
 | noDataText               | `string`                                              | `No data`          | 空状态文本                                      |
 | loadingText              | `string`                                              | `'Loading...'`     | 加载文本                                        |
 | maxTagCount              | `number`                                              | `3`                | 多选最多直接展示的标签数                        |
@@ -570,3 +570,7 @@ type SelectFilterOption = boolean | ((input: string, option: SelectOption) => bo
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`selector`、`popup`。
+
+## 尺寸与定制
+
+`size` 支持 `xs`、`sm`、`md`（默认外观）、`lg` 和 `xl`。兼容旧值 `small`、`default` 和 `large`。通过 `ui` 分别给根节点（`root`）、输入框（`input`）、弹层（`popup`）和选项（`option`）添加类名。设置 `unstyled` 可去掉默认外观，保留布局与键盘焦点。

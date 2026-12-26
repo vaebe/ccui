@@ -27,7 +27,7 @@ const cityOptions = [
       <c-input v-model="model.name" placeholder="Enter name" />
     </c-form-item>
     <c-form-item label="City" name="city" extra="Choose the city used for delivery.">
-      <c-select v-model="model.city" :options="cityOptions" placeholder="Select city" />
+      <cc-select v-model="model.city" :options="cityOptions" placeholder="Select city" />
     </c-form-item>
   </c-form>
 </template>
@@ -383,7 +383,7 @@ const m3 = reactive({ keyword: '', status: '' })
   <c-form :model="m3" layout="inline">
     <c-form-item label="关键词" name="keyword"><c-input v-model="m3.keyword" /></c-form-item>
     <c-form-item label="状态" name="status">
-      <c-select
+      <cc-select
         v-model="m3.status"
         :options="[
           { label: '在售', value: 'on' },

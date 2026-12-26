@@ -1,8 +1,9 @@
+import { CcConfigProvider } from '../../config-provider'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { h, nextTick, ref } from 'vue'
-import { Select } from '../index'
+import { CcSelect } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
@@ -16,7 +17,7 @@ const manyOptions = options.concat({ label: 'Delta', value: 'delta' })
 const wrappers: VueWrapper[] = []
 
 function mountSelect(props = {}, slots = {}) {
-  const wrapper = mount(Select, { props, slots })
+  const wrapper = mount(CcSelect, { props, slots })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -26,6 +27,40 @@ afterEach(() => {
 })
 
 describe('select', () => {
+  it('does not allow removing a tag when disabled', async () => {
+    const wrapper = mountSelect({ options, disabled: true, multiple: true, modelValue: ['alpha'] })
+    expect(wrapper.find(ns.e('tag-close')).exists()).toBe(false)
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.text()).toContain('Alpha')
+  })
+
+  it('keeps the provider theme and UI hooks when the dropdown moves to body', async () => {
+    const wrapper = mount(CcConfigProvider, {
+      props: { theme: { palette: 'clay', mode: 'dark' } },
+      slots: {
+        default: () =>
+          h(CcSelect, { options, popupAppendToBody: true, ui: { popup: 'pick-popup', option: 'pick-row' } }),
+      },
+    })
+    wrappers.push(wrapper)
+    await wrapper.get('[role="combobox"]').trigger('click')
+    const popup = document.body.querySelector('.pick-popup')
+    expect(popup?.getAttribute('data-palette')).toBe('clay')
+    expect(popup?.getAttribute('data-mode')).toBe('dark')
+    expect(popup?.querySelector('.pick-row')?.textContent).toBe('Alpha')
+    await wrapper.setProps({ theme: { palette: 'graphite', mode: 'light' } })
+    expect(popup?.getAttribute('data-mode')).toBe('light')
+  })
+
+  it('commits one filtered choice on Enter and stays closed', async () => {
+    const wrapper = mountSelect({ options, filterable: true })
+    await wrapper.trigger('click')
+    await wrapper.get('input').setValue('Bet')
+    await wrapper.get('input').trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')).toEqual([['beta']])
+    expect(wrapper.attributes('aria-expanded')).toBe('false')
+  })
+
   it('renders placeholder and opens options', async () => {
     const wrapper = mountSelect({ options, placeholder: 'Pick one' })
 
@@ -364,7 +399,7 @@ describe('select', () => {
   it('inherits validateStatus from injected FormItem context', () => {
     const validateStatus = ref<'' | 'error'>('error')
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(Select, {
+    const wrapper = mount(CcSelect, {
       props: { options },
       global: {
         provide: {
@@ -384,7 +419,7 @@ describe('select', () => {
   it('triggers FormItem.validate on modelValue change and on close', async () => {
     const validateStatus = ref<'' | 'success'>('')
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(Select, {
+    const wrapper = mount(CcSelect, {
       props: { options },
       global: {
         provide: {
@@ -606,7 +641,7 @@ describe('select', () => {
   })
 
   it('autoFocus focuses the root on mount', async () => {
-    const wrapper = mount(Select, {
+    const wrapper = mount(CcSelect, {
       props: { options, autoFocus: true },
       attachTo: document.body,
     })
