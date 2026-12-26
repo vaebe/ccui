@@ -6,6 +6,7 @@
     <title>CCUI · 交互预览</title>
     <link rel="stylesheet" href="../../packages/theme/v3/tokens.css" />
     <link rel="stylesheet" href="preview.css" />
+    <link rel="stylesheet" href="local-theme.css" />
     <link rel="stylesheet" href="assistant.css" />
   </head>
   <body>
@@ -25,7 +26,23 @@
           <option value="dark">暗色</option>
         </select></label
       >
+      <label><input type="checkbox" id="motion" checked /> 开启动效</label>
     </header>
+    <dialog class="ccui-theme ccui-overlay local-layer" aria-labelledby="layer-title">
+      <h2 id="layer-title">局部主题设置</h2>
+      <form class="ccui-row" method="dialog">
+        <button type="button" data-toggle="mode">切换模式</button>
+        <button class="ccui-primary">关闭</button>
+      </form>
+    </dialog>
+    <div id="local-menu" popover class="ccui-theme ccui-overlay local-layer" role="group" aria-label="主题菜单">
+      <button autofocus data-toggle="mode">切换模式</button>
+      <button data-toggle="palette">切换配色</button>
+    </div>
+    <div id="local-tip" popover class="ccui-theme ccui-overlay local-layer">
+      <p>切换模式只影响局部区域和它的浮层。</p>
+      <button autofocus data-toggle="mode">切换模式</button>
+    </div>
     <main>
       <section id="settings" aria-labelledby="settings-title">
         <h2 id="settings-title">对话设置</h2>
@@ -58,7 +75,32 @@
           </form>
         </dialog>
       </section>
-      <div id="local-theme"></div>
+      <section id="local-theme" class="ccui-theme" aria-labelledby="local-title">
+        <h2 id="local-title">局部主题</h2>
+        <div class="ccui-row">
+          <label
+            >局部配色
+            <select name="palette">
+              <option value="clay">陶土</option>
+              <option value="graphite">石墨</option>
+            </select>
+          </label>
+          <label
+            >局部模式
+            <select name="mode">
+              <option value="dark">暗色</option>
+              <option value="light">亮色</option>
+            </select>
+          </label>
+          <button aria-haspopup="dialog">弹窗</button>
+          <button popovertarget="local-menu">菜单 ▾</button>
+          <button popovertarget="local-tip">气泡</button>
+        </div>
+        <div class="ccui-row">
+          <div role="status"><span aria-hidden="true"></span>正在生成摘要</div>
+          <button id="toggle-generation">停止</button>
+        </div>
+      </section>
       <section id="assistant" aria-labelledby="assistant-title">
         <h2 id="assistant-title">会议助手</h2>
         <p class="hint">本地模拟 · 仅展示固定示例，不上传输入或写入文件。</p>
@@ -118,6 +160,7 @@
       <script src="./node_modules/markdown-it/dist/markdown-it.min.js"></script>
       <script src="assistant.js"></script>
     </main>
+    <script src="local-theme.js"></script>
     <script src="preview.js"></script>
   </body>
 </html>
