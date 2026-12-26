@@ -1,0 +1,4 @@
+@use '../../shared/styles/context-card';
+.ccui-memory-card {
+  @include context-card.card;
+}
