@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { h, nextTick } from 'vue'
-import { Tree } from '../index'
+import { CcTree } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('tree', true)
@@ -33,7 +33,7 @@ const sampleData = [
 const wrappers: VueWrapper[] = []
 
 function mountTree(props: Record<string, unknown> = {}, slots?: Record<string, unknown>) {
-  const wrapper = mount(Tree, {
+  const wrapper = mount(CcTree, {
     props: { data: sampleData, ...props } as never,
     slots: slots as never,
   })
@@ -670,4 +670,15 @@ describe('tree', () => {
       expect(checkable.find('.ccui-tree').attributes('aria-multiselectable')).toBe('true')
     })
   })
+})
+
+it('保留自定义树节点的勾选交互', async () => {
+  const wrapper = mountTree({
+    checkable: true,
+    unstyled: true,
+    ui: { root: 'folders', node: 'folder', checkbox: 'tick' },
+  })
+  expect(wrapper.get('.folders').attributes('data-unstyled')).toBeDefined()
+  await wrapper.get('.folder .tick').trigger('click')
+  expect(wrapper.emitted('update:checkedKeys')?.[0]?.[0]).toContain('root-1')
 })

@@ -1,8 +1,10 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
-export type PaginationSize = 'small' | 'default'
+export type PaginationSize = ControlSize | 'small' | 'default'
 
 export const paginationProps = {
+  ...uiProps<'prev' | 'next' | 'item' | 'total' | 'sizeSelect' | 'jumper' | 'simpleInput'>(),
   current: {
     type: Number,
     default: 1,

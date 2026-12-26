@@ -12,12 +12,12 @@ import { Image } from '@ccui/image'
 import { ImagePreview } from '@ccui/image-preview'
 import { CcMasonry } from '@ccui/masonry'
 import { CcMenu } from '@ccui/menu'
-import { Pagination } from '@ccui/pagination'
-import { Table } from '@ccui/table'
-import { TableColumn } from '@ccui/table-column'
-import { TableColumnGroup } from '@ccui/table-column-group'
-import { TableSummary } from '@ccui/table-summary'
-import { Tree } from '@ccui/tree'
+import { CcPagination } from '@ccui/pagination'
+import { CcTable } from '@ccui/table'
+import { CcTableColumn } from '@ccui/table-column'
+import { CcTableColumnGroup } from '@ccui/table-column-group'
+import { CcTableSummary } from '@ccui/table-summary'
+import { CcTree } from '@ccui/tree'
 
 const anchorItems = [
   { href: '#e2e-anchor-a', title: 'Anchor section A' },
@@ -220,9 +220,14 @@ function updateAdvancedTreeExternally() {
       <output data-testid="menu-selection">{{ menuSelectedKeys.join(',') }}</output>
     </section>
 
+    <section class="fixture" data-testid="bare-grid">
+      <CcTable unstyled :columns="[{ title: 'Age', dataIndex: 'age', sorter: true }]" :data-source="tableRows" />
+      <CcPagination unstyled :total="30" />
+    </section>
+
     <section class="fixture" data-testid="pagination-fixture">
-      <h2>Pagination</h2>
-      <Pagination
+      <h2>CcPagination</h2>
+      <CcPagination
         v-model:current="currentPage"
         v-model:page-size="pageSize"
         :total="50"
@@ -235,25 +240,25 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="declarative-table-fixture">
       <h2>Declarative table components</h2>
-      <Table :data-source="tableRows" row-key="key">
-        <TableColumnGroup title="Person">
-          <TableColumn title="First name" data-index="firstName" column-key="firstName" />
-          <TableColumn title="Last name" data-index="lastName" column-key="lastName" />
-        </TableColumnGroup>
-        <TableColumn title="Age" data-index="age" column-key="age" sorter />
-        <TableSummary>
+      <CcTable :data-source="tableRows" row-key="key">
+        <CcTableColumnGroup title="Person">
+          <CcTableColumn title="First name" data-index="firstName" column-key="firstName" />
+          <CcTableColumn title="Last name" data-index="lastName" column-key="lastName" />
+        </CcTableColumnGroup>
+        <CcTableColumn title="Age" data-index="age" column-key="age" sorter />
+        <CcTableSummary>
           <tr data-testid="table-summary-row">
             <td colspan="2">Total age</td>
             <td>60</td>
           </tr>
-        </TableSummary>
-      </Table>
+        </CcTableSummary>
+      </CcTable>
     </section>
 
     <section class="fixture" data-testid="tree-fixture">
-      <h2>Tree</h2>
+      <h2>CcTree</h2>
       <div data-testid="basic-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="treeSelectedKeys"
           v-model:expanded-keys="treeExpandedKeys"
           :data="treeData"
@@ -262,7 +267,7 @@ function updateAdvancedTreeExternally() {
       </div>
       <output data-testid="tree-selection">{{ treeSelectedKeys.join(',') }}</output>
       <div data-testid="advanced-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="advancedSelectedKeys"
           v-model:checked-keys="advancedCheckedKeys"
           v-model:expanded-keys="advancedExpandedKeys"

@@ -9,7 +9,7 @@ import { CcForm, CcFormItem } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcModal } from '@ccui/modal'
 import { CcPanel, CcSplitter } from '@ccui/splitter'
-import { Table } from '@ccui/table'
+import { CcTable } from '@ccui/table'
 import { CcTab, CcTabs } from '@ccui/tabs'
 import { Upload } from '@ccui/upload'
 import DisplayFixtures from './fixtures/DisplayFixtures.vue'
@@ -224,13 +224,13 @@ function controlledUploadState(file?: UploadFile) {
       </section>
 
       <section v-if="showFixture('core')" class="fixture" data-testid="table-section">
-        <h2>Table</h2>
+        <h2>CcTable</h2>
         <div data-testid="table-fixture">
-          <Table :columns="columns" :data-source="rows" row-key="id" />
+          <CcTable :columns="columns" :data-source="rows" row-key="id" />
         </div>
 
         <div data-testid="selection-table-fixture">
-          <Table
+          <CcTable
             :columns="columns"
             :data-source="rows"
             row-key="id"
@@ -240,7 +240,7 @@ function controlledUploadState(file?: UploadFile) {
         </div>
 
         <div data-testid="expandable-table-fixture">
-          <Table
+          <CcTable
             :columns="columns"
             :data-source="rows"
             row-key="id"
@@ -257,13 +257,13 @@ function controlledUploadState(file?: UploadFile) {
         <div data-testid="state-table-fixture">
           <Button native-type="button" @click="specialTableLoading = false">Stop table loading</Button>
           <Button native-type="button" @click="specialTableRows = rows">Load table rows</Button>
-          <Table :columns="columns" :data-source="specialTableRows" :loading="specialTableLoading" row-key="id">
+          <CcTable :columns="columns" :data-source="specialTableRows" :loading="specialTableLoading" row-key="id">
             <template #empty>No matching records</template>
-          </Table>
+          </CcTable>
         </div>
 
         <div data-testid="controlled-table-fixture">
-          <Table
+          <CcTable
             :columns="controlledColumns"
             :data-source="rows"
             row-key="id"

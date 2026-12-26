@@ -3,20 +3,20 @@ import { describe, expect, it } from 'vitest'
 import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Pagination } from '../index'
+import { CcPagination } from '../index'
 
 const ns = useNamespace('pagination', true)
 
 describe('pagination', () => {
   it('renders correct number of pages when total is small', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 50, pageSize: 10 },
     })
     expect(wrapper.findAll(ns.e('item')).length).toBe(5)
   })
 
   it('marks active page', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 3, total: 50, pageSize: 10 },
     })
     const active = wrapper.find(ns.em('item', 'active'))
@@ -25,7 +25,7 @@ describe('pagination', () => {
   })
 
   it('shows the clamped initial current in the quick jumper', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 99, total: 25, pageSize: 10, showQuickJumper: true },
     })
     expect(wrapper.find(ns.em('item', 'active')).text()).toBe('3')
@@ -34,7 +34,7 @@ describe('pagination', () => {
   })
 
   it('restores an unchanged controlled current after total shrinks and grows', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 5, total: 50, pageSize: 10 },
     })
     await wrapper.setProps({ total: 15 })
@@ -49,7 +49,7 @@ describe('pagination', () => {
   })
 
   it('emits update:current on click', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 50, pageSize: 10 },
     })
     const items = wrapper.findAll(ns.e('item'))
@@ -59,7 +59,7 @@ describe('pagination', () => {
   })
 
   it('disables prev button on first page', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 50, pageSize: 10 },
     })
     const prev = wrapper.find(ns.e('prev'))
@@ -68,21 +68,21 @@ describe('pagination', () => {
   })
 
   it('shows ellipsis when many pages', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 5, total: 200, pageSize: 10 },
     })
     expect(wrapper.findAll(ns.em('item', 'ellipsis')).length).toBe(2)
   })
 
   it('hides on single page when hideOnSinglePage is true', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 5, pageSize: 10, hideOnSinglePage: true },
     })
     expect(wrapper.find(ns.b()).exists()).toBe(false)
   })
 
   it('renders size changer with options', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 100, pageSize: 10, showSizeChanger: true },
     })
     const select = wrapper.find('select')
@@ -91,7 +91,7 @@ describe('pagination', () => {
   })
 
   it('emits next and prev page changes', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 2, total: 50, pageSize: 10 },
     })
 
@@ -103,7 +103,7 @@ describe('pagination', () => {
   })
 
   it('does not emit next on last page or when disabled', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 5, total: 50, pageSize: 10 },
     })
 
@@ -117,10 +117,10 @@ describe('pagination', () => {
   })
 
   it('renders early and late ellipsis page ranges', () => {
-    const early = mount(Pagination, {
+    const early = mount(CcPagination, {
       props: { current: 2, total: 200, pageSize: 10 },
     })
-    const late = mount(Pagination, {
+    const late = mount(CcPagination, {
       props: { current: 18, total: 200, pageSize: 10 },
     })
 
@@ -129,7 +129,7 @@ describe('pagination', () => {
   })
 
   it('changes page size and clamps current page', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: {
         current: 10,
         total: 100,
@@ -146,7 +146,7 @@ describe('pagination', () => {
   })
 
   it('ignores unchanged or invalid page size values', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 100, pageSize: 10, showSizeChanger: true },
     })
     const select = wrapper.find('select')
@@ -156,7 +156,7 @@ describe('pagination', () => {
   })
 
   it('renders quick jumper and handles enter key', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 100, pageSize: 10, showQuickJumper: true },
     })
     const input = wrapper.find(ns.e('jumper-input'))
@@ -171,7 +171,7 @@ describe('pagination', () => {
   })
 
   it('renders simple mode and handles simple input change', async () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: { current: 1, total: 100, pageSize: 10, simple: true, size: 'small' },
     })
 
@@ -183,7 +183,7 @@ describe('pagination', () => {
   })
 
   it('renders zhCN locale by default for total / size-changer / jumper / aria-label', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: {
         current: 2,
         total: 25,
@@ -203,13 +203,13 @@ describe('pagination', () => {
 
   it('switches to enUS locale via CcConfigProvider', () => {
     const wrapper = mount({
-      components: { CcConfigProvider, Pagination },
+      components: { CcConfigProvider, CcPagination },
       data() {
         return { enUS }
       },
       template: `
         <CcConfigProvider :locale="enUS">
-          <Pagination :current="2" :total="25" :page-size="10" :show-total="true" :show-size-changer="true" :show-quick-jumper="true" />
+          <CcPagination :current="2" :total="25" :page-size="10" :show-total="true" :show-size-changer="true" :show-quick-jumper="true" />
         </CcConfigProvider>
       `,
     })
@@ -221,7 +221,7 @@ describe('pagination', () => {
   })
 
   it('renders total and custom prev next slots', () => {
-    const wrapper = mount(Pagination, {
+    const wrapper = mount(CcPagination, {
       props: {
         current: 2,
         total: 25,
@@ -240,7 +240,7 @@ describe('pagination', () => {
   })
 
   it('exposes navigation role with aria-current on the active page', () => {
-    const wrapper = mount(Pagination, { props: { current: 2, total: 50, pageSize: 10 } })
+    const wrapper = mount(CcPagination, { props: { current: 2, total: 50, pageSize: 10 } })
     const root = wrapper.find(ns.b())
     expect(root.attributes('role')).toBe('navigation')
     expect(root.attributes('aria-label')).toBeDefined()
@@ -250,4 +250,21 @@ describe('pagination', () => {
     const inactive = items.find((item) => !item.classes().some((c) => c.endsWith('--active')))!
     expect(inactive.attributes('aria-current')).toBeUndefined()
   })
+})
+
+it('keeps named keyboard controls and page events with custom styles', async () => {
+  const wrapper = mount(CcPagination, {
+    props: {
+      total: 50,
+      showQuickJumper: true,
+      showSizeChanger: true,
+      unstyled: true,
+      ui: { root: 'pages', item: 'page' },
+    },
+  })
+  expect(wrapper.get('.pages').attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.get('select').attributes('aria-label')).toBe('条/页')
+  expect(wrapper.get('input').attributes('aria-label')).toBe('跳至')
+  await wrapper.findAll('.page')[1].trigger('keydown', { key: 'Enter' })
+  expect(wrapper.emitted('change')).toEqual([[2, 10]])
 })

@@ -24,8 +24,8 @@ import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
 import { CcTimePicker } from '@ccui/time-picker'
 import { CcTimeRangePicker } from '@ccui/time-range-picker'
-import { Transfer } from '@ccui/transfer'
-import { TreeSelect } from '@ccui/tree-select'
+import { CcTransfer } from '@ccui/transfer'
+import { CcTreeSelect } from '@ccui/tree-select'
 
 const autoCompleteValue = ref('')
 const cascaderValue = ref<Array<string | number> | null>(['asia', 'china', 'shanghai'])
@@ -454,8 +454,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
     </section>
 
     <section data-testid="transfer-fixture">
-      <h2>Transfer</h2>
-      <Transfer
+      <h2>CcTransfer</h2>
+      <CcTransfer
         v-model:target-keys="transferTargetKeys"
         v-model:selected-keys="transferSelectedKeys"
         :data-source="transferData"
@@ -463,7 +463,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         show-search
       />
       <div data-testid="disabled-transfer">
-        <Transfer
+        <CcTransfer
           v-model:target-keys="disabledTransferTargetKeys"
           v-model:selected-keys="disabledTransferSelectedKeys"
           :data-source="[{ key: 'locked', title: 'Locked item' }]"
@@ -488,9 +488,9 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
     </section>
 
     <section data-testid="tree-select-fixture">
-      <h2>TreeSelect</h2>
-      <TreeSelect v-model="treeValue" :tree-data="treeData" tree-default-expand-all clearable />
-      <TreeSelect :tree-data="treeData" placeholder="Disabled tree" disabled />
+      <h2>CcTreeSelect</h2>
+      <CcTreeSelect v-model="treeValue" :tree-data="treeData" tree-default-expand-all clearable />
+      <CcTreeSelect :tree-data="treeData" placeholder="Disabled tree" disabled />
       <Button data-testid="tree-external" native-type="button" @click="treeValue = 'leaf-b'">Set Leaf B</Button>
       <output data-testid="tree-value">{{ treeValue || 'empty' }}</output>
     </section>
