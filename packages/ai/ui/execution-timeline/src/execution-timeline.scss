@@ -1,0 +1,29 @@
+.ccui-execution-timeline {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    line-height: 1.6;
+    > header {
+      font-weight: 600;
+    }
+  }
+  ol {
+    margin-block: 8px;
+    padding-inline-start: 24px;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  &__result {
+    white-space: pre-wrap;
+  }
+  &:where(:not([data-unstyled])) li {
+    padding-inline-start: 8px;
+    border-inline-start: 2px solid var(--ccui-border);
+    span {
+      color: var(--ccui-text-secondary);
+    }
+  }
+}

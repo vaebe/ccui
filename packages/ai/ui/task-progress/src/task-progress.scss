@@ -1,0 +1,43 @@
+@use '../../shared/styles/control';
+.ccui-task-progress {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  > header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  &__status {
+    margin-inline-start: auto;
+  }
+  &__progress {
+    width: 100%;
+    display: block;
+    margin-block: 8px;
+  }
+  &__result {
+    white-space: pre-wrap;
+  }
+  &__stop {
+    @include control.reset-button;
+    min-height: 32px;
+    padding-inline: 12px;
+  }
+  &:where(:not([data-unstyled])) {
+    font-size: var(--ccui-font);
+    color: var(--ccui-text);
+    progress {
+      accent-color: var(--ccui-primary);
+    }
+    button {
+      background: var(--ccui-surface);
+      border: 1px solid var(--ccui-border);
+      border-radius: 8px;
+      &:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+    }
+  }
+}

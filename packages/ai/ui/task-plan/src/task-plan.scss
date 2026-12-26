@@ -1,0 +1,19 @@
+.ccui-task-plan {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    line-height: 1.6;
+    > header {
+      font-weight: 600;
+    }
+  }
+  ol {
+    margin-block: 8px;
+    padding-inline-start: 24px;
+  }
+  &:where(:not([data-unstyled])) li::marker {
+    color: var(--ccui-text-secondary);
+  }
+}
