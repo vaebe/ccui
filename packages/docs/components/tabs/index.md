@@ -6,7 +6,9 @@
 
 用户需要通过平级的区域将大块内容进行收纳和展现，保持界面整洁。
 
-## Tabs基本使用
+## 基本使用
+
+用方向键切换标签并跳过禁用项。Home 和 End 分别跳到首尾可用项。没有初始选中项时，按 Tab 聚焦首个可用项，再按回车或空格选中。
 
 :::demo
 
@@ -25,15 +27,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" class="my-tabs">
-    <c-tab label="周一" name="1">
+  <cc-tabs v-model="activeTab" class="my-tabs">
+    <cc-tab label="周一" name="1">
       我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
+    </cc-tab>
+    <cc-tab label="周二" name="2">
       人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3"> V我50 </c-tab>
-  </c-tabs>
+    </cc-tab>
+    <cc-tab label="疯狂星期四" name="3"> V我50 </cc-tab>
+  </cc-tabs>
 </template>
 
 <style lang="scss">
@@ -68,15 +70,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" type="card" class="my-tabs">
-    <c-tab label="周一" name="1">
+  <cc-tabs v-model="activeTab" type="card" class="my-tabs">
+    <cc-tab label="周一" name="1">
       我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
+    </cc-tab>
+    <cc-tab label="周二" name="2">
       人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3"> V我100别问为什么，问就是有中间商 </c-tab>
-  </c-tabs>
+    </cc-tab>
+    <cc-tab label="疯狂星期四" name="3"> V我100别问为什么，问就是有中间商 </cc-tab>
+  </cc-tabs>
 </template>
 
 <style lang="scss">
@@ -111,17 +113,17 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" type="border-card" class="my-tabs">
-    <c-tab label="周一" name="1">
+  <cc-tabs v-model="activeTab" type="border-card" class="my-tabs">
+    <cc-tab label="周一" name="1">
       我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
+    </cc-tab>
+    <cc-tab label="周二" name="2">
       人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3">
+    </cc-tab>
+    <cc-tab label="疯狂星期四" name="3">
       工厂模式其实就是将创建对象的过程单独封装：比如说点一份西红柿炒蛋，我们不用关心西红柿怎么切、怎么打鸡蛋这些菜品制作过程中的问题，我们只关心摆上桌那道菜。在工厂模式里，我传参这个过程就是点菜，工厂函数里面运转的逻辑就相当于炒菜的厨师和上桌的服务员做掉的那部分工作——这部分工作我们同样不用关心，我们只要能拿到工厂交付给我们的实例结果就行了。
-    </c-tab>
-  </c-tabs>
+    </cc-tab>
+  </cc-tabs>
 </template>
 
 <style lang="scss">
@@ -156,18 +158,18 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" class="my-tabs">
-    <c-tab label="周一" name="1">
+  <cc-tabs v-model="activeTab" class="my-tabs">
+    <cc-tab label="周一" name="1">
       <template #title> 周一 </template>
       我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
+    </cc-tab>
+    <cc-tab label="周二" name="2">
       人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3">
+    </cc-tab>
+    <cc-tab label="疯狂星期四" name="3">
       保证一个类仅有一个实例，并提供一个访问它的全局访问点，这样的模式就叫做单例模式。
-    </c-tab>
-  </c-tabs>
+    </cc-tab>
+  </cc-tabs>
 </template>
 
 <style lang="scss">
@@ -212,11 +214,11 @@ export default defineComponent({
     <cc-radio label="left"> left </cc-radio>
   </cc-radio-group>
 
-  <c-tabs v-model="activeTab" class="my-tabs" :tab-position="checkedRadio">
-    <c-tab label="周一" name="1"> 疲惫的一天 </c-tab>
-    <c-tab label="周二" name="2"> 开心 </c-tab>
-    <c-tab label="疯狂星期四" name="3"> 狂吃 </c-tab>
-  </c-tabs>
+  <cc-tabs v-model="activeTab" class="my-tabs" :tab-position="checkedRadio">
+    <cc-tab label="周一" name="1"> 疲惫的一天 </cc-tab>
+    <cc-tab label="周二" name="2"> 开心 </cc-tab>
+    <cc-tab label="疯狂星期四" name="3"> 狂吃 </cc-tab>
+  </cc-tabs>
 </template>
 
 <style lang="scss">
@@ -310,3 +312,10 @@ export type NameType = string | number
 | ------ | ---------- |
 | title  | 标签页标题 |
 | -      | 默认插槽   |
+
+## 样式定制
+
+根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+
+- `CcTabs` 支持 `ui.nav`、`ui.tab`。
+- `CcTab` 支持 `ui.root`。

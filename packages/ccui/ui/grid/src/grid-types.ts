@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type Justify = 'start' | 'end' | 'center' | 'space-around' | 'space-between' | 'space-evenly'
@@ -18,6 +19,8 @@ export interface ColSize {
 export type ColSizeProp = number | string | ColSize
 
 export const rowProps = {
+  ...uiProps(),
+
   justify: {
     type: String as PropType<Justify>,
     default: 'start',
@@ -37,6 +40,8 @@ export const rowProps = {
 } as const
 
 export const colProps = {
+  ...uiProps(),
+
   span: {
     type: [Number, String] as PropType<number | string>,
     default: undefined,

@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, InjectionKey, PropType, Ref, VNodeChild } from 'vue'
 
 export type MenuMode = 'vertical' | 'horizontal' | 'inline'
@@ -37,6 +38,7 @@ export interface MenuItem {
 }
 
 export const menuProps = {
+  ...uiProps<'item' | 'label' | 'icon'>(),
   mode: {
     type: String as PropType<MenuMode>,
     default: 'vertical' as MenuMode,

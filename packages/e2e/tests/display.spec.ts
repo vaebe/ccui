@@ -158,11 +158,11 @@ test('[DescriptionsItem] renders the matching item value in a cell', async ({ pa
   await expect(page.getByRole('cell', { name: 'Grace Hopper' })).toBeVisible()
 })
 
-test('[Divider] renders slotted divider content', async ({ page }) => {
+test('[CcDivider] renders slotted divider content', async ({ page }) => {
   await expect(page.locator('.ccui-divider')).toContainText('More content')
 })
 
-test('[Divider] uses the default horizontal solid border', async ({ page }) => {
+test('[CcDivider] uses the default horizontal solid border', async ({ page }) => {
   const divider = page.locator('.ccui-divider')
   await expect(divider).toHaveCSS('border-top-style', 'solid')
 })
@@ -175,32 +175,32 @@ test('[Empty] supplies a decorative default illustration', async ({ page }) => {
   await expect(page.locator('.ccui-empty svg')).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('[Flex] applies flex layout and requested justification', async ({ page }) => {
-  const flex = page.locator('.ccui-flex')
+test('[CcFlex] applies flex layout and requested justification', async ({ page }) => {
+  const flex = page.getByTestId('display-layout').locator('.ccui-flex')
   await expect(flex).toHaveCSS('display', 'flex')
   await expect(flex).toHaveCSS('justify-content', 'space-between')
 })
 
-test('[Flex] applies numeric gap geometry', async ({ page }) => {
-  await expect(page.locator('.ccui-flex')).toHaveCSS('gap', '12px')
+test('[CcFlex] applies numeric gap geometry', async ({ page }) => {
+  await expect(page.getByTestId('display-layout').locator('.ccui-flex')).toHaveCSS('gap', '12px')
 })
 
-test('[Row] renders both provided grid columns', async ({ page }) => {
+test('[CcRow] renders both provided grid columns', async ({ page }) => {
   await expect(page.locator('.ccui-row > .ccui-col')).toHaveCount(2)
 })
 
-test('[Row] applies half-gutter negative inline margins', async ({ page }) => {
+test('[CcRow] applies half-gutter negative inline margins', async ({ page }) => {
   const row = page.locator('.ccui-row')
   await expect(row).toHaveCSS('margin-left', '-8px')
   await expect(row).toHaveCSS('margin-right', '-8px')
 })
 
-test('[Col] maps span values to modifier classes', async ({ page }) => {
+test('[CcCol] maps span values to modifier classes', async ({ page }) => {
   await expect(page.locator('.ccui-col').first()).toHaveClass(/ccui-col--span-8/)
   await expect(page.locator('.ccui-col').nth(1)).toHaveClass(/ccui-col--span-16/)
 })
 
-test('[Col] inherits half of the Row gutter as padding', async ({ page }) => {
+test('[CcCol] inherits half of the Row gutter as padding', async ({ page }) => {
   await expect(page.locator('.ccui-col').first()).toHaveCSS('padding-left', '8px')
 })
 
@@ -217,49 +217,52 @@ test('[CcIcon] supports keyboard activation when clickable', async ({ page }) =>
   await expect(page.getByTestId('icon-click-count')).toHaveText('1')
 })
 
-test('[Layout] renders nested layout sections', async ({ page }) => {
+test('[CcLayout] renders nested layout sections', async ({ page }) => {
   await expect(page.locator('.ccui-layout')).toHaveCount(2)
 })
 
-test('[Layout] detects its registered Sider child', async ({ page }) => {
+test('[CcLayout] detects its registered Sider child', async ({ page }) => {
   await expect(page.locator('.ccui-layout').nth(1)).toHaveClass(/has-sider/)
 })
 
-test('[Header] renders a semantic header element', async ({ page }) => {
+test('[CcHeader] renders a semantic header element', async ({ page }) => {
   await expect(page.locator('header.ccui-layout-header')).toHaveText('Site header')
 })
 
-test('[Header] remains inside the outer Layout', async ({ page }) => {
+test('[CcHeader] remains inside the outer Layout', async ({ page }) => {
   await expect(page.locator('.ccui-layout').first().locator('header')).toHaveCount(1)
 })
 
-test('[Content] renders a semantic main element', async ({ page }) => {
-  await expect(page.locator('main.ccui-layout-content')).toHaveText('Page content')
+test('[CcContent] renders a semantic main element', async ({ page }) => {
+  await expect(page.getByTestId('display-layout').locator('main.ccui-layout-content')).toHaveText('Page content')
 })
 
-test('[Content] occupies the nested content branch', async ({ page }) => {
+test('[CcContent] occupies the nested content branch', async ({ page }) => {
   await expect(page.locator('.ccui-layout').nth(1).locator('main')).toHaveCount(1)
 })
 
-test('[Footer] renders a semantic footer element', async ({ page }) => {
+test('[CcFooter] renders a semantic footer element', async ({ page }) => {
   await expect(page.locator('footer.ccui-layout-footer')).toHaveText('Site footer')
 })
 
-test('[Footer] remains inside the outer Layout', async ({ page }) => {
+test('[CcFooter] remains inside the outer Layout', async ({ page }) => {
   await expect(page.locator('.ccui-layout').first().locator('footer')).toHaveCount(1)
 })
 
-test('[Sider] uses configured expanded width and expansion ARIA', async ({ page }) => {
+test('[CcSider] uses configured expanded width and expansion ARIA', async ({ page }) => {
   const sider = page.locator('aside.ccui-layout-sider')
   await expect(sider).toHaveCSS('width', '160px')
   await expect(sider.getByRole('button')).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[Sider] keeps default dark content readable', async ({ page }) => {
-  await expect(page.locator('aside.ccui-layout-sider')).toHaveCSS('color', 'rgba(255, 255, 255, 0.85)')
+test('[CcSider] keeps default dark content readable', async ({ page }) => {
+  const sider = page.locator('aside.ccui-layout-sider')
+  await expect(sider).toHaveClass(/sider--dark/)
+  await sider.evaluate((el) => el.style.setProperty('--ccui-on-primary', 'rgb(250, 245, 240)'))
+  await expect(sider).toHaveCSS('color', 'rgb(250, 245, 240)')
 })
 
-test('[Sider] preserves controlled state at a narrow responsive breakpoint', async ({ page }) => {
+test('[CcSider] preserves controlled state at a narrow responsive breakpoint', async ({ page }) => {
   await page.setViewportSize({ width: 600, height: 800 })
   await page.reload()
   await expect(page.getByTestId('display-fixtures')).toBeVisible()
@@ -313,21 +316,21 @@ test('[SkeletonNode] applies explicit width and height geometry', async ({ page 
   await expect(node).toHaveCSS('height', '24px')
 })
 
-test('[Space] wraps each slotted child in an item', async ({ page }) => {
+test('[CcSpace] wraps each slotted child in an item', async ({ page }) => {
   await expect(page.locator('.ccui-space__item')).toHaveCount(2)
 })
 
-test('[Space] applies vertical direction and numeric row gap', async ({ page }) => {
+test('[CcSpace] applies vertical direction and numeric row gap', async ({ page }) => {
   const space = page.locator('.ccui-space')
   await expect(space).toHaveClass(/vertical/)
   await expect(space).toHaveCSS('row-gap', '12px')
 })
 
-test('[SpaceCompact] renders a compact grouping root', async ({ page }) => {
+test('[CcSpaceCompact] renders a compact grouping root', async ({ page }) => {
   await expect(page.locator('.ccui-space-compact')).toBeVisible()
 })
 
-test('[SpaceCompact] preserves both compact child controls', async ({ page }) => {
+test('[CcSpaceCompact] preserves both compact child controls', async ({ page }) => {
   await expect(page.locator('.ccui-space-compact').getByRole('button')).toHaveCount(2)
 })
 
@@ -399,43 +402,45 @@ test('[TimelineItem] applies warning type state', async ({ page }) => {
   await expect(page.locator('.ccui-timeline-item').nth(1).locator('.ccui-timeline-item__node')).toHaveClass(/warning/)
 })
 
-test('[Typography] renders its article landmark wrapper', async ({ page }) => {
+test('[CcTypography] renders its article landmark wrapper', async ({ page }) => {
   await expect(page.locator('article.ccui-typography')).toBeVisible()
 })
 
-test('[Typography] groups all four typography subcomponents', async ({ page }) => {
+test('[CcTypography] groups all four typography subcomponents', async ({ page }) => {
   await expect(page.locator('article.ccui-typography').locator('.ccui-typography')).toHaveCount(4)
 })
 
-test('[Title] maps level three to an h3 element', async ({ page }) => {
+test('[CcTitle] maps level three to an h3 element', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 3, name: 'Typography title' })).toBeVisible()
 })
 
-test('[Title] retains the shared typography class', async ({ page }) => {
+test('[CcTitle] retains the shared typography class', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Typography title' })).toHaveClass(/ccui-typography/)
 })
 
-test('[Text] renders strong decoration around its content', async ({ page }) => {
+test('[CcText] renders strong decoration around its content', async ({ page }) => {
   await expect(page.locator('strong')).toHaveText('Strong text')
 })
 
-test('[Text] uses an inline span host', async ({ page }) => {
+test('[CcText] uses an inline span host', async ({ page }) => {
   await expect(page.locator('span.ccui-typography').filter({ hasText: 'Strong text' })).toBeVisible()
 })
 
-test('[Paragraph] renders the paragraph variant host', async ({ page }) => {
-  await expect(page.locator('div.ccui-typography--paragraph')).toContainText('const answer = 42')
+test('[CcParagraph] renders the paragraph variant host', async ({ page }) => {
+  await expect(page.getByTestId('display-typography').locator('div.ccui-typography--paragraph')).toContainText(
+    'const answer = 42',
+  )
 })
 
-test('[Paragraph] wraps content in code decoration', async ({ page }) => {
+test('[CcParagraph] wraps content in code decoration', async ({ page }) => {
   await expect(page.locator('.ccui-typography--paragraph code')).toHaveText('const answer = 42')
 })
 
-test('[Link] renders its configured target href', async ({ page }) => {
+test('[CcLink] renders its configured target href', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Documentation link' })).toHaveAttribute('href', '#display-target')
 })
 
-test('[Link] preserves an explicit same-context target', async ({ page }) => {
+test('[CcLink] preserves an explicit same-context target', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Documentation link' })).toHaveAttribute('target', '_self')
 })
 
@@ -449,4 +454,26 @@ test('[Watermark] repairs its overlay after external DOM removal', async ({ page
   const fixture = page.getByTestId('display-watermark')
   await fixture.locator('[data-ccui-watermark="1"]').evaluate((element) => element.remove())
   await expect(fixture.locator('[data-ccui-watermark="1"]')).toHaveCount(1)
+})
+
+test('[CcSplitter,CcPanel] percentage panes survive dragging and viewport changes', async ({ page }) => {
+  const reading = page.getByTestId('reading-layout')
+  const left = reading.locator('.left-pane')
+  await expect(left).toHaveCSS('width', '180px', { timeout: 2000 })
+  const separator = reading.getByRole('separator')
+  await separator.scrollIntoViewIfNeeded()
+  const handle = (await separator.boundingBox())!
+  await page.mouse.move(handle.x, handle.y + 30)
+  await page.mouse.down()
+  await page.mouse.move(handle.x + 220, handle.y + 30)
+  await page.mouse.up()
+  await expect(left).toHaveCSS('width', '300px')
+  await page.setViewportSize({ width: 400, height: 720 })
+  await expect(left).toHaveCSS('width', '160px')
+  const actions = (await reading.getByText('Actions', { exact: true }).boundingBox())!
+  const history = (await reading.getByText('History').boundingBox())!
+  expect(history.y - actions.y - actions.height).toBeCloseTo(8)
+  await reading.getByRole('button', { name: '展开' }).click({ timeout: 2000 })
+  await expect(reading.getByRole('button', { name: '收起' })).toBeVisible()
+  expect(await reading.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 })

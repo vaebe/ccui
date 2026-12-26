@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Col, Row } from '../index'
+import { CcCol, CcRow } from '../index'
 
 const rowNs = useNamespace('row', true)
 const colNs = useNamespace('col', true)
@@ -12,8 +12,8 @@ describe('grid', () => {
     vi.restoreAllMocks()
   })
 
-  it('renders Row with default classes', () => {
-    const wrapper = mount(Row, {
+  it('renders CcRow with default classes', () => {
+    const wrapper = mount(CcRow, {
       slots: { default: '<div>x</div>' },
     })
     expect(wrapper.find(rowNs.b()).exists()).toBe(true)
@@ -22,7 +22,7 @@ describe('grid', () => {
   })
 
   it('row applies justify and align modifiers', () => {
-    const wrapper = mount(Row, {
+    const wrapper = mount(CcRow, {
       props: { justify: 'space-between', align: 'middle' },
       slots: { default: '<div>x</div>' },
     })
@@ -32,8 +32,8 @@ describe('grid', () => {
 
   it('forwards semantic and data attributes to row and col roots', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: '<Row data-testid="layout" aria-label="content"><Col data-cell="1">A</Col></Row>',
+      components: { CcRow, CcCol },
+      template: '<cc-row data-testid="layout" aria-label="content"><cc-col data-cell="1">A</cc-col></cc-row>',
     })
 
     expect(wrapper.find(rowNs.b()).attributes('data-testid')).toBe('layout')
@@ -43,25 +43,25 @@ describe('grid', () => {
 
   it('col applies span modifier', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row><Col :span="12">A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row><cc-col :span="12">A</cc-col></cc-row>`,
     })
     expect(wrapper.find(colNs.m('span-12')).exists()).toBe(true)
   })
 
   it('col applies responsive size as object', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row><Col :md="{ span: 8, offset: 2 }">A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row><cc-col :md="{ span: 8, offset: 2 }">A</cc-col></cc-row>`,
     })
     expect(wrapper.find(colNs.m('md-8')).exists()).toBe(true)
     expect(wrapper.find(colNs.m('md-offset-2')).exists()).toBe(true)
   })
 
-  it('row gutter sets negative margin and Col padding', () => {
+  it('row gutter sets negative margin and CcCol padding', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row :gutter="16"><Col :span="12">A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row :gutter="16"><cc-col :span="12">A</cc-col></cc-row>`,
     })
     const rowStyle = wrapper.find(rowNs.b()).attributes('style') ?? ''
     expect(rowStyle).toContain('margin-inline-start: -8px')
@@ -69,8 +69,8 @@ describe('grid', () => {
 
   it('supports vertical gutter and no-wrap modifier', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row :gutter="[24, 12]" :wrap="false"><Col :span="12">A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row :gutter="[24, 12]" :wrap="false"><cc-col :span="12">A</cc-col></cc-row>`,
     })
 
     const rowStyle = wrapper.find(rowNs.b()).attributes('style') ?? ''
@@ -85,8 +85,8 @@ describe('grid', () => {
   it('resolves responsive gutter from current breakpoint and updates on resize', async () => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(800)
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row :gutter="{ xs: 8, md: [32, 20] }"><Col>A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row :gutter="{ xs: 8, md: [32, 20] }"><cc-col>A</cc-col></cc-row>`,
     })
     await nextTick()
 
@@ -102,8 +102,8 @@ describe('grid', () => {
 
   it('col applies order offset push pull flex and numeric responsive size', () => {
     const wrapper = mount({
-      components: { Row, Col },
-      template: `<Row><Col :span="6" :order="2" :offset="1" :push="3" :pull="4" :flex="2" :sm="10">A</Col></Row>`,
+      components: { CcRow, CcCol },
+      template: `<cc-row><cc-col :span="6" :order="2" :offset="1" :push="3" :pull="4" :flex="2" :sm="10">A</cc-col></cc-row>`,
     })
     const col = wrapper.find(colNs.b())
 

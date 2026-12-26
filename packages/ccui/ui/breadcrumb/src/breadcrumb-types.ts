@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface BreadcrumbRoute {
@@ -8,6 +9,7 @@ export interface BreadcrumbRoute {
 }
 
 export const breadcrumbProps = {
+  ...uiProps<'list' | 'item' | 'link' | 'separator'>(),
   separator: {
     type: String,
     default: '/',
@@ -19,6 +21,7 @@ export const breadcrumbProps = {
 } as const
 
 export const breadcrumbItemProps = {
+  ...uiProps<'link' | 'separator'>(),
   href: {
     type: String,
     default: '',

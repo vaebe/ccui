@@ -1,6 +1,6 @@
 # Grid 栅格
 
-24 等分的响应式栅格系统。`<c-row>` 是行容器，`<c-col>` 是列；列的 `span` 之和满 24 即填满一行。
+24 等分的响应式栅格系统。`<cc-row>` 是行容器，`<cc-col>` 是列；列的 `span` 之和满 24 即填满一行。
 
 ## 何时使用
 
@@ -15,12 +15,12 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-    <c-col :span="6"><div class="g-block">col-6</div></c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col :span="6"><div class="g-block">col-6</div></cc-col>
+    <cc-col :span="6"><div class="g-block">col-6</div></cc-col>
+    <cc-col :span="6"><div class="g-block">col-6</div></cc-col>
+    <cc-col :span="6"><div class="g-block">col-6</div></cc-col>
+  </cc-row>
 </template>
 
 <style>
@@ -45,10 +45,10 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="16"><div class="g-block">col-16</div></c-col>
-    <c-col :span="8"><div class="g-block">col-8</div></c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col :span="16"><div class="g-block">col-16</div></cc-col>
+    <cc-col :span="8"><div class="g-block">col-8</div></cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -62,10 +62,10 @@
 
 ```vue
 <template>
-  <c-row :gutter="16" justify="center" align="middle">
-    <c-col :span="8"><div class="g-block" style="height: 60px; line-height: 60px">col-8</div></c-col>
-    <c-col :span="8" :offset="4"><div class="g-block">col-8 offset-4</div></c-col>
-  </c-row>
+  <cc-row :gutter="16" justify="center" align="middle">
+    <cc-col :span="8"><div class="g-block" style="height: 60px; line-height: 60px">col-8</div></cc-col>
+    <cc-col :span="8" :offset="4"><div class="g-block">col-8 offset-4</div></cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -79,11 +79,11 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col v-for="i in 4" :key="i" :xs="24" :sm="12" :md="8" :lg="6">
+  <cc-row :gutter="16">
+    <cc-col v-for="i in 4" :key="i" :xs="24" :sm="12" :md="8" :lg="6">
       <div class="g-block">xs=24 sm=12 md=8 lg=6</div>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">缩窄浏览器观察列数变化</p>
 </template>
 ```
@@ -98,11 +98,11 @@
 
 ```vue
 <template>
-  <c-row :gutter="[24, 12]">
-    <c-col v-for="i in 6" :key="i" :span="8">
+  <cc-row :gutter="[24, 12]">
+    <cc-col v-for="i in 6" :key="i" :span="8">
       <div class="g-block">col-8</div>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -116,12 +116,12 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="6" :order="4"><div class="g-block">DOM-1 / order=4</div></c-col>
-    <c-col :span="6" :order="3"><div class="g-block">DOM-2 / order=3</div></c-col>
-    <c-col :span="6" :order="2"><div class="g-block">DOM-3 / order=2</div></c-col>
-    <c-col :span="6" :order="1"><div class="g-block">DOM-4 / order=1</div></c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col :span="6" :order="4"><div class="g-block">DOM-1 / order=4</div></cc-col>
+    <cc-col :span="6" :order="3"><div class="g-block">DOM-2 / order=3</div></cc-col>
+    <cc-col :span="6" :order="2"><div class="g-block">DOM-3 / order=2</div></cc-col>
+    <cc-col :span="6" :order="1"><div class="g-block">DOM-4 / order=1</div></cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -135,11 +135,11 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col flex="120px"><div class="g-block">120px</div></c-col>
-    <c-col flex="auto"><div class="g-block">auto（撑满）</div></c-col>
-    <c-col flex="80px"><div class="g-block">80px</div></c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col flex="120px"><div class="g-block">120px</div></cc-col>
+    <cc-col flex="auto"><div class="g-block">auto（撑满）</div></cc-col>
+    <cc-col flex="80px"><div class="g-block">80px</div></cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -153,10 +153,10 @@
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="6" :push="18"><div class="g-block">DOM-1（push 18，视觉在最右）</div></c-col>
-    <c-col :span="18" :pull="6"><div class="g-block">DOM-2（pull 6，视觉在左）</div></c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col :span="6" :push="18"><div class="g-block">DOM-1（push 18，视觉在最右）</div></cc-col>
+    <cc-col :span="18" :pull="6"><div class="g-block">DOM-2（pull 6，视觉在左）</div></cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -170,18 +170,18 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :span="8"><div class="g-block">外层 col-8</div></c-col>
-    <c-col :span="16">
-      <c-row :gutter="8">
-        <c-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></c-col>
-        <c-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></c-col>
-      </c-row>
-      <c-row :gutter="8">
-        <c-col :span="24"><div class="g-block" style="background: #fa8c16">内层 col-24</div></c-col>
-      </c-row>
-    </c-col>
-  </c-row>
+  <cc-row :gutter="16">
+    <cc-col :span="8"><div class="g-block">外层 col-8</div></cc-col>
+    <cc-col :span="16">
+      <cc-row :gutter="8">
+        <cc-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></cc-col>
+        <cc-col :span="12"><div class="g-block" style="background: #52c41a">内层 col-12</div></cc-col>
+      </cc-row>
+      <cc-row :gutter="8">
+        <cc-col :span="24"><div class="g-block" style="background: #fa8c16">内层 col-24</div></cc-col>
+      </cc-row>
+    </cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -195,14 +195,14 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :xs="24" :md="6">
+  <cc-row :gutter="16">
+    <cc-col :xs="24" :md="6">
       <div class="g-block" style="height: 160px">侧栏（xs=24 md=6）</div>
-    </c-col>
-    <c-col :xs="24" :md="18">
+    </cc-col>
+    <cc-col :xs="24" :md="18">
       <div class="g-block" style="height: 160px; background: #52c41a">主内容（xs=24 md=18）</div>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">
     缩窄到 md（&lt;768px）以下时，侧栏与主内容会堆叠为单列
   </p>
@@ -220,11 +220,11 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 ```vue
 <template>
   <div style="overflow-x: auto; padding-bottom: 4px">
-    <c-row :gutter="12" :wrap="false">
-      <c-col v-for="i in 8" :key="i" :flex="'200px'">
+    <cc-row :gutter="12" :wrap="false">
+      <cc-col v-for="i in 8" :key="i" :flex="'200px'">
         <div class="g-block">card-{{ i }}（固定 200px）</div>
-      </c-col>
-    </c-row>
+      </cc-col>
+    </cc-row>
   </div>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">8 张卡片强制一行，超出横向滚动</p>
 </template>
@@ -240,17 +240,17 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ```vue
 <template>
-  <c-row :gutter="16">
-    <c-col :xs="{ span: 24 }" :md="{ span: 8, offset: 0 }" :lg="{ span: 6, offset: 3, order: 2 }">
+  <cc-row :gutter="16">
+    <cc-col :xs="{ span: 24 }" :md="{ span: 8, offset: 0 }" :lg="{ span: 6, offset: 3, order: 2 }">
       <div class="g-block">A（lg 起 offset=3 order=2）</div>
-    </c-col>
-    <c-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 1 }">
+    </cc-col>
+    <cc-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 1 }">
       <div class="g-block" style="background: #52c41a">B（lg 起 order=1 视觉前置）</div>
-    </c-col>
-    <c-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 3 }">
+    </cc-col>
+    <cc-col :xs="{ span: 24 }" :md="{ span: 8 }" :lg="{ span: 6, order: 3 }">
       <div class="g-block" style="background: #fa8c16">C（lg 起 order=3 后置）</div>
-    </c-col>
-  </c-row>
+    </cc-col>
+  </cc-row>
 </template>
 ```
 
@@ -269,7 +269,7 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 
 ## API
 
-### Row Props
+### CcRow Props
 
 | 参数    | 类型                                                                                  | 默认值    | 说明     |
 | ------- | ------------------------------------------------------------------------------------- | --------- | -------- |
@@ -278,7 +278,7 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 | gutter  | `number \| [number, number] \| Record<Breakpoint, number>`                            | `0`       | 栅格间距 |
 | wrap    | boolean                                                                               | `true`    | 自动换行 |
 
-### Col Props
+### CcCol Props
 
 | 参数               | 类型                                            | 默认值 | 说明                              |
 | ------------------ | ----------------------------------------------- | ------ | --------------------------------- |
@@ -289,3 +289,7 @@ Row 可以嵌套：外层切大块，内层在大块里再分。注意嵌套时�
 | pull               | number                                          | —      | 向左拉                            |
 | flex               | `number \| string`                              | —      | flex 简写（脱离栅格按 flex 分配） |
 | xs/sm/md/lg/xl/xxl | `number \| { span, offset, order, push, pull }` | —      | 响应式配置                        |
+
+## 样式定制
+
+`CcCol`、`CcRow` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。

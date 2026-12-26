@@ -1,8 +1,11 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type SplitterLayout = 'horizontal' | 'vertical'
 
 export const splitterProps = {
+  ...uiProps(),
+
   /**
    * 布局方向。默认值为 `undefined`，让 `orientation` 别名得以生效。
    * 实际方向 = `layout` 显式 ?? `orientation` 别名 ?? `'horizontal'`。
@@ -22,6 +25,8 @@ export const splitterProps = {
 } as const
 
 export const panelProps = {
+  ...uiProps<'resizer' | 'collapse'>(),
+
   size: {
     type: [Number, String] as PropType<number | string>,
     default: undefined,
@@ -66,7 +71,7 @@ export interface SplitterContext {
   layout: SplitterLayout
   registerPanel: (id: number, props: PanelProps) => void
   unregisterPanel: (id: number) => void
-  getSize: (id: number) => number | undefined
+  getSize: (id: number) => number | string | undefined
   startResize: (id: number, e: PointerEvent) => void
   resizeByKeyboard: (id: number, action: 'decrease' | 'increase' | 'min' | 'max') => void
   getSeparatorValue: (id: number) => { min: number; max?: number; now: number }

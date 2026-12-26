@@ -2,6 +2,8 @@
 
 .#{$cls-prefix}-space {
   display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
 
   &--horizontal {
     flex-direction: row;
@@ -36,11 +38,17 @@
 
   &__item {
     display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
   }
 
   &__split {
     display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
     align-items: center;
+  }
+  &:where(:not([data-unstyled])) > &__split {
     color: $ccui-color-text-quaternary;
   }
 }

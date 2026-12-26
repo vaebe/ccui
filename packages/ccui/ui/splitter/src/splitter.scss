@@ -1,3 +1,4 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-splitter {
@@ -5,6 +6,9 @@
   width: 100%;
   height: 100%;
   align-items: stretch;
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
 
   &--horizontal {
     flex-direction: row;
@@ -17,8 +21,10 @@
 
 .#{$cls-prefix}-splitter-panel {
   position: relative;
-  overflow: hidden;
-  background: $ccui-color-bg-container;
+  overflow: auto;
+  &:where(:not([data-unstyled])) {
+    background: $ccui-color-bg-container;
+  }
   flex-shrink: 0;
   flex-grow: 0;
   min-width: 0;
@@ -26,9 +32,14 @@
 
   &__resizer {
     position: relative;
-    background: $ccui-color-border-secondary;
+    @include control.focus-ring;
+    z-index: 1;
+    touch-action: none;
+    &:where(:not([data-unstyled])) {
+      background: $ccui-color-border-secondary;
+    }
     user-select: none;
-    transition: background-color $ccui-motion-duration-fast;
+
     flex-shrink: 0;
     flex-grow: 0;
 
@@ -38,12 +49,12 @@
       background: transparent;
     }
 
-    &:hover,
-    &:active {
+    &:where(:not([data-unstyled])):is(:hover, :active) {
       background: $ccui-color-primary;
     }
 
     &--horizontal {
+      margin-inline-end: -1px;
       width: 1px;
       cursor: col-resize;
 
@@ -56,6 +67,7 @@
     }
 
     &--vertical {
+      margin-bottom: -1px;
       height: 1px;
       cursor: row-resize;
 
@@ -80,6 +92,9 @@
     justify-content: center;
     width: 16px;
     height: 16px;
+    @include control.reset-button;
+  }
+  &__resizer:where(:not([data-unstyled])) > &__collapse-btn {
     padding: 0;
     border: 1px solid $ccui-color-border-secondary;
     border-radius: 4px;

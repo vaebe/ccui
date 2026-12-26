@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { Comment, defineComponent, Fragment, h, nextTick, ref } from 'vue'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Breadcrumb, BreadcrumbItem } from '../index'
+import { CcBreadcrumb, CcBreadcrumbItem } from '../index'
 import type { BreadcrumbItemProps, BreadcrumbProps, BreadcrumbRoute } from '../index'
 
 const ns = useNamespace('breadcrumb', true)
@@ -16,7 +16,7 @@ describe('breadcrumb', () => {
   })
 
   it('renders routes via prop', () => {
-    const wrapper = mount(Breadcrumb, {
+    const wrapper = mount(CcBreadcrumb, {
       attrs: { 'aria-label': 'Page trail' },
       props: {
         routes: [
@@ -39,7 +39,7 @@ describe('breadcrumb', () => {
   })
 
   it('does not mark an intermediate route without href as the current page', () => {
-    const wrapper = mount(Breadcrumb, {
+    const wrapper = mount(CcBreadcrumb, {
       props: {
         routes: [{ breadcrumbName: 'Home', href: '/' }, { breadcrumbName: 'Section' }, { breadcrumbName: 'Detail' }],
       },
@@ -51,12 +51,12 @@ describe('breadcrumb', () => {
 
   it('renders custom items via slot', () => {
     const wrapper = mount({
-      components: { Breadcrumb, BreadcrumbItem },
+      components: { CcBreadcrumb, CcBreadcrumbItem },
       template: `
-        <Breadcrumb separator=">">
-          <BreadcrumbItem>Home</BreadcrumbItem>
-          <BreadcrumbItem>Section</BreadcrumbItem>
-        </Breadcrumb>
+        <CcBreadcrumb separator=">">
+          <CcBreadcrumbItem>Home</CcBreadcrumbItem>
+          <CcBreadcrumbItem>Section</CcBreadcrumbItem>
+        </CcBreadcrumb>
       `,
     })
     expect(wrapper.findAll(ns.e('item')).length).toBe(2)
@@ -73,13 +73,13 @@ describe('breadcrumb', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(Breadcrumb, null, {
+          h(CcBreadcrumb, null, {
             default: () => [
               h(
                 Fragment,
                 null,
                 items.value.map((label) =>
-                  h(BreadcrumbItem, { key: label, href: label === 'Home' ? '/' : '' }, { default: () => label }),
+                  h(CcBreadcrumbItem, { key: label, href: label === 'Home' ? '/' : '' }, { default: () => label }),
                 ),
               ),
             ],
@@ -110,12 +110,12 @@ describe('breadcrumb', () => {
     const Host = defineComponent({
       setup() {
         const nodes = {
-          home: () => h(BreadcrumbItem, { key: 'home' }, { default: () => 'Home' }),
+          home: () => h(CcBreadcrumbItem, { key: 'home' }, { default: () => 'Home' }),
           plain: () => h('span', { key: 'plain' }, 'Plain'),
           router: () => h(RouterLink, { key: 'router' }),
         }
         return () =>
-          h(Breadcrumb, null, {
+          h(CcBreadcrumb, null, {
             default: () => [
               h(Comment),
               h(Fragment, null, []),
@@ -149,18 +149,18 @@ describe('breadcrumb', () => {
       setup() {
         return () =>
           h(
-            Breadcrumb,
+            CcBreadcrumb,
             { separator: separator.value },
             {
               default: () => [
-                h(BreadcrumbItem, null, { default: () => 'Home' }),
+                h(CcBreadcrumbItem, null, { default: () => 'Home' }),
                 h(
-                  BreadcrumbItem,
+                  CcBreadcrumbItem,
                   { separator: '→' },
                   { default: () => 'Section', separator: () => h('strong', null, 'slot') },
                 ),
-                h(BreadcrumbItem, { separator: '' }, { default: () => 'Hidden separator' }),
-                h(BreadcrumbItem, null, { default: () => 'Detail' }),
+                h(CcBreadcrumbItem, { separator: '' }, { default: () => 'Hidden separator' }),
+                h(CcBreadcrumbItem, null, { default: () => 'Detail' }),
               ],
             },
           )
@@ -181,7 +181,7 @@ describe('breadcrumb', () => {
 
   it('keeps native anchor keyboard semantics and emits one bubbled click', async () => {
     const onClick = vi.fn((event: MouseEvent) => event.preventDefault())
-    const wrapper = mount(BreadcrumbItem, {
+    const wrapper = mount(CcBreadcrumbItem, {
       props: { href: '/docs' },
       attrs: { onClick },
       slots: { default: () => 'Docs' },
