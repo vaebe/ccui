@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcAudioWaveform } from '@vaebe/ccui-ai'
 const sample = [0.12, 0.28, 0.5, 0.34, 0.76, 0.92, 0.42, 0.24, 0.18, 0.46, 0.68, 0.31, 0.16, 0.08]
@@ -15,8 +15,8 @@ const samples = ref<number[]>(sample)
 <template>
   <cc-audio-waveform :samples="samples" />
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-    <cc-button size="sm" :disabled="samples.length > 0" @click="samples = sample">加载样本</cc-button>
-    <cc-button size="sm" :disabled="!samples.length" @click="samples = []">清除</cc-button>
+    <Button size="sm" :disabled="samples.length > 0" @click="samples = sample">加载样本</Button>
+    <Button size="sm" :disabled="!samples.length" @click="samples = []">清除</Button>
   </div>
 </template>
 ```

@@ -9,7 +9,7 @@ import { formItemInjectionKey } from '../../form/src/form-types'
 import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { emitValue, toDayjs } from '../../shared/utils/date'
-import CcTimePicker from '../../time-picker/src/time-picker'
+import TimePicker from '../../time-picker/src/time-picker'
 import { timeRangePickerProps } from './time-range-picker-types'
 import './time-range-picker.scss'
 
@@ -28,7 +28,7 @@ function emitEach(value: Dayjs | null, valueFormat: TimeRangePickerProps['valueF
 }
 
 export default defineComponent({
-  name: 'CcTimeRangePicker',
+  name: 'CTimeRangePicker',
   props: timeRangePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur'],
   setup(props: TimeRangePickerProps, { emit, slots }) {
@@ -217,7 +217,7 @@ export default defineComponent({
     }
 
     function buildEndPicker(which: 'start' | 'end') {
-      return h(CcTimePicker, {
+      return h(TimePicker, {
         unstyled: props.unstyled,
         ui: { input: props.ui?.input, popup: props.ui?.popup },
         modelValue: which === 'start' ? startValue.value : endValue.value,

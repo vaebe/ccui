@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcAttachments } from '@vaebe/ccui-ai'
 
@@ -21,7 +21,7 @@ function pick(event: Event) {
 
 <template>
   <input ref="picker" type="file" multiple hidden @change="pick" />
-  <cc-button size="sm" @click="picker?.click()">选择文件</cc-button>
+  <Button size="sm" @click="picker?.click()">选择文件</Button>
   <p>已选择 {{ files.length }} 个文件</p>
   <cc-attachments v-model="files" style="border: 1px dashed var(--ccui-border); border-radius: 10px; padding: 12px" />
 </template>

@@ -8,7 +8,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcBubble } from '@vaebe/ccui-ai'
 
@@ -22,7 +22,7 @@ const expanded = ref(false)
     下周三上线新版。
     <p v-if="expanded">周一完成验收，周二准备公告。周三上午先开放给测试团队，下午根据反馈决定是否全量开放。</p>
     <template #footer>
-      <cc-button size="sm" @click="expanded = !expanded">{{ expanded ? '收起' : '查看详情' }}</cc-button>
+      <Button size="sm" @click="expanded = !expanded">{{ expanded ? '收起' : '查看详情' }}</Button>
     </template>
   </cc-bubble>
 </template>
@@ -65,4 +65,4 @@ import '@vaebe/ccui-ai/style.css'
 type BubbleRole = 'assistant' | 'user' | 'system'
 ```
 
-用户消息背景可用 `--ccui-bubble-bg` 调整。主题与语言沿用外层 `CcConfigProvider`。
+用户消息背景可用 `--ccui-bubble-bg` 调整。主题与语言沿用外层 `ConfigProvider`。

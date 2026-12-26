@@ -1,5 +1,5 @@
 import { defineComponent, ref, type ExtractPublicPropTypes, type PropType } from 'vue'
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { uiProps, useAiText, useNamespace } from '../../shared/ui'
 import { invocationProps, invocation, type ToolInvocation } from '../../shared/tool'
 
@@ -40,7 +40,7 @@ export const CcApproval = defineComponent({
             class={[ns.e('actions'), props.ui?.actions]}
           >
             {(['reject', 'approve'] as const).map((key) => (
-              <CcButton
+              <Button
                 key={key}
                 unstyled={props.unstyled}
                 class={[ns.e(key), props.ui?.[key]]}
@@ -50,7 +50,7 @@ export const CcApproval = defineComponent({
                 onClick={() => decide(key)}
               >
                 {t(key, props.labels?.[key])}
-              </CcButton>
+              </Button>
             ))}
           </div>
           <div role="status" class={[ns.e('waiting'), props.ui?.waiting]}>

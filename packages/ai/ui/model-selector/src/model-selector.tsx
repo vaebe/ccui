@@ -1,4 +1,4 @@
-import { CcSelect } from '@vaebe/ccui'
+import { Select } from '@vaebe/ccui'
 import { defineComponent, type ExtractPublicPropTypes, type PropType } from 'vue'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
 export interface ModelOption {
@@ -51,7 +51,7 @@ export const CcModelSelector = defineComponent({
       const options = props.options ?? []
       const available = options.some((o) => !o.disabled)
       return (
-        <CcSelect
+        <Select
           class={[ns.b(), props.ui?.root]}
           ui={{ option: props.ui?.option }}
           unstyled={props.unstyled}

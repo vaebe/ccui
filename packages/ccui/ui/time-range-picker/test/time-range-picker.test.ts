@@ -2,14 +2,14 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { nextTick } from 'vue'
-import { CcTimeRangePicker } from '../index'
+import { TimeRangePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('time-range-picker', true)
 const wrappers: VueWrapper[] = []
 
 function mountTRP(props: Record<string, unknown> = {}) {
-  const wrapper = mount(CcTimeRangePicker, { props, attachTo: document.body })
+  const wrapper = mount(TimeRangePicker, { props, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -24,7 +24,7 @@ afterEach(() => {
 })
 
 describe('time-range-picker rendering', () => {
-  it('renders two CcTimePicker inputs and a separator', () => {
+  it('renders two TimePicker inputs and a separator', () => {
     const wrapper = mountTRP()
     const inputs = wrapper.findAll('input')
     expect(inputs.length).toBe(2)
@@ -187,7 +187,7 @@ describe('time-range-picker size / status', () => {
 describe('time-range-picker order 自动保序', () => {
   it('start > end 时 order=true 自动交换 emit', async () => {
     const wrapper = mountTRP({ modelValue: ['09:00:00', '18:00:00'] })
-    const pickers = wrapper.findAllComponents({ name: 'CcTimePicker' })
+    const pickers = wrapper.findAllComponents({ name: 'CTimePicker' })
 
     pickers[0].vm.$emit('update:modelValue', '20:00:00')
     await nextTick()

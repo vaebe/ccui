@@ -1,5 +1,5 @@
 import { createApp, h, ref, nextTick } from 'vue'
-import { CcConfigProvider } from '@vaebe/ccui'
+import { ConfigProvider } from '@vaebe/ccui'
 import { CcBubbleList } from '../../ai/ui/bubble-list'
 
 export function mountChat(content) {
@@ -15,7 +15,7 @@ export function mountChat(content) {
   items.value.push({ id: 500, role: 'assistant', content: '' })
   createApp({
     render: () =>
-      h(CcConfigProvider, null, () => h(CcBubbleList, { items: items.value }, content ? { content } : undefined)),
+      h(ConfigProvider, null, () => h(CcBubbleList, { items: items.value }, content ? { content } : undefined)),
   }).mount('#app')
   const tail = document.querySelector('li:last-child article')
   window.appendChunk = async (chunk) => {

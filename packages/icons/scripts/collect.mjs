@@ -37,7 +37,7 @@ export function collect(files) {
       const base = slug.replace(/-filled$/, '')
       const filled = slug !== base
       const batch = Object.keys(plan).find((key) => plan[key].includes(base))
-      if (!batch || !['.', batch].includes(dirname(file))) throw new Error('unexpected batch or name')
+      if (!batch || dirname(file) !== batch) throw new Error('unexpected batch or name')
       const name = slug.replace(/(?:^|-)([a-z])/g, (_, letter) => letter.toUpperCase())
       if (names.has(name)) throw new Error('duplicate name')
       names.add(name)

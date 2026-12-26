@@ -9,7 +9,7 @@
 ```vue
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue'
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { CcMarkdown } from '@vaebe/ccui-ai'
 
 const content = ref('**会议纪要**\n\n~~~js\nconst done = true')
@@ -33,7 +33,7 @@ onUnmounted(() => window.clearInterval(timer))
 </script>
 
 <template>
-  <cc-button :disabled="playing" @click="replay">{{ playing ? '生成中…' : '模拟流式输出' }}</cc-button>
+  <Button :disabled="playing" @click="replay">{{ playing ? '生成中…' : '模拟流式输出' }}</Button>
   <CcMarkdown :content="content" math />
 </template>
 ```

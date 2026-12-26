@@ -107,7 +107,7 @@ export const build = async () => {
   // 所有 discovered 组件（discoverComponents 已经把 locale 等非组件目录排掉）
   // 都进入 buildSingle pipeline——不再用 isReadyToRelease/WHITE_LIST 二选一过滤。
   // 让 buildSingle / generate-dts / release 三处范围拉齐，避免 d.ts 全产但 es.js 只有部分、
-  // 下游 `import { CcCascader } from '@vaebe/ccui/cascader'` 撞 404 的 silent 不一致。
+  // 下游 `import { Cascader } from '@vaebe/ccui/cascader'` 撞 404 的 silent 不一致。
   //
   // 注意：此处不再为每个组件目录写 legacy `package.json` (main/module/style 字段)。
   // 主包 `exports` map 已经完整登记每个 `./<comp>` 与 `./<comp>/style.css`，

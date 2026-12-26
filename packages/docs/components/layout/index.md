@@ -1,11 +1,6 @@
 # Layout 布局
 
-帮助构建中后台页面的整体框架，提供 `<cc-layout>`、`<cc-header>`、`<cc-sider>`、`<cc-content>`、`<cc-footer>` 五个组件。
-
-## 何时使用
-
-- 中后台典型布局：顶部导航 / 侧边导航 / 主体内容 / 底部信息。
-- 在 `<cc-layout>` 嵌套 `<cc-layout>` 实现复杂分栏。
+使用页头、侧边栏、内容区和页脚搭建页面布局。
 
 ## 基本使用
 
@@ -15,13 +10,11 @@
 
 ```vue
 <template>
-  <cc-layout style="min-height: 240px">
-    <cc-header style="background: var(--ccui-color-primary); color: var(--ccui-color-text-light-solid)"
-      >Header</cc-header
-    >
-    <cc-content style="padding: 24px; background: var(--ccui-area)">Content</cc-content>
-    <cc-footer style="text-align: center">Footer</cc-footer>
-  </cc-layout>
+  <c-layout style="min-height: 240px">
+    <c-layout-header style="background: var(--ccui-primary); color: var(--ccui-on-primary)">Header</c-layout-header>
+    <c-layout-content style="padding: 24px; background: var(--ccui-surface)">Content</c-layout-content>
+    <c-layout-footer style="text-align: center">Footer</c-layout-footer>
+  </c-layout>
 </template>
 ```
 
@@ -29,22 +22,22 @@
 
 ## 含侧边栏
 
-`<cc-sider>` 直接放在 `<cc-layout>` 第一位作为左栏。
+`<c-layout-sider>` 直接放在 `<c-layout>` 第一位作为左栏。
 
 :::demo
 
 ```vue
 <template>
-  <cc-layout style="min-height: 240px">
-    <cc-sider style="background: #001529; color: rgba(255, 255, 255, 0.65); padding: 12px"> Sider </cc-sider>
-    <cc-layout>
-      <cc-header style="background: var(--ccui-color-primary); color: var(--ccui-color-text-light-solid)"
-        >Header</cc-header
-      >
-      <cc-content style="padding: 24px">Main</cc-content>
-      <cc-footer style="text-align: center">Footer</cc-footer>
-    </cc-layout>
-  </cc-layout>
+  <c-layout style="min-height: 240px">
+    <c-layout-sider style="background: var(--ccui-selected); color: var(--ccui-text); padding: 12px">
+      Sider
+    </c-layout-sider>
+    <c-layout>
+      <c-layout-header style="background: var(--ccui-primary); color: var(--ccui-on-primary)">Header</c-layout-header>
+      <c-layout-content style="padding: 24px">Main</c-layout-content>
+      <c-layout-footer style="text-align: center">Footer</c-layout-footer>
+    </c-layout>
+  </c-layout>
 </template>
 ```
 
@@ -57,26 +50,26 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const collapsed = ref(false)
 </script>
 
 <template>
-  <cc-layout style="min-height: 280px">
-    <cc-sider
+  <c-layout style="min-height: 280px">
+    <c-layout-sider
       v-model:collapsed="collapsed"
       collapsible
-      style="background: #001529; color: rgba(255, 255, 255, 0.65); padding: 12px"
+      style="background: var(--ccui-selected); color: var(--ccui-text); padding: 12px"
     >
       Sider menu
-    </cc-sider>
-    <cc-layout>
-      <cc-header style="background: var(--ccui-color-primary)" />
-      <cc-content style="padding: 24px"> 当前 collapsed = {{ collapsed }} </cc-content>
-    </cc-layout>
-  </cc-layout>
+    </c-layout-sider>
+    <c-layout>
+      <c-layout-header style="background: var(--ccui-primary)" />
+      <c-layout-content style="padding: 24px"> 当前 collapsed = {{ collapsed }} </c-layout-content>
+    </c-layout>
+  </c-layout>
 </template>
 ```
 
@@ -90,18 +83,18 @@ const collapsed = ref(false)
 
 ```vue
 <template>
-  <cc-layout style="min-height: 240px">
-    <cc-sider
+  <c-layout style="min-height: 240px">
+    <c-layout-sider
       :width="240"
       :collapsed-width="60"
       collapsible
       :default-collapsed="true"
-      style="background: #001529; color: rgba(255, 255, 255, 0.65); padding: 12px"
+      style="background: var(--ccui-selected); color: var(--ccui-text); padding: 12px"
     >
       <p>展开 240，折叠 60</p>
-    </cc-sider>
-    <cc-content style="padding: 24px">主体</cc-content>
-  </cc-layout>
+    </c-layout-sider>
+    <c-layout-content style="padding: 24px">主体</c-layout-content>
+  </c-layout>
 </template>
 ```
 
@@ -115,19 +108,22 @@ const collapsed = ref(false)
 
 ```vue
 <template>
-  <cc-layout style="min-height: 240px">
-    <cc-sider theme="light" style="border-inline-end: 1px solid var(--ccui-color-border-secondary); padding: 12px">
+  <c-layout style="min-height: 240px">
+    <c-layout-sider
+      theme="light"
+      style="border-inline-end: 1px solid var(--ccui-color-border-secondary); padding: 12px"
+    >
       浅色 Sider
-    </cc-sider>
-    <cc-layout>
-      <cc-header
+    </c-layout-sider>
+    <c-layout>
+      <c-layout-header
         style="background: var(--ccui-color-bg-container); border-bottom: 1px solid var(--ccui-color-border-secondary); color: var(--ccui-color-text)"
       >
         Header
-      </cc-header>
-      <cc-content style="padding: 24px; background: var(--ccui-area)">主体</cc-content>
-    </cc-layout>
-  </cc-layout>
+      </c-layout-header>
+      <c-layout-content style="padding: 24px; background: var(--ccui-surface)">主体</c-layout-content>
+    </c-layout>
+  </c-layout>
 </template>
 ```
 
@@ -140,7 +136,7 @@ const collapsed = ref(false)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const collapsed = ref(false)
@@ -152,10 +148,10 @@ function onCollapse(val, type) {
 </script>
 
 <template>
-  <cc-layout style="min-height: 240px">
-    <cc-sider v-model:collapsed="collapsed" collapsible @collapse="onCollapse"> Sider </cc-sider>
-    <cc-content style="padding: 24px">最近一次折叠：{{ log }}</cc-content>
-  </cc-layout>
+  <c-layout style="min-height: 240px">
+    <c-layout-sider v-model:collapsed="collapsed" collapsible @collapse="onCollapse"> Sider </c-layout-sider>
+    <c-layout-content style="padding: 24px">最近一次折叠：{{ log }}</c-layout-content>
+  </c-layout>
 </template>
 ```
 
@@ -163,44 +159,44 @@ function onCollapse(val, type) {
 
 ## API
 
-### CcLayout Props
+### Layout Props
 
-| 参数     | 类型      | 默认值 | 说明                                                          |
-| -------- | --------- | ------ | ------------------------------------------------------------- |
-| hasSider | `boolean` | —      | 是否应用包含侧栏的布局；不传时根据后代 `LayoutSider` 自动判断 |
+| 属性名   | 说明                                                          | 类型                              | 默认值  |
+| -------- | ------------------------------------------------------------- | --------------------------------- | ------- |
+| hasSider | 是否应用包含侧栏的布局；不传时根据后代 `LayoutSider` 自动判断 | `boolean`                         | —       |
+| ui       | 为指定区域添加类名，可用区域为 `root`                         | `Partial<Record<区域名, string>>` | —       |
+| unstyled | 是否移除默认外观                                              | `boolean`                         | `false` |
 
 Header / Content / Footer 无额外 props，直接渲染对应语义化标签。`style` 可自由覆盖背景 / 内边距等。
 
-### CcSider Props
+### Sider Props
 
-| 参数                  | 类型                                            | 默认值   | 说明                                                                                                  |
-| --------------------- | ----------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| width                 | `number \| string`                              | `200`    | 展开宽度                                                                                              |
-| collapsedWidth        | `number \| string`                              | `80`     | 折叠后宽度。设为 `0` 时 Sider 完全消失，触发器由 `zeroWidthTriggerStyle` 定位为浮动按钮               |
-| collapsed             | `boolean`                                       | —        | 当前折叠状态，支持 `v-model:collapsed`                                                                |
-| defaultCollapsed      | `boolean`                                       | `false`  | 初始折叠状态                                                                                          |
-| collapsible           | `boolean`                                       | `false`  | 显示底部折叠按钮                                                                                      |
-| reverseArrow          | `boolean`                                       | `false`  | 折叠按钮的箭头反向                                                                                    |
-| trigger               | `string \| object \| null`                      | —        | 兼容属性；当前仅 `null` 有效，用于隐藏触发器。自定义渲染内容请使用 `trigger` 插槽                     |
-| theme                 | `'light' \| 'dark'`                             | `'dark'` | 主题色                                                                                                |
-| breakpoint            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'` | —        | 响应式断点。视口宽度小于对应断点时自动折叠；解除时自动展开。受控 `collapsed` 时仅 emit 事件不覆盖父值 |
-| zeroWidthTriggerStyle | `CSSProperties`                                 | —        | `collapsedWidth=0` 且当前折叠时，触发器的 inline style（用于做浮动定位）                              |
+| 属性名                | 说明                                                                                                  | 类型                                            | 默认值   |
+| --------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------- | -------- |
+| width                 | 展开宽度                                                                                              | `number \| string`                              | `200`    |
+| collapsedWidth        | 折叠后宽度。设为 `0` 时 Sider 完全消失，触发器由 `zeroWidthTriggerStyle` 定位为浮动按钮               | `number \| string`                              | `80`     |
+| collapsed             | 当前折叠状态，支持 `v-model:collapsed`                                                                | `boolean`                                       | —        |
+| defaultCollapsed      | 初始折叠状态                                                                                          | `boolean`                                       | `false`  |
+| collapsible           | 显示底部折叠按钮                                                                                      | `boolean`                                       | `false`  |
+| reverseArrow          | 折叠按钮的箭头反向                                                                                    | `boolean`                                       | `false`  |
+| trigger               | 兼容属性；当前仅 `null` 有效，用于隐藏触发器。自定义渲染内容请使用 `trigger` 插槽                     | `string \| object \| null`                      | —        |
+| theme                 | 主题色                                                                                                | `'light' \| 'dark'`                             | `'dark'` |
+| breakpoint            | 响应式断点。视口宽度小于对应断点时自动折叠；解除时自动展开。受控 `collapsed` 时仅 emit 事件不覆盖父值 | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'xxl'` | —        |
+| zeroWidthTriggerStyle | `collapsedWidth=0` 且当前折叠时，触发器的 inline style（用于做浮动定位）                              | `CSSProperties`                                 | —        |
+| ui                    | 为指定区域添加类名，可用区域为 `root`、`children`、`trigger`                                          | `Partial<Record<区域名, string>>`               | —        |
+| unstyled              | 是否移除默认外观                                                                                      | `boolean`                                       | `false`  |
 
-### CcSider Events
+### Sider Events
 
-| 事件             | 回调签名                         | 说明                                                                         |
-| ---------------- | -------------------------------- | ---------------------------------------------------------------------------- |
-| update:collapsed | `(value: boolean)`               | 折叠状态变化                                                                 |
-| collapse         | `(value: boolean, type: string)` | 折叠被触发，`type` 为 `'clickTrigger'` / `'responsive'`                      |
-| breakpoint       | `(broken: boolean)`              | 断点状态变化。`broken=true` 表示视口已小于断点（自动折叠），`false` 表示恢复 |
+| 事件名           | 说明                                                                         | 回调参数                         |
+| ---------------- | ---------------------------------------------------------------------------- | -------------------------------- |
+| update:collapsed | 折叠状态变化                                                                 | `(value: boolean)`               |
+| collapse         | 折叠被触发，`type` 为 `'clickTrigger'` / `'responsive'`                      | `(value: boolean, type: string)` |
+| breakpoint       | 断点状态变化。`broken=true` 表示视口已小于断点（自动折叠），`false` 表示恢复 | `(broken: boolean)`              |
 
-### CcSider Slots
+### Sider Slots
 
-| 插槽名  | 说明                 |
-| ------- | -------------------- |
-| default | 侧栏内容             |
-| trigger | 自定义折叠触发器内容 |
-
-## 样式定制
-
-`CcLayout`、`CcContent`、`CcFooter`、`CcHeader`、`CcSider` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `CcSider` 还支持 `ui.children` 和 `ui.trigger`。
+| 插槽名  | 说明                 | 作用域参数 |
+| ------- | -------------------- | ---------- |
+| default | 侧栏内容             | —          |
+| trigger | 自定义折叠触发器内容 | —          |

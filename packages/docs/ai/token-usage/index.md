@@ -7,7 +7,7 @@
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcSelect } from '@vaebe/ccui'
+import { Select } from '@vaebe/ccui'
 import { CcTokenUsage } from '@vaebe/ccui-ai'
 
 const limit = ref(258000)
@@ -20,7 +20,7 @@ const models = [
 <template>
   <div style="display: flex; align-items: center; gap: 4px">
     <cc-token-usage label="上下文窗口" :total="229000" :limit="limit" />
-    <cc-select v-model="limit" :options="models" aria-label="切换模型" variant="borderless" style="width: 152px" />
+    <Select v-model="limit" :options="models" aria-label="切换模型" variant="borderless" style="width: 152px" />
   </div>
 </template>
 ```

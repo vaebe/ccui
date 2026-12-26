@@ -32,7 +32,7 @@ function toPixel(v: number | string | undefined, total: number): number | undefi
 }
 
 export const Splitter = defineComponent({
-  name: 'CcSplitter',
+  name: 'CSplitter',
   props: splitterProps,
   emits: ['resize', 'resizeStart', 'resizeEnd'],
   setup(props, { slots, emit }) {
@@ -296,7 +296,7 @@ export const Splitter = defineComponent({
 })
 
 export const Panel = defineComponent({
-  name: 'CcPanel',
+  name: 'CSplitterPanel',
   inheritAttrs: false,
   props: panelProps,
   setup(props: PanelProps, { slots, attrs }) {

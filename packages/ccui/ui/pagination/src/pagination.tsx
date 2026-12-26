@@ -38,7 +38,7 @@ function buildPageList(current: number, totalPages: number): number[] {
 }
 
 export default defineComponent({
-  name: 'CcPagination',
+  name: 'CPagination',
   props: paginationProps,
   emits: ['update:current', 'update:pageSize', 'change'],
   setup(props: PaginationProps, { emit, slots }) {

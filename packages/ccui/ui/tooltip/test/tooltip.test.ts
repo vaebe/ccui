@@ -1,11 +1,11 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { nextTick } from 'vue'
-import { CcTooltip } from '../index'
+import { Tooltip } from '../index'
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(CcTooltip, {
+  return mount(Tooltip, {
     props: {
       teleported: false,
       ...props,
@@ -18,7 +18,7 @@ function createWrapper(props = {}, slots = {}) {
 }
 
 function createShallowWrapper(props = {}, slots = {}) {
-  return shallowMount(CcTooltip, {
+  return shallowMount(Tooltip, {
     props: {
       teleported: false,
       ...props,
@@ -296,7 +296,7 @@ describe('tooltip', () => {
 
   describe('visible & 样式', () => {
     it('visible=true 显示浮层', async () => {
-      const wrapper = mount(CcTooltip, {
+      const wrapper = mount(Tooltip, {
         props: { teleported: false, visible: true, content: 'X' },
         slots: { default: '<button>T</button>' },
       })
@@ -305,7 +305,7 @@ describe('tooltip', () => {
     })
 
     it('visible=false 隐藏浮层', async () => {
-      const wrapper = mount(CcTooltip, {
+      const wrapper = mount(Tooltip, {
         props: { teleported: false, visible: false, content: 'X' },
         slots: { default: '<button>T</button>' },
       })
@@ -314,7 +314,7 @@ describe('tooltip', () => {
     })
 
     it('color 应用到 popper 背景 inline style', async () => {
-      const wrapper = mount(CcTooltip, {
+      const wrapper = mount(Tooltip, {
         props: { teleported: false, visible: true, content: 'X', color: '#ff7875' },
         slots: { default: '<button>T</button>' },
       })
@@ -324,7 +324,7 @@ describe('tooltip', () => {
     })
 
     it('popperClass 注入 popper 根类', async () => {
-      const wrapper = mount(CcTooltip, {
+      const wrapper = mount(Tooltip, {
         props: { teleported: false, visible: true, content: 'X', popperClass: 'custom-popper' },
         slots: { default: '<button>T</button>' },
       })
@@ -333,7 +333,7 @@ describe('tooltip', () => {
     })
 
     it('update:visible 同步触发', async () => {
-      const wrapper = mount(CcTooltip, {
+      const wrapper = mount(Tooltip, {
         props: { teleported: false, content: 'X', trigger: 'click' },
         slots: { default: '<button>T</button>' },
       })

@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/field';
 
 .ccui-textarea {
@@ -6,6 +7,7 @@
   align-items: stretch;
   position: relative;
   .ccui-textarea__inner {
+    @include scrollbar.thin;
     flex: auto;
     max-width: 100%;
   }

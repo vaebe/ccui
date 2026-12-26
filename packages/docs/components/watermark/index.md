@@ -1,18 +1,18 @@
 # Watermark 水印
 
-为页面或局部容器盖上重复的、平铺的水印。常用于"版权提示 / 数据保密 / 防截图泄露"等场景。
+在页面或局部区域重复显示文字或图片水印。
 
 ## 基本使用
 
-把要保护的内容包在 `<cc-watermark>` 里，传入 `content`。
+把要保护的内容包在 `<c-watermark>` 里，传入 `content`。
 
 :::demo
 
 ```vue
 <template>
-  <cc-watermark content="@vaebe/ccui">
-    <div style="height: 200px; background: var(--ccui-area); padding: 16px">水印保护区域，文字会随宽高密铺。</div>
-  </cc-watermark>
+  <c-watermark content="@vaebe/ccui">
+    <div style="height: 200px; background: var(--ccui-surface); padding: 16px">水印保护区域，文字会随宽高密铺。</div>
+  </c-watermark>
 </template>
 ```
 
@@ -26,13 +26,13 @@
 
 ```vue
 <template>
-  <cc-watermark :content="['CCUI', 'Confidential']">
+  <c-watermark :content="['CCUI', 'Confidential']">
     <div
       style="height: 200px; background: var(--ccui-color-bg-container); border: 1px dashed var(--ccui-color-border); padding: 16px"
     >
       多行水印
     </div>
-  </cc-watermark>
+  </c-watermark>
 </template>
 ```
 
@@ -46,12 +46,14 @@
 
 ```vue
 <template>
-  <cc-watermark content="ROTATE 0" :rotate="0">
-    <div style="height: 100px; background: var(--ccui-area); padding: 12px">rotate=0</div>
-  </cc-watermark>
-  <cc-watermark content="ROTATE -45" :rotate="-45" style="margin-top: 12px">
-    <div style="height: 100px; background: var(--ccui-area); padding: 12px">rotate=-45</div>
-  </cc-watermark>
+  <c-flex vertical :gap="12">
+    <c-watermark content="ROTATE 0" :rotate="0">
+      <div style="height: 100px; background: var(--ccui-surface); padding: 12px">rotate=0</div>
+    </c-watermark>
+    <c-watermark content="ROTATE -45" :rotate="-45">
+      <div style="height: 100px; background: var(--ccui-surface); padding: 12px">rotate=-45</div>
+    </c-watermark>
+  </c-flex>
 </template>
 ```
 
@@ -65,13 +67,13 @@
 
 ```vue
 <template>
-  <cc-watermark content="Important" :font="{ color: 'rgba(255, 0, 0, 0.18)', fontSize: 18, fontWeight: 600 }">
+  <c-watermark content="Important" :font="{ color: 'rgba(255, 0, 0, 0.18)', fontSize: 18, fontWeight: 600 }">
     <div
       style="height: 160px; background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); padding: 16px"
     >
       自定义颜色 / 字号 / 粗细
     </div>
-  </cc-watermark>
+  </c-watermark>
 </template>
 ```
 
@@ -85,12 +87,14 @@
 
 ```vue
 <template>
-  <cc-watermark content="dense" :gap="[40, 40]" :width="80" :height="40">
-    <div style="height: 160px; background: var(--ccui-area); padding: 12px">高密度</div>
-  </cc-watermark>
-  <cc-watermark content="sparse" :gap="[180, 120]" style="margin-top: 12px">
-    <div style="height: 160px; background: var(--ccui-area); padding: 12px">低密度</div>
-  </cc-watermark>
+  <c-flex vertical :gap="12">
+    <c-watermark content="dense" :gap="[40, 40]" :width="80" :height="40">
+      <div style="height: 160px; background: var(--ccui-surface); padding: 12px">高密度</div>
+    </c-watermark>
+    <c-watermark content="sparse" :gap="[180, 120]">
+      <div style="height: 160px; background: var(--ccui-surface); padding: 12px">低密度</div>
+    </c-watermark>
+  </c-flex>
 </template>
 ```
 
@@ -104,7 +108,7 @@
 
 ```vue
 <template>
-  <cc-watermark
+  <c-watermark
     image="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAxMjAgNjQiPjxyZWN0IHg9IjE0IiB5PSIyMCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMCwwLDAuMikiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHRleHQgeD0iNjgiIHk9IjQwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxTZWdvZSBVSSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJyZ2JhKDAsMCwwLDAuMTgpIj5jY3VpPC90ZXh0Pjwvc3ZnPg=="
     :width="120"
     :height="64"
@@ -114,7 +118,7 @@
     >
       图片水印（背景层）
     </div>
-  </cc-watermark>
+  </c-watermark>
 </template>
 ```
 
@@ -124,18 +128,16 @@
 
 ### Props
 
-| 参数    | 类型                 | 默认值       | 说明                                         |
-| ------- | -------------------- | ------------ | -------------------------------------------- |
-| content | `string \| string[]` | `''`         | 文字水印（数组按多行排列）                   |
-| image   | string               | `''`         | 图片水印地址（优先于 `content`）             |
-| width   | number               | `120`        | 单个水印块的宽度（px）                       |
-| height  | number               | `64`         | 单个水印块的高度（px）                       |
-| rotate  | number               | `-22`        | 旋转角度（度）                               |
-| zIndex  | number               | `9`          | 水印层 `z-index`                             |
-| gap     | `[number, number]`   | `[100, 100]` | 水印间距 `[水平, 垂直]`                      |
-| offset  | `[number, number]`   | `undefined`  | 偏移量，控制起点位置                         |
-| font    | `WatermarkFont`      | `{}`         | 字体样式（color / fontSize / fontWeight 等） |
-
-## 外观定制
-
-通过 `ui` 为 `root`、`overlay` 添加类名。使用 `unstyled` 保留水印内容与定位。
+| 属性名   | 说明                                             | 类型                              | 默认值       |
+| -------- | ------------------------------------------------ | --------------------------------- | ------------ |
+| content  | 文字水印（数组按多行排列）                       | `string \| string[]`              | `''`         |
+| image    | 图片水印地址（优先于 `content`）                 | `string`                          | `''`         |
+| width    | 单个水印块的宽度（px）                           | `number`                          | `120`        |
+| height   | 单个水印块的高度（px）                           | `number`                          | `64`         |
+| rotate   | 旋转角度（度）                                   | `number`                          | `-22`        |
+| zIndex   | 水印层 `z-index`                                 | `number`                          | `9`          |
+| gap      | 水印间距 `[水平, 垂直]`                          | `[number, number]`                | `[100, 100]` |
+| offset   | 偏移量，控制起点位置                             | `[number, number]`                | `undefined`  |
+| font     | 字体样式（color / fontSize / fontWeight 等）     | `WatermarkFont`                   | `{}`         |
+| ui       | 为指定区域添加类名，可用区域为 `root`、`overlay` | `Partial<Record<区域名, string>>` | —            |
+| unstyled | 是否移除默认外观                                 | `boolean`                         | `false`      |

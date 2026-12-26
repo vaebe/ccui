@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../style-var/index.scss' as *;
 @use '../../shared/styles/dialog';
 
@@ -13,6 +14,7 @@
     flex-direction: column;
     height: 100%;
     overflow: auto;
+    @include scrollbar.thin;
   }
   &__header {
     display: flex;
@@ -30,6 +32,7 @@
   &__body {
     flex: 1;
     overflow: auto;
+    @include scrollbar.thin;
   }
   &--right > &__content {
     inset: 0 0 0 auto;

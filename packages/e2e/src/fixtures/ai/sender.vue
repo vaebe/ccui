@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcConfigProvider } from '@vaebe/ccui'
+import { ConfigProvider } from '@vaebe/ccui'
 import { CcSender } from '@vaebe/ccui-ai'
 const draft = ref('')
 const running = ref(false)
@@ -14,7 +14,7 @@ function send(_text: string, files: File[]) {
 }
 </script>
 <template>
-  <CcConfigProvider>
+  <ConfigProvider>
     <CcSender
       :suggestions="[
         { trigger: '@', label: '小王' },
@@ -33,5 +33,5 @@ function send(_text: string, files: File[]) {
     </CcSender>
     <output>{{ sends }} / {{ stops }} {{ sent }}</output>
     <button @click="running = false">回传</button>
-  </CcConfigProvider>
+  </ConfigProvider>
 </template>

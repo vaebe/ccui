@@ -6,7 +6,7 @@ TimeRangePicker.install = function (app: App): void {
   register(app, TimeRangePicker)
 }
 
-export { TimeRangePicker as CcTimeRangePicker }
+export { TimeRangePicker }
 
 export default {
   title: 'TimeRangePicker 时间范围选择',

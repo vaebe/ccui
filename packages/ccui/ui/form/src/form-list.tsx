@@ -5,7 +5,7 @@ import { cloneValue, getValueByPath, normalizeNamePath, setValueByPath } from '.
 import { reactive } from 'vue'
 
 export default defineComponent({
-  name: 'CcFormList',
+  name: 'CFormList',
   props: formListProps,
   setup(props: FormListProps, { slots }) {
     const form = inject(formInjectionKey, null)

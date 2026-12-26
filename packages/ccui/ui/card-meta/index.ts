@@ -6,7 +6,7 @@ CardMeta.install = function (app: App): void {
   register(app, CardMeta)
 }
 
-export { CardMeta as CcCardMeta }
+export { CardMeta }
 
 export type { CardMetaProps } from './src/card-meta-types'
 

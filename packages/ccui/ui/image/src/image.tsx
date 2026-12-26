@@ -31,7 +31,7 @@ function toSize(v: number | string): string {
 }
 
 export default defineComponent({
-  name: 'CcImage',
+  name: 'CImage',
   inheritAttrs: false,
   props: imageProps,
   emits: ['load', 'error', 'click'],

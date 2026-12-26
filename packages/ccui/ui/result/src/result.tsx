@@ -12,7 +12,7 @@ const STATUS_TEXT: Record<string, { title: string; subTitle: string }> = {
 }
 
 export default defineComponent({
-  name: 'CcResult',
+  name: 'CResult',
   props: resultProps,
   setup(props: ResultProps, { slots }) {
     const ns = useNamespace('result')

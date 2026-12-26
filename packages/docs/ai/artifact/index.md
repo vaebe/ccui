@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcArtifact, type ArtifactItem } from '@vaebe/ccui-ai'
 const artifact: ArtifactItem = {
@@ -21,7 +21,7 @@ const selected = ref<ArtifactItem>()
   <section v-if="selected" aria-label="周报预览">
     <strong>{{ selected.title }} · 本周安排</strong>
     <p>周三完成开发，周四回归测试，周五发布。发布后由值班同事跟进用户反馈。</p>
-    <cc-button size="sm" @click="selected = undefined">收起预览</cc-button>
+    <Button size="sm" @click="selected = undefined">收起预览</Button>
   </section>
 </template>
 ```

@@ -10,7 +10,7 @@
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
+  <c-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
 </template>
 ```
 
@@ -24,7 +24,7 @@
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
+  <c-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击图片打开预览</p>
 </template>
 ```
@@ -38,7 +38,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const fits = ['fill', 'contain', 'cover', 'none', 'scale-down']
 const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 </script>
@@ -46,7 +46,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 <template>
   <div style="display: flex; gap: 16px; flex-wrap: wrap">
     <div v-for="f in fits" :key="f" style="text-align: center">
-      <cc-image :src="url" :fit="f" :width="120" :height="80" />
+      <c-image :src="url" :fit="f" :width="120" :height="80" />
       <div style="margin-top: 4px; color: var(--ccui-color-text-secondary)">{{ f }}</div>
     </div>
   </div>
@@ -63,22 +63,23 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <cc-image
-    src="https://invalid.example.com/x.png"
-    width="160"
-    height="120"
-    fallback="https://picsum.photos/seed/c-image-fallback/600/400"
-  />
-  &nbsp;
-  <cc-image src="https://invalid.example.com/y.png" :width="160" :height="120">
-    <template #error>
-      <div
-        style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ccui-color-error)"
-      >
-        资源已下线
-      </div>
-    </template>
-  </cc-image>
+  <c-space wrap>
+    <c-image
+      src="https://invalid.example.com/x.png"
+      width="160"
+      height="120"
+      fallback="https://picsum.photos/seed/c-image-fallback/600/400"
+    />
+    <c-image src="https://invalid.example.com/y.png" :width="160" :height="120">
+      <template #error>
+        <div
+          style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ccui-color-error)"
+        >
+          资源已下线
+        </div>
+      </template>
+    </c-image>
+  </c-space>
 </template>
 ```
 
@@ -95,7 +96,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
   <div style="height: 200px; overflow: auto; border: 1px dashed var(--ccui-color-border); padding: 8px">
     <p style="color: var(--ccui-color-text-secondary)">滚动下方查看懒加载图片：</p>
     <div style="height: 240px"></div>
-    <cc-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
+    <c-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
   </div>
 </template>
 ```
@@ -110,7 +111,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
+  <c-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
     <template #placeholder>
       <div
         style="
@@ -119,7 +120,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
           justify-content: center;
           width: 100%;
           height: 100%;
-          background: linear-gradient(90deg, var(--ccui-area) 25%, var(--ccui-color-border-secondary) 50%, var(--ccui-area) 75%);
+          background: linear-gradient(90deg, var(--ccui-surface) 25%, var(--ccui-color-border-secondary) 50%, var(--ccui-surface) 75%);
           background-size: 200% 100%;
           animation: shimmer 1.5s infinite;
           color: var(--ccui-color-text-tertiary);
@@ -128,7 +129,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
         loading…
       </div>
     </template>
-  </cc-image>
+  </c-image>
 </template>
 
 <style>
@@ -145,14 +146,14 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 :::
 
-## 事件追踪（load / error / click）
+## 监听加载和点击
 
 `load` / `error` / `click` 三个事件覆盖图片完整生命周期，可用于埋点、上报、统计。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const logs = ref([])
@@ -164,7 +165,7 @@ function trace(type, e) {
 
 <template>
   <div style="display: flex; gap: 12px; align-items: flex-start">
-    <cc-image
+    <c-image
       src="https://picsum.photos/seed/c-image-event/600/400"
       :width="160"
       :height="120"
@@ -182,14 +183,14 @@ function trace(type, e) {
 
 :::
 
-## 多张图片相册（CcImagePreview）
+## 多图预览
 
-`<cc-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
+`<c-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const photos = [
   'https://picsum.photos/seed/c-image-g1/600/400',
   'https://picsum.photos/seed/c-image-g2/600/400',
@@ -198,7 +199,7 @@ const photos = [
 </script>
 
 <template>
-  <cc-image-preview :items="photos" />
+  <c-image-preview :items="photos" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击任一张图片打开相册预览</p>
 </template>
 ```
@@ -212,7 +213,7 @@ const photos = [
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const photos = ['https://picsum.photos/seed/c-image-ctl1/600/400', 'https://picsum.photos/seed/c-image-ctl2/600/400']
@@ -225,10 +226,10 @@ function openAt(idx) {
 
 <template>
   <div style="display: flex; gap: 8px; margin-bottom: 12px">
-    <cc-button @click="openAt(0)">从第 1 张开始</cc-button>
-    <cc-button @click="openAt(1)">从第 2 张开始</cc-button>
+    <c-button @click="openAt(0)">从第 1 张开始</c-button>
+    <c-button @click="openAt(1)">从第 2 张开始</c-button>
   </div>
-  <cc-image-preview v-model:preview="previewState" :items="photos" />
+  <c-image-preview v-model:preview="previewState" :items="photos" />
 </template>
 ```
 
@@ -242,7 +243,7 @@ function openAt(idx) {
 
 ```vue
 <template>
-  <cc-image
+  <c-image
     src="https://invalid.example.com/y.png"
     :width="200"
     :height="120"
@@ -256,8 +257,8 @@ function openAt(idx) {
           align-items: center;
           justify-content: center;
           height: 100%;
-          background: var(--ccui-area);
-          color: #cf1322;
+          background: var(--ccui-surface);
+          color: var(--ccui-error);
           font-size: 12px;
           gap: 4px;
         "
@@ -265,7 +266,7 @@ function openAt(idx) {
         <span>主图与备份图均失败</span>
       </div>
     </template>
-  </cc-image>
+  </c-image>
 </template>
 ```
 
@@ -275,37 +276,33 @@ function openAt(idx) {
 
 ### Props
 
-| 参数       | 类型               | 默认值   | 说明                           |
-| ---------- | ------------------ | -------- | ------------------------------ |
-| src        | string             | —        | 必填，图片地址                 |
-| alt        | string             | `''`     | 替代文本                       |
-| fit        | `ImageFit`         | `'fill'` | 与 CSS `object-fit` 同义       |
-| width      | `number \| string` | `''`     | 宽度（数字按 px）              |
-| height     | `number \| string` | `''`     | 高度                           |
-| preview    | boolean            | `false`  | 启用大图预览，点击弹层         |
-| fallback   | string             | `''`     | 加载失败时使用的兜底图片地址   |
-| lazy       | boolean            | `false`  | 懒加载（IntersectionObserver） |
-| rootMargin | string             | `'0px'`  | 配合 lazy 的预加载距离         |
+| 属性名     | 说明                                                                                                             | 类型                                     | 默认值   |
+| ---------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | -------- |
+| src        | 必填，图片地址                                                                                                   | `string`                                 | —        |
+| alt        | 替代文本                                                                                                         | `string`                                 | `''`     |
+| fit        | 与 CSS `object-fit` 同义                                                                                         | `ImageFit`                               | `'fill'` |
+| width      | 宽度（数字按 px）                                                                                                | `number \| string`                       | `''`     |
+| height     | 高度                                                                                                             | `number \| string`                       | `''`     |
+| preview    | 启用大图预览，点击弹层                                                                                           | `boolean`                                | `false`  |
+| fallback   | 加载失败时使用的兜底图片地址                                                                                     | `string`                                 | `''`     |
+| lazy       | 懒加载（IntersectionObserver）                                                                                   | `boolean`                                | `false`  |
+| rootMargin | 配合 lazy 的预加载距离                                                                                           | `string`                                 | `'0px'`  |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`image`、`placeholder`、`error`、`previewMask`、`toolbar`、`previewImage` | `Partial<Record<区域名, string>>`        | —        |
+| unstyled   | 是否移除默认外观                                                                                                 | `boolean`                                | `false`  |
+| classNames | 为指定区域添加类名，可用区域为 `root`、`image`、`previewMask`                                                    | `Partial<Record<区域名, string>>`        | —        |
+| styles     | 设置与 `classNames` 相同区域的内联样式                                                                           | `Partial<Record<区域名, CSSProperties>>` | —        |
 
 ### Events
 
-| 事件名 | 回调签名          | 触发时机     |
-| ------ | ----------------- | ------------ |
-| load   | `(e: Event)`      | 图片加载完成 |
-| error  | `(e: Event)`      | 加载失败     |
-| click  | `(e: MouseEvent)` | 点击图片     |
+| 事件名 | 说明         | 回调参数          |
+| ------ | ------------ | ----------------- |
+| load   | 图片加载完成 | `(e: Event)`      |
+| error  | 加载失败     | `(e: Event)`      |
+| click  | 点击图片     | `(e: MouseEvent)` |
 
 ### Slots
 
-| 名称        | 说明               |
-| ----------- | ------------------ |
-| placeholder | 自定义加载中占位   |
-| error       | 自定义加载失败展示 |
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`image`、`previewMask`。
-
-## 样式定制
-
-用 `class` 设置根节点，用 `ui` 分别指定 `root`、`image`、`placeholder`、`error`、`previewMask`、`toolbar`、`previewImage` 的类名。设置 `unstyled` 可关闭默认装饰，保留布局和键盘焦点。
+| 插槽名      | 说明               | 作用域参数 |
+| ----------- | ------------------ | ---------- |
+| placeholder | 自定义加载中占位   | —          |
+| error       | 自定义加载失败展示 | —          |

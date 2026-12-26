@@ -1,17 +1,17 @@
 import { createApp } from 'vue'
 import { it, expect } from 'vitest'
 import checks from '../check-box'
-import buttons, { CcButton } from '../button'
-import layout, { CcHeader } from '../layout'
-import messages, { CcMessage } from '../message'
+import buttons, { Button } from '../button'
+import layout, { Header } from '../layout'
+import messages, { Message } from '../message'
 
-it('registers only Cc names while keeping global commands available', () => {
+it('registers only C-prefixed names while keeping global commands available', () => {
   const app = createApp({}).use(buttons).use(layout).use(checks).use(messages)
-  expect(app.component('CcCheckBoxGroup')).toBeDefined()
-  expect(app.component('CcButton')).toBe(CcButton)
-  expect(app.component('CcHeader')).toBe(CcHeader)
-  expect(app.component('CCheckBoxGroup')).toBeUndefined()
-  expect(app.component('CButton')).toBeUndefined()
-  expect(app.component('CLayoutHeader')).toBeUndefined()
-  expect(app.config.globalProperties.$message).toBe(CcMessage)
+  expect(app.component('CCheckBoxGroup')).toBeDefined()
+  expect(app.component('CButton')).toBe(Button)
+  expect(app.component('CLayoutHeader')).toBe(Header)
+  expect(app.component('CheckBoxGroup')).toBeUndefined()
+  expect(app.component('Button')).toBeUndefined()
+  expect(app.component('CHeader')).toBeUndefined()
+  expect(app.config.globalProperties.$message).toBe(Message)
 })

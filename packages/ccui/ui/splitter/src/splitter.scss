@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
@@ -7,6 +8,7 @@
   height: 100%;
   align-items: stretch;
   overflow: auto;
+  @include scrollbar.thin;
   min-width: 0;
   min-height: 0;
 
@@ -22,6 +24,7 @@
 .#{$cls-prefix}-splitter-panel {
   position: relative;
   overflow: auto;
+  @include scrollbar.thin;
   &:where(:not([data-unstyled])) {
     background: $ccui-color-bg-container;
   }

@@ -1,23 +1,25 @@
 # Table 表格
 
-展示结构化数据，覆盖列渲染、排序、过滤、行选择、固定列、展开行和合并单元格等高频能力。
+按行和列展示数据，支持排序、筛选和行选择。
 
-## Basic
+## 基本使用
+
+通过 `columns` 定义列，使用 `data-source` 提供行数据。
 
 :::demo
 
 ```vue
 <template>
-  <cc-table
+  <c-table
     :ui="{ header: 'report-heading', row: 'report-row' }"
     :columns="columns"
     :data-source="dataSource"
     row-key="id"
     bordered
-  ></cc-table>
+  ></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name' },
   { title: 'Role', dataIndex: 'role', key: 'role' },
@@ -36,21 +38,21 @@ const dataSource = [
 
 ## 模板式列声明
 
-通过 `<cc-table-column>` 子组件声明列，替代 `columns` 数组写法；用 `<cc-table-column-group>` 把多列合并到一个表头分组（thead 双行）；用 `<cc-table-summary>` 在 `<tfoot>` 渲染汇总行。三者都是平铺顶层组件，与 `:columns` 数组互斥（数组非空时优先）。
+通过 `<c-table-column>` 子组件声明列，替代 `columns` 数组写法；用 `<c-table-column-group>` 把多列合并到一个表头分组（thead 双行）；用 `<c-table-summary>` 在 `<tfoot>` 渲染汇总行。三者都是平铺顶层组件，与 `:columns` 数组互斥（数组非空时优先）。
 
 :::demo
 
 ```vue
 <template>
-  <cc-table :data-source="dataSource" row-key="id" bordered>
-    <cc-table-column title="姓名" data-index="name" column-key="name" :width="120" />
-    <cc-table-column-group title="成绩">
-      <cc-table-column title="语文" data-index="chinese" column-key="chinese" align="right" />
-      <cc-table-column title="数学" data-index="math" column-key="math" align="right" />
-      <cc-table-column title="英语" data-index="english" column-key="english" align="right" />
-    </cc-table-column-group>
-    <cc-table-column title="班级" data-index="grade" column-key="grade" />
-    <cc-table-summary>
+  <c-table :data-source="dataSource" row-key="id" bordered>
+    <c-table-column title="姓名" data-index="name" column-key="name" :width="120" />
+    <c-table-column-group title="成绩">
+      <c-table-column title="语文" data-index="chinese" column-key="chinese" align="right" />
+      <c-table-column title="数学" data-index="math" column-key="math" align="right" />
+      <c-table-column title="英语" data-index="english" column-key="english" align="right" />
+    </c-table-column-group>
+    <c-table-column title="班级" data-index="grade" column-key="grade" />
+    <c-table-summary>
       <tr>
         <td>合计</td>
         <td style="text-align:right">{{ sum('chinese') }}</td>
@@ -58,11 +60,11 @@ const dataSource = [
         <td style="text-align:right">{{ sum('english') }}</td>
         <td>—</td>
       </tr>
-    </cc-table-summary>
-  </cc-table>
+    </c-table-summary>
+  </c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const dataSource = [
   { id: 1, name: 'Alice', chinese: 92, math: 88, english: 95, grade: '高一(1)班' },
   { id: 2, name: 'Tom', chinese: 78, math: 96, english: 82, grade: '高一(1)班' },
@@ -85,26 +87,32 @@ function sum(field) {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered>
     <template #body-cell="{ column, record }">
       <template v-if="column.key === 'status'">
-        <span :style="{ color: record.status === 'active' ? '#52c41a' : '#999', fontWeight: 600 }">
-          ● {{ record.status === 'active' ? '在职' : '离职' }}
+        <span
+          :style="{
+            color: record.status === 'active' ? 'var(--ccui-success)' : 'var(--ccui-text-muted)',
+            fontWeight: 600,
+          }"
+        >
+          <c-icon :name="record.status === 'active' ? 'CheckCircle' : 'CloseCircle'" :size="14" />
+          {{ record.status === 'active' ? '在职' : '离职' }}
         </span>
       </template>
       <template v-else-if="column.key === 'action'">
-        <a style="margin-inline-end: 12px" @click="onEdit(record)">编辑</a>
-        <a style="color:var(--ccui-color-error)" @click="onDelete(record)">删除</a>
+        <c-button type="link" size="sm" @click="onEdit(record)">编辑</c-button>
+        <c-button type="link" size="sm" danger @click="onDelete(record)">删除</c-button>
       </template>
     </template>
     <template #header-cell="{ column }">
-      <template v-if="column.key === 'salary'">💰 {{ column.title }}</template>
+      <template v-if="column.key === 'salary'"><c-icon name="FileTable" :size="14" /> {{ column.title }}</template>
     </template>
-  </cc-table>
+  </c-table>
   <p style="color:var(--ccui-color-text-secondary);margin-top:8px">{{ log || '点击编辑 / 删除查看回调' }}</p>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const log = ref('')
@@ -147,10 +155,10 @@ function onDelete(r) {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered :indent-size="24"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered :indent-size="24"></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   { title: '名称', dataIndex: 'name', key: 'name' },
   { title: '类型', dataIndex: 'type', key: 'type', width: 120 },
@@ -184,16 +192,18 @@ const dataSource = [
 
 :::
 
-## Sort And Filter
+## 排序与筛选
+
+在列配置中指定排序和筛选规则，点击表头进行操作。
 
 :::demo
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id"></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name', sorter: true },
   {
@@ -227,10 +237,10 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :scroll="{ x: 1200 }"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :scroll="{ x: 1200 }"></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name', width: 120, fixed: 'left' },
   { title: 'City', dataIndex: 'city', key: 'city', width: 200 },
@@ -256,10 +266,10 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :expandable="expandable"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :expandable="expandable"></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name' },
   { title: 'Role', dataIndex: 'role', key: 'role' },
@@ -286,10 +296,10 @@ const expandable = {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const columns = [
   {
     title: 'Team',
@@ -310,16 +320,18 @@ const dataSource = [
 
 :::
 
-## Row Selection
+## 行选择
+
+通过 `row-selection` 配置选中行，并为每行提供唯一标识。
 
 :::demo
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 
 const selectedRowKeys = ref([2])
@@ -348,7 +360,7 @@ const rowSelection = computed(() => ({
 
 :::
 
-## 单选 + 选中行实时统计
+## 单选与统计
 
 `rowSelection.type = 'radio'` 把多选改成单选。配合 `getCheckboxProps` 可禁用特定行；`onSelect` 在每次勾选时回传当前行 + 全部选中行，便于做实时汇总。
 
@@ -356,7 +368,7 @@ const rowSelection = computed(() => ({
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></c-table>
   <p style="color:var(--ccui-color-text-secondary);margin-top:8px">
     当前已选：<b>{{ selected ? selected.name : '（未选）' }}</b> ，价格：<b
       >¥{{ selected ? selected.price.toLocaleString() : 0 }}</b
@@ -364,7 +376,7 @@ const rowSelection = computed(() => ({
   </p>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue'
 
 const selectedKey = ref(1)
@@ -402,7 +414,7 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
 
 :::
 
-## loading / size / showHeader
+## 加载状态、尺寸与表头
 
 `loading=true` 显示遮罩；`size` 三档紧凑度（`small` / `middle` / `default`）；`showHeader=false` 隐藏表头变成卡片化数据列表。
 
@@ -411,13 +423,13 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
 ```vue
 <template>
   <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
-    <cc-segmented v-model="size" :options="['small', 'middle', 'default']" />
-    <cc-button @click="reload">刷新（模拟 loading）</cc-button>
+    <c-segmented v-model="size" :options="['small', 'middle', 'default']" />
+    <c-button @click="reload">刷新（模拟 loading）</c-button>
     <label style="margin-inline-start:8px;color:var(--ccui-color-text-secondary)">
       <input v-model="showHeader" type="checkbox" /> 显示表头
     </label>
   </div>
-  <cc-table
+  <c-table
     :columns="columns"
     :data-source="dataSource"
     row-key="id"
@@ -425,10 +437,10 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
     :size="size"
     :loading="loading"
     :show-header="showHeader"
-  ></cc-table>
+  ></c-table>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const size = ref('default')
@@ -465,7 +477,7 @@ function reload() {
 ```vue
 <template>
   <div style="margin-bottom:8px">
-    <cc-segmented
+    <c-segmented
       v-model="mode"
       :options="[
         { label: '空数据', value: 'empty' },
@@ -473,19 +485,19 @@ function reload() {
       ]"
     />
   </div>
-  <cc-table :columns="columns" :data-source="mode === 'empty' ? [] : dataSource" row-key="id" bordered>
+  <c-table :columns="columns" :data-source="mode === 'empty' ? [] : dataSource" row-key="id" bordered>
     <template #empty>
       <div style="padding:24px 0;text-align:center;color:var(--ccui-color-text-tertiary)">
-        <div style="font-size:32px">📭</div>
+        <c-icon name="Inbox" :size="32" />
         <div style="margin-top:6px">还没有任何记录</div>
-        <cc-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</cc-button>
+        <c-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</c-button>
       </div>
     </template>
-  </cc-table>
+  </c-table>
   <p v-if="log" style="color:var(--ccui-color-text-secondary);margin-top:8px">{{ log }}</p>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const mode = ref('empty')
@@ -506,7 +518,7 @@ function onCreate() {
 
 :::
 
-## change 事件全量追踪
+## 监听表格变化
 
 `@change` 在过滤 / 排序任意一项变化时触发，回调签名 `(filters, sorter, currentData)`。受控列尚未回写时，参数已反映本次请求的下一状态。业务侧最常用于埋点 / 后端 API 联动 / 持久化筛选状态。
 
@@ -514,13 +526,14 @@ function onCreate() {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" @change="onChange"></cc-table>
-  <pre style="margin-top:8px;padding:8px;background:var(--ccui-area);font-size:12px;max-height:200px;overflow:auto">{{
-    log
-  }}</pre>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" @change="onChange"></c-table>
+  <pre
+    style="margin-top:8px;padding:8px;background:var(--ccui-surface);font-size:12px;max-height:200px;overflow:auto"
+    >{{ log }}</pre
+  >
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const log = ref('（操作过滤 / 排序后查看回调参数）')
@@ -563,126 +576,124 @@ function onChange(filters, sorter, currentData) {
 
 :::
 
-## 参数
+## API
 
-### CcTable
+### Props
 
-| 参数               | 类型                                                              | 默认值     | 说明                                                  |
-| ------------------ | ----------------------------------------------------------------- | ---------- | ----------------------------------------------------- |
-| columns            | TableColumn[]                                                     | []         | 列配置（与子组件 `<cc-table-column>` 互斥；数组优先） |
-| dataSource         | any[]                                                             | []         | 行数据                                                |
-| rowKey             | string / (record, index) => string                                | 'key'      | 行唯一标识                                            |
-| bordered           | boolean                                                           | false      | 是否带边框                                            |
-| loading            | boolean                                                           | false      | 是否显示加载遮罩                                      |
-| showHeader         | boolean                                                           | true       | 是否显示表头                                          |
-| size               | 'xs' / 'sm' / 'md' / 'lg' / 'xl' / 'small' / 'middle' / 'default' | 'default'  | 紧凑度                                                |
-| rowSelection       | TableRowSelection                                                 | --         | 行选择配置                                            |
-| expandable         | TableExpandable                                                   | --         | 展开行配置                                            |
-| scroll             | { x?, y? }                                                        | --         | 横/纵向滚动；横向滚动通常配合 fixed 使用              |
-| childrenColumnName | string                                                            | 'children' | 树形数据子节点字段名                                  |
-| indentSize         | number                                                            | 15         | 树形数据每层缩进 px                                   |
+| 属性名             | 说明                                                                                                                                      | 类型                                                                | 默认值       |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------ |
+| columns            | 列配置（与子组件 `<c-table-column>` 互斥；数组优先）                                                                                      | `TableColumn[]`                                                     | `[]`         |
+| dataSource         | 行数据                                                                                                                                    | `any[]`                                                             | `[]`         |
+| rowKey             | 行唯一标识                                                                                                                                | `string / (record, index) => string`                                | `'key'`      |
+| bordered           | 是否带边框                                                                                                                                | `boolean`                                                           | `false`      |
+| loading            | 是否显示加载遮罩                                                                                                                          | `boolean`                                                           | `false`      |
+| showHeader         | 是否显示表头                                                                                                                              | `boolean`                                                           | `true`       |
+| size               | 紧凑度                                                                                                                                    | `'xs' / 'sm' / 'md' / 'lg' / 'xl' / 'small' / 'middle' / 'default'` | `'default'`  |
+| rowSelection       | 行选择配置                                                                                                                                | `TableRowSelection`                                                 | —            |
+| expandable         | 展开行配置                                                                                                                                | `TableExpandable`                                                   | —            |
+| scroll             | 横/纵向滚动；横向滚动通常配合 fixed 使用                                                                                                  | `{ x?, y? }`                                                        | —            |
+| childrenColumnName | 树形数据子节点字段名                                                                                                                      | `string`                                                            | `'children'` |
+| indentSize         | 树形数据每层缩进 px                                                                                                                       | `number`                                                            | `15`         |
+| ui                 | 为指定区域添加类名，可用区域为 `root`、`container`、`table`、`header`、`headerCell`、`body`、`row`、`cell`、`summary`、`empty`、`loading` | `Partial<Record<区域名, string>>`                                   | —            |
+| unstyled           | 是否移除默认外观                                                                                                                          | `boolean`                                                           | `false`      |
+| classNames         | 为指定区域添加类名，可用区域为 `root`、`header`、`body`、`row`                                                                            | `Partial<Record<区域名, string>>`                                   | —            |
+| styles             | 设置与 `classNames` 相同区域的内联样式                                                                                                    | `Partial<Record<区域名, CSSProperties>>`                            | —            |
+
+### Events
+
+| 事件名                 | 说明                 | 回调参数                         |
+| ---------------------- | -------------------- | -------------------------------- |
+| change                 | 筛选或排序变化时触发 | `(filters, sorter, currentData)` |
+| update:filters         | 过滤变化             | `(filters)`                      |
+| update:sorter          | 排序变化             | `(sorter)`                       |
+| update:selectedRowKeys | 行选择变化           | `(selectedRowKeys)`              |
+| update:expandedRowKeys | 展开行变化           | `(expandedRowKeys)`              |
+| expand                 | 展开或收起行时触发   | `(expanded, record)`             |
 
 ### Slots
 
-| 名称        | 作用域                            | 说明                                              |
-| ----------- | --------------------------------- | ------------------------------------------------- |
-| default     | --                                | 模板式列声明容器，放 `<cc-table-column>` 等子组件 |
-| body-cell   | `{ text, record, index, column }` | 单元格统一自定义渲染，按 `column.key` 区分列      |
-| header-cell | `{ column, index }`               | 表头单元格统一自定义渲染                          |
-| empty       | --                                | 空数据占位                                        |
+| 插槽名      | 说明                                             | 作用域参数                        |
+| ----------- | ------------------------------------------------ | --------------------------------- |
+| default     | 模板式列声明容器，放 `<c-table-column>` 等子组件 | —                                 |
+| body-cell   | 单元格统一自定义渲染，按 `column.key` 区分列     | `{ text, record, index, column }` |
+| header-cell | 表头单元格统一自定义渲染                         | `{ column, index }`               |
+| empty       | 空数据占位                                       | —                                 |
 
-### TableColumn
+### TableColumn 子组件
 
-| 字段           | 类型                                                      | 说明                        |
-| -------------- | --------------------------------------------------------- | --------------------------- |
-| title          | string                                                    | 表头标题                    |
-| dataIndex      | string / Array<string \| number>                          | 取值路径                    |
-| key            | string                                                    | 列唯一标识                  |
-| width          | string / number                                           | 列宽（固定列必须给数值）    |
-| align          | 'left' / 'center' / 'right'                               | 对齐方式                    |
-| fixed          | 'left' / 'right'                                          | 固定列方向                  |
-| sorter         | boolean / (a, b) => number                                | 排序                        |
-| sortOrder      | 'ascend' / 'descend' / null                               | 受控排序顺序                |
-| filters        | TableFilterOption[]                                       | 过滤项                      |
-| filteredValue  | TableFilterValue[]                                        | 受控过滤值                  |
-| filterMultiple | boolean                                                   | 是否多选过滤                |
-| customRender   | (scope) => VNodeChild                                     | 单元格自定义渲染            |
-| onCell         | (record, index) => { rowSpan?, colSpan?, style?, class? } | 合并单元格 / 单元格属性扩展 |
-| onHeaderCell   | (column) => { rowSpan?, colSpan?, style?, class? }        | 表头单元格属性扩展          |
-| children       | TableColumn[]                                             | 子列（仅 ColumnGroup 生成） |
+与下方 `TableColumn` 字段一一对应，作为子组件 props 时命名调整：`key` → `column-key`（避开 Vue 保留属性）；`children` 由嵌入的 `<c-table-column>` 子组件自动收集，不需手写。
 
-### TableRowSelection
+| 插槽名       | 说明                                                  | 作用域参数                        |
+| ------------ | ----------------------------------------------------- | --------------------------------- |
+| customRender | 列内单元格自定义渲染（slot 优先于 customRender prop） | `{ text, record, index, column }` |
 
-| 字段                   | 类型                                          | 说明                                         |
-| ---------------------- | --------------------------------------------- | -------------------------------------------- |
-| type                   | 'checkbox' / 'radio'                          | 选择方式，默认多选                           |
-| selectedRowKeys        | (string \| number)[]                          | 受控选中行 key                               |
-| defaultSelectedRowKeys | (string \| number)[]                          | 非受控初始选中                               |
-| columnWidth            | string / number                               | 选择列宽                                     |
-| hideSelectAll          | boolean                                       | 是否隐藏「全选」表头复选框                   |
-| fixed                  | boolean                                       | 是否固定到左侧（有 left fixed 列时自动跟随） |
-| getCheckboxProps       | (record) => { disabled?, name? }              | 单行复选框属性扩展，最常用于禁用特定行       |
-| onChange               | (selectedRowKeys, selectedRows) => void       | 选中变化回调                                 |
-| onSelect               | (record, selected, selectedRows) => void      | 单行勾选变化                                 |
-| onSelectAll            | (selected, selectedRows, changedRows) => void | 表头全选 / 反选                              |
+### TableColumnGroup 子组件
 
-### TableExpandable
+| 属性名       | 说明               | 类型                               | 默认值 |
+| ------------ | ------------------ | ---------------------------------- | ------ |
+| title        | 分组表头标题       | `string`                           | —      |
+| align        | 分组表头对齐       | `'left' / 'center' / 'right'`      | —      |
+| fixed        | 整组固定列方向     | `'left' / 'right'`                 | —      |
+| onHeaderCell | 表头单元格属性扩展 | `(column) => TableCellRenderProps` | —      |
 
-| 字段                   | 类型                          | 说明                     |
-| ---------------------- | ----------------------------- | ------------------------ |
-| expandedRowKeys        | TableSelectionKey[]           | 受控展开行 key           |
-| defaultExpandedRowKeys | TableSelectionKey[]           | 非受控初始展开           |
-| defaultExpandAllRows   | boolean                       | 是否默认全部展开         |
-| expandedRowRender      | (record, index) => VNodeChild | 展开行内容               |
-| rowExpandable          | (record) => boolean           | 行是否可展开             |
-| columnWidth            | string / number               | 展开图标列宽，默认 48    |
-| fixed                  | boolean                       | 是否固定展开图标列到左侧 |
-| expandRowByClick       | boolean                       | 是否点击行触发展开       |
-| onExpand               | (expanded, record) => void    | 单行展开/收起回调        |
-| onChange               | (expandedRowKeys) => void     | 展开 key 集合变化回调    |
+默认 slot 放 `<c-table-column>` 子列；子列在 tbody 中被展平渲染，在 thead 表现为「分组标题 + 子列标题」双行结构。
 
-### TableColumn（子组件 `<cc-table-column>`）
+### TableSummary 子组件
 
-与上表 `TableColumn` 字段一一对应，作为子组件 props 时命名调整：`key` → `column-key`（避开 Vue 保留属性）；`children` 由嵌入的 `<cc-table-column>` 子组件自动收集，不需手写。
+| 属性名 | 说明                                       | 类型                         | 默认值  |
+| ------ | ------------------------------------------ | ---------------------------- | ------- |
+| fixed  | 汇总行是否贴底/贴顶（依赖容器 `scroll.y`） | `boolean / 'top' / 'bottom'` | `false` |
 
-| Slots        | 作用域                            | 说明                                                  |
-| ------------ | --------------------------------- | ----------------------------------------------------- |
-| customRender | `{ text, record, index, column }` | 列内单元格自定义渲染（slot 优先于 customRender prop） |
+默认 slot 直接写 `<tr><td>...</td></tr>`，Table 渲染到 `<tfoot>`。
 
-### CcTableColumnGroup（子组件 `<cc-table-column-group>`）
+### Types
 
-| 参数         | 类型                             | 说明               |
-| ------------ | -------------------------------- | ------------------ |
-| title        | string                           | 分组表头标题       |
-| align        | 'left' / 'center' / 'right'      | 分组表头对齐       |
-| fixed        | 'left' / 'right'                 | 整组固定列方向     |
-| onHeaderCell | (column) => TableCellRenderProps | 表头单元格属性扩展 |
+#### TableColumn
 
-默认 slot 放 `<cc-table-column>` 子列；子列在 tbody 中被展平渲染，在 thead 表现为「分组标题 + 子列标题」双行结构。
+| 字段           | 说明                        | 类型                                                        |
+| -------------- | --------------------------- | ----------------------------------------------------------- |
+| title          | 表头标题                    | `string`                                                    |
+| dataIndex      | 取值路径                    | `string / Array<string \| number>`                          |
+| key            | 列唯一标识                  | `string`                                                    |
+| width          | 列宽（固定列必须给数值）    | `string / number`                                           |
+| align          | 对齐方式                    | `'left' / 'center' / 'right'`                               |
+| fixed          | 固定列方向                  | `'left' / 'right'`                                          |
+| sorter         | 排序                        | `boolean / (a, b) => number`                                |
+| sortOrder      | 受控排序顺序                | `'ascend' / 'descend' / null`                               |
+| filters        | 过滤项                      | `TableFilterOption[]`                                       |
+| filteredValue  | 受控过滤值                  | `TableFilterValue[]`                                        |
+| filterMultiple | 是否多选过滤                | `boolean`                                                   |
+| customRender   | 单元格自定义渲染            | `(scope) => VNodeChild`                                     |
+| onCell         | 合并单元格 / 单元格属性扩展 | `(record, index) => { rowSpan?, colSpan?, style?, class? }` |
+| onHeaderCell   | 表头单元格属性扩展          | `(column) => { rowSpan?, colSpan?, style?, class? }`        |
+| children       | 子列（仅 ColumnGroup 生成） | `TableColumn[]`                                             |
 
-### CcTableSummary（子组件 `<cc-table-summary>`）
+#### TableRowSelection
 
-| 参数  | 类型                       | 默认值 | 说明                                       |
-| ----- | -------------------------- | ------ | ------------------------------------------ |
-| fixed | boolean / 'top' / 'bottom' | false  | 汇总行是否贴底/贴顶（依赖容器 `scroll.y`） |
+| 字段                   | 说明                                         | 类型                                            |
+| ---------------------- | -------------------------------------------- | ----------------------------------------------- |
+| type                   | 选择方式，默认多选                           | `'checkbox' / 'radio'`                          |
+| selectedRowKeys        | 受控选中行 key                               | `(string \| number)[]`                          |
+| defaultSelectedRowKeys | 非受控初始选中                               | `(string \| number)[]`                          |
+| columnWidth            | 选择列宽                                     | `string / number`                               |
+| hideSelectAll          | 是否隐藏「全选」表头复选框                   | `boolean`                                       |
+| fixed                  | 是否固定到左侧（有 left fixed 列时自动跟随） | `boolean`                                       |
+| getCheckboxProps       | 单行复选框属性扩展，最常用于禁用特定行       | `(record) => { disabled?, name? }`              |
+| onChange               | 选中变化回调                                 | `(selectedRowKeys, selectedRows) => void`       |
+| onSelect               | 单行勾选变化                                 | `(record, selected, selectedRows) => void`      |
+| onSelectAll            | 表头全选 / 反选                              | `(selected, selectedRows, changedRows) => void` |
 
-默认 slot 直接写 `<tr><td>...</td></tr>`，CcTable 渲染到 `<tfoot>`。
+#### TableExpandable
 
-## 事件
-
-| 事件                   | 说明                               |
-| ---------------------- | ---------------------------------- |
-| change                 | (filters, sorter, currentData)     |
-| update:filters         | 过滤变化                           |
-| update:sorter          | 排序变化                           |
-| update:selectedRowKeys | 行选择变化                         |
-| update:expandedRowKeys | 展开行变化                         |
-| expand                 | (expanded, record) — 单行展开/收起 |
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`header`、`body`、`row`。
-
-## 样式定制
-
-`ui` 可为 root、container、table、header、headerCell、body、row、cell、summary、empty、loading 指定类名。分组标题也使用 headerCell。单列可通过 onHeaderCell 和 onCell 指定类名，汇总区可直接给 `cc-table-summary` 传 class。设置 `unstyled` 可去除默认装饰，保留滚动、固定定位与键盘焦点。
+| 字段                   | 说明                     | 类型                            |
+| ---------------------- | ------------------------ | ------------------------------- |
+| expandedRowKeys        | 受控展开行 key           | `TableSelectionKey[]`           |
+| defaultExpandedRowKeys | 非受控初始展开           | `TableSelectionKey[]`           |
+| defaultExpandAllRows   | 是否默认全部展开         | `boolean`                       |
+| expandedRowRender      | 展开行内容               | `(record, index) => VNodeChild` |
+| rowExpandable          | 行是否可展开             | `(record) => boolean`           |
+| columnWidth            | 展开图标列宽，默认 48    | `string / number`               |
+| fixed                  | 是否固定展开图标列到左侧 | `boolean`                       |
+| expandRowByClick       | 是否点击行触发展开       | `boolean`                       |
+| onExpand               | 单行展开/收起回调        | `(expanded, record) => void`    |
+| onChange               | 展开 key 集合变化回调    | `(expandedRowKeys) => void`     |

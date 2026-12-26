@@ -6,7 +6,12 @@ import { aiCompositions, coverageRequirements, coverageSuites } from '../coverag
 
 const e2eRoot = fileURLToPath(new URL('..', import.meta.url))
 const baseRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
-const entries = manifest.packages['@vaebe/ccui']
+const entries = new Map(
+  Object.entries(manifest.packages['@vaebe/ccui']).map(([name, entry]) => [
+    entry.exportName ?? name.slice(manifest.prefix.length),
+    { ...entry, registration: name },
+  ]),
+)
 const publicComponents = new Set()
 const errors = []
 if (!(coverageRequirements.minimumTotalTests >= 280 && coverageRequirements.defaultMinimumScenarios >= 2)) {
@@ -47,15 +52,16 @@ for (const uiRoot of [baseRoot, fileURLToPath(new URL('../../ai/ui', import.meta
   }
 }
 const assigned = new Map()
-for (const name of Object.keys(entries)) {
-  if (!entries[name].globalOnly && !publicComponents.has(name)) errors.push(`${name}: missing public export`)
+for (const [name, entry] of entries) {
+  if (!entry.globalOnly && !publicComponents.has(name)) errors.push(`${name}: missing public export`)
 }
 
 // 与迁移前的独立基线比较，防止改名时显式门槛悄悄回退到默认值。
-const baseline = readFileSync(new URL('../../../docs-notes/specs/baseline/entries.tsv', import.meta.url), 'utf8')
+const baseline = readFileSync(new URL('../baseline/entries.tsv', import.meta.url), 'utf8')
 for (const line of baseline.trim().split(/\r?\n/).slice(1)) {
-  const [legacy, , , minimum] = line.split('\t')
-  const name = manifest.prefix + legacy
+  const [name, registration, , minimum] = line.split('\t')
+  const entry = entries.get(name)
+  if (!entry || (!entry.imperative && entry.registration !== registration)) errors.push(name + ': changed registration')
   if (!publicComponents.has(name)) errors.push(`${name}: missing baseline component`)
   if (Number(minimum) > 2 && !(coverageRequirements.minimumScenarios[name] >= Number(minimum))) {
     errors.push(`${name}: must retain minimum of ${minimum} scenarios`)
@@ -125,7 +131,7 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
         .at(-1)
       const kebab = localName.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()
       const tag = new RegExp('<(?:' + localName + '|' + kebab + ')(?=[\\s/>])')
-      const command = entries[name]?.imperative && new RegExp('\\b' + localName + '[.(]').test(fixtureSource)
+      const command = entries.get(name)?.imperative && new RegExp('\\b' + localName + '[.(]').test(fixtureSource)
       const render = new RegExp('\\bh\\(\\s*' + localName + '\\s*[,)]')
       if (command || render.test(fixtureSource) || tag.test(fixtureSource.replace(/<!--[\s\S]*?-->/g, '')))
         mountedComponents.add(name)
@@ -211,11 +217,11 @@ for (const line of listOutput.split('\n')) {
   group.push(tags)
   registered.set(match[2], group)
 }
-const scenarios = readFileSync(new URL('../../../docs-notes/specs/baseline/scenarios.tsv', import.meta.url), 'utf8')
+const scenarios = readFileSync(new URL('../baseline/scenarios.tsv', import.meta.url), 'utf8')
 for (const row of scenarios.trim().split(/\r?\n/).slice(1)) {
   const [location, title] = row.split('\t')
   const [, tags, description] = title.match(/^\[([^\]]+)\] (.+)$/)
-  const expected = tags.split(',').map((name) => manifest.prefix + name.trim())
+  const expected = tags.split(',').map((name) => name.trim())
   if (!registered.get(description)?.some((names) => expected.every((name) => names.includes(name)))) {
     errors.push(`${location}: missing baseline scenario ${title}`)
   }
@@ -230,7 +236,7 @@ if (process.argv.includes('--report')) {
       .slice(1)
       .map((row) => {
         const [name, , source, min, total] = row.split('\t')
-        return [manifest.prefix + name, { source, min, total }]
+        return [name, { source, min, total }]
       }),
   )
   for (const name of [...publicComponents].sort(compareNames)) {

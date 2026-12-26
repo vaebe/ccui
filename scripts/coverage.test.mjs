@@ -10,13 +10,7 @@ test('the coverage CLI rejects an unregistered AI export and both ways of weaken
   const copy = mkdtempSync(join(tmpdir(), 'ccui-coverage-'))
   t.after(() => rmSync(copy, { recursive: true, force: true }))
   const root = fileURLToPath(new URL('../', import.meta.url))
-  for (const path of [
-    'docs-notes/specs/baseline/entries.tsv',
-    'docs-notes/specs/baseline/scenarios.tsv',
-    'packages/ccui/ui',
-    'packages/ai/ui',
-    'packages/e2e',
-  ]) {
+  for (const path of ['packages/ccui/ui', 'packages/ai/ui', 'packages/e2e']) {
     cpSync(join(root, path), join(copy, path), {
       recursive: true,
       filter: (source) => !/(?:node_modules|test-results|playwright-report|blob-report|__tests__)$/.test(source),
@@ -59,20 +53,16 @@ test('the coverage CLI rejects an unregistered AI export and both ways of weaken
     const source = readFileSync(file, 'utf8')
     writeFileSync(
       file,
-      source.replace(/\[(?:Cc)?Modal(?=[,\]])/g, (tag) => (remaining-- > 0 ? tag : '[CcDrawer')),
+      source.replace(/\[(?:Cc)?Modal(?=[,\]])/g, (tag) => (remaining-- > 0 ? tag : '[Drawer')),
     )
   }
   const tooFew = run()
   assert.equal(tooFew.status, 1)
-  assert.match(tooFew.stderr, /CcModal: requires 8 scenarios, found 7/)
+  assert.match(tooFew.stderr, /Modal: requires 8 scenarios, found 7/)
   for (const spec of ['components', 'overlays']) {
     cpSync(join(root, 'packages/e2e/tests', spec + '.spec.ts'), join(modal, spec + '.spec.ts'))
   }
-  reject(
-    'packages/e2e/coverage-manifest.mjs',
-    (s) => s.replace(/CcModal:\s*8,/, ''),
-    /CcModal: must retain minimum of 8/,
-  )
+  reject('packages/e2e/coverage-manifest.mjs', (s) => s.replace(/Modal:\s*8,/, ''), /Modal: must retain minimum of 8/)
   reject(
     'packages/e2e/tests/inputs.spec.ts',
     (s) => s.replace('increments by step with ArrowRight', 'another slider scenario'),

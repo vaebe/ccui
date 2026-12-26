@@ -52,7 +52,7 @@ export interface Vue3CCUIResolverOptions {
   /**
    * Filter exact registered names.
    *
-   * @default 'Cc'
+   * @default 'C'
    */
   prefix?: string
   /**
@@ -76,7 +76,7 @@ export interface Vue3CCUIResolverOptions {
   cssBundlePath?: string
 }
 
-const DEFAULT_PREFIX = 'Cc'
+const DEFAULT_PREFIX = 'C'
 
 function shouldExclude(name: string, exclude: Vue3CCUIResolverOptions['exclude']): boolean {
   if (!exclude) return false

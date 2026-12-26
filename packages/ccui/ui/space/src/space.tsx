@@ -18,7 +18,7 @@ function flatChildren(nodes: VNode[]): VNode[] {
 }
 
 export default defineComponent({
-  name: 'CcSpace',
+  name: 'CSpace',
   props: spaceProps,
   setup(props: SpaceProps, { slots }) {
     const ns = useNamespace('space')

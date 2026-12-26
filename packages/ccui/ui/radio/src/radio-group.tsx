@@ -7,7 +7,7 @@ import { radioGroupInjectionKey, radioGroupProps } from './radio-types'
 import './radio-group.scss'
 
 export default defineComponent({
-  name: 'CcRadioGroup',
+  name: 'CRadioGroup',
   props: radioGroupProps,
   emits: ['change', 'update:modelValue'],
   setup(props: RadioGroupProps, { emit, slots }) {

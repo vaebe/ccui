@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { ChevronDown, FileText, FileAdd, List, Refresh, Globe } from '@vaebe/ccui-icons'
-import { CcSelect, CcConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
+import { Select, ConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
 import {
   CcBubble,
   CcMarkdown,
@@ -132,12 +132,12 @@ function retry(event: ToolInvocation) {
 }
 </script>
 <template>
-  <cc-config-provider :locale="locales[language]">
+  <c-config-provider :locale="locales[language]">
     <section aria-label="会议助手" class="meeting">
       <header>
         <div class="setting">
           <Globe :size="15" aria-hidden="true" />
-          <cc-select
+          <c-select
             v-model="language"
             aria-label="界面语言"
             size="sm"
@@ -152,7 +152,7 @@ function retry(event: ToolInvocation) {
         </div>
         <div class="setting">
           模拟结果
-          <cc-select
+          <c-select
             v-model="outcome"
             aria-label="模拟结果"
             size="sm"
@@ -264,7 +264,7 @@ function retry(event: ToolInvocation) {
         <template #toolbar><small>输入 / 选择指令</small></template>
       </cc-sender>
     </section>
-  </cc-config-provider>
+  </c-config-provider>
 </template>
 <style scoped>
 .meeting,

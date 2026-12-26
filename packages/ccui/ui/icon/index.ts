@@ -7,7 +7,7 @@ Icon.install = function (app: App): void {
   register(app, Icon)
 }
 
-export { Icon as CcIcon }
+export { Icon }
 
 export default {
   title: 'Icon 图标',

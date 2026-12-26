@@ -6,7 +6,7 @@ Drawer.install = function (app: App): void {
   register(app, Drawer)
 }
 
-export { Drawer as CcDrawer }
+export { Drawer }
 
 export default {
   title: 'Drawer 抽屉',

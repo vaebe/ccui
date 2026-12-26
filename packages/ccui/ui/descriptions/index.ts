@@ -8,7 +8,7 @@ Descriptions.install = function (app: App): void {
   register(app, DescriptionsItem)
 }
 
-export { Descriptions as CcDescriptions, DescriptionsItem as CcDescriptionsItem }
+export { Descriptions, DescriptionsItem }
 
 // Export documented contracts from the public entry so consumers do not import internals.
 export type {

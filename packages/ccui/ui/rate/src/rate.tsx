@@ -7,7 +7,7 @@ import { rateProps } from './rate-types'
 import './rate.scss'
 
 export default defineComponent({
-  name: 'CcRate',
+  name: 'CRate',
   props: rateProps,
   emits: ['change', 'update:modelValue'],
   setup(props: RateProps, { emit, slots }) {

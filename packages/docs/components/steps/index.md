@@ -10,7 +10,7 @@
 
 ```vue
 <template>
-  <cc-steps
+  <c-steps
     :current="1"
     :items="[
       { title: '已完成', description: '提交订单' },
@@ -33,7 +33,7 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 6px">status="error"（当前步骤报错）</p>
-  <cc-steps
+  <c-steps
     :current="1"
     status="error"
     :items="[{ title: '已完成' }, { title: '出错了', description: '无法继续' }, { title: '待处理' }]"
@@ -51,7 +51,7 @@
 
 ```vue
 <template>
-  <cc-steps
+  <c-steps
     :current="2"
     :items="[
       { title: '步骤 1', status: 'finish' },
@@ -73,7 +73,7 @@
 
 ```vue
 <template>
-  <cc-steps
+  <c-steps
     direction="vertical"
     :current="1"
     :items="[
@@ -96,7 +96,7 @@
 
 ```vue
 <template>
-  <cc-steps size="small" :current="1" :items="[{ title: '准备' }, { title: '执行' }, { title: '完成' }]" />
+  <c-steps size="small" :current="1" :items="[{ title: '准备' }, { title: '执行' }, { title: '完成' }]" />
 </template>
 ```
 
@@ -110,7 +110,7 @@
 
 ```vue
 <template>
-  <cc-steps
+  <c-steps
     progress-dot
     :current="1"
     :items="[
@@ -132,7 +132,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const cur = ref(0)
@@ -140,12 +140,12 @@ const items = [{ title: '第一步' }, { title: '第二步' }, { title: '第三�
 </script>
 
 <template>
-  <cc-steps :current="cur" :items="items" @update:current="(i) => (cur = i)" />
+  <c-steps :current="cur" :items="items" @update:current="(i) => (cur = i)" />
   <div style="margin-top: 12px">
-    <cc-button :disabled="cur === 0" @click="cur -= 1">上一步</cc-button>
-    <cc-button type="primary" style="margin-inline-start: 8px" :disabled="cur === items.length - 1" @click="cur += 1">
+    <c-button :disabled="cur === 0" @click="cur -= 1">上一步</c-button>
+    <c-button type="primary" style="margin-inline-start: 8px" :disabled="cur === items.length - 1" @click="cur += 1">
       下一步
-    </cc-button>
+    </c-button>
   </div>
 </template>
 ```
@@ -156,43 +156,39 @@ const items = [{ title: '第一步' }, { title: '第二步' }, { title: '第三�
 
 ### Props
 
-| 参数           | 类型                         | 默认值         | 说明                                          |
-| -------------- | ---------------------------- | -------------- | --------------------------------------------- |
-| current        | number                       | `0`            | 当前步骤（从 0 开始），支持 `v-model:current` |
-| items          | `StepItem[]`                 | `[]`           | 步骤数据                                      |
-| direction      | `'horizontal' \| 'vertical'` | `'horizontal'` | 排列方向                                      |
-| size           | `'default' \| 'small'`       | `'default'`    | 尺寸                                          |
-| type           | `'default' \| 'navigation'`  | `'default'`    | 风格：默认 / 导航                             |
-| status         | `StepStatus`                 | `'process'`    | 当前步骤的全局状态                            |
-| labelPlacement | `'horizontal' \| 'vertical'` | `'horizontal'` | 描述与标题排布                                |
-| progressDot    | boolean                      | `false`        | 点状步骤条                                    |
-
-### StepItem
-
-| 字段        | 类型         | 说明                 |
-| ----------- | ------------ | -------------------- |
-| title       | string       | 标题                 |
-| description | string       | 子说明               |
-| icon        | string       | 自定义 icon class    |
-| status      | `StepStatus` | 单项状态（覆盖全局） |
-| disabled    | boolean      | 禁用本步骤的点击     |
-| subTitle    | string       | 标题右侧的辅助文案   |
+| 属性名         | 说明                                                                          | 类型                              | 默认值         |
+| -------------- | ----------------------------------------------------------------------------- | --------------------------------- | -------------- |
+| current        | 当前步骤（从 0 开始），支持 `v-model:current`                                 | `number`                          | `0`            |
+| items          | 步骤数据                                                                      | `StepItem[]`                      | `[]`           |
+| direction      | 排列方向                                                                      | `'horizontal' \| 'vertical'`      | `'horizontal'` |
+| size           | 尺寸                                                                          | `'default' \| 'small'`            | `'default'`    |
+| type           | 风格：默认 / 导航                                                             | `'default' \| 'navigation'`       | `'default'`    |
+| status         | 当前步骤的全局状态                                                            | `StepStatus`                      | `'process'`    |
+| labelPlacement | 描述与标题排布                                                                | `'horizontal' \| 'vertical'`      | `'horizontal'` |
+| progressDot    | 点状步骤条                                                                    | `boolean`                         | `false`        |
+| ui             | 为指定区域添加类名，可用区域为 `root`、`item`、`icon`、`title`、`description` | `Partial<Record<区域名, string>>` | —              |
+| unstyled       | 是否移除默认外观                                                              | `boolean`                         | `false`        |
 
 ### Events
 
-| 事件名         | 回调签名          | 说明                       |
-| -------------- | ----------------- | -------------------------- |
-| update:current | `(index: number)` | 当前步骤变化               |
-| change         | `(index: number)` | 用户点击或键盘切换当前步骤 |
+| 事件名         | 说明                       | 回调参数          |
+| -------------- | -------------------------- | ----------------- |
+| update:current | 当前步骤变化               | `(index: number)` |
+| change         | 用户点击或键盘切换当前步骤 | `(index: number)` |
 
-### 类型定义
+### Types
+
+#### StepItem
+
+| 字段        | 说明                 | 类型         |
+| ----------- | -------------------- | ------------ |
+| title       | 标题                 | `string`     |
+| description | 子说明               | `string`     |
+| icon        | 自定义 icon class    | `string`     |
+| status      | 单项状态（覆盖全局） | `StepStatus` |
+| disabled    | 禁用本步骤的点击     | `boolean`    |
+| subTitle    | 标题右侧的辅助文案   | `string`     |
 
 ```ts
 type StepStatus = 'wait' | 'process' | 'finish' | 'error'
 ```
-
-## 样式定制
-
-根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
-
-- `CcSteps` 支持 `ui.item`、`ui.icon`、`ui.title`、`ui.description`。

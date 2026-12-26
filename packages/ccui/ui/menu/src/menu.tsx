@@ -371,7 +371,7 @@ function findSiblingItems(roots: MenuItem[], keyPath: MenuKey[]): MenuItem[] {
 }
 
 export default defineComponent({
-  name: 'CcMenu',
+  name: 'CMenu',
   props: menuProps,
   emits: ['update:selectedKeys', 'update:openKeys', 'click', 'select', 'deselect', 'open-change'],
   setup(props: MenuProps, { emit, slots }) {

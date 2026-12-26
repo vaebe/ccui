@@ -12,15 +12,15 @@ function switchTheme() {
 </script>
 
 <template>
-  <cc-config-provider
+  <c-config-provider
     :locale="alternate ? enUS : zhCN"
     :theme="{ mode: alternate ? 'dark' : 'light', token: { primary: alternate ? '#185538' : '#554433' } }"
   >
-    <cc-config-provider :theme="{ palette: 'clay' }">
-      <cc-button type="primary" @click="switchTheme">Switch</cc-button>
+    <c-config-provider :theme="{ palette: 'clay' }">
+      <c-button type="primary" @click="switchTheme">Switch</c-button>
       <cc-sender @send="sent = $event" />
-      <cc-modal v-model:visible="open" title="Settings">Changed</cc-modal>
+      <c-modal v-model:visible="open" title="Settings">Changed</c-modal>
       <output>{{ sent }}</output>
-    </cc-config-provider>
-  </cc-config-provider>
+    </c-config-provider>
+  </c-config-provider>
 </template>

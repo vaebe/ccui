@@ -5,7 +5,7 @@ import { cardMetaProps } from './card-meta-types'
 import './card-meta.scss'
 
 export default defineComponent({
-  name: 'CcCardMeta',
+  name: 'CCardMeta',
   props: cardMetaProps,
   setup(props: CardMetaProps, { slots }) {
     const ns = useNamespace('card-meta')

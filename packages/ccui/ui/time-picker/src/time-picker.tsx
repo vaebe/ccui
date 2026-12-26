@@ -58,7 +58,7 @@ function from12h(display: number, isPM: boolean): number {
 }
 
 export default defineComponent({
-  name: 'CcTimePicker',
+  name: 'CTimePicker',
   props: timePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur'],
   setup(props: TimePickerProps, { emit, slots }) {
@@ -119,7 +119,7 @@ export default defineComponent({
       placement: placement as never,
       open,
       whileElementsMounted: autoUpdate,
-      middleware: [offset(4), flip(), shift({ padding: 8 })],
+      middleware: [offset(8), flip(), shift({ padding: 8 })],
       strategy: computed(() => (teleported.value ? 'fixed' : 'absolute')) as never,
     })
 

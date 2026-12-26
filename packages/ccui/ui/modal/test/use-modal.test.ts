@@ -1,13 +1,13 @@
-import { CcConfigProvider } from '../../config-provider'
+import { ConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, inject, nextTick, ref } from 'vue'
-import { CcModal } from '../index'
+import { Modal } from '../index'
 import { useModal } from '../src/use-modal'
 
 afterEach(() => {
-  CcModal.destroyAll()
+  Modal.destroyAll()
   document.body.innerHTML = ''
   delete document.body.dataset.ccuiModalCount
   delete document.body.dataset.ccuiOriginalOverflow
@@ -66,7 +66,7 @@ describe('useModal composable', () => {
     await nextTick()
     await nextTick()
     expect(document.body.querySelector('.ccui-modal-confirm__icon--info')).not.toBeNull()
-    CcModal.destroyAll()
+    Modal.destroyAll()
     await nextTick()
 
     api.current!.modal.success({ title: 's' })
@@ -138,7 +138,7 @@ it('keeps the caller’s inherited theme and locale and releases the dialog on o
       return () => h('div', [h(holder), h('button', { onClick: () => modal.confirm({ title: 'Discard?' }) }, 'Open')])
     },
   })
-  const wrapper = mount(CcConfigProvider, {
+  const wrapper = mount(ConfigProvider, {
     props: { theme: { palette: 'clay', mode: 'dark' }, locale: enUS },
     slots: { default: () => h(Owner) },
     attachTo: document.body,

@@ -5,7 +5,7 @@ import { buttonGroupInjectionKey, buttonGroupProps } from './button-types'
 import './button-group.scss'
 
 export default defineComponent({
-  name: 'CcButtonGroup',
+  name: 'CButtonGroup',
   props: buttonGroupProps,
   setup(props: ButtonGroupProps, { slots }) {
     const ns = useNamespace('button-group')

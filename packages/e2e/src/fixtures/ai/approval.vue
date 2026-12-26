@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcConfigProvider, zhCN, enUS, jaJP, koKR } from '@vaebe/ccui'
+import { ConfigProvider, zhCN, enUS, jaJP, koKR } from '@vaebe/ccui'
 import { CcApproval, type ApprovalDecision } from '@vaebe/ccui-ai'
 const locales = [zhCN, enUS, jaJP, koKR]
 const index = ref(0)
@@ -10,9 +10,9 @@ function record(e: ApprovalDecision) {
 }
 </script>
 <template>
-  <CcConfigProvider :locale="locales[index]">
+  <ConfigProvider :locale="locales[index]">
     <button @click="index++">Switch</button>
     <CcApproval call-id="meeting" target="摘要.md" operation="保存" @decide="record" />
     <output>{{ events.join(',') }}</output>
-  </CcConfigProvider>
+  </ConfigProvider>
 </template>

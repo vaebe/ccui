@@ -69,7 +69,7 @@ function drawText(ctx: CanvasRenderingContext2D, lines: string[], width: number,
 }
 
 export default defineComponent({
-  name: 'CcWatermark',
+  name: 'CWatermark',
   props: watermarkProps,
   setup(props: WatermarkProps, { slots }) {
     const ns = useNamespace('watermark')

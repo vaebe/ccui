@@ -8,7 +8,7 @@ Tabs.install = function (app: App): void {
   register(app, Tab)
 }
 
-export { Tab as CcTab, Tabs as CcTabs }
+export { Tab, Tabs }
 
 export default {
   title: 'Tabs 选项卡',

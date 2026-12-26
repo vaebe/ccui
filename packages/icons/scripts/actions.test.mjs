@@ -24,8 +24,8 @@ test('selection icons keep the button name and inherit its color in both states'
 })
 
 test('all 70 action and navigation icons have standalone and package exports', async () => {
-  assert.equal(new Set(plan['07']).size, 70)
-  for (const slug of plan['07']) {
+  assert.equal(new Set(plan['actions']).size, 70)
+  for (const slug of plan['actions']) {
     const [Icon] = Object.values(await import('@vaebe/ccui-icons/icons/' + slug))
     assert.equal(Icon, icons[Icon.displayName], slug)
     assert.match(await renderToString(h(Icon)), /stroke="currentColor"/, slug)

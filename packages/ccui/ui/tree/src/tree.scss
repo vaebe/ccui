@@ -1,6 +1,11 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/control';
 
 .ccui-tree {
+  &__virtual {
+    @include scrollbar.thin;
+  }
+
   &:where(:not([data-unstyled])) {
     color: var(--ccui-text);
     font-size: var(--ccui-font);

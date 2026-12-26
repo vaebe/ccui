@@ -6,7 +6,7 @@ Space.install = function (app: App): void {
   register(app, Space)
 }
 
-export { Space as CcSpace }
+export { Space }
 
 export type { SpaceAlign, SpaceDirection, SpaceProps, SpaceSize } from './src/space-types'
 

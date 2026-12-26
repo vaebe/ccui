@@ -4,7 +4,7 @@
 
 ## 全局与局部切换
 
-在应用根部用 `cc-config-provider` 包住页面。下例的外层使用石墨暗色。内层可以独立切换陶土亮色、暗色或跟随系统。系统设置改变时，跟随系统的区域会自动更新。
+外层 `c-config-provider` 设置全局主题，内层只影响它包住的区域。试着把陶土切到「跟随全局」，再切换石墨的明暗模式。两处会同步变亮或变暗，各自的主色保持独立。
 
 :::demo
 
@@ -12,31 +12,88 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-const mode = ref<'light' | 'dark' | 'system'>('system')
+const globalMode = ref<'light' | 'dark' | 'system'>('dark')
+const localMode = ref<'light' | 'dark' | 'inherit'>('light')
+const modes = [
+  { label: '亮色', value: 'light' },
+  { label: '暗色', value: 'dark' },
+]
+const tokens = { primary: '主色', text: '文字', surface: '表面', border: '边框' }
 </script>
 
 <template>
-  <cc-config-provider :theme="{ mode: 'dark' }">
-    <div style="padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
-      <cc-button type="primary">石墨暗色</cc-button>
-      <cc-config-provider :theme="{ palette: 'clay', mode }">
-        <div style="margin-top: 12px; padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
-          <cc-select
-            v-model="mode"
-            aria-label="陶土明暗模式"
-            style="width: 136px; margin-inline-end: 8px"
-            :options="[
-              { value: 'light', label: '亮色' },
-              { value: 'dark', label: '暗色' },
-              { value: 'system', label: '跟随系统' },
-            ]"
-          />
-          <cc-button type="primary">陶土</cc-button>
+  <c-config-provider :theme="{ palette: 'graphite', mode: globalMode }">
+    <div class="theme-comparison">
+      <section class="theme-sample">
+        <strong>石墨 <small>全局</small></strong>
+        <c-segmented
+          v-model="globalMode"
+          block
+          aria-label="石墨明暗模式"
+          :options="[...modes, { label: '跟随系统', value: 'system' }]"
+        />
+        <div class="swatches">
+          <span v-for="(label, key) in tokens" :key="key">
+            <i :style="{ background: 'var(--ccui-' + key + ')' }" />{{ label }}
+          </span>
         </div>
-      </cc-config-provider>
+      </section>
+      <c-config-provider :theme="{ palette: 'clay', mode: localMode === 'inherit' ? undefined : localMode }">
+        <section class="theme-sample">
+          <strong>陶土 <small>局部</small></strong>
+          <c-segmented
+            v-model="localMode"
+            block
+            aria-label="陶土明暗模式"
+            :options="[...modes, { label: '跟随全局', value: 'inherit' }]"
+          />
+          <div class="swatches">
+            <span v-for="(label, key) in tokens" :key="key">
+              <i :style="{ background: 'var(--ccui-' + key + ')' }" />{{ label }}
+            </span>
+          </div>
+        </section>
+      </c-config-provider>
     </div>
-  </cc-config-provider>
+  </c-config-provider>
 </template>
+
+<style scoped>
+.theme-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.theme-sample {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  background: var(--ccui-bg);
+  color: var(--ccui-text);
+  border: 1px solid var(--ccui-border);
+  border-radius: var(--ccui-radius-overlay);
+}
+.theme-sample small {
+  margin-inline-start: 6px;
+  font-weight: 400;
+  color: var(--ccui-text-secondary);
+}
+.swatches {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ccui-text-secondary);
+}
+.swatches span {
+  flex: 1;
+}
+.swatches i {
+  display: block;
+  height: 24px;
+  margin-bottom: 4px;
+  border-radius: var(--ccui-radius-small);
+}
+</style>
 ```
 
 :::
@@ -51,7 +108,7 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 | `--ccui-bg`         | #fcfcfc | #18191b | #fcfaf6 | #201e1c |
 | `--ccui-input`      | #ffffff | #212225 | #fffefa | #292623 |
 
-通过 `theme.token` 调整主色时也可指定 `onPrimary`，保证按钮文字清晰。兼容旧的 `colorPrimary`、`algorithm: 'dark'`、`algorithm: 'compact'` 和根元素的 `.dark` 类。推荐在 [CcConfigProvider](../config-provider/) 中设置模式，让传送到页面主体的自定义浮层也能读取生效的配置。
+通过 `theme.token` 调整主色时也可指定 `onPrimary`，保证按钮文字清晰。兼容旧的 `colorPrimary`、`algorithm: 'dark'`、`algorithm: 'compact'` 和根元素的 `.dark` 类。推荐在 [CConfigProvider](../config-provider/) 中设置模式，让传送到页面主体的自定义浮层也能读取生效的配置。
 
 ### 自定义 token 覆盖品牌色
 
@@ -61,27 +118,22 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 
 ```vue
 <template>
-  <cc-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
-    <cc-space>
-      <cc-button type="primary">主按钮</cc-button>
-      <cc-button type="primary" danger>危险按钮</cc-button>
-      <cc-switch :default-checked="true" />
-    </cc-space>
-  </cc-config-provider>
+  <c-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
+    <c-space>
+      <c-button type="primary">主按钮</c-button>
+      <c-button type="primary" danger>危险按钮</c-button>
+      <c-switch :default-checked="true" />
+    </c-space>
+  </c-config-provider>
 
   <div style="margin-top: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
-    <cc-button
-      v-for="c in colors"
-      :key="c"
-      :style="{ background: c, color: 'var(--ccui-color-text-light-solid)', border: 'none' }"
-      @click="color = c"
-    >
+    <c-button v-for="c in colors" :key="c" type="primary" :color="c" :aria-pressed="color === c" @click="color = c">
       {{ c }}
-    </cc-button>
+    </c-button>
     <label style="display: inline-flex; align-items:center; gap:8px">主色<input type="color" v-model="color" /></label>
     <span style="margin-inline-start: 8px">圆角</span>
-    <cc-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
-    <cc-button @click="resetTheme">重置主题</cc-button>
+    <c-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
+    <c-button @click="resetTheme">重置主题</c-button>
   </div>
 </template>
 

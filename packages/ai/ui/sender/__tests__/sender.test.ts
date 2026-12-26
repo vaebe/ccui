@@ -25,9 +25,9 @@ it('waits for an explicit send after IME confirmation and leaves completion to t
 
 it('updates built-in actions for the current language without translating an attachment or draft', async () => {
   const { h } = await import('vue')
-  const { CcConfigProvider } = await import('@vaebe/ccui')
+  const { ConfigProvider } = await import('@vaebe/ccui')
   const file = new File(['abc'], '名字.txt')
-  const wrapper = mount(CcConfigProvider, {
+  const wrapper = mount(ConfigProvider, {
     slots: { default: () => h(CcSender, { modelValue: '你好', files: [file] }) },
   })
   for (const [locale, send, remove] of [

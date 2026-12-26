@@ -9,7 +9,7 @@ export type { ConfigProviderProps, EffectiveConfig, Locale, ThemeConfig } from '
   register(app, ConfigProvider)
 }
 
-export { ConfigProvider as CcConfigProvider, useConfig }
+export { ConfigProvider, useConfig }
 
 export default {
   title: 'ConfigProvider 全局配置',

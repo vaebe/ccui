@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcPanel, CcSplitter } from '../index'
+import { Panel, Splitter } from '../index'
 
 const sNs = useNamespace('splitter', true)
 const pNs = useNamespace('splitter-panel', true)
@@ -17,8 +17,8 @@ function createPointerEvent(type: string, position: { clientX?: number; clientY?
 describe('splitter', () => {
   it('renders horizontal layout by default', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter><cc-panel :default-size="200">A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter><Panel :default-size="200">A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.find(sNs.b()).exists()).toBe(true)
     expect(wrapper.find(sNs.m('horizontal')).exists()).toBe(true)
@@ -27,16 +27,16 @@ describe('splitter', () => {
 
   it('renders resizer between panels', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter><cc-panel :default-size="100">A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter><Panel :default-size="100">A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.findAll(pNs.e('resizer')).length).toBe(2)
   })
 
   it('exposes separator semantics and supports keyboard resizing', async () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter><cc-panel :default-size="200" :min="100" :max="300">A</cc-panel><cc-panel :default-size="200">B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter><Panel :default-size="200" :min="100" :max="300">A</Panel><Panel :default-size="200">B</Panel></Splitter>`,
     })
     const container = wrapper.find(sNs.b()).element as HTMLElement
     vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
@@ -64,27 +64,27 @@ describe('splitter', () => {
 
   it('vertical layout adds modifier', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter layout="vertical"><cc-panel>A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter layout="vertical"><Panel>A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.find(sNs.m('vertical')).exists()).toBe(true)
   })
 
   it('non-resizable panel hides resizer', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter><cc-panel :resizable="false">A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter><Panel :resizable="false">A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.findAll(pNs.e('resizer')).length).toBe(1)
   })
 
   it('resizes adjacent horizontal panels while dragging', async () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter @resize="onResize" @resize-start="onResizeStart" @resize-end="onResizeEnd">
-        <cc-panel :default-size="200" :min="100" :max="300">A</cc-panel>
-        <cc-panel :default-size="200" :min="100">B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter @resize="onResize" @resize-start="onResizeStart" @resize-end="onResizeEnd">
+        <Panel :default-size="200" :min="100" :max="300">A</Panel>
+        <Panel :default-size="200" :min="100">B</Panel>
+      </Splitter>`,
       methods: {
         onResize: vi.fn(),
         onResizeStart: vi.fn(),
@@ -126,8 +126,8 @@ describe('splitter', () => {
 
     try {
       const wrapper = mount({
-        components: { CcSplitter, CcPanel },
-        template: `<cc-splitter><cc-panel :default-size="200">A</cc-panel><cc-panel :default-size="200">B</cc-panel></cc-splitter>`,
+        components: { Splitter, Panel },
+        template: `<Splitter><Panel :default-size="200">A</Panel><Panel :default-size="200">B</Panel></Splitter>`,
       })
       const container = wrapper.find(sNs.b()).element as HTMLElement
       vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
@@ -165,8 +165,8 @@ describe('splitter', () => {
 
     try {
       const wrapper = mount({
-        components: { CcSplitter, CcPanel },
-        template: `<cc-splitter><cc-panel :default-size="200">A</cc-panel><cc-panel :default-size="200">B</cc-panel></cc-splitter>`,
+        components: { Splitter, Panel },
+        template: `<Splitter><Panel :default-size="200">A</Panel><Panel :default-size="200">B</Panel></Splitter>`,
       })
       const container = wrapper.find(sNs.b()).element as HTMLElement
       vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
@@ -195,8 +195,8 @@ describe('splitter', () => {
 
   it('uses percentage size and vertical axis during resize', async () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter layout="vertical"><cc-panel size="25%">A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter layout="vertical"><Panel size="25%">A</Panel><Panel>B</Panel></Splitter>`,
     })
     const container = wrapper.find(sNs.b()).element as HTMLElement
     vi.spyOn(container, 'getBoundingClientRect').mockReturnValue({
@@ -223,16 +223,16 @@ describe('splitter', () => {
   // L-2.23
   it('orientation 别名生效（vertical），等价 layout', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter orientation="vertical"><cc-panel>A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter orientation="vertical"><Panel>A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.find(sNs.m('vertical')).exists()).toBe(true)
   })
 
   it('layout 显式优先于 orientation 别名', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter layout="horizontal" orientation="vertical"><cc-panel>A</cc-panel><cc-panel>B</cc-panel></cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter layout="horizontal" orientation="vertical"><Panel>A</Panel><Panel>B</Panel></Splitter>`,
     })
     expect(wrapper.find(sNs.m('horizontal')).exists()).toBe(true)
     expect(wrapper.find(sNs.m('vertical')).exists()).toBe(false)
@@ -240,44 +240,44 @@ describe('splitter', () => {
 
   it('showCollapsibleIcon=true + collapsible=true 时渲染折叠按钮', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter>
-        <cc-panel :default-size="200" :collapsible="true" :show-collapsible-icon="true">A</cc-panel>
-        <cc-panel>B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter>
+        <Panel :default-size="200" :collapsible="true" :show-collapsible-icon="true">A</Panel>
+        <Panel>B</Panel>
+      </Splitter>`,
     })
     expect(wrapper.find(pNs.e('collapse-btn')).exists()).toBe(true)
   })
 
   it('未设 collapsible 时即使 showCollapsibleIcon=true 也不渲染按钮', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter>
-        <cc-panel :default-size="200" :show-collapsible-icon="true">A</cc-panel>
-        <cc-panel>B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter>
+        <Panel :default-size="200" :show-collapsible-icon="true">A</Panel>
+        <Panel>B</Panel>
+      </Splitter>`,
     })
     expect(wrapper.find(pNs.e('collapse-btn')).exists()).toBe(false)
   })
 
   it('未设 showCollapsibleIcon 时不渲染按钮', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter>
-        <cc-panel :default-size="200" :collapsible="true">A</cc-panel>
-        <cc-panel>B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter>
+        <Panel :default-size="200" :collapsible="true">A</Panel>
+        <Panel>B</Panel>
+      </Splitter>`,
     })
     expect(wrapper.find(pNs.e('collapse-btn')).exists()).toBe(false)
   })
 
   it('点击折叠按钮：panel 切折叠态（flex: 0 0 0），再点恢复', async () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter>
-        <cc-panel :default-size="200" :collapsible="true" :show-collapsible-icon="true">A</cc-panel>
-        <cc-panel>B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter>
+        <Panel :default-size="200" :collapsible="true" :show-collapsible-icon="true">A</Panel>
+        <Panel>B</Panel>
+      </Splitter>`,
     })
     const btn = wrapper.find(pNs.e('collapse-btn'))
     await btn.trigger('click')
@@ -293,11 +293,11 @@ describe('splitter', () => {
 
   it('collapsible 对象形态 { start: true } 也能触发图标渲染', () => {
     const wrapper = mount({
-      components: { CcSplitter, CcPanel },
-      template: `<cc-splitter>
-        <cc-panel :default-size="200" :collapsible="{ start: true }" :show-collapsible-icon="true">A</cc-panel>
-        <cc-panel>B</cc-panel>
-      </cc-splitter>`,
+      components: { Splitter, Panel },
+      template: `<Splitter>
+        <Panel :default-size="200" :collapsible="{ start: true }" :show-collapsible-icon="true">A</Panel>
+        <Panel>B</Panel>
+      </Splitter>`,
     })
     expect(wrapper.find(pNs.e('collapse-btn')).exists()).toBe(true)
   })
@@ -305,9 +305,9 @@ describe('splitter', () => {
 
 it('updates panel width when the size prop changes from 40% to 240px', async () => {
   const wrapper = mount({
-    components: { CcSplitter, CcPanel },
+    components: { Splitter, Panel },
     data: () => ({ size: '40%' as string | number }),
-    template: '<cc-splitter><cc-panel :size="size">A</cc-panel><cc-panel>B</cc-panel></cc-splitter>',
+    template: '<Splitter><Panel :size="size">A</Panel><Panel>B</Panel></Splitter>',
   })
   expect(wrapper.get(pNs.b()).attributes('style')).toContain('width: 40%')
   await wrapper.setData({ size: 240 })

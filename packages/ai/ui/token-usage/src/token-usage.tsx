@@ -1,5 +1,5 @@
 import { normalizeClass, defineComponent, type ExtractPublicPropTypes } from 'vue'
-import { CcTooltip } from '@vaebe/ccui'
+import { Tooltip } from '@vaebe/ccui'
 import { Layers } from '@vaebe/ccui-icons/icons/layers'
 import { tokenCount } from '../../shared/token-count'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
@@ -50,7 +50,7 @@ export const CcTokenUsage = defineComponent({
       const summary = percent === undefined ? exact(total) : exact(total) + ' / ' + exact(limit) + ' · ' + ratio
       const showBreakdown = props.input !== undefined || props.output !== undefined
       return (
-        <CcTooltip
+        <Tooltip
           placement="top"
           effect="dark"
           showArrow={false}

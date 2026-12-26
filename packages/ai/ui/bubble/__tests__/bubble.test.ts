@@ -28,8 +28,8 @@ it('keeps named regions and replaces content when a slot is provided', () => {
 })
 
 it('follows live locale changes and falls back to Chinese without replacing user content', async () => {
-  const { CcConfigProvider } = await import('@vaebe/ccui')
-  const wrapper = mount(CcConfigProvider, { slots: { default: () => h(CcBubble, { content: 'abc' }) } })
+  const { ConfigProvider } = await import('@vaebe/ccui')
+  const wrapper = mount(ConfigProvider, { slots: { default: () => h(CcBubble, { content: 'abc' }) } })
   for (const [locale, label] of Object.entries({
     'zh-CN': '助手',
     'en-US': 'Assistant',

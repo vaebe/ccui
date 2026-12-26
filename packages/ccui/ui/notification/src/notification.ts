@@ -71,7 +71,7 @@ function ensureContainer(placement: NotificationPlacement) {
   containers.set(placement, el)
 
   const Container: Component = {
-    name: `CcNotificationContainer-${placement}`,
+    name: `CNotificationContainer-${placement}`,
     setup() {
       const onDestroy = (id: string) => {
         const arr = lists[placement]

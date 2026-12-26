@@ -6,7 +6,7 @@ Button3d.install = function (app: App): void {
   register(app, Button3d)
 }
 
-export { Button3d as CcButton3d }
+export { Button3d }
 export type { Button3dProps, Button3DNativeType, Button3DSizeType, Button3DType } from './src/button-3d-types'
 
 export default {

@@ -31,6 +31,7 @@ packages/ccui/build
 **/.vitepress/config/enSidebar.ts
 **/.vitepress/config.ts.js
 **/.vitepress/cache
+**/.vitepress/.temp/
 packages/docs/public/llms.txt
 packages/docs/public/llms-full.txt
 

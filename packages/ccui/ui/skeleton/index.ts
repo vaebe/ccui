@@ -6,7 +6,7 @@ Skeleton.install = function (app: App): void {
   register(app, Skeleton)
 }
 
-export { Skeleton as CcSkeleton }
+export { Skeleton }
 export type {
   SkeletonAvatarShape,
   SkeletonParagraphShape,

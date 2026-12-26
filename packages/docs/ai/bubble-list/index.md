@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcBubbleList, type BubbleListItem } from '@vaebe/ccui-ai'
 const items = ref<BubbleListItem[]>([{ id: 7, role: 'user', content: '什么时候发布？' }])
@@ -16,7 +16,7 @@ const items = ref<BubbleListItem[]>([{ id: 7, role: 'user', content: '什么时�
   <cc-bubble-list :items="items">
     <template #header="{ item }">{{ item.role === 'user' ? '我' : '项目助手' }}</template>
   </cc-bubble-list>
-  <cc-button :disabled="items.length > 1" @click="items.push({ id: 2, content: '周三发布。' })">追加回复</cc-button>
+  <Button :disabled="items.length > 1" @click="items.push({ id: 2, content: '周三发布。' })">追加回复</Button>
 </template>
 ```
 

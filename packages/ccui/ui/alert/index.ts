@@ -9,7 +9,7 @@ Alert.install = function (app: App): void {
   register(app, Alert)
 }
 
-export { Alert as CcAlert }
+export { Alert }
 
 export default {
   title: 'Alert 警告提示',

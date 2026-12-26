@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcVoiceInput } from '@vaebe/ccui-ai'
 const recording = ref(false)
@@ -20,8 +20,8 @@ function allow() {
   <cc-voice-input :recording="recording" :disabled="pending" @start="pending = true" @stop="recording = false" />
   <div v-if="pending" style="display:flex; gap:8px; align-items:center">
     <span>模拟麦克风授权</span>
-    <cc-button size="sm" @click="pending = false">取消</cc-button>
-    <cc-button size="sm" type="primary" @click="allow">允许</cc-button>
+    <Button size="sm" @click="pending = false">取消</Button>
+    <Button size="sm" type="primary" @click="allow">允许</Button>
   </div>
 </template>
 ```

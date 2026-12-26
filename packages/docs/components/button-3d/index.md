@@ -2,58 +2,40 @@
 
 3D 效果按钮，基于 [Building a Magical 3D Button](https://www.joshwcomeau.com/animation/3d-button/) 实现。
 
-## 基础用法
+## 基本使用
+
+通过 `type` 选择按钮类型，按下按钮查看立体反馈。
 
 :::demo
 
 ```vue
 <template>
-  <div>
-    <cc-button-3d>默认按钮</cc-button-3d>
-    <cc-button-3d type="primary"> 主要按钮 </cc-button-3d>
-    <cc-button-3d type="success"> 成功按钮 </cc-button-3d>
-    <cc-button-3d type="warning"> 警告按钮 </cc-button-3d>
-    <cc-button-3d type="danger"> 危险按钮 </cc-button-3d>
-    <cc-button-3d type="info"> 信息按钮 </cc-button-3d>
-  </div>
+  <c-space wrap>
+    <c-button-3d>默认按钮</c-button-3d>
+    <c-button-3d type="primary">主要按钮</c-button-3d>
+    <c-button-3d type="success">成功按钮</c-button-3d>
+    <c-button-3d type="warning">警告按钮</c-button-3d>
+    <c-button-3d type="danger">危险按钮</c-button-3d>
+    <c-button-3d type="info">信息按钮</c-button-3d>
+  </c-space>
 </template>
 ```
 
 :::
 
-## 定制外观
+## 不同尺寸
 
-`class` 和 `ui.root` 添加到按钮上。`ui.front`、`ui.edge`、`ui.shadow` 和 `ui.loadingIcon` 分别设置正面、边缘、阴影和加载图标的类名。`#loadingIcon` 可替换加载图形。通过 `--ccui-button-bg`、`--ccui-button-color`、`--ccui-button-radius`、`--ccui-button-height` 和 `--ccui-button-gap` 调整外观。开启 `unstyled` 会去掉立体装饰和动画。
-
-:::demo
-
-```vue
-<template>
-  <cc-button-3d size="lg" style="--ccui-button-radius: 12px">立体按钮</cc-button-3d>
-  <cc-button-3d unstyled :ui="{ front: 'flat-label' }">自定义按钮</cc-button-3d>
-</template>
-
-<style>
-.flat-label {
-  padding: 8px 16px;
-  color: var(--ccui-info);
-}
-</style>
-```
-
-:::
-
-## 尺寸
+使用 `size` 调整组件尺寸。
 
 :::demo
 
 ```vue
 <template>
-  <div>
-    <cc-button-3d size="large"> 大按钮 </cc-button-3d>
-    <cc-button-3d type="primary"> 默认按钮 </cc-button-3d>
-    <cc-button-3d size="small" type="success"> 小按钮 </cc-button-3d>
-  </div>
+  <c-space wrap>
+    <c-button-3d size="large">大按钮</c-button-3d>
+    <c-button-3d type="primary">默认按钮</c-button-3d>
+    <c-button-3d size="small" type="success">小按钮</c-button-3d>
+  </c-space>
 </template>
 ```
 
@@ -61,15 +43,17 @@
 
 ## 禁用状态
 
+设置 `disabled` 后，用户无法操作该控件。
+
 :::demo
 
 ```vue
 <template>
-  <div>
-    <cc-button-3d disabled> 禁用按钮 </cc-button-3d>
+  <c-space wrap>
+    <c-button-3d disabled>禁用按钮</c-button-3d>
 
-    <cc-button-3d type="primary" disabled> 禁用按钮 primary 状态 </cc-button-3d>
-  </div>
+    <c-button-3d type="primary" disabled>禁用按钮 primary 状态</c-button-3d>
+  </c-space>
 </template>
 ```
 
@@ -83,10 +67,10 @@
 
 ```vue
 <template>
-  <div>
-    <cc-button-3d loading> 加载中 </cc-button-3d>
-    <cc-button-3d type="primary" loading> 加载中 </cc-button-3d>
-  </div>
+  <c-space wrap>
+    <c-button-3d loading>加载中</c-button-3d>
+    <c-button-3d type="primary" loading>加载中</c-button-3d>
+  </c-space>
 </template>
 ```
 
@@ -102,44 +86,47 @@
 
 ### Props
 
-| 参数       | 说明       | 类型                 | 可选值                                    | 默认值   |
-| ---------- | ---------- | -------------------- | ----------------------------------------- | -------- |
-| size       | 尺寸       | `Button3DSizeType`   | [Button3DSizeType](#button3dsizetype)     | `''`     |
-| type       | 类型       | `Button3DType`       | [Button3DType](#button3dtype)             | `''`     |
-| disabled   | 是否禁用   | `boolean`            | -                                         | `false`  |
-| loading    | 是否加载中 | `boolean`            | -                                         | `false`  |
-| nativeType | 原生类型   | `Button3DNativeType` | [Button3DNativeType](#button3dnativetype) | `button` |
+| 属性名     | 说明                                                                            | 类型                                      | 默认值   |
+| ---------- | ------------------------------------------------------------------------------- | ----------------------------------------- | -------- |
+| size       | 尺寸                                                                            | [Button3DSizeType](#button3dsizetype)     | `''`     |
+| type       | 类型                                                                            | [Button3DType](#button3dtype)             | `''`     |
+| disabled   | 是否禁用                                                                        | `boolean`                                 | `false`  |
+| loading    | 是否加载中                                                                      | `boolean`                                 | `false`  |
+| nativeType | 原生类型                                                                        | [Button3DNativeType](#button3dnativetype) | `button` |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`front`、`edge`、`shadow`、`loadingIcon` | `Partial<Record<区域名, string>>`         | —        |
+| unstyled   | 是否移除默认外观                                                                | `boolean`                                 | `false`  |
 
-## Button-3d 类型定义
+### Events
 
-### Button3DType
+| 事件名 | 说明                                             | 回调参数              |
+| ------ | ------------------------------------------------ | --------------------- |
+| click  | 点击时触发；disabled 或 loading 状态下不会触发。 | `(event: MouseEvent)` |
+
+### Slots
+
+| 插槽名      | 说明           | 作用域参数 |
+| ----------- | -------------- | ---------- |
+| default     | 按钮内容       | —          |
+| loadingIcon | 自定义加载图标 | —          |
+
+### Types
+
+#### Button3DType
 
 ```ts
 // '' 使用默认灰色 3D 基态，不添加色型 modifier
 export type Button3DType = '' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'
 ```
 
-### Button3DSizeType
+#### Button3DSizeType
 
 ```ts
 // '' 使用组件默认高度与字号，不添加尺寸 modifier
 export type Button3DSizeType = '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'large' | 'default' | 'small'
 ```
 
-### Button3DNativeType
+#### Button3DNativeType
 
 ```ts
 export type Button3DNativeType = 'button' | 'submit' | 'reset'
 ```
-
-## Slots
-
-| 插槽名  | 说明     |
-| ------- | -------- |
-| default | 按钮内容 |
-
-## Events
-
-| 事件名 | 回调参数              | 说明                                             |
-| ------ | --------------------- | ------------------------------------------------ |
-| click  | `(event: MouseEvent)` | 点击时触发；disabled 或 loading 状态下不会触发。 |

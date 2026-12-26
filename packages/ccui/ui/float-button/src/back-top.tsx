@@ -48,7 +48,7 @@ function scrollTo(target: HTMLElement | Window, to: number, duration: number) {
 }
 
 export default defineComponent({
-  name: 'CcBackTop',
+  name: 'CBackTop',
   inheritAttrs: false,
   props: backTopProps,
   emits: ['click'],

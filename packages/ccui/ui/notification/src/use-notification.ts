@@ -122,7 +122,7 @@ export function useNotification(): UseNotificationReturn {
   }
 
   const holder: Component = defineComponent({
-    name: 'CcNotificationHolder',
+    name: 'CNotificationHolder',
     setup() {
       const cfg = useConfig()
       onBeforeUnmount(() => notification.destroy())

@@ -6,7 +6,7 @@ InputSearch.install = function (app: App): void {
   register(app, InputSearch)
 }
 
-export { InputSearch as CcInputSearch }
+export { InputSearch }
 
 export type { InputSearchEnterButton, InputSearchProps } from './src/input-search-types'
 

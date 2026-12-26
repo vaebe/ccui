@@ -2,21 +2,21 @@ import { mount, shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
 import { h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcTab, CcTabs } from '../index'
+import { Tab, Tabs } from '../index'
 
 const ns = useNamespace('tabs', true)
 const baseClass = ns.b()
 
 describe('tabs', () => {
   it('dom', async () => {
-    const wrapper = shallowMount(CcTabs)
+    const wrapper = shallowMount(Tabs)
 
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
     wrapper.unmount()
   })
 
   it('renders tabs with default slot content', () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       slots: {
         default: '<div class="tab-content">Tab Content</div>',
       },
@@ -26,20 +26,20 @@ describe('tabs', () => {
   })
 
   it('renders tab components correctly', () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       slots: {
         default: `
-          <CcTab name="tab1" label="Tab 1">
+          <CTab name="tab1" label="Tab 1">
             <div class="content1">Content 1</div>
-          </CcTab>
-          <CcTab name="tab2" label="Tab 2">
+          </CTab>
+          <CTab name="tab2" label="Tab 2">
             <div class="content2">Content 2</div>
-          </CcTab>
+          </CTab>
         `,
       },
       global: {
         components: {
-          CcTab,
+          CTab: Tab,
         },
       },
     })
@@ -48,31 +48,25 @@ describe('tabs', () => {
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
   })
 
-  it('applies correct classes based on tab position', async () => {
-    const wrapper = mount(CcTabs, {
-      props: {
-        tabPosition: 'bottom',
-      },
-      slots: {
-        default: `
-          <CcTab name="tab1" label="Tab 1">
-            <div>Content 1</div>
-          </CcTab>
-        `,
-      },
-      global: {
-        components: {
-          CcTab,
-        },
-      },
+  it('updates the layout and navigation orientation without losing the selected tab', async () => {
+    const wrapper = mount(Tabs, {
+      props: { modelValue: 'tab1' },
+      slots: { default: () => h(Tab, { name: 'tab1', label: 'Tab 1' }, () => 'Content') },
     })
 
-    // 验证tabs容器类名
-    expect(wrapper.find(baseClass).classes()).toContain('ccui-tabs')
+    for (const tabPosition of ['left', 'right', 'bottom', 'top'] as const) {
+      await wrapper.setProps({ tabPosition })
+      expect(wrapper.attributes('data-position')).toBe(tabPosition)
+      const vertical = tabPosition === 'left' || tabPosition === 'right'
+      expect(wrapper.get('[role="tablist"]').attributes('aria-orientation')).toBe(vertical ? 'vertical' : 'horizontal')
+      expect(wrapper.get('[aria-selected="true"]').text()).toBe('Tab 1')
+      expect(wrapper.get('[role="tabpanel"]').text()).toBe('Content')
+    }
+    wrapper.unmount()
   })
 
   it('applies the legacy cssClass and customWidth props to the root', () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         cssClass: 'account-tabs',
         customWidth: '24rem',
@@ -84,20 +78,20 @@ describe('tabs', () => {
   })
 
   it('renders tab content correctly when active', () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         modelValue: 'tab1',
       },
       slots: {
         default: `
-          <CcTab name="tab1" label="Tab 1">
+          <CTab name="tab1" label="Tab 1">
             <div class="active-content">Active Content</div>
-          </CcTab>
+          </CTab>
         `,
       },
       global: {
         components: {
-          CcTab,
+          CTab: Tab,
         },
       },
     })
@@ -107,23 +101,23 @@ describe('tabs', () => {
   })
 
   it('does not render inactive tab content', () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         modelValue: 'tab1',
       },
       slots: {
         default: `
-          <CcTab name="tab1" label="Tab 1">
+          <CTab name="tab1" label="Tab 1">
             <div class="active-content">Active Content</div>
-          </CcTab>
-          <CcTab name="tab2" label="Tab 2">
+          </CTab>
+          <CTab name="tab2" label="Tab 2">
             <div class="inactive-content">Inactive Content</div>
-          </CcTab>
+          </CTab>
         `,
       },
       global: {
         components: {
-          CcTab,
+          CTab: Tab,
         },
       },
     })
@@ -133,14 +127,14 @@ describe('tabs', () => {
   })
 
   it('emits change and update:modelValue when clicking another tab', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         modelValue: 'tab1',
       },
       slots: {
         default: () => [
-          h(CcTab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
-          h(CcTab, { name: 'tab2', label: 'Tab 2' }, () => h('div', 'Content 2')),
+          h(Tab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
+          h(Tab, { name: 'tab2', label: 'Tab 2' }, () => h('div', 'Content 2')),
         ],
       },
     })
@@ -153,12 +147,12 @@ describe('tabs', () => {
   })
 
   it('does not emit when clicking active tab', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         modelValue: 'tab1',
       },
       slots: {
-        default: () => h(CcTab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
+        default: () => h(Tab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
       },
     })
 
@@ -169,12 +163,12 @@ describe('tabs', () => {
   })
 
   it('updates the active tab when modelValue changes externally', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: { modelValue: 'tab1' },
       slots: {
         default: () => [
-          h(CcTab, { name: 'tab1', label: 'Tab 1' }, () => h('div', { class: 'content-1' }, 'One')),
-          h(CcTab, { name: 'tab2', label: 'Tab 2' }, () => h('div', { class: 'content-2' }, 'Two')),
+          h(Tab, { name: 'tab1', label: 'Tab 1' }, () => h('div', { class: 'content-1' }, 'One')),
+          h(Tab, { name: 'tab2', label: 'Tab 2' }, () => h('div', { class: 'content-2' }, 'Two')),
         ],
       },
     })
@@ -185,13 +179,13 @@ describe('tabs', () => {
   })
 
   it('does not activate disabled tabs and skips them during keyboard navigation', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: { modelValue: 'tab1' },
       slots: {
         default: () => [
-          h(CcTab, { name: 'tab1', label: 'Tab 1' }),
-          h(CcTab, { name: 'tab2', label: 'Tab 2', disabled: true }),
-          h(CcTab, { name: 'tab3', label: 'Tab 3' }),
+          h(Tab, { name: 'tab1', label: 'Tab 1' }),
+          h(Tab, { name: 'tab2', label: 'Tab 2', disabled: true }),
+          h(Tab, { name: 'tab3', label: 'Tab 3' }),
         ],
       },
     })
@@ -205,12 +199,12 @@ describe('tabs', () => {
   })
 
   it('exposes tablist tab and tabpanel aria roles linking each other', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: { modelValue: 'tab1' },
       slots: {
         default: () => [
-          h(CcTab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
-          h(CcTab, { name: 'tab2', label: 'Tab 2' }, () => h('div', 'Content 2')),
+          h(Tab, { name: 'tab1', label: 'Tab 1' }, () => h('div', 'Content 1')),
+          h(Tab, { name: 'tab2', label: 'Tab 2' }, () => h('div', 'Content 2')),
         ],
       },
     })
@@ -229,7 +223,7 @@ describe('tabs', () => {
   })
 
   it('renders card and left nav classes plus title slot', async () => {
-    const wrapper = mount(CcTabs, {
+    const wrapper = mount(Tabs, {
       props: {
         modelValue: 'tab1',
         type: 'card',
@@ -238,7 +232,7 @@ describe('tabs', () => {
       slots: {
         default: () =>
           h(
-            CcTab,
+            Tab,
             { name: 'tab1' },
             {
               title: () => h('span', { class: 'title-slot' }, 'Custom'),
@@ -255,10 +249,10 @@ describe('tabs', () => {
 })
 
 it('无样式标签仍可由键盘进入，导航和面板可单独定制', async () => {
-  const wrapper = mount(CcTabs, {
+  const wrapper = mount(Tabs, {
     props: { unstyled: true, ui: { root: 'custom-tabs', nav: 'custom-nav', tab: 'custom-tab' } },
     slots: {
-      default: () => [h(CcTab, { name: 'a', disabled: true }), h(CcTab, { name: 'b', ui: { root: 'custom-panel' } })],
+      default: () => [h(Tab, { name: 'a', disabled: true }), h(Tab, { name: 'b', ui: { root: 'custom-panel' } })],
     },
   })
   await nextTick()

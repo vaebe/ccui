@@ -85,7 +85,7 @@ function tokenStyle(theme: ThemeConfig, prefix: string) {
 }
 
 export const ConfigProvider = defineComponent({
-  name: 'CcConfigProvider',
+  name: 'CConfigProvider',
   props: configProviderProps,
   setup(props: ConfigProviderProps, { slots }) {
     const ns = useNamespace('config-provider')

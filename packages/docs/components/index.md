@@ -1,9 +1,11 @@
-# 基础组件
+---
+aside: false
+---
 
-从 [快速开始](/quick-start) 安装 `@vaebe/ccui`，选择组件查看示例与 API。
+# 基础组件
 
 <script setup>
 import Catalog from '../.vitepress/theme/components/Catalog.vue'
 </script>
 
-<Catalog section="/components/" />
+<Catalog />

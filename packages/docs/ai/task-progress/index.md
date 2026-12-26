@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcTaskProgress, type TaskStopEvent } from '@vaebe/ccui-ai'
 const tasks = ref([
@@ -33,10 +33,8 @@ function confirmStop(task: (typeof tasks.value)[number]) {
         :result="task.stopped ? '已保留当前草稿' : undefined"
         @stop="requestStop"
       />
-      <cc-button v-if="task.pending" size="sm" @click="confirmStop(task)">确认停止</cc-button>
-      <cc-button v-else-if="!task.stopped && task.percent < 100" size="sm" @click="task.percent = 100"
-        >模拟完成</cc-button
-      >
+      <Button v-if="task.pending" size="sm" @click="confirmStop(task)">确认停止</Button>
+      <Button v-else-if="!task.stopped && task.percent < 100" size="sm" @click="task.percent = 100">模拟完成</Button>
     </div>
   </div>
 </template>

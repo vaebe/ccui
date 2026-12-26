@@ -1,26 +1,26 @@
 <script setup lang="ts">
 import type { TreeNodeData } from '@ccui/tree/src/tree-types'
 import { ref, onBeforeUnmount } from 'vue'
-import { CcAvatar } from '@ccui/avatar'
-import { CcUpload, type UploadFile } from '@ccui/upload'
-import { CcAffix } from '@ccui/affix'
-import { CcAnchor } from '@ccui/anchor'
-import { CcButton } from '@ccui/button'
-import { CcCalendar } from '@ccui/calendar'
-import { CcCarousel } from '@ccui/carousel'
-import { CcCollapse, CcCollapseItem } from '@ccui/collapse'
-import { CcBackTop, CcFloatButton } from '@ccui/float-button'
-import { CcConfigProvider } from '@ccui/config-provider'
-import { CcImage } from '@ccui/image'
-import { CcImagePreview } from '@ccui/image-preview'
-import { CcMasonry } from '@ccui/masonry'
-import { CcMenu } from '@ccui/menu'
-import { CcPagination } from '@ccui/pagination'
-import { CcTable } from '@ccui/table'
-import { CcTableColumn } from '@ccui/table-column'
-import { CcTableColumnGroup } from '@ccui/table-column-group'
-import { CcTableSummary } from '@ccui/table-summary'
-import { CcTree } from '@ccui/tree'
+import { Avatar } from '@ccui/avatar'
+import { Upload, type UploadFile } from '@ccui/upload'
+import { Affix } from '@ccui/affix'
+import { Anchor } from '@ccui/anchor'
+import { Button } from '@ccui/button'
+import { Calendar } from '@ccui/calendar'
+import { Carousel } from '@ccui/carousel'
+import { Collapse, CollapseItem } from '@ccui/collapse'
+import { BackTop, FloatButton } from '@ccui/float-button'
+import { ConfigProvider } from '@ccui/config-provider'
+import { Image } from '@ccui/image'
+import { ImagePreview } from '@ccui/image-preview'
+import { Masonry } from '@ccui/masonry'
+import { Menu } from '@ccui/menu'
+import { Pagination } from '@ccui/pagination'
+import { Table } from '@ccui/table'
+import { TableColumn } from '@ccui/table-column'
+import { TableColumnGroup } from '@ccui/table-column-group'
+import { TableSummary } from '@ccui/table-summary'
+import { Tree } from '@ccui/tree'
 
 const anchorItems = [
   { href: '#e2e-anchor-a', title: 'Anchor section A' },
@@ -140,16 +140,16 @@ function updateAdvancedTreeExternally() {
       <h2>Affix</h2>
       <div id="e2e-affix-scroll" class="local-scroll">
         <div class="spacer">Scroll to pin the marker</div>
-        <CcAffix target="#e2e-affix-scroll" :offset-top="0">
+        <Affix target="#e2e-affix-scroll" :offset-top="0">
           <div data-testid="affix-marker">Affix marker</div>
-        </CcAffix>
+        </Affix>
         <div class="spacer" />
       </div>
     </section>
 
     <section class="fixture" data-testid="anchor-fixture">
       <h2>Anchor</h2>
-      <CcAnchor :items="anchorItems" scroll-container="#e2e-anchor-scroll" :affix="false" />
+      <Anchor :items="anchorItems" scroll-container="#e2e-anchor-scroll" :affix="false" />
       <div id="e2e-anchor-scroll" class="local-scroll anchor-scroll">
         <article id="e2e-anchor-a">Anchor target A</article>
         <article id="e2e-anchor-b">Anchor target B</article>
@@ -157,68 +157,68 @@ function updateAdvancedTreeExternally() {
     </section>
 
     <section class="fixture" data-testid="calendar-fixture">
-      <h2>CcCalendar</h2>
-      <CcCalendar v-model="calendarValue">
+      <h2>Calendar</h2>
+      <Calendar v-model="calendarValue">
         <template #header="{ currentMonth, changeMonth }">
           <div class="calendar-header">
             <output data-testid="calendar-month">{{ currentMonth }}</output>
-            <CcButton data-testid="calendar-next" native-type="button" @click="changeMonth('nextMonth')"
-              >Next month</CcButton
+            <Button data-testid="calendar-next" native-type="button" @click="changeMonth('nextMonth')"
+              >Next month</Button
             >
           </div>
         </template>
-      </CcCalendar>
+      </Calendar>
       <output data-testid="calendar-value">{{ calendarValue }}</output>
     </section>
 
     <section class="fixture" data-testid="carousel-fixture">
       <h2>Carousel</h2>
-      <cc-carousel v-model="carouselValue" :autoplay="false" :arrows="true" :duration="0">
+      <Carousel v-model="carouselValue" :autoplay="false" :arrows="true" :duration="0">
         <div class="carousel-slide">Carousel slide one</div>
         <div class="carousel-slide">Carousel slide two</div>
         <div class="carousel-slide">Carousel slide three</div>
-      </cc-carousel>
+      </Carousel>
       <output data-testid="carousel-value">{{ carouselValue }}</output>
     </section>
 
     <section class="fixture" data-testid="collapse-fixture">
       <h2>Collapse</h2>
       <div data-testid="regular-collapse">
-        <cc-collapse v-model="collapseValue">
-          <cc-collapse-item name="one" title="Collapse panel one">Collapse content one</cc-collapse-item>
-          <cc-collapse-item name="two" title="Collapse panel two">Collapse content two</cc-collapse-item>
-          <cc-collapse-item name="disabled" title="Collapse disabled" disabled>Disabled content</cc-collapse-item>
-        </cc-collapse>
+        <Collapse v-model="collapseValue">
+          <CollapseItem name="one" title="Collapse panel one">Collapse content one</CollapseItem>
+          <CollapseItem name="two" title="Collapse panel two">Collapse content two</CollapseItem>
+          <CollapseItem name="disabled" title="Collapse disabled" disabled>Disabled content</CollapseItem>
+        </Collapse>
       </div>
-      <CcButton data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
-        >Open panel two</CcButton
+      <Button data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
+        >Open panel two</Button
       >
       <div data-testid="accordion-collapse">
-        <cc-collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
-          <cc-collapse-item name="one" title="Accordion one" :ui="{ header: 'custom-header' }"
-            >Accordion content one</cc-collapse-item
+        <Collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
+          <CollapseItem name="one" title="Accordion one" :ui="{ header: 'custom-header' }"
+            >Accordion content one</CollapseItem
           >
-          <cc-collapse-item name="two" title="Accordion two">Accordion content two</cc-collapse-item>
-        </cc-collapse>
+          <CollapseItem name="two" title="Accordion two">Accordion content two</CollapseItem>
+        </Collapse>
       </div>
     </section>
 
     <section class="fixture" data-testid="float-button-fixture">
       <h2>FloatButton and BackTop</h2>
-      <CcFloatButton description="Fixture action" :badge="2" @click="floatButtonClicks++" />
+      <FloatButton description="Fixture action" :badge="2" @click="floatButtonClicks++" />
       <output data-testid="float-button-clicks">{{ floatButtonClicks }}</output>
       <div id="e2e-backtop-scroll" class="local-scroll">
         <div class="backtop-content">Scroll down for BackTop</div>
       </div>
-      <CcBackTop target="#e2e-backtop-scroll" :visibility-height="80" :duration="0">
+      <BackTop target="#e2e-backtop-scroll" :visibility-height="80" :duration="0">
         <span aria-hidden="true">↑</span>
-      </CcBackTop>
+      </BackTop>
     </section>
 
     <section class="fixture" data-testid="image-fixture">
       <h2>Image and ImagePreview</h2>
-      <cc-config-provider :theme="{ palette: 'clay', mode: 'dark' }">
-        <cc-image
+      <ConfigProvider :theme="{ palette: 'clay', mode: 'dark' }">
+        <Image
           :ui="{ previewMask: 'photo-overlay' }"
           :src="imageSource"
           alt="Fixture image"
@@ -226,35 +226,35 @@ function updateAdvancedTreeExternally() {
           :height="100"
           preview
         />
-        <cc-image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
-        <cc-image-preview :items="previewItems" />
-        <cc-avatar :img-src="brokenImageSource" custom-text="VIP" unstyled :ui="{ text: 'guest' }" />
-        <cc-upload list-type="picture-card" accept="image/*" @preview="previewPhoto" @remove="clearPhoto" />
-        <cc-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]"><span /></cc-image-preview>
-      </cc-config-provider>
+        <Image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
+        <ImagePreview :items="previewItems" />
+        <Avatar :img-src="brokenImageSource" custom-text="VIP" unstyled :ui="{ text: 'guest' }" />
+        <Upload list-type="picture-card" accept="image/*" @preview="previewPhoto" @remove="clearPhoto" />
+        <ImagePreview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]"><span /></ImagePreview>
+      </ConfigProvider>
     </section>
 
     <section class="fixture" data-testid="masonry-fixture">
       <h2>Masonry</h2>
-      <cc-masonry :columns="{ xs: 1, sm: 2, lg: 3 }" :gutter="12" sequential>
+      <Masonry :columns="{ xs: 1, sm: 2, lg: 3 }" :gutter="12" sequential>
         <div v-for="item in 7" :key="item" class="masonry-card">Masonry {{ item }}</div>
-      </cc-masonry>
+      </Masonry>
     </section>
 
     <section class="fixture" data-testid="menu-fixture">
       <h2>Menu</h2>
-      <CcMenu v-model:selected-keys="menuSelectedKeys" v-model:open-keys="menuOpenKeys" :items="menuItems" />
+      <Menu v-model:selected-keys="menuSelectedKeys" v-model:open-keys="menuOpenKeys" :items="menuItems" />
       <output data-testid="menu-selection">{{ menuSelectedKeys.join(',') }}</output>
     </section>
 
     <section class="fixture" data-testid="bare-grid">
-      <CcTable unstyled :columns="[{ title: 'Age', dataIndex: 'age', sorter: true }]" :data-source="tableRows" />
-      <CcPagination unstyled :total="30" />
+      <Table unstyled :columns="[{ title: 'Age', dataIndex: 'age', sorter: true }]" :data-source="tableRows" />
+      <Pagination unstyled :total="30" />
     </section>
 
     <section class="fixture" data-testid="pagination-fixture">
-      <h2>CcPagination</h2>
-      <CcPagination
+      <h2>Pagination</h2>
+      <Pagination
         v-model:current="currentPage"
         v-model:page-size="pageSize"
         :total="50"
@@ -267,25 +267,25 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="declarative-table-fixture">
       <h2>Declarative table components</h2>
-      <CcTable :data-source="tableRows" row-key="key">
-        <CcTableColumnGroup title="Person">
-          <CcTableColumn title="First name" data-index="firstName" column-key="firstName" />
-          <CcTableColumn title="Last name" data-index="lastName" column-key="lastName" />
-        </CcTableColumnGroup>
-        <CcTableColumn title="Age" data-index="age" column-key="age" sorter />
-        <CcTableSummary>
+      <Table :data-source="tableRows" row-key="key">
+        <TableColumnGroup title="Person">
+          <TableColumn title="First name" data-index="firstName" column-key="firstName" />
+          <TableColumn title="Last name" data-index="lastName" column-key="lastName" />
+        </TableColumnGroup>
+        <TableColumn title="Age" data-index="age" column-key="age" sorter />
+        <TableSummary>
           <tr data-testid="table-summary-row">
             <td colspan="2">Total age</td>
             <td>60</td>
           </tr>
-        </CcTableSummary>
-      </CcTable>
+        </TableSummary>
+      </Table>
     </section>
 
     <section class="fixture" data-testid="tree-fixture">
-      <h2>CcTree</h2>
+      <h2>Tree</h2>
       <div data-testid="basic-tree">
-        <CcTree
+        <Tree
           v-model:selected-keys="treeSelectedKeys"
           v-model:expanded-keys="treeExpandedKeys"
           :data="treeData"
@@ -294,7 +294,7 @@ function updateAdvancedTreeExternally() {
       </div>
       <output data-testid="tree-selection">{{ treeSelectedKeys.join(',') }}</output>
       <div data-testid="advanced-tree">
-        <CcTree
+        <Tree
           v-model:selected-keys="advancedSelectedKeys"
           v-model:checked-keys="advancedCheckedKeys"
           v-model:expanded-keys="advancedExpandedKeys"
@@ -309,10 +309,10 @@ function updateAdvancedTreeExternally() {
       <output data-testid="advanced-tree-selection">{{ advancedSelectedKeys.join(',') }}</output>
       <output data-testid="advanced-tree-checked">{{ advancedCheckedKeys.join(',') }}</output>
       <output data-testid="tree-load-count">{{ treeLoadCount }}</output>
-      <CcButton data-testid="tree-filter" native-type="button" @click="treeSearch = 'match'">Filter tree</CcButton>
-      <CcButton data-testid="tree-external-update" native-type="button" @click="updateAdvancedTreeExternally">
+      <Button data-testid="tree-filter" native-type="button" @click="treeSearch = 'match'">Filter tree</Button>
+      <Button data-testid="tree-external-update" native-type="button" @click="updateAdvancedTreeExternally">
         Update tree externally
-      </CcButton>
+      </Button>
     </section>
   </div>
 </template>

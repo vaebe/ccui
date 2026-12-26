@@ -109,7 +109,7 @@ function getBorderBeamGradient(value?: BorderBeamColor): string | undefined {
 }
 
 export default defineComponent({
-  name: 'CcBorderBeam',
+  name: 'CBorderBeam',
   // Keep caller attrs on the visual container while preserving the generated CSS variables.
   inheritAttrs: false,
   props: borderBeamProps,
@@ -209,7 +209,7 @@ export default defineComponent({
       if (!(element instanceof HTMLElement)) {
         observeChildHost(null)
         if (!warnedInvalidChild) {
-          console.warn('[ccui CcBorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
+          console.warn('[ccui BorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
           warnedInvalidChild = true
         }
         return
@@ -274,7 +274,7 @@ export default defineComponent({
       const children = getRenderableChildren(slots.default?.() ?? [])
       if (children.length !== 1 || children[0].type === Text) {
         if (!warnedInvalidChild) {
-          console.warn('[ccui CcBorderBeam] asChild 需要唯一的元素或单根组件插槽。')
+          console.warn('[ccui BorderBeam] asChild 需要唯一的元素或单根组件插槽。')
           warnedInvalidChild = true
         }
         return children

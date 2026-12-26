@@ -7,7 +7,7 @@ import { normalizeOptions, segmentedProps } from './segmented-types'
 import './segmented.scss'
 
 export default defineComponent({
-  name: 'CcSegmented',
+  name: 'CSegmented',
   inheritAttrs: false,
   props: segmentedProps,
   emits: ['update:modelValue', 'change'],

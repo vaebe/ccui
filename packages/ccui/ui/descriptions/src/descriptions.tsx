@@ -29,7 +29,7 @@ function resolveFromSlots(children: VNode[] | undefined): ResolvedItem[] {
   return flat
     .filter((c) => {
       const type = c.type as { name?: string } | undefined
-      return type?.name === 'CcDescriptionsItem'
+      return type?.name === 'CDescriptionsItem'
     })
     .map((c) => {
       const props = (c.props ?? {}) as Record<string, unknown>
@@ -61,7 +61,7 @@ function resolveFromItems(items: DescriptionsItem[]): ResolvedItem[] {
 
 function normalizeSpan(value: number, fallback = 1): number {
   // Table colspan must be a finite positive integer; invalid public input falls back safely.
-  return Number.isFinite(value) && value > 0 ? Math.floor(value) : fallback
+  return Number.isFinite(value) && value >= 1 ? Math.floor(value) : fallback
 }
 
 function chunkRows(items: ResolvedItem[], column: number): ResolvedItem[][] {
@@ -70,33 +70,27 @@ function chunkRows(items: ResolvedItem[], column: number): ResolvedItem[][] {
   const rows: ResolvedItem[][] = []
   let cur: ResolvedItem[] = []
   let used = 0
-  items.forEach((item) => {
+  function finishRow() {
+    if (!cur.length) return
+    // 下一项放不下时，当前行也由末项补齐剩余列。
+    cur[cur.length - 1].span += safeColumn - used
+    rows.push(cur)
+    cur = []
+    used = 0
+  }
+
+  for (const item of items) {
     const span = Math.min(normalizeSpan(item.span), safeColumn)
-    if (used + span > safeColumn) {
-      if (cur.length) {
-        rows.push(cur)
-      }
-      cur = []
-      used = 0
-    }
+    if (used + span > safeColumn) finishRow()
     cur.push({ ...item, span })
     used += span
-    if (used === safeColumn) {
-      rows.push(cur)
-      cur = []
-      used = 0
-    }
-  })
-  if (cur.length) {
-    // 最后一行如果未填满，最后一项跨满剩余列
-    cur[cur.length - 1] = { ...cur[cur.length - 1], span: cur[cur.length - 1].span + (safeColumn - used) }
-    rows.push(cur)
   }
+  finishRow()
   return rows
 }
 
 export default defineComponent({
-  name: 'CcDescriptions',
+  name: 'CDescriptions',
   props: descriptionsProps,
   setup(props: DescriptionsProps, { slots, attrs }) {
     const ns = useNamespace('descriptions')

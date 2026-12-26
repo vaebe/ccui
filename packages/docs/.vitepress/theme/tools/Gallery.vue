@@ -48,11 +48,11 @@ const visible = computed(() => (compact.value && !expanded.value ? results.value
 function copyIcon(name: string) {
   const source = props.named
     ? `<script setup>
-import { CcIcon } from '@vaebe/ccui'
+import { Icon } from '@vaebe/ccui'
 ${'</' + 'script>'}
 
 <template>
-  <CcIcon name="${name}" :size="20" />
+  <Icon name="${name}" :size="20" />
 </template>`
     : `<script setup>
 import { ${name} } from '@vaebe/ccui-icons'
@@ -74,9 +74,17 @@ ${'</' + 'script>'}
         <span>{{ results.length }} / {{ entries.length }}</span>
       </label>
       <div class="filters">
-        <button v-for="item in groups" :key="item" type="button" :aria-pressed="filter === item" @click="filter = item">
+        <c-button
+          v-for="item in groups"
+          :key="item"
+          size="sm"
+          :auto-insert-space="false"
+          :type="filter === item ? 'primary' : 'text'"
+          :aria-pressed="filter === item"
+          @click="filter = item"
+        >
           {{ item }}
-        </button>
+        </c-button>
       </div>
       <span role="status">{{ status }}</span>
       <textarea
@@ -89,30 +97,31 @@ ${'</' + 'script>'}
     </header>
     <p v-if="!results.length">没有匹配的图标</p>
     <div class="tiles">
-      <button
+      <c-button
         v-for="[name, icon] in visible"
         :key="name"
-        type="button"
+        class="tile"
+        size="sm"
         :aria-label="'复制图标 ' + name"
         @click="copyIcon(name)"
       >
-        <cc-icon v-if="named" :name="name" :size="24" />
-        <component v-else :is="icon" :size="24" />
-        <span>{{ name }}</span>
-      </button>
+        <span class="glyph">
+          <c-icon v-if="named" :name="name" :size="24" />
+          <component v-else :is="icon" :size="24" />
+          <span>{{ name }}</span>
+        </span>
+      </c-button>
     </div>
-    <button v-if="compact" type="button" class="more" :aria-expanded="expanded" @click="expanded = !expanded">
+    <c-button v-if="compact" type="text" size="sm" class="more" :aria-expanded="expanded" @click="expanded = !expanded">
       {{ expanded ? '收起图标' : '查看全部 ' + entries.length + ' 个图标' }}
-    </button>
+    </c-button>
   </div>
 </template>
 
 <style scoped>
 .more {
   margin: 12px auto 0;
-  padding: 6px 14px;
-  font-size: 13px;
-  color: var(--ccui-text-secondary);
+  display: flex;
 }
 [role='status']:empty {
   display: none;
@@ -123,34 +132,11 @@ ${'</' + 'script>'}
   gap: 4px;
   margin-top: 12px;
 }
-.filters button {
-  padding: 5px 10px;
-  font-size: 13px;
-  line-height: 20px;
-  border: 0;
-  color: var(--ccui-text-secondary);
-}
-.filters button[aria-pressed='true'] {
-  background: var(--ccui-selected);
-  color: var(--ccui-text);
-  font-weight: 600;
-}
-.tiles button {
-  background: var(--ccui-input);
-  border-color: var(--ccui-border-subtle);
-  justify-content: center;
-  min-height: 94px;
-}
-.tiles button:hover {
-  border-color: var(--ccui-border);
-  background: var(--ccui-hover);
-}
 header {
   padding-block: 12px;
   background: var(--ccui-bg);
 }
-label,
-button {
+label {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -163,8 +149,7 @@ input {
   min-width: 0;
   outline: none;
 }
-label:focus-within,
-button:focus-visible {
+label:focus-within {
   outline: 2px solid var(--ccui-focus);
   outline-offset: 2px;
 }
@@ -185,16 +170,16 @@ textarea {
   gap: 8px;
   grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr));
 }
-button {
-  flex-direction: column;
-  padding: 16px 4px;
-  scroll-margin-top: 230px;
+.tile {
+  --ccui-button-height: 94px;
+  min-width: 0;
 }
-button:hover {
-  background: var(--ccui-hover);
-}
-button span {
+.glyph {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 110px;
+  white-space: normal;
   overflow-wrap: anywhere;
-  max-width: 100%;
 }
 </style>

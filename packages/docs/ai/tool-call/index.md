@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcToolCall, CcApproval, CcToolResult, type ToolCallStatus, type ApprovalDecision } from '@vaebe/ccui-ai'
 const status = ref<ToolCallStatus>('approval')
@@ -19,7 +19,7 @@ function decide(event: ApprovalDecision) {
     <template #approval="call"><cc-approval v-bind="call" @decide="decide" /></template>
     <template #progress>
       <progress value="1" max="2" aria-label="保存进度" />
-      <cc-button @click="status = 'finished'">模拟完成</cc-button>
+      <Button @click="status = 'finished'">模拟完成</Button>
     </template>
     <template #result="call"><cc-tool-result v-bind="call" status="success" /></template>
   </cc-tool-call>

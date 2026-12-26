@@ -6,7 +6,7 @@ import { isPresetColor, tagProps } from './tag-types'
 import './tag.scss'
 
 export default defineComponent({
-  name: 'CcTag',
+  name: 'CTag',
   inheritAttrs: false,
   props: tagProps,
   emits: ['close'],

@@ -7,7 +7,7 @@ import { alertProps } from './alert-types'
 import './alert.scss'
 
 export default defineComponent({
-  name: 'CcAlert',
+  name: 'CAlert',
   inheritAttrs: false,
   props: alertProps,
   emits: ['close'],

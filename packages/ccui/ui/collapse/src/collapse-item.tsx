@@ -5,7 +5,7 @@ import { useNamespace } from '../../shared/hooks/use-namespace'
 import { collapseContextKey, collapseItemProps } from './collapse-types'
 
 export default defineComponent({
-  name: 'CcCollapseItem',
+  name: 'CCollapseItem',
   props: collapseItemProps,
   setup(props: CollapseItemProps, { slots }) {
     const ns = useNamespace('collapse')

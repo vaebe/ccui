@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcApproval, type ApprovalDecision } from '@vaebe/ccui-ai'
 const choice = ref<ApprovalDecision>()
@@ -21,7 +21,7 @@ const confirmed = ref(false)
     target="摘要.md"
     @decide="choice = $event"
   />
-  <cc-button v-if="choice && !confirmed" @click="confirmed = true">模拟应用确认</cc-button>
+  <Button v-if="choice && !confirmed" @click="confirmed = true">模拟应用确认</Button>
   <p v-if="confirmed">{{ choice?.decision === 'approve' ? '已同意' : '已取消' }}</p>
 </template>
 ```

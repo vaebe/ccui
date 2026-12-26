@@ -2,13 +2,13 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcDescriptions, CcDescriptionsItem } from '../index'
+import { Descriptions, DescriptionsItem } from '../index'
 
 const ns = useNamespace('descriptions', true)
 
 describe('descriptions', () => {
   it('renders items via items prop', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         column: 3,
         items: [
@@ -24,7 +24,7 @@ describe('descriptions', () => {
   })
 
   it('renders title and extra', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         title: 'User Info',
         extra: 'Edit',
@@ -36,7 +36,7 @@ describe('descriptions', () => {
   })
 
   it('applies bordered modifier', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         bordered: true,
         items: [{ label: 'A', value: 'B' }],
@@ -46,7 +46,7 @@ describe('descriptions', () => {
   })
 
   it('respects column count', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         column: 2,
         items: [
@@ -60,7 +60,7 @@ describe('descriptions', () => {
   })
 
   it('renders vertical layout with separate label and content rows', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         layout: 'vertical',
         column: 2,
@@ -77,7 +77,7 @@ describe('descriptions', () => {
   })
 
   it('honors item span (last item fills remaining columns)', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         column: 3,
         items: [
@@ -90,13 +90,31 @@ describe('descriptions', () => {
     expect(Number(lastCell.getAttribute('colspan'))).toBeGreaterThanOrEqual(2)
   })
 
-  it('collects items from CcDescriptionsItem child slots', () => {
-    const wrapper = mount(CcDescriptions, {
+  it('fills an incomplete middle row before a full-width item', () => {
+    const wrapper = mount(Descriptions, {
+      props: {
+        column: 3,
+        bordered: true,
+        items: [
+          { label: 'Order', value: '001', span: 2 },
+          { label: 'Status', value: 'Sent' },
+          { label: 'Name', value: 'Alice' },
+          { label: 'Phone', value: '13800001234' },
+          { label: 'Address', value: 'Beijing', span: 3 },
+        ],
+      },
+    })
+    const rows = wrapper.findAll('tr')
+    expect(rows.map((row) => row.findAll('td').map((cell) => cell.element.colSpan))).toEqual([[3, 1], [1, 3], [5]])
+  })
+
+  it('collects items from DescriptionsItem child slots', () => {
+    const wrapper = mount(Descriptions, {
       props: { column: 2 },
       slots: {
         default: () => [
-          h(CcDescriptionsItem, { label: 'A' }, { default: () => '1' }),
-          h(CcDescriptionsItem, { label: 'B' }, { default: () => '2' }),
+          h(DescriptionsItem, { label: 'A' }, { default: () => '1' }),
+          h(DescriptionsItem, { label: 'B' }, { default: () => '2' }),
         ],
       },
     })
@@ -106,7 +124,7 @@ describe('descriptions', () => {
   })
 
   it('omits colon when colon=false', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         colon: false,
         items: [{ label: 'Name', value: 'Alice' }],
@@ -116,16 +134,16 @@ describe('descriptions', () => {
   })
 
   it('renders nothing in header when no title/extra/slots', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: { items: [{ label: 'A', value: '1' }] },
     })
     expect(wrapper.find(ns.e('header')).exists()).toBe(false)
   })
 
-  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+  it.each([0, -1, 0.5, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
     'forwards attrs and clamps invalid grid value %s',
     (invalid) => {
-      const wrapper = mount(CcDescriptions, {
+      const wrapper = mount(Descriptions, {
         attrs: { id: 'details', 'aria-label': 'Details' },
         props: { column: invalid, items: [{ label: 'A', value: '1', span: invalid }] },
       })
@@ -136,7 +154,7 @@ describe('descriptions', () => {
   )
 
   it('floors finite fractional spans while preserving valid columns', () => {
-    const wrapper = mount(CcDescriptions, {
+    const wrapper = mount(Descriptions, {
       props: {
         column: 2.9,
         items: [

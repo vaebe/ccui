@@ -2,16 +2,20 @@
 
 通过名称使用内置 SVG 图标。图标默认继承文字颜色和字号，支持 `FileText` 和 `file-text` 两种写法。
 
+## 基本使用
+
+通过 `name` 指定图标，使用 `size` 和 `color` 设置大小与颜色。
+
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-    <cc-icon name="Search" :size="20" title="搜索" />
-    <cc-icon name="Paperclip" :size="20" title="添加附件" />
-    <cc-icon name="Sparkles" :size="20" title="生成摘要" />
-    <cc-icon name="BookmarkFilled" color="var(--ccui-primary)" :size="20" title="已收藏" />
-    <cc-icon name="Loading" :size="20" spin title="加载中" />
+    <c-icon name="Search" :size="20" title="搜索" />
+    <c-icon name="Paperclip" :size="20" title="添加附件" />
+    <c-icon name="Sparkles" :size="20" title="生成摘要" />
+    <c-icon name="BookmarkFilled" color="var(--ccui-primary)" :size="20" title="已收藏" />
+    <c-icon name="Loading" :size="20" spin title="加载中" />
   </div>
 </template>
 ```
@@ -40,14 +44,15 @@ import { ref } from 'vue'
 const saved = ref(false)
 </script>
 <template>
-  <cc-icon
-    :name="saved ? 'BookmarkFilled' : 'Bookmark'"
-    :title="saved ? '移除书签' : '添加书签'"
+  <c-button
+    type="text"
+    circle
+    :aria-label="saved ? '移除书签' : '添加书签'"
     :aria-pressed="saved"
-    :size="22"
-    clickable
     @click="saved = !saved"
-  />
+  >
+    <c-icon :name="saved ? 'BookmarkFilled' : 'Bookmark'" :size="22" />
+  </c-button>
 </template>
 ```
 
@@ -55,16 +60,26 @@ const saved = ref(false)
 
 ## API
 
-| 属性                | 用途                                            |
-| ------------------- | ----------------------------------------------- |
-| name                | 内置图标名。名称不存在时留空，不加载远端资源    |
-| size                | 支持 xs、sm、md、lg、xl，或像素数值和 CSS 长度  |
-| color               | 图标颜色，默认跟随文字                          |
-| rotate              | 顺时针旋转角度                                  |
-| spin、spinDirection | 开启旋转，方向为 cw 或 ccw                      |
-| loading             | 显示加载图标，遵循减少动效设置                  |
-| clickable、disabled | 开启按钮语义和键盘操作，或禁用交互              |
-| title、ariaLabel    | 提示与无障碍名称                                |
-| ui、unstyled        | 定制 root、content、loadingIcon，或关闭默认外观 |
+### Props
 
-启用 `clickable` 后可通过 Enter 或空格触发 `click`。
+| 属性名        | 说明                                                            | 类型                              | 默认值  |
+| ------------- | --------------------------------------------------------------- | --------------------------------- | ------- |
+| name          | 内置图标名，未匹配时留空                                        | `string`                          | `''`    |
+| size          | 支持 `xs` 至 `xl`、像素数值和 CSS 长度，默认继承字号            | `number \| string`                | —       |
+| color         | 图标颜色，默认继承文字颜色                                      | `string`                          | `''`    |
+| rotate        | 顺时针旋转角度                                                  | `number`                          | `0`     |
+| spin          | 是否持续旋转                                                    | `boolean`                         | `false` |
+| spinDirection | 顺时针或逆时针旋转                                              | `'cw' \| 'ccw'`                   | `'cw'`  |
+| loading       | 是否显示加载图标                                                | `boolean`                         | `false` |
+| clickable     | 是否启用按钮语义和键盘操作                                      | `boolean`                         | `false` |
+| disabled      | 是否禁用交互                                                    | `boolean`                         | `false` |
+| title         | 提示文字                                                        | `string`                          | `''`    |
+| ariaLabel     | 无障碍名称                                                      | `string`                          | `''`    |
+| ui            | 为指定区域添加类名，可用区域为 `root`、`content`、`loadingIcon` | `Partial<Record<区域名, string>>` | —       |
+| unstyled      | 是否移除默认外观                                                | `boolean`                         | `false` |
+
+### Events
+
+| 事件名 | 说明                                                    | 回调参数              |
+| ------ | ------------------------------------------------------- | --------------------- |
+| click  | 点击图标时触发。设置 `clickable` 后也可用回车或空格触发 | `(event: MouseEvent)` |

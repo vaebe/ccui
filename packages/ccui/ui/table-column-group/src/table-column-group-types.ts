@@ -7,13 +7,13 @@ import type { TableCellRenderProps, TableColumn } from '../../table/src/table-ty
  * 模板用法：
  *
  * ```html
- * <cc-table :data-source="data">
- *   <cc-table-column-group title="姓名">
- *     <cc-table-column title="姓" data-index="firstName" />
- *     <cc-table-column title="名" data-index="lastName" />
- *   </cc-table-column-group>
- *   <cc-table-column title="年龄" data-index="age" />
- * </cc-table>
+ * <c-table :data-source="data">
+ *   <c-table-column-group title="姓名">
+ *     <c-table-column title="姓" data-index="firstName" />
+ *     <c-table-column title="名" data-index="lastName" />
+ *   </c-table-column-group>
+ *   <c-table-column title="年龄" data-index="age" />
+ * </c-table>
  * ```
  */
 export const tableColumnGroupProps = {

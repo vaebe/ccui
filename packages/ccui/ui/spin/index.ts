@@ -7,7 +7,7 @@ Spin.install = function (app: App): void {
   register(app, Spin)
 }
 
-export { Spin as CcSpin }
+export { Spin }
 
 export default {
   title: 'Spin 加载中',

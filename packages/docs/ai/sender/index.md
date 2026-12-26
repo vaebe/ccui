@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton, CcTag } from '@vaebe/ccui'
+import { Button, Tag } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { Sparkles, Mic, Brain, Clock } from '@vaebe/ccui-icons'
 import { CcSender, type SuggestionItem } from '@vaebe/ccui-ai'
@@ -44,7 +44,7 @@ function finish() {
     @send="send"
     @stop="status = '等待应用确认停止'"
   >
-    <template #tags><cc-tag>会议记录</cc-tag></template>
+    <template #tags><Tag>会议记录</Tag></template>
     <template #toolbar>
       <button data-sender-tool type="button" title="插入摘要指令" aria-label="插入摘要指令" @click="draft = '/摘要 '">
         <Sparkles :size="18" />
@@ -74,7 +74,7 @@ function finish() {
     </template>
   </cc-sender>
   <p v-if="status">{{ status }}</p>
-  <cc-button v-if="running" @click="finish">模拟应用回传结束</cc-button>
+  <Button v-if="running" @click="finish">模拟应用回传结束</Button>
 </template>
 ```
 

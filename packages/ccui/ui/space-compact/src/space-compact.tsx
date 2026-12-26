@@ -5,7 +5,7 @@ import { spaceCompactProps } from './space-compact-types'
 import './space-compact.scss'
 
 export default defineComponent({
-  name: 'CcSpaceCompact',
+  name: 'CSpaceCompact',
   props: spaceCompactProps,
   setup(props: SpaceCompactProps, { slots }) {
     const ns = useNamespace('space-compact')

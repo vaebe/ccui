@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils'
 import { Comment, defineComponent, Fragment, h, nextTick, ref } from 'vue'
 import { describe, expect, it } from 'vitest'
-import { CcTable } from '../../table'
-import { CcTableColumn } from '../../table-column'
-import { CcTableSummary } from '../index'
+import { Table } from '../../table'
+import { TableColumn } from '../../table-column'
+import { TableSummary } from '../index'
 
 const dataSource = [
   { key: '1', name: '苹果', qty: 10 },
@@ -16,13 +16,13 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
-                h(CcTableColumn, { title: '数量', dataIndex: 'qty', columnKey: 'qty' }),
-                h(CcTableSummary, null, {
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '数量', dataIndex: 'qty', columnKey: 'qty' }),
+                h(TableSummary, null, {
                   default: () => h('tr', { class: 'my-summary-row' }, [h('td', null, '合计'), h('td', null, '30')]),
                 }),
               ],
@@ -38,15 +38,15 @@ describe('table-summary', () => {
     expect(wrapper.find('tfoot').text()).toContain('30')
   })
 
-  it('未使用 CcTableSummary 时 tfoot 不渲染', async () => {
+  it('未使用 TableSummary 时 tfoot 不渲染', async () => {
     const Host = defineComponent({
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
-              default: () => [h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' })],
+              default: () => [h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' })],
             },
           )
       },
@@ -61,12 +61,12 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
-                h(CcTableSummary, null, {
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableSummary, null, {
                   default: () => h('tr', null, [h('td', null, '汇总')]),
                 }),
               ],
@@ -86,15 +86,15 @@ describe('table-summary', () => {
     const Host = defineComponent({
       data: () => ({ showSummary: true }),
       render() {
-        const slots = [h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' })]
+        const slots = [h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' })]
         if (this.showSummary) {
           slots.push(
-            h(CcTableSummary, null, {
+            h(TableSummary, null, {
               default: () => h('tr', null, [h('td', null, '汇总')]),
             }),
           )
         }
-        return h(CcTable, { dataSource }, { default: () => slots })
+        return h(Table, { dataSource }, { default: () => slots })
       },
     })
     const wrapper = mount(Host)
@@ -112,13 +112,13 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
                 h(
-                  CcTableSummary,
+                  TableSummary,
                   null,
                   showContent.value ? { default: () => h('tr', null, [h('td', null, '动态汇总')]) } : undefined,
                 ),
@@ -148,12 +148,12 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
-                h(CcTableSummary, null, {
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableSummary, null, {
                   default: () => (showRow.value ? [h('tr', null, [h('td', null, '动态行')])] : []),
                 }),
               ],
@@ -187,13 +187,13 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
                 h(
-                  CcTableSummary,
+                  TableSummary,
                   {
                     id: 'first-summary',
                     class: 'first-summary',
@@ -204,7 +204,7 @@ describe('table-summary', () => {
                   { default: renderFirst },
                 ),
                 h(
-                  CcTableSummary,
+                  TableSummary,
                   {
                     id: 'second-summary',
                     class: 'second-summary',
@@ -269,12 +269,12 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
-                h(CcTableSummary, null, { default: useSecond.value ? fnB : fnA }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableSummary, null, { default: useSecond.value ? fnB : fnA }),
               ],
             },
           )
@@ -299,22 +299,16 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
                 ...(showFirst.value
-                  ? [h(CcTableSummary, { key: 'first' }, { default: () => h('tr', null, [h('td', null, '第一汇总')]) })]
+                  ? [h(TableSummary, { key: 'first' }, { default: () => h('tr', null, [h('td', null, '第一汇总')]) })]
                   : []),
                 ...(showSecond.value
-                  ? [
-                      h(
-                        CcTableSummary,
-                        { key: 'second' },
-                        { default: () => h('tr', null, [h('td', null, '第二汇总')]) },
-                      ),
-                    ]
+                  ? [h(TableSummary, { key: 'second' }, { default: () => h('tr', null, [h('td', null, '第二汇总')]) })]
                   : []),
               ],
             },
@@ -349,14 +343,14 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
                 ...order.value.map((name) =>
                   h(
-                    CcTableSummary,
+                    TableSummary,
                     { key: name },
                     { default: () => h('tr', null, [h('td', null, name === 'first' ? '第一汇总' : '第二汇总')]) },
                   ),
@@ -383,13 +377,13 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource, scroll: { y: 120 } },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
                 h(
-                  CcTableSummary,
+                  TableSummary,
                   { fixed: fixed.value },
                   {
                     default: () => [h('tr', null, [h('td', null, '汇总一')]), h('tr', null, [h('td', null, '汇总二')])],
@@ -475,13 +469,13 @@ describe('table-summary', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
-                h(CcTableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
-                h(CcTableColumn, { title: '数量', dataIndex: 'qty', columnKey: 'qty' }),
-                h(CcTableSummary, null, {
+                h(TableColumn, { title: '名称', dataIndex: 'name', columnKey: 'name' }),
+                h(TableColumn, { title: '数量', dataIndex: 'qty', columnKey: 'qty' }),
+                h(TableSummary, null, {
                   default: () => h('tr', null, [h('td', { colspan: 2, rowspan: 1 }, `合计 ${total.value}`)]),
                 }),
               ],
@@ -499,8 +493,8 @@ describe('table-summary', () => {
     expect(wrapper.find('tfoot').text()).toContain('合计 45')
   })
 
-  it('脱离 CcTable 父级时不渲染 DOM 节点', () => {
-    const wrapper = mount(CcTableSummary, {
+  it('脱离 Table 父级时不渲染 DOM 节点', () => {
+    const wrapper = mount(TableSummary, {
       slots: { default: () => h('tr', null, 'x') },
     })
     expect(wrapper.element.tagName).toBeUndefined()

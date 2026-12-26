@@ -8,7 +8,7 @@ import { clampPercent, progressProps } from './progress-types'
 import './progress.scss'
 
 export default defineComponent({
-  name: 'CcProgress',
+  name: 'CProgress',
   inheritAttrs: false,
   props: progressProps,
   setup(props: ProgressProps, { attrs, slots }) {

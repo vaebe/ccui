@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { h, nextTick } from 'vue'
-import { CcTree } from '../index'
+import { Tree } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('tree', true)
@@ -33,7 +33,7 @@ const sampleData = [
 const wrappers: VueWrapper[] = []
 
 function mountTree(props: Record<string, unknown> = {}, slots?: Record<string, unknown>) {
-  const wrapper = mount(CcTree, {
+  const wrapper = mount(Tree, {
     props: { data: sampleData, ...props } as never,
     slots: slots as never,
   })

@@ -1,11 +1,6 @@
 # Splitter 分隔面板
 
-通过拖拽分隔条调整两个或多个面板的相对尺寸。常用于"代码编辑器布局"、"文件浏览器"、"双栏对比"。
-
-## 何时使用
-
-- 需要让用户在多个区域间动态分配空间。
-- IDE / 数据浏览器 / Diff 视图等。
+拖动分隔条调整相邻面板的大小。
 
 ## 基本使用
 
@@ -15,14 +10,14 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel default-size="30%" min="20%" max="50%" :ui="{ resizer: 'reading-resizer' }">
+  <c-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel default-size="30%" min="20%" max="50%" :ui="{ resizer: 'reading-resizer' }">
       <div style="padding: 16px">Left</div>
-    </cc-panel>
-    <cc-panel :min="100">
+    </c-splitter-panel>
+    <c-splitter-panel :min="100">
       <div style="padding: 16px">Right</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -36,14 +31,14 @@
 
 ```vue
 <template>
-  <cc-splitter layout="vertical" style="height: 280px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="100" :min="50">
+  <c-splitter layout="vertical" style="height: 280px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="100" :min="50">
       <div style="padding: 16px">Top</div>
-    </cc-panel>
-    <cc-panel>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 16px">Bottom</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -51,31 +46,33 @@
 
 ## 多面板
 
-放多个 `<cc-panel>` 即可形成"三栏布局"，每两栏之间一条分隔条。
+放多个 `<c-splitter-panel>` 即可形成"三栏布局"，每两栏之间一条分隔条。
 
 :::demo
 
 ```vue
 <template>
-  <cc-splitter style="height: 220px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="160" :min="80">
-      <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">侧边栏</div>
-    </cc-panel>
-    <cc-panel>
+  <c-splitter style="height: 220px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="160" :min="80">
+      <div style="padding: 16px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
+        侧边栏
+      </div>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 16px">主内容</div>
-    </cc-panel>
-    <cc-panel :default-size="200" :min="100">
-      <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
+    </c-splitter-panel>
+    <c-splitter-panel :default-size="200" :min="100">
+      <div style="padding: 16px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
         右侧详情
       </div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
 :::
 
-## 限制最小 / 最大尺寸
+## 限制面板尺寸
 
 每个面板可独立设置 `min` / `max`，防止被拖到不可用尺寸。
 
@@ -83,14 +80,14 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="200" :min="120" :max="320">
+  <c-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="200" :min="120" :max="320">
       <div style="padding: 12px">min=120, max=320</div>
-    </cc-panel>
-    <cc-panel :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :min="80">
       <div style="padding: 12px">min=80</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -104,16 +101,16 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 160px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="200" :resizable="false">
-      <div style="padding: 12px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
+  <c-splitter style="height: 160px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="200" :resizable="false">
+      <div style="padding: 12px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
         固定 200px
       </div>
-    </cc-panel>
-    <cc-panel>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 12px">弹性</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -126,7 +123,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const sizes = ref('（未拖动）')
@@ -137,17 +134,17 @@ function onResize(arr) {
 </script>
 
 <template>
-  <cc-splitter style="height: 180px; border: 1px solid var(--ccui-color-border-secondary)" @resize="onResize">
-    <cc-panel :default-size="200" :min="80">
+  <c-splitter style="height: 180px; border: 1px solid var(--ccui-color-border-secondary)" @resize="onResize">
+    <c-splitter-panel :default-size="200" :min="80">
       <div style="padding: 12px">A</div>
-    </cc-panel>
-    <cc-panel :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :min="80">
       <div style="padding: 12px">B</div>
-    </cc-panel>
-    <cc-panel :default-size="160" :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :default-size="160" :min="80">
       <div style="padding: 12px">C</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前尺寸：{{ sizes }}</p>
 </template>
 ```
@@ -156,33 +153,33 @@ function onResize(arr) {
 
 ## API
 
-### CcSplitter Props
+### Splitter Props
 
-| 参数        | 类型                         | 默认值         | 说明                                |
-| ----------- | ---------------------------- | -------------- | ----------------------------------- |
-| layout      | `'horizontal' \| 'vertical'` | `'horizontal'` | 布局方向                            |
-| orientation | `'horizontal' \| 'vertical'` | -              | `layout` 的别名；显式 `layout` 优先 |
+| 属性名      | 说明                                  | 类型                              | 默认值         |
+| ----------- | ------------------------------------- | --------------------------------- | -------------- |
+| layout      | 布局方向                              | `'horizontal' \| 'vertical'`      | `'horizontal'` |
+| orientation | `layout` 的别名；显式 `layout` 优先   | `'horizontal' \| 'vertical'`      | —              |
+| ui          | 为指定区域添加类名，可用区域为 `root` | `Partial<Record<区域名, string>>` | —              |
+| unstyled    | 是否移除默认外观                      | `boolean`                         | `false`        |
 
-### CcSplitter Events
+### Splitter Events
 
-| 事件名      | 回调签名            | 触发时机           |
-| ----------- | ------------------- | ------------------ |
-| resize      | `(sizes: number[])` | 拖拽过程中持续触发 |
-| resizeStart | `(sizes: number[])` | 开始拖拽           |
-| resizeEnd   | `(sizes: number[])` | 结束拖拽           |
+| 事件名      | 说明               | 回调参数            |
+| ----------- | ------------------ | ------------------- |
+| resize      | 拖拽过程中持续触发 | `(sizes: number[])` |
+| resizeStart | 开始拖拽           | `(sizes: number[])` |
+| resizeEnd   | 结束拖拽           | `(sizes: number[])` |
 
-### CcPanel Props
+### Panel Props
 
-| 参数                | 类型                                            | 默认值  | 说明                                                         |
-| ------------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------ |
-| size                | `number \| string`                              | —       | 由外部状态接管的尺寸                                         |
-| defaultSize         | `number \| string`                              | —       | 初始尺寸（不接管时生效）                                     |
-| min                 | `number \| string`                              | `0`     | 最小尺寸                                                     |
-| max                 | `number \| string`                              | —       | 最大尺寸                                                     |
-| resizable           | `boolean`                                       | `true`  | 是否在该面板右 / 下侧画拖拽条                                |
-| collapsible         | `boolean \| { start?: boolean; end?: boolean }` | `false` | 是否允许折叠；对象形态分别声明两端                           |
-| showCollapsibleIcon | `boolean`                                       | `false` | 是否在 resizer 上渲染折叠 / 展开按钮（需配合 `collapsible`） |
-
-## 样式定制
-
-`CcSplitter`、`CcPanel` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `CcPanel` 还支持 `ui.resizer` 和 `ui.collapse`。
+| 属性名              | 说明                                                         | 类型                                            | 默认值  |
+| ------------------- | ------------------------------------------------------------ | ----------------------------------------------- | ------- |
+| size                | 由外部状态接管的尺寸                                         | `number \| string`                              | —       |
+| defaultSize         | 初始尺寸（不接管时生效）                                     | `number \| string`                              | —       |
+| min                 | 最小尺寸                                                     | `number \| string`                              | `0`     |
+| max                 | 最大尺寸                                                     | `number \| string`                              | —       |
+| resizable           | 是否在该面板右 / 下侧画拖拽条                                | `boolean`                                       | `true`  |
+| collapsible         | 是否允许折叠；对象形态分别声明两端                           | `boolean \| { start?: boolean; end?: boolean }` | `false` |
+| showCollapsibleIcon | 是否在 resizer 上渲染折叠 / 展开按钮（需配合 `collapsible`） | `boolean`                                       | `false` |
+| ui                  | 为指定区域添加类名，可用区域为 `root`、`resizer`、`collapse` | `Partial<Record<区域名, string>>`               | —       |
+| unstyled            | 是否移除默认外观                                             | `boolean`                                       | `false` |

@@ -1,6 +1,6 @@
 # Transfer 穿梭框
 
-双列穿梭框。左侧"源"，右侧"目标"，通过中间按钮把选中项从一侧移到另一侧。常见于权限分配 / 字段挑选 / 角色管理等场景。
+在两个列表之间移动选中项，适合分配权限或选择展示字段。
 
 ## 基本使用
 
@@ -22,7 +22,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -36,6 +36,8 @@ const selected = ref<string[]>([])
 ## 搜索
 
 `show-search` 在两列上方各显示一个搜索框，按 `title`（或自定义 `filterOption`）过滤当前列。
+
+筛选后只移动当前可见的可用项。隐藏项保留勾选状态，禁用项留在原列。列表不支持虚拟滚动，切换文字方向不会交换两列的位置。
 
 :::demo
 
@@ -52,7 +54,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     :ui="{ column: 'custom-transfer' }"
     v-model:target-keys="target"
     v-model:selected-keys="selected"
@@ -84,20 +86,20 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
+  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
     <template #render="{ item }">
       <span
         ><strong>{{ item.title }}</strong> ·
         <small style="color:var(--ccui-color-text-tertiary)">{{ item.description }}</small></span
       >
     </template>
-  </cc-transfer>
+  </c-transfer>
 </template>
 ```
 
 :::
 
-## 禁用单项 / 整体
+## 禁用选项和整个列表
 
 每条数据可单独 `disabled`；整体 `disabled` 让两列都失去交互。
 
@@ -117,7 +119,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
+  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
 </template>
 ```
 
@@ -143,7 +145,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -159,7 +161,7 @@ const selected = ref<string[]>([])
 
 ## 自定义全选区图标
 
-`selections-icon` slot 在每列头部全选区追加一枚状态图标，scope 是 `{ direction, selectedCount, totalCount }`，可以根据「左/右列、当前已勾几个」切换图标。同名 prop 接 Iconify 名或 CSS 类名，slot 优先级更高。
+`selections-icon` slot 在每列头部全选区追加一枚状态图标，scope 是 `{ direction, selectedCount, totalCount }`，可以根据「左/右列、当前已勾几个」切换图标。同时设置属性和插槽时，优先使用插槽。
 
 :::demo
 
@@ -180,7 +182,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -190,7 +192,7 @@ const selected = ref<string[]>([])
       <span v-if="direction === 'right'"><Star /> {{ selectedCount }}/{{ totalCount }}</span>
       <span v-else><Check /> {{ selectedCount }}/{{ totalCount }}</span>
     </template>
-  </cc-transfer>
+  </c-transfer>
 </template>
 ```
 
@@ -200,47 +202,38 @@ const selected = ref<string[]>([])
 
 ### Props
 
-| 参数           | 类型                                                          | 默认值     | 说明                                                                    |
-| -------------- | ------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------- |
-| dataSource     | `TransferItem[]`                                              | `[]`       | 全部数据。`{ key, title?, description?, disabled? }`                    |
-| targetKeys     | `string[]`                                                    | `[]`       | 在右侧（target）的 key 集合，支持 `v-model:targetKeys`                  |
-| selectedKeys   | `string[]`                                                    | `[]`       | 跨两列勾选的 key，支持 `v-model:selectedKeys`                           |
-| titles         | `[string, string]`                                            | `['', '']` | 两列标题                                                                |
-| operations     | `[string, string]`                                            | `['', '']` | 中间按钮文案：[右移, 左移]；为空时回退到内置 chevron 图标               |
-| showSearch     | boolean                                                       | `false`    | 显示搜索框                                                              |
-| filterOption   | `(input: string, item: TransferItem) => boolean`              | --         | 自定义过滤；不传走默认 title 包含匹配                                   |
-| disabled       | boolean                                                       | `false`    | 整体禁用                                                                |
-| render         | `(item: TransferItem) => string \| VNode`                     | --         | 自定义单项渲染                                                          |
-| locale         | `{ itemUnit, itemsUnit, notFoundContent, searchPlaceholder }` | --         | 自定义文案                                                              |
-| pagination     | `boolean \| number`                                           | `false`    | 分页配置：`true` 用默认 pageSize=10，数字指定 pageSize                  |
-| draggable      | boolean                                                       | `false`    | 是否允许右侧列表拖拽排序                                                |
-| selectionsIcon | `string \| VNode`                                             | --         | 头部全选区状态图标，string 为 Iconify 名或 CSS 类。同名 slot 优先级更高 |
+| 属性名         | 说明                                                                                             | 类型                                                          | 默认值     |
+| -------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ---------- |
+| dataSource     | 全部数据。`{ key, title?, description?, disabled? }`                                             | `TransferItem[]`                                              | `[]`       |
+| targetKeys     | 在右侧（target）的 key 集合，支持 `v-model:targetKeys`                                           | `string[]`                                                    | `[]`       |
+| selectedKeys   | 跨两列勾选的 key，支持 `v-model:selectedKeys`                                                    | `string[]`                                                    | `[]`       |
+| titles         | 两列标题                                                                                         | `[string, string]`                                            | `['', '']` |
+| operations     | 中间按钮文案：[右移, 左移]；为空时回退到内置 chevron 图标                                        | `[string, string]`                                            | `['', '']` |
+| showSearch     | 显示搜索框                                                                                       | `boolean`                                                     | `false`    |
+| filterOption   | 自定义过滤；不传走默认 title 包含匹配                                                            | `(input: string, item: TransferItem) => boolean`              | —          |
+| disabled       | 整体禁用                                                                                         | `boolean`                                                     | `false`    |
+| render         | 自定义单项渲染                                                                                   | `(item: TransferItem) => string \| VNode`                     | —          |
+| locale         | 自定义文案                                                                                       | `{ itemUnit, itemsUnit, notFoundContent, searchPlaceholder }` | —          |
+| pagination     | 分页配置：`true` 用默认 pageSize=10，数字指定 pageSize                                           | `boolean \| number`                                           | `false`    |
+| draggable      | 是否允许右侧列表拖拽排序                                                                         | `boolean`                                                     | `false`    |
+| selectionsIcon | 头部全选区状态图标，优先使用同名插槽                                                             | `string \| VNode`                                             | —          |
+| ui             | 为指定区域添加类名，可用区域为 `root`、`column`、`header`、`search`、`list`、`item`、`operation` | `Partial<Record<区域名, string>>`                             | —          |
+| unstyled       | 是否移除默认外观                                                                                 | `boolean`                                                     | `false`    |
 
 ### Events
 
-| 事件名              | 回调签名                                               | 触发时机                     |
-| ------------------- | ------------------------------------------------------ | ---------------------------- |
-| update:targetKeys   | `(keys: string[])`                                     | 移动后右侧 keys 变化         |
-| update:selectedKeys | `(keys: string[])`                                     | 勾选 / 全选变化              |
-| change              | `(targetKeys, direction: 'left' \| 'right', moveKeys)` | 点击移动按钮                 |
-| select-change       | `(sourceSelectedKeys, targetSelectedKeys)`             | 双列勾选状态变化（拆出左右） |
-| search              | `(direction: 'left' \| 'right', value: string)`        | 搜索框输入                   |
+| 事件名              | 说明                         | 回调参数                                               |
+| ------------------- | ---------------------------- | ------------------------------------------------------ |
+| update:targetKeys   | 移动后右侧 keys 变化         | `(keys: string[])`                                     |
+| update:selectedKeys | 勾选 / 全选变化              | `(keys: string[])`                                     |
+| change              | 点击移动按钮                 | `(targetKeys, direction: 'left' \| 'right', moveKeys)` |
+| select-change       | 双列勾选状态变化（拆出左右） | `(sourceSelectedKeys, targetSelectedKeys)`             |
+| search              | 搜索框输入                   | `(direction: 'left' \| 'right', value: string)`        |
 
 ### Slots
 
-| 名称            | 参数                                       | 说明                         |
-| --------------- | ------------------------------------------ | ---------------------------- |
-| render          | `{ item }`                                 | 自定义单项渲染               |
-| selectAllLabels | `{ direction, selectedCount, totalCount }` | 自定义每列头部全选区标签内容 |
-| selectionsIcon  | `{ direction, selectedCount, totalCount }` | 自定义每列头部全选区状态图标 |
-
-## 已知限制（未交付）
-
-- **虚拟滚动**：列表项 > 1000 时滚动不优化，复用 `use-virtual-list` 留后续。
-- **direction='rtl'**：阿语等 RTL 语言下左右布局未做反转。
-
-筛选只影响当前可移动的项。移动时，隐藏项保留勾选，禁用项留在原列。
-
-## 样式定制
-
-`ui` 接受区域名到 CSS 类名的映射，可用区域为 root、column、header、search、list、item、operation。开启 `unstyled` 可移除默认外观，保留布局与键盘交互。
+| 插槽名          | 说明                         | 作用域参数                                 |
+| --------------- | ---------------------------- | ------------------------------------------ |
+| render          | 自定义单项渲染               | `{ item }`                                 |
+| selectAllLabels | 自定义每列头部全选区标签内容 | `{ direction, selectedCount, totalCount }` |
+| selectionsIcon  | 自定义每列头部全选区状态图标 | `{ direction, selectedCount, totalCount }` |

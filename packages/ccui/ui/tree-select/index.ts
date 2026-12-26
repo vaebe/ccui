@@ -6,7 +6,7 @@ TreeSelect.install = function (app: App): void {
   register(app, TreeSelect)
 }
 
-export { TreeSelect as CcTreeSelect }
+export { TreeSelect }
 
 export { TREE_SELECT_SHOW_ALL, TREE_SELECT_SHOW_CHILD, TREE_SELECT_SHOW_PARENT } from './src/tree-select-types'
 export type { TreeSelectShowCheckedStrategy } from './src/tree-select-types'

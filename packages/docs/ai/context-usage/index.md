@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcContextUsage } from '@vaebe/ccui-ai'
 const used = ref(64)
@@ -14,9 +14,9 @@ const used = ref(64)
 <template>
   <cc-context-usage :used="used" :limit="100" />
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-    <cc-button size="sm" @click="used = 64">恢复示例</cc-button>
-    <cc-button size="sm" @click="used = 0">清空</cc-button>
-    <cc-button size="sm" @click="used = 120">超出</cc-button>
+    <Button size="sm" @click="used = 64">恢复示例</Button>
+    <Button size="sm" @click="used = 0">清空</Button>
+    <Button size="sm" @click="used = 120">超出</Button>
   </div>
 </template>
 ```

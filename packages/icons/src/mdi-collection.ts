@@ -47,7 +47,7 @@ let installed = false
 
 /**
  * 把 ccui 内置 mdi 图标注册到 Iconify 本地数据源。
- * 调用后 `<cc-icon name="mdi:check" />` 等内置图标直接命中本地，
+ * 调用后使用 Iconify 的旧组件可从本地读取 MDI 图标，
  * 不再去 api.iconify.design 拉数据，内网 / 无网环境也能正确渲染。幂等。
  */
 export function installCcuiMdiIcons(): void {

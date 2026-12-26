@@ -6,7 +6,7 @@ RangePicker.install = function (app: App): void {
   register(app, RangePicker)
 }
 
-export { RangePicker as CcRangePicker }
+export { RangePicker }
 
 export default {
   title: 'RangePicker 日期范围',

@@ -24,9 +24,10 @@ export const createUiTemplate = (exportModules = []) => {
   const globals = []
   for (const [name, entry] of Object.entries(manifest.packages['@vaebe/ccui'])) {
     const parts = exportModules.find((m) => m.fileInfo.dirname === entry.dir)?.parts
-    if (!entry.globalOnly && !parts?.includes(name)) throw new Error(`${entry.dir} must export ${name}`)
+    const local = entry.exportName ?? name.slice(manifest.prefix.length)
+    if (!entry.globalOnly && !parts?.includes(local)) throw new Error(`${entry.dir} must export ${local}`)
     if (entry.imperative) continue
-    const type = entry.globalOnly ? `typeof import('./${entry.dir}/${entry.globalOnly}').default` : `typeof ${name}`
+    const type = entry.globalOnly ? `typeof import('./${entry.dir}/${entry.globalOnly}').default` : `typeof ${local}`
     globals.push(`${name}: ${type}`)
   }
 

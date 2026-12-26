@@ -4,38 +4,33 @@
 
 组件输出 `<nav><ol><li>…</li></ol></nav>` 列表语义；routes 与纯 BreadcrumbItem 用法仅将最后一项标记为 `aria-current="page"`，分隔符对辅助技术隐藏。
 
-## 何时使用
-
-- 系统层级 ≥ 3 级时辅助用户定位。
-- 详情页头部展示 "返回路径"，支持多级跳转回。
-
 ## 基本使用
 
-最常见的写法：用一组 `<cc-breadcrumb-item>` 组合，最末一级是当前页（不带链接）。
+最常见的写法：用一组 `<c-breadcrumb-item>` 组合，最末一级是当前页（不带链接）。
 
 :::demo
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">应用中心</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">应用列表</cc-breadcrumb-item>
-    <cc-breadcrumb-item>某个应用</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">应用中心</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">应用列表</c-breadcrumb-item>
+    <c-breadcrumb-item>某个应用</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
 :::
 
-## 用 routes 数据驱动
+## 通过数据生成导航
 
 适合从路由表 / 后端响应直接生成路径。`routes[i].href` 提供链接，`routes[i].breadcrumbName` 提供文字；最末一项不渲染为 `<a>`。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const routes = [
   { breadcrumbName: '首页', href: '/' },
   { breadcrumbName: '应用列表', href: '/apps' },
@@ -44,7 +39,7 @@ const routes = [
 </script>
 
 <template>
-  <cc-breadcrumb :routes="routes" />
+  <c-breadcrumb :routes="routes" />
 </template>
 ```
 
@@ -64,17 +59,19 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb separator=">">
-    <cc-breadcrumb-item href="#">Home</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">Docs</cc-breadcrumb-item>
-    <cc-breadcrumb-item>Breadcrumb</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-breadcrumb separator=" / ">
+      <c-breadcrumb-item href="#">Home</c-breadcrumb-item>
+      <c-breadcrumb-item href="#">Docs</c-breadcrumb-item>
+      <c-breadcrumb-item>Breadcrumb</c-breadcrumb-item>
+    </c-breadcrumb>
 
-  <cc-breadcrumb separator="·" style="margin-top: 8px">
-    <cc-breadcrumb-item href="#">A</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">B</cc-breadcrumb-item>
-    <cc-breadcrumb-item>C</cc-breadcrumb-item>
-  </cc-breadcrumb>
+    <c-breadcrumb separator="·">
+      <c-breadcrumb-item href="#">A</c-breadcrumb-item>
+      <c-breadcrumb-item href="#">B</c-breadcrumb-item>
+      <c-breadcrumb-item>C</c-breadcrumb-item>
+    </c-breadcrumb>
+  </c-flex>
 </template>
 ```
 
@@ -88,17 +85,17 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#" separator="→">商品</cc-breadcrumb-item>
-    <cc-breadcrumb-item>详情</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+    <c-breadcrumb-item href="#" separator="·">商品</c-breadcrumb-item>
+    <c-breadcrumb-item>详情</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
 :::
 
-## 用 #separator 插槽
+## 分隔符插槽
 
 用 slot 写自定义分隔符，可以放图标 / SVG / 文字组合。
 
@@ -106,21 +103,21 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">
       首页
       <template #separator>
-        <span style="color: var(--ccui-color-primary); margin: 0 8px">»</span>
+        <c-icon name="ChevronRight" :size="14" />
       </template>
-    </cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">
+    </c-breadcrumb-item>
+    <c-breadcrumb-item href="#">
       工单
       <template #separator>
-        <span style="color: var(--ccui-color-primary); margin: 0 8px">»</span>
+        <c-icon name="ChevronRight" :size="14" />
       </template>
-    </cc-breadcrumb-item>
-    <cc-breadcrumb-item>详情</cc-breadcrumb-item>
-  </cc-breadcrumb>
+    </c-breadcrumb-item>
+    <c-breadcrumb-item>详情</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
@@ -135,14 +132,14 @@ const routes = [
 ```vue
 <template>
   <div
-    style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--ccui-area); border-radius: 6px"
+    style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--ccui-surface); border-radius: 6px"
   >
-    <cc-breadcrumb>
-      <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-      <cc-breadcrumb-item href="#">订单</cc-breadcrumb-item>
-      <cc-breadcrumb-item>#202504</cc-breadcrumb-item>
-    </cc-breadcrumb>
-    <cc-button type="primary">新建订单</cc-button>
+    <c-breadcrumb>
+      <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+      <c-breadcrumb-item href="#">订单</c-breadcrumb-item>
+      <c-breadcrumb-item>#202504</c-breadcrumb-item>
+    </c-breadcrumb>
+    <c-button type="primary">新建订单</c-button>
   </div>
 </template>
 ```
@@ -153,37 +150,36 @@ const routes = [
 
 ### Breadcrumb Props
 
-| 参数      | 类型                | 默认值 | 说明                 |
-| --------- | ------------------- | ------ | -------------------- |
-| separator | string              | `'/'`  | 分隔符               |
-| routes    | `BreadcrumbRoute[]` | `[]`   | 非空时优先于默认插槽 |
-
-### BreadcrumbRoute
-
-| 字段           | 类型   | 说明                                 |
-| -------------- | ------ | ------------------------------------ |
-| breadcrumbName | string | 显示文本                             |
-| title          | string | `breadcrumbName` 的别名              |
-| href           | string | 链接地址                             |
-| path           | string | 链接地址（兼容字段，与 `href` 等价） |
+| 属性名    | 说明                                                                       | 类型                              | 默认值  |
+| --------- | -------------------------------------------------------------------------- | --------------------------------- | ------- |
+| separator | 分隔符                                                                     | `string`                          | `'/'`   |
+| routes    | 非空时优先于默认插槽                                                       | `BreadcrumbRoute[]`               | `[]`    |
+| ui        | 为指定区域添加类名，可用区域为 `root`、`list`、`item`、`link`、`separator` | `Partial<Record<区域名, string>>` | —       |
+| unstyled  | 是否移除默认外观                                                           | `boolean`                         | `false` |
 
 ### BreadcrumbItem Props
 
-| 参数      | 类型   | 默认值 | 说明                                        |
-| --------- | ------ | ------ | ------------------------------------------- |
-| href      | string | `''`   | 设置后整项渲染为 `<a>`                      |
-| separator | string | -      | 单项级别覆盖父级 `separator`；`''` 表示隐藏 |
+| 属性名    | 说明                                                       | 类型                              | 默认值  |
+| --------- | ---------------------------------------------------------- | --------------------------------- | ------- |
+| href      | 设置后整项渲染为 `<a>`                                     | `string`                          | `''`    |
+| separator | 单项级别覆盖父级 `separator`；`''` 表示隐藏                | `string`                          | —       |
+| ui        | 为指定区域添加类名，可用区域为 `root`、`link`、`separator` | `Partial<Record<区域名, string>>` | —       |
+| unstyled  | 是否移除默认外观                                           | `boolean`                         | `false` |
 
 ### BreadcrumbItem Slots
 
-| 名称      | 说明                         |
-| --------- | ---------------------------- |
-| default   | 内容                         |
-| separator | 自定义分隔符（覆盖字符形式） |
+| 插槽名    | 说明                         | 作用域参数 |
+| --------- | ---------------------------- | ---------- |
+| default   | 内容                         | —          |
+| separator | 自定义分隔符（覆盖字符形式） | —          |
 
-## 样式定制
+### Types
 
-根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+#### BreadcrumbRoute
 
-- `CcBreadcrumb` 支持 `ui.list`、`ui.item`、`ui.link`、`ui.separator`。
-- `CcBreadcrumbItem` 支持 `ui.link`、`ui.separator`。
+| 字段           | 说明                                 | 类型     |
+| -------------- | ------------------------------------ | -------- |
+| breadcrumbName | 显示文本                             | `string` |
+| title          | `breadcrumbName` 的别名              | `string` |
+| href           | 链接地址                             | `string` |
+| path           | 链接地址（兼容字段，与 `href` 等价） | `string` |

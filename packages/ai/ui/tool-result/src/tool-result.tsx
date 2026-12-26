@@ -1,5 +1,5 @@
 import { defineComponent, ref, type ExtractPublicPropTypes, type PropType } from 'vue'
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { uiProps, useNamespace, useAiText } from '../../shared/ui'
 import { invocationProps, invocation, type ToolInvocation } from '../../shared/tool'
 export type ToolResultStatus = 'success' | 'failed' | 'stopped'
@@ -79,14 +79,14 @@ export const CcToolResult = defineComponent({
             {slots.default?.(invocation(props)) ?? props.content ?? props.target}
           </div>
           {props.status === 'failed' && props.retryable && (
-            <CcButton {...action} disabled={waiting} onClick={retry}>
+            <Button {...action} disabled={waiting} onClick={retry}>
               {label(waiting ? 'waiting' : 'retry')}
-            </CcButton>
+            </Button>
           )}
           {props.status === 'success' && props.openable && (
-            <CcButton {...action} onClick={() => emit('open', invocation(props))}>
+            <Button {...action} onClick={() => emit('open', invocation(props))}>
               {label('open')}
-            </CcButton>
+            </Button>
           )}
         </section>
       )

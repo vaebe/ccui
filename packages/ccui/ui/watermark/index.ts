@@ -7,7 +7,7 @@ Watermark.install = function (app: App): void {
   register(app, Watermark)
 }
 
-export { Watermark as CcWatermark }
+export { Watermark }
 
 export default {
   title: 'Watermark 水印',

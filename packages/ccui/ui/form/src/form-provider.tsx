@@ -3,7 +3,7 @@ import { defineComponent, provide } from 'vue'
 import { formProviderInjectionKey, formProviderProps } from './form-types'
 
 export default defineComponent({
-  name: 'CcFormProvider',
+  name: 'CFormProvider',
   props: formProviderProps,
   emits: ['form-change', 'form-finish'],
   setup(_, { emit, slots }) {

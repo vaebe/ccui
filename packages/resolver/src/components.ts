@@ -1,4 +1,3 @@
-import activeAi from '../../ai/ui/entries.json'
 import manifest from '../../ccui/ui/shared/components.json'
 
 export interface ComponentEntry {
@@ -9,8 +8,8 @@ export interface ComponentEntry {
 }
 
 interface Definition {
+  exportName?: string
   dir: string
-  reserved?: boolean
   styleDir?: string
   hasStyle?: boolean
   imperative?: boolean
@@ -22,12 +21,14 @@ export const componentNames: string[] = []
 
 for (const [packageName, definitions] of Object.entries(manifest.packages)) {
   for (const [name, definition] of Object.entries<Definition>(definitions)) {
-    // Sender was reserved by the migration resolver before the package landed.
-    if (packageName === '@vaebe/ccui-ai' && !definition.reserved && !activeAi.some((entry) => entry.name === name))
-      continue
     if (definition.imperative || definition.globalOnly) continue
     const { dir, styleDir = dir, hasStyle } = definition
     componentNames.push(name)
-    componentMap[name] = { exportName: name, packageName, styleDir, hasStyle }
+    componentMap[name] = {
+      exportName: definition.exportName ?? name.slice(manifest.prefix.length),
+      packageName,
+      styleDir,
+      hasStyle,
+    }
   }
 }

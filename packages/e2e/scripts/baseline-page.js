@@ -1,5 +1,5 @@
 import { createApp, h, ref } from 'vue'
-import { CcButton, CcConfigProvider } from '../../ccui/build/vue-ccui.es.js'
+import { Button, ConfigProvider } from '../../ccui/build/vue-ccui.es.js'
 
 const dark = ref(false)
 window.toggleTheme = () => {
@@ -7,8 +7,8 @@ window.toggleTheme = () => {
 }
 createApp({
   render() {
-    return h(CcConfigProvider, { theme: { algorithm: dark.value ? 'dark' : 'default' } }, () =>
-      Array.from({ length: 100 }, (_, i) => h(CcButton, { key: i }, () => 'Button ' + (i + 1))),
+    return h(ConfigProvider, { theme: { algorithm: dark.value ? 'dark' : 'default' } }, () =>
+      Array.from({ length: 100 }, (_, i) => h(Button, { key: i }, () => 'Button ' + (i + 1))),
     )
   },
 }).mount('#app')

@@ -6,7 +6,7 @@ Menu.install = function (app: App): void {
   register(app, Menu)
 }
 
-export { Menu as CcMenu }
+export { Menu }
 export type {
   MenuInfo,
   MenuItem,

@@ -1,8 +1,6 @@
 # DatePicker 日期选择框
 
-输入或选择日期/周/月/年/季度的控件。支持 `picker` 切换 5 种粒度、面板逐级展开（date → month → year）、`weekStart` 周起始、CcConfigProvider 注入 locale 与周文案。
-
-可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
+输入或选择日期，也可以按周、月、季度或年选择。选择日期区间请使用 [RangePicker](../range-picker/)。
 
 ## 基本使用
 
@@ -18,7 +16,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" />
+  <c-date-picker v-model="value" />
 </template>
 ```
 
@@ -38,7 +36,7 @@ const today = ref('2026-05-09')
 </script>
 
 <template>
-  <cc-date-picker v-model="today" />
+  <c-date-picker v-model="today" />
 </template>
 ```
 
@@ -64,9 +62,11 @@ const c = ref<number | null>(null)
 </script>
 
 <template>
-  <cc-date-picker v-model="a" format="YYYY/MM/DD" />
-  <cc-date-picker v-model="b" value-format="date" />
-  <cc-date-picker v-model="c" value-format="number" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="a" format="YYYY/MM/DD" />
+    <c-date-picker v-model="b" value-format="date" />
+    <c-date-picker v-model="c" value-format="number" />
+  </c-flex>
 </template>
 ```
 
@@ -91,13 +91,13 @@ function disabledDate(current: Dayjs) {
 </script>
 
 <template>
-  <cc-date-picker v-model="value" :disabled-date="disabledDate" />
+  <c-date-picker v-model="value" :disabled-date="disabledDate" />
 </template>
 ```
 
 :::
 
-## 限制可选范围 minDate / maxDate
+## 限制可选范围
 
 `minDate` / `maxDate` 接受 `string / Date / Dayjs / number`，超出区间的 cell 自动 disabled，免去自己写 `disabledDate`。三者可叠加，命中任意一条即不可选。
 
@@ -117,7 +117,7 @@ const max = today.add(30, 'day')
 </script>
 
 <template>
-  <cc-date-picker
+  <c-date-picker
     v-model="reserveDate"
     :min-date="today.toDate()"
     :max-date="max.toDate()"
@@ -128,7 +128,7 @@ const max = today.add(30, 'day')
 
 :::
 
-## 三种尺寸
+## 不同尺寸
 
 `size` 支持 `xs` / `sm` / `md` / `lg` / `xl`，兼容 `small` / `default` / `large`。
 
@@ -142,15 +142,19 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" size="sm" placeholder="small" />
-  <cc-date-picker v-model="value" placeholder="default" />
-  <cc-date-picker v-model="value" size="lg" placeholder="large" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="value" size="sm" placeholder="small" />
+    <c-date-picker v-model="value" placeholder="default" />
+    <c-date-picker v-model="value" size="lg" placeholder="large" />
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 禁用 / 不可清除
+## 禁用和清除控制
+
+使用 `disabled` 禁止选择，或将 `clearable` 设为 `false` 隐藏清除按钮。
 
 :::demo
 
@@ -162,8 +166,10 @@ const value = ref('2026-05-09')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" disabled />
-  <cc-date-picker v-model="value" :clearable="false" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="value" disabled />
+    <c-date-picker v-model="value" :clearable="false" />
+  </c-flex>
 </template>
 ```
 
@@ -171,7 +177,7 @@ const value = ref('2026-05-09')
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `CcFormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -185,14 +191,14 @@ const rules = { birthday: [{ required: true, message: '请选择生日' }] }
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="birthday" label="生日" prop="birthday">
-      <cc-date-picker v-model="form.birthday" />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="birthday" label="生日" prop="birthday">
+      <c-date-picker v-model="form.birthday" />
+    </c-form-item>
+    <c-flex justify="flex-end">
+      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
+    </c-flex>
+  </c-form>
 </template>
 ```
 
@@ -212,13 +218,13 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" popup-append-to-body />
+  <c-date-picker v-model="value" popup-append-to-body />
 </template>
 ```
 
 :::
 
-## Picker 模式
+## 选择粒度
 
 通过 `picker` 切换选择粒度，未显式传入 `format` 时按粒度兜底。
 
@@ -232,7 +238,7 @@ const week = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="week" picker="week" />
+  <c-date-picker v-model="week" picker="week" />
   <p>当前值：{{ week || '（未选择）' }}</p>
 </template>
 ```
@@ -250,8 +256,10 @@ const monthDisabled = ref('2026-01')
 </script>
 
 <template>
-  <cc-date-picker v-model="month" picker="month" />
-  <cc-date-picker v-model="monthDisabled" picker="month" disabled />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="month" picker="month" />
+    <c-date-picker v-model="monthDisabled" picker="month" disabled />
+  </c-flex>
 </template>
 ```
 
@@ -268,8 +276,10 @@ const yearDefault = ref('2026')
 </script>
 
 <template>
-  <cc-date-picker v-model="year" picker="year" placeholder="请选择年份" />
-  <cc-date-picker v-model="yearDefault" picker="year" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="year" picker="year" placeholder="请选择年份" />
+    <c-date-picker v-model="yearDefault" picker="year" />
+  </c-flex>
 </template>
 ```
 
@@ -286,14 +296,16 @@ const quarterDefault = ref('2026-Q2')
 </script>
 
 <template>
-  <cc-date-picker v-model="quarter" picker="quarter" />
-  <cc-date-picker v-model="quarterDefault" picker="quarter" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-date-picker v-model="quarter" picker="quarter" />
+    <c-date-picker v-model="quarterDefault" picker="quarter" />
+  </c-flex>
 </template>
 ```
 
 :::
 
-## showTime 时间选择
+## 选择时间
 
 仅 `picker="date"` 生效。开启后面板底部自动追加「此刻」+「确定」按钮，点击日期不会立即 emit，需点「确定」确认。
 
@@ -307,7 +319,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" show-time />
+  <c-date-picker v-model="value" show-time />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
@@ -324,7 +336,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value" :show-time="{ format: 'HH:mm' }" />
+  <c-date-picker v-model="value" :show-time="{ format: 'HH:mm' }" />
 </template>
 ```
 
@@ -345,7 +357,7 @@ const timeConfig = {
 </script>
 
 <template>
-  <cc-date-picker v-model="value" :show-time="timeConfig" />
+  <c-date-picker v-model="value" :show-time="timeConfig" />
 </template>
 ```
 
@@ -365,13 +377,13 @@ const timeConfig = {
 </script>
 
 <template>
-  <cc-date-picker v-model="value" :show-time="timeConfig" :show-now="false" />
+  <c-date-picker v-model="value" :show-time="timeConfig" :show-now="false" />
 </template>
 ```
 
 :::
 
-## 动态时间禁用 disabledTime
+## 禁用时间
 
 `disabledTime(current)` 接当前编辑日期（pending）作为入参，返回 `{ disabledHours, disabledMinutes, disabledSeconds }`。其中 `disabledMinutes` 接 `hour`、`disabledSeconds` 接 `hour + minute`，方便实现「8:00 后才可选 / 仅整点」等业务约束。
 
@@ -397,13 +409,13 @@ function disabledTime() {
 </script>
 
 <template>
-  <cc-date-picker v-model="apptTime" show-time :disabled-time="disabledTime" placeholder="选择预约时间" />
+  <c-date-picker v-model="apptTime" show-time :disabled-time="disabledTime" placeholder="选择预约时间" />
 </template>
 ```
 
 :::
 
-## 面板底部说明 extra-footer slot
+## 自定义面板底部
 
 `#extra-footer` slot 在面板底部追加自定义说明区域。未启用 `showTime` 时，footer 容器仍会渲染；启用 `showTime` 时该区域位于「此刻 / 确定」按钮上方。
 
@@ -417,15 +429,15 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-date-picker v-model="value">
+  <c-date-picker v-model="value">
     <template #extra-footer> 以最终下单时间为准，订单生成后不可修改 </template>
-  </cc-date-picker>
+  </c-date-picker>
 </template>
 ```
 
 :::
 
-## 自定义单元格 cell slot
+## 自定义单元格
 
 `#cell` slot 以 `{ current, type, today }` 作 scope，可在不打破栅格的前提下追加节假日标记、价格、状态点等业务信息。`type` 取值为 `'date' | 'month' | 'year' | 'quarter'`，根据当前面板模式联动。
 
@@ -447,14 +459,14 @@ function isHoliday(d: Dayjs) {
 </script>
 
 <template>
-  <cc-date-picker v-model="value">
+  <c-date-picker v-model="value">
     <template #cell="{ current, type }">
       <span class="my-day-cell">
         {{ type === 'date' ? current.date() : current.month() + 1 }}
         <span v-if="type === 'date' && isHoliday(current)" class="my-holiday-dot" />
       </span>
     </template>
-  </cc-date-picker>
+  </c-date-picker>
 </template>
 
 <style scoped>
@@ -473,40 +485,14 @@ function isHoliday(d: Dayjs) {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background-color: #f5222d;
+  background-color: var(--ccui-error);
 }
 </style>
 ```
 
 :::
 
-## 键盘导航
-
-输入框聚焦后支持键盘操作（`inputReadOnly=true` 仍可生效）：
-
-- `Enter` / `Space` / `↓`：打开面板
-- `Esc`：关闭面板
-- `Tab`：关闭面板并切走焦点
-- `← → ↑ ↓`：在 date 面板移动键盘 focus（跨月自动翻面板）
-- `Enter`：选中当前 focus 单元格
-
-:::demo
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-
-const value = ref('')
-</script>
-
-<template>
-  <cc-date-picker v-model="value" placeholder="聚焦后按方向键试试" />
-</template>
-```
-
-:::
-
-## presets 预设快捷项
+## 预设快捷项
 
 `presets` 在面板左侧渲染一列快捷项，`label` / `value` 均支持函数形式延迟求值，便于「今天 / 昨天」这种相对时刻。
 快捷值同样受 `minDate` / `maxDate` / `disabledDate` 约束；`picker="week"` 会先归一到周起始日，再检查并提交。
@@ -527,7 +513,7 @@ const presets = [
 </script>
 
 <template>
-  <cc-date-picker v-model="value" :presets="presets" />
+  <c-date-picker v-model="value" :presets="presets" />
 </template>
 ```
 
@@ -550,7 +536,7 @@ const presets = [
 </script>
 
 <template>
-  <cc-date-picker v-model="week" picker="week" :presets="presets" />
+  <c-date-picker v-model="week" picker="week" :presets="presets" />
 </template>
 ```
 
@@ -570,14 +556,14 @@ const presets = [{ label: '上次会议', value: () => dayjs('2026-05-09 14:30:0
 </script>
 
 <template>
-  <cc-date-picker v-model="value" show-time :presets="presets" />
+  <c-date-picker v-model="value" show-time :presets="presets" />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
 
 :::
 
-## 周起始 weekStart
+## 每周起始日
 
 `weekStart` 控制面板内每周的起始日：`0` 周日开头（默认）/ `1` 周一开头。
 
@@ -595,11 +581,11 @@ const b = ref('')
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 280px">
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">weekStart=0（默认，周日开头）</p>
-      <cc-date-picker v-model="a" :week-start="0" />
+      <c-date-picker v-model="a" :week-start="0" />
     </div>
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">weekStart=1（周一开头）</p>
-      <cc-date-picker v-model="b" :week-start="1" />
+      <c-date-picker v-model="b" :week-start="1" />
     </div>
   </div>
 </template>
@@ -607,9 +593,9 @@ const b = ref('')
 
 :::
 
-## 校验状态 status
+## 校验状态
 
-`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<cc-form-item>` 时自动继承。
+`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<c-form-item>` 时自动继承。
 
 :::demo
 
@@ -624,16 +610,16 @@ const v3 = ref('')
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 280px">
-    <cc-date-picker v-model="v1" status="error" placeholder="error" />
-    <cc-date-picker v-model="v2" status="warning" placeholder="warning" />
-    <cc-date-picker v-model="v3" status="success" placeholder="success" />
+    <c-date-picker v-model="v1" status="error" placeholder="error" />
+    <c-date-picker v-model="v2" status="warning" placeholder="warning" />
+    <c-date-picker v-model="v3" status="success" placeholder="success" />
   </div>
 </template>
 ```
 
 :::
 
-## change 事件双参追踪
+## 监听日期变化
 
 `change(value, dateString)` 第二个参数是按 format 格式化后的字符串，常用于「无论 valueFormat 是 string / date / number 都能拿到一致的展示字符串」。
 
@@ -652,7 +638,7 @@ function onChange(v, dateString) {
 </script>
 
 <template>
-  <cc-date-picker v-model="value" value-format="date" @change="onChange" />
+  <c-date-picker v-model="value" value-format="date" @change="onChange" />
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-secondary)">最近一次 change：</p>
   <p style="margin: 4px 0 0; color: var(--ccui-color-text-secondary); font-size: 12px">{{ lastChange }}</p>
 </template>
@@ -660,7 +646,7 @@ function onChange(v, dateString) {
 
 :::
 
-## panel-change 事件追踪
+## 监听面板切换
 
 `panel-change(mode, viewMonth)` 在面板模式切换（date ↔ month ↔ year）或视图月份变化时触发，可联动日历埋点 / 上报。
 
@@ -679,7 +665,7 @@ function onPanelChange(mode, viewMonth) {
 </script>
 
 <template>
-  <cc-date-picker v-model="value" @panel-change="onPanelChange" />
+  <c-date-picker v-model="value" @panel-change="onPanelChange" />
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-secondary)">最近一次 panel-change：</p>
   <p style="margin: 4px 0 0; color: var(--ccui-color-text-secondary); font-size: 12px">{{ lastPanel }}</p>
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-tertiary); font-size: 12px">
@@ -690,7 +676,7 @@ function onPanelChange(mode, viewMonth) {
 
 :::
 
-## Variants
+## 外观变体
 
 录入组件统一 `variant` 形态。四档：`outlined`（默认）/ `filled` / `borderless` / `underlined`。
 
@@ -699,12 +685,12 @@ function onPanelChange(mode, viewMonth) {
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-date-picker v-model="value" :variant="variant" />
+  <c-date-picker v-model="value" :variant="variant" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const variant = ref('outlined')
 const value = ref('')
@@ -717,60 +703,53 @@ const value = ref('')
 
 ### Props
 
-| 参数              | 类型                                                                      | 默认值                  | 说明                                                                                                                                                                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| modelValue        | string / Date / Dayjs / number / null                                     | --                      | 当前选中日期，支持 `v-model`                                                                                                                                                                                                                                                                      |
-| format            | string                                                                    | `''`                    | 输入框显示与字符串解析格式（dayjs token）；为空时按 `picker` 兜底：date→`YYYY-MM-DD` / week→`YYYY-MM-DD` / month→`YYYY-MM` / year→`YYYY` / quarter→`YYYY-[Q]Q`                                                                                                                                    |
-| valueFormat       | `'string' \| 'date' \| 'number'`                                          | `'string'`              | `v-model` 输出形态：按 format 字符串 / Date 实例 / 毫秒时间戳                                                                                                                                                                                                                                     |
-| placeholder       | string                                                                    | `请选择日期`            | 占位文案                                                                                                                                                                                                                                                                                          |
-| disabled          | boolean                                                                   | `false`                 | 是否禁用                                                                                                                                                                                                                                                                                          |
-| clearable         | boolean                                                                   | `true`                  | 是否显示清除按钮                                                                                                                                                                                                                                                                                  |
-| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'`             | 输入框尺寸                                                                                                                                                                                                                                                                                        |
-| status            | `'' \| 'error' \| 'warning' \| ...`                                       | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                                                                                                                                                                                                            |
-| disabledDate      | `(current: Dayjs) => boolean`                                             | --                      | 不可选日期回调，返回 `true` 表示禁用                                                                                                                                                                                                                                                              |
-| minDate           | `string \| Date \| Dayjs \| number`                                       | --                      | 最早可选日期；超出区间的 cell 自动 disabled。与 `disabledDate` / `maxDate` 取并集；非 `date` 粒度按对应单元（月 / 年 / 季度）比较                                                                                                                                                                 |
-| maxDate           | `string \| Date \| Dayjs \| number`                                       | --                      | 最晚可选日期。语义同 `minDate`                                                                                                                                                                                                                                                                    |
-| disabledTime      | `(current: Dayjs \| null) => DisabledTimeReturn`                          | --                      | 动态时间禁用，依赖正在编辑的日期；与 `showTime.disabledHours / Minutes / Seconds` 取并集。`DisabledTimeReturn = { disabledHours?(): number[]; disabledMinutes?(hour: number): number[]; disabledSeconds?(hour: number, minute: number): number[] }`                                               |
-| placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'`                | `'bottomLeft'`          | 浮层方位，配合 `@floating-ui/vue` 自动 flip / shift                                                                                                                                                                                                                                               |
-| popupClassName    | string                                                                    | --                      | 浮层根元素自定义 class                                                                                                                                                                                                                                                                            |
-| popupAppendToBody | boolean                                                                   | `false`                 | 是否把浮层 Teleport 到 `document.body`                                                                                                                                                                                                                                                            |
-| getPopupContainer | `(trigger: HTMLElement \| null) => HTMLElement \| null`                   | --                      | 自定义浮层挂载点，优先级高于 `popupAppendToBody`                                                                                                                                                                                                                                                  |
-| autoFocus         | boolean                                                                   | `false`                 | 挂载后自动 focus 输入框                                                                                                                                                                                                                                                                           |
-| inputReadOnly     | boolean                                                                   | `true`                  | 输入框是否只读；设为 `false` 后可按 `format` 严格录入，change / blur 时提交合法且未被禁用的值，无效输入会恢复为当前受控值；外部 `modelValue` / `format` / `picker` 更新或切回只读时会覆盖未提交草稿                                                                                               |
-| transitionName    | string                                                                    | `ccui-date-picker-fade` | 浮层过渡名                                                                                                                                                                                                                                                                                        |
-| picker            | `'date' \| 'week' \| 'month' \| 'year' \| 'quarter'`                      | `'date'`                | 选择粒度；面板形态、`format` 兜底与 emit 值随之变化                                                                                                                                                                                                                                               |
-| showTime          | `boolean \| TimeShowConfig`                                               | `false`                 | 仅 `picker="date"` 生效；开启后面板追加时间选择列与「此刻 / 确定」footer。`TimeShowConfig` 支持 `format`（默认 `'HH:mm:ss'`，含 `m` 显示分列、含 `s` 显示秒列）、`defaultValue`、`hourStep / minuteStep / secondStep`、`disabledHours / disabledMinutes / disabledSeconds`、`hideDisabledOptions` |
-| showNow           | boolean                                                                   | `true`                  | 启用 `showTime` 时是否显示 footer 的「此刻」按钮                                                                                                                                                                                                                                                  |
-| presets           | `PresetItem[]`                                                            | `[]`                    | 面板左侧快捷项列表；`PresetItem = { label: string \| (() => string); value: DateValue \| (() => DateValue) }`，`label` / `value` 均支持函数形式延迟求值。空数组不渲染 rail；与 `showTime` 共存时点击仅填充 pending，需点「确定」提交                                                              |
-| weekStart         | `0 \| 1`                                                                  | `0`                     | 周起始：`0` 周日开头，`1` 周一开头                                                                                                                                                                                                                                                                |
+| 属性名            | 说明                                                                                                                                                                                                                                                                                              | 类型                                                                      | 默认值                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------- |
+| modelValue        | 当前选中日期，支持 `v-model`                                                                                                                                                                                                                                                                      | `string / Date / Dayjs / number / null`                                   | —                       |
+| format            | 输入框显示与字符串解析格式（dayjs token）；为空时按 `picker` 兜底：date→`YYYY-MM-DD` / week→`YYYY-MM-DD` / month→`YYYY-MM` / year→`YYYY` / quarter→`YYYY-[Q]Q`                                                                                                                                    | `string`                                                                  | `''`                    |
+| valueFormat       | `v-model` 输出形态：按 format 字符串 / Date 实例 / 毫秒时间戳                                                                                                                                                                                                                                     | `'string' \| 'date' \| 'number'`                                          | `'string'`              |
+| placeholder       | 占位文案                                                                                                                                                                                                                                                                                          | `string`                                                                  | `请选择日期`            |
+| disabled          | 是否禁用                                                                                                                                                                                                                                                                                          | `boolean`                                                                 | `false`                 |
+| clearable         | 是否显示清除按钮                                                                                                                                                                                                                                                                                  | `boolean`                                                                 | `true`                  |
+| size              | 输入框尺寸                                                                                                                                                                                                                                                                                        | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'`             |
+| status            | 校验状态；置于 `CFormItem` 时自动继承                                                                                                                                                                                                                                                             | `'' \| 'error' \| 'warning' \| ...`                                       | `''`                    |
+| disabledDate      | 不可选日期回调，返回 `true` 表示禁用                                                                                                                                                                                                                                                              | `(current: Dayjs) => boolean`                                             | —                       |
+| minDate           | 最早可选日期；超出区间的 cell 自动 disabled。与 `disabledDate` / `maxDate` 取并集；非 `date` 粒度按对应单元（月 / 年 / 季度）比较                                                                                                                                                                 | `string \| Date \| Dayjs \| number`                                       | —                       |
+| maxDate           | 最晚可选日期。语义同 `minDate`                                                                                                                                                                                                                                                                    | `string \| Date \| Dayjs \| number`                                       | —                       |
+| disabledTime      | 动态时间禁用，依赖正在编辑的日期；与 `showTime.disabledHours / Minutes / Seconds` 取并集。`DisabledTimeReturn = { disabledHours?(): number[]; disabledMinutes?(hour: number): number[]; disabledSeconds?(hour: number, minute: number): number[] }`                                               | `(current: Dayjs \| null) => DisabledTimeReturn`                          | —                       |
+| placement         | 浮层方位，配合 `@floating-ui/vue` 自动 flip / shift                                                                                                                                                                                                                                               | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'`                | `'bottomLeft'`          |
+| popupClassName    | 浮层根元素自定义 class                                                                                                                                                                                                                                                                            | `string`                                                                  | —                       |
+| popupAppendToBody | 是否把浮层 Teleport 到 `document.body`                                                                                                                                                                                                                                                            | `boolean`                                                                 | `false`                 |
+| getPopupContainer | 自定义浮层挂载点，优先级高于 `popupAppendToBody`                                                                                                                                                                                                                                                  | `(trigger: HTMLElement \| null) => HTMLElement \| null`                   | —                       |
+| autoFocus         | 挂载后自动 focus 输入框                                                                                                                                                                                                                                                                           | `boolean`                                                                 | `false`                 |
+| inputReadOnly     | 输入框是否只读；设为 `false` 后可按 `format` 严格录入，change / blur 时提交合法且未被禁用的值，无效输入会恢复为当前受控值；外部 `modelValue` / `format` / `picker` 更新或切回只读时会覆盖未提交草稿                                                                                               | `boolean`                                                                 | `true`                  |
+| transitionName    | 浮层过渡名                                                                                                                                                                                                                                                                                        | `string`                                                                  | `ccui-date-picker-fade` |
+| picker            | 选择粒度；面板形态、`format` 兜底与 emit 值随之变化                                                                                                                                                                                                                                               | `'date' \| 'week' \| 'month' \| 'year' \| 'quarter'`                      | `'date'`                |
+| showTime          | 仅 `picker="date"` 生效；开启后面板追加时间选择列与「此刻 / 确定」footer。`TimeShowConfig` 支持 `format`（默认 `'HH:mm:ss'`，含 `m` 显示分列、含 `s` 显示秒列）、`defaultValue`、`hourStep / minuteStep / secondStep`、`disabledHours / disabledMinutes / disabledSeconds`、`hideDisabledOptions` | `boolean \| TimeShowConfig`                                               | `false`                 |
+| showNow           | 启用 `showTime` 时是否显示 footer 的「此刻」按钮                                                                                                                                                                                                                                                  | `boolean`                                                                 | `true`                  |
+| presets           | 面板左侧快捷项列表；`PresetItem = { label: string \| (() => string); value: DateValue \| (() => DateValue) }`，`label` / `value` 均支持函数形式延迟求值。空数组不渲染 rail；与 `showTime` 共存时点击仅填充 pending，需点「确定」提交                                                              | `PresetItem[]`                                                            | `[]`                    |
+| weekStart         | 周起始：`0` 周日开头，`1` 周一开头                                                                                                                                                                                                                                                                | `0 \| 1`                                                                  | `0`                     |
+| ui                | 为指定区域添加类名，可用区域为 `root`、`input`、`popup`、`clear`、`suffix`                                                                                                                                                                                                                        | `Partial<Record<区域名, string>>`                                         | —                       |
+| unstyled          | 是否移除默认外观                                                                                                                                                                                                                                                                                  | `boolean`                                                                 | `false`                 |
+| classNames        | 为指定区域添加类名，可用区域为 `root`、`input`、`popup`                                                                                                                                                                                                                                           | `Partial<Record<区域名, string>>`                                         | —                       |
+| styles            | 设置与 `classNames` 相同区域的内联样式                                                                                                                                                                                                                                                            | `Partial<Record<区域名, CSSProperties>>`                                  | —                       |
 
 ### Events
 
-| 事件名            | 回调签名                                                             | 触发时机                           |
-| ----------------- | -------------------------------------------------------------------- | ---------------------------------- |
-| update:modelValue | `(value: string \| Date \| number \| null)`                          | 选中日期或清除时                   |
-| change            | `(value, dateString: string)`                                        | 选中日期或清除时（带格式化字符串） |
-| open-change       | `(open: boolean)`                                                    | 浮层打开 / 关闭时                  |
-| focus             | --                                                                   | 输入框聚焦                         |
-| blur              | --                                                                   | 输入框失焦                         |
-| panel-change      | `(mode: 'date' \| 'month' \| 'year' \| 'quarter', viewMonth: Dayjs)` | 面板模式切换时触发（含逐级上钻）   |
+| 事件名            | 说明                               | 回调参数                                                             |
+| ----------------- | ---------------------------------- | -------------------------------------------------------------------- |
+| update:modelValue | 选中日期或清除时                   | `(value: string \| Date \| number \| null)`                          |
+| change            | 选中日期或清除时（带格式化字符串） | `(value, dateString: string)`                                        |
+| open-change       | 浮层打开 / 关闭时                  | `(open: boolean)`                                                    |
+| focus             | 输入框聚焦                         | —                                                                    |
+| blur              | 输入框失焦                         | —                                                                    |
+| panel-change      | 面板模式切换时触发（含逐级上钻）   | `(mode: 'date' \| 'month' \| 'year' \| 'quarter', viewMonth: Dayjs)` |
 
 ### Slots
 
-| 名称         | scope                                                                              | 说明                                                       |
-| ------------ | ---------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| cell         | `{ current: Dayjs; type: 'date' \| 'month' \| 'year' \| 'quarter'; today: Dayjs }` | 自定义单元格内容，按当前面板模式取值；不传时走默认渲染     |
-| extra-footer | --                                                                                 | 面板底部追加内容；未启用 `showTime` 时也会渲染 footer 容器 |
-| clearIcon    | --                                                                                 | 自定义清除图标                                             |
-| suffixIcon   | --                                                                                 | 自定义日历图标                                             |
-
-## 已知限制
-
-以下能力当前未覆盖：
-
-- range 区间选择（请使用独立的 `CcRangePicker` 组件）。
-- `showToday`。
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`input`、`popup`。
+| 插槽名       | 说明                                                       | 作用域参数                                                                         |
+| ------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| cell         | 自定义单元格内容，按当前面板模式取值；不传时走默认渲染     | `{ current: Dayjs; type: 'date' \| 'month' \| 'year' \| 'quarter'; today: Dayjs }` |
+| extra-footer | 面板底部追加内容；未启用 `showTime` 时也会渲染 footer 容器 | —                                                                                  |
+| clearIcon    | 自定义清除图标                                             | —                                                                                  |
+| suffixIcon   | 自定义日历图标                                             | —                                                                                  |

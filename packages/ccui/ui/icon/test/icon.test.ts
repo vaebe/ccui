@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
-import { CcIcon } from '../index'
+import { Icon } from '../index'
 import { CONFIG_INJECT_KEY } from '../../config-provider/src/config-provider-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
@@ -8,7 +8,7 @@ const ns = useNamespace('icon', true)
 
 describe('icon', () => {
   it('resolves built-ins in both name formats and ignores unknown or external names', async () => {
-    const wrapper = mount(CcIcon, { props: { name: 'FileText' } })
+    const wrapper = mount(Icon, { props: { name: 'FileText' } })
     const shape = wrapper.get('svg').html()
     await wrapper.setProps({ name: 'file-text' })
     expect(wrapper.get('svg').html()).toBe(shape)
@@ -18,7 +18,7 @@ describe('icon', () => {
     }
   })
   it('renders built-in icon by name', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'search' },
     })
 
@@ -27,7 +27,7 @@ describe('icon', () => {
   })
 
   it('applies size, color and rotate styles', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: {
         size: 20,
         color: '#1677ff',
@@ -44,7 +44,7 @@ describe('icon', () => {
   })
 
   it('supports spin class', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { spin: true },
       slots: {
         default: '<svg viewBox="0 0 24 24" />',
@@ -55,7 +55,7 @@ describe('icon', () => {
   })
 
   it('resolves size preset small to 14px', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { size: 'small' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -64,7 +64,7 @@ describe('icon', () => {
   })
 
   it('resolves size preset large to 20px', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { size: 'large' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -73,7 +73,7 @@ describe('icon', () => {
   })
 
   it('does not set inline font-size for size="default" so parent cascades', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { size: 'default' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -82,7 +82,7 @@ describe('icon', () => {
   })
 
   it('passes through CSS unit string size like 1.5em', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { size: '1.5em' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -92,7 +92,7 @@ describe('icon', () => {
 
   it('clickable adds button semantics, tabindex, and emits click', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'Home', clickable: true, onClick },
     })
 
@@ -106,7 +106,7 @@ describe('icon', () => {
 
   it('clickable activates on Enter and Space via keyboard', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'Home', clickable: true, onClick },
       attachTo: document.body,
     })
@@ -122,7 +122,7 @@ describe('icon', () => {
   })
 
   it('non-clickable icon does not pick up button role or tabindex', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'Home' },
     })
     expect(wrapper.attributes('role')).toBeUndefined()
@@ -130,7 +130,7 @@ describe('icon', () => {
   })
 
   it('spinDirection="ccw" applies the spin-ccw modifier class', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { spin: true, spinDirection: 'ccw' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -139,7 +139,7 @@ describe('icon', () => {
   })
 
   it('spinDirection="cw" (default) does not apply the spin-ccw class', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { spin: true },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -147,7 +147,7 @@ describe('icon', () => {
   })
 
   it('reads default componentSize from ConfigProvider context', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: {},
       slots: { default: '<svg viewBox="0 0 24 24" />' },
       global: {
@@ -167,7 +167,7 @@ describe('icon', () => {
   })
 
   it('explicit size prop overrides ConfigProvider componentSize', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { size: 24 },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
       global: {
@@ -187,7 +187,7 @@ describe('icon', () => {
   })
 
   it('loading state replaces content with spinner SVG and sets aria-busy', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'search', loading: true },
     })
 
@@ -199,7 +199,7 @@ describe('icon', () => {
 
   it('disabled clickable icon blocks click and keyboard activation', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'Home', clickable: true, disabled: true, onClick },
     })
 
@@ -216,7 +216,7 @@ describe('icon', () => {
   })
 
   it('disabled does not apply when not clickable', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { name: 'Home', disabled: true },
     })
     expect(wrapper.classes()).not.toContain(ns.m('disabled').substring(1))
@@ -224,7 +224,7 @@ describe('icon', () => {
   })
 
   it('loading state still spins counter-clockwise when spinDirection=ccw', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       props: { loading: true, spinDirection: 'ccw' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -232,15 +232,15 @@ describe('icon', () => {
   })
 
   it('attaches role="img" and aria-label when title or ariaLabel is provided', () => {
-    const titled = mount(CcIcon, {
+    const titled = mount(Icon, {
       props: { title: 'home' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
-    const labelled = mount(CcIcon, {
+    const labelled = mount(Icon, {
       props: { ariaLabel: 'menu' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
-    const decorative = mount(CcIcon, {
+    const decorative = mount(Icon, {
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
 
@@ -252,7 +252,7 @@ describe('icon', () => {
   })
 
   it('preserves native aria-label/title attrs and derives image semantics', () => {
-    const wrapper = mount(CcIcon, {
+    const wrapper = mount(Icon, {
       attrs: { 'aria-label': 'native label', title: 'native title', 'data-testid': 'icon' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })

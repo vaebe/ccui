@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcConfigProvider, enUS, zhCN } from '@vaebe/ccui'
+import { ConfigProvider, enUS, zhCN } from '@vaebe/ccui'
 import { CcMemoryCard, type MemoryCardItem } from '@vaebe/ccui-ai'
 const item = ref<MemoryCardItem | null>(null)
 const selected = ref<string | number>()
 const alternate = ref(false)
 </script>
 <template>
-  <CcConfigProvider
+  <ConfigProvider
     :locale="alternate ? enUS : zhCN"
     :theme="{ mode: alternate ? 'dark' : 'light', token: { text: alternate ? '#abcdef' : '#123456' } }"
   >
@@ -16,5 +16,5 @@ const alternate = ref(false)
     <button @click="item = { id: 1, title: '旧版', disabled: true }">Disable</button>
     <CcMemoryCard :item="item" :selected="selected === item?.id" @select="selected = $event" />
     <output>{{ selected }}</output>
-  </CcConfigProvider>
+  </ConfigProvider>
 </template>

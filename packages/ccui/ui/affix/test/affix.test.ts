@@ -2,13 +2,13 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcAffix } from '../index'
+import { Affix } from '../index'
 
 const ns = useNamespace('affix', true)
 
 describe('affix', () => {
   it('renders default content', () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       slots: { default: '<button>Top</button>' },
     })
     expect(wrapper.find('button').text()).toBe('Top')
@@ -16,7 +16,7 @@ describe('affix', () => {
   })
 
   it('mounts with offsetTop prop', () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetTop: 50 },
       slots: { default: '<span>Pinned</span>' },
     })
@@ -24,7 +24,7 @@ describe('affix', () => {
   })
 
   it('mounts in offsetBottom mode', () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetBottom: 20 },
       slots: { default: '<span>Bottom</span>' },
     })
@@ -32,12 +32,12 @@ describe('affix', () => {
   })
 
   it('renders inner wrapper', () => {
-    const wrapper = mount(CcAffix, { slots: { default: '<i>x</i>' } })
+    const wrapper = mount(Affix, { slots: { default: '<i>x</i>' } })
     expect(wrapper.find(ns.e('inner')).exists()).toBe(true)
   })
 
   it('does not apply fixed modifier when not stuck', () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetTop: 0 },
       slots: { default: '<span>X</span>' },
     })
@@ -48,7 +48,7 @@ describe('affix', () => {
   })
 
   it('accepts target as a function returning window', () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { target: () => window },
       slots: { default: '<span>X</span>' },
     })
@@ -57,7 +57,7 @@ describe('affix', () => {
 
   it('cleans up scroll listeners on unmount', () => {
     const removeSpy = vi.spyOn(window, 'removeEventListener')
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       slots: { default: '<span>X</span>' },
     })
     wrapper.unmount()
@@ -67,7 +67,7 @@ describe('affix', () => {
   })
 
   it('becomes fixed in top mode and emits change', async () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetTop: 10, zIndex: 99 },
       slots: { default: '<span>Fixed</span>' },
     })
@@ -96,7 +96,7 @@ describe('affix', () => {
   })
 
   it('becomes fixed in bottom mode', async () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetBottom: 10 },
       slots: { default: '<span>Bottom</span>' },
     })
@@ -127,7 +127,7 @@ describe('affix', () => {
     const firstRemove = vi.spyOn(first, 'removeEventListener')
     const secondAdd = vi.spyOn(second, 'addEventListener')
 
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { target: first },
       slots: { default: '<span>X</span>' },
     })
@@ -149,7 +149,7 @@ describe('affix', () => {
     const secondAdd = vi.spyOn(second, 'addEventListener')
     const currentTarget = ref<HTMLElement>(first)
     const Host = defineComponent(
-      () => () => h(CcAffix, { target: () => currentTarget.value }, { default: () => h('span', 'X') }),
+      () => () => h(Affix, { target: () => currentTarget.value }, { default: () => h('span', 'X') }),
     )
     const wrapper = mount(Host)
 
@@ -196,7 +196,7 @@ describe('affix', () => {
       y: 100,
       toJSON: () => ({}),
     })
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { target, offsetTop: 10 },
       slots: { default: '<span>Resizable</span>' },
     })
@@ -264,7 +264,7 @@ describe('affix', () => {
   })
 
   it('updates the fixed z-index when the prop changes', async () => {
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { offsetTop: 10, zIndex: 1 },
       slots: { default: '<span>Fixed</span>' },
     })
@@ -306,7 +306,7 @@ describe('affix', () => {
       y: 100,
       toJSON: () => ({}),
     })
-    const wrapper = mount(CcAffix, {
+    const wrapper = mount(Affix, {
       props: { target, offsetBottom: 10 },
       slots: { default: '<span>Bottom</span>' },
     })

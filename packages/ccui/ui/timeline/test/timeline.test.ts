@@ -1,15 +1,15 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
 import { h, markRaw } from 'vue'
-import { CcTimeline, CcTimelineItem } from '../index'
+import { Timeline, TimelineItem } from '../index'
 
 // 测试辅助函数
 function createTimelineWrapper(slots = {}) {
-  return mount(CcTimeline, { slots })
+  return mount(Timeline, { slots })
 }
 
 function createItemWrapper(props = {}, slots = {}) {
-  return mount(CcTimelineItem, {
+  return mount(TimelineItem, {
     props: {
       timestamp: '2018/4/12',
       ...props,
@@ -29,7 +29,7 @@ describe('timeline', () => {
   })
 
   it('forwards root attributes', () => {
-    const wrapper = mount(CcTimeline, { attrs: { 'aria-label': 'Activity timeline', id: 'timeline-root' } })
+    const wrapper = mount(Timeline, { attrs: { 'aria-label': 'Activity timeline', id: 'timeline-root' } })
     expect(wrapper.attributes('aria-label')).toBe('Activity timeline')
     expect(wrapper.attributes('id')).toBe('timeline-root')
   })
@@ -37,8 +37,8 @@ describe('timeline', () => {
   it('should render timeline items', () => {
     const wrapper = createTimelineWrapper({
       default: () => [
-        h(CcTimelineItem, { timestamp: '2018/4/12' }, () => 'Test content 1'),
-        h(CcTimelineItem, { timestamp: '2018/4/3' }, () => 'Test content 2'),
+        h(TimelineItem, { timestamp: '2018/4/12' }, () => 'Test content 1'),
+        h(TimelineItem, { timestamp: '2018/4/3' }, () => 'Test content 2'),
       ],
     })
 

@@ -6,14 +6,14 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcThinking } from '@vaebe/ccui-ai'
 const active = ref(true)
 </script>
 <template>
   <cc-thinking :generating="active" :summary="active ? '正在整理会议记录中的待办事项。' : '已整理出三条待办事项。'" />
-  <cc-button @click="active = !active">切换生成状态</cc-button>
+  <Button @click="active = !active">切换生成状态</Button>
 </template>
 ```
 

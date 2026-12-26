@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from 'vite-plus/test'
 import { h, nextTick, ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcCheckBox } from '../index'
-import CcCheckBoxGroup from '../src/check-box-group'
+import { CheckBox } from '../index'
+import CheckBoxGroup from '../src/check-box-group'
 
 const ns = useNamespace('check-box', true)
 const groupNs = useNamespace('check-box-group', true)
@@ -12,7 +12,7 @@ const baseClass = ns.b()
 
 describe('checkBox', () => {
   it('dom', async () => {
-    const wrapper = shallowMount(CcCheckBox)
+    const wrapper = shallowMount(CheckBox)
 
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
 
@@ -20,7 +20,7 @@ describe('checkBox', () => {
   })
 
   it('renders correctly with label prop', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         label: 'Test Label',
       },
@@ -30,7 +30,7 @@ describe('checkBox', () => {
   })
 
   it('renders correctly with default slot', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       slots: {
         default: 'Slot Content',
       },
@@ -40,7 +40,7 @@ describe('checkBox', () => {
   })
 
   it('applies active class when checked', async () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         modelValue: true,
       },
@@ -50,7 +50,7 @@ describe('checkBox', () => {
   })
 
   it('applies disabled class when disabled', async () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         disabled: true,
       },
@@ -60,7 +60,7 @@ describe('checkBox', () => {
   })
 
   it('emits change and update:modelValue events when clicked', async () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         label: 'Test',
       },
@@ -73,7 +73,7 @@ describe('checkBox', () => {
   })
 
   it('does not emit events when disabled', async () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         disabled: true,
         label: 'Test',
@@ -87,7 +87,7 @@ describe('checkBox', () => {
   })
 
   it('exposes indicator state when checked', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         modelValue: true,
       },
@@ -98,7 +98,7 @@ describe('checkBox', () => {
   })
 
   it('exposes indicator state when not checked', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         modelValue: false,
       },
@@ -109,7 +109,7 @@ describe('checkBox', () => {
   })
 
   it('applies custom color when provided', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         color: '#ff0000',
         modelValue: true,
@@ -121,7 +121,7 @@ describe('checkBox', () => {
   })
 
   it('reflects indeterminate through the DOM property and mixed ARIA state', async () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: { label: 'partial', indeterminate: true },
     })
     const input = wrapper.find('input')
@@ -136,7 +136,7 @@ describe('checkBox', () => {
   })
 
   it('uses theme-aware contrast tokens for disabled indeterminate marks', () => {
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: { disabled: true, indeterminate: true },
     })
     const iconStyle = wrapper.find(ns.e('icon')).attributes('style')
@@ -147,10 +147,10 @@ describe('checkBox', () => {
   })
 
   it('preserves number and boolean label values at runtime', async () => {
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: { modelValue: [] },
       slots: {
-        default: () => [h(CcCheckBox, { label: 1 }), h(CcCheckBox, { label: false })],
+        default: () => [h(CheckBox, { label: 1 }), h(CheckBox, { label: false })],
       },
     })
 
@@ -163,7 +163,7 @@ describe('checkBox', () => {
 
   it('calls beforeChange function when provided', async () => {
     const beforeChange = vi.fn().mockResolvedValue(true)
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         label: 'Test',
         beforeChange,
@@ -177,13 +177,13 @@ describe('checkBox', () => {
   })
 
   it('renders checkbox group direction and slot items', () => {
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: {
         modelValue: ['a'],
         direction: 'row',
       },
       slots: {
-        default: () => [h(CcCheckBox, { label: 'a' }), h(CcCheckBox, { label: 'b' })],
+        default: () => [h(CheckBox, { label: 'a' }), h(CheckBox, { label: 'b' })],
       },
     })
 
@@ -193,12 +193,12 @@ describe('checkBox', () => {
   })
 
   it('emits added values from checkbox group', async () => {
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: {
         modelValue: ['a'],
       },
       slots: {
-        default: () => [h(CcCheckBox, { label: 'a' }), h(CcCheckBox, { label: 'b' })],
+        default: () => [h(CheckBox, { label: 'a' }), h(CheckBox, { label: 'b' })],
       },
     })
 
@@ -210,12 +210,12 @@ describe('checkBox', () => {
   })
 
   it('emits removed values from checkbox group', async () => {
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: {
         modelValue: ['a', 'b'],
       },
       slots: {
-        default: () => [h(CcCheckBox, { label: 'a' }), h(CcCheckBox, { label: 'b' })],
+        default: () => [h(CheckBox, { label: 'a' }), h(CheckBox, { label: 'b' })],
       },
     })
 
@@ -228,7 +228,7 @@ describe('checkBox', () => {
 
   it('passes disabled color and beforeChange through checkbox group', async () => {
     const beforeChange = vi.fn().mockReturnValue(false)
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: {
         modelValue: [],
         disabled: true,
@@ -236,7 +236,7 @@ describe('checkBox', () => {
         beforeChange,
       },
       slots: {
-        default: () => h(CcCheckBox, { label: 'a' }),
+        default: () => h(CheckBox, { label: 'a' }),
       },
     })
 
@@ -251,9 +251,9 @@ describe('checkBox', () => {
   it('reacts to a changed group beforeChange and cascades a dynamic group name', async () => {
     const firstGuard = vi.fn().mockReturnValue(false)
     const secondGuard = vi.fn().mockReturnValue(true)
-    const wrapper = mount(CcCheckBoxGroup, {
+    const wrapper = mount(CheckBoxGroup, {
       props: { modelValue: [], name: 'first', beforeChange: firstGuard },
-      slots: { default: () => h(CcCheckBox, { label: 'a' }) },
+      slots: { default: () => h(CheckBox, { label: 'a' }) },
     })
 
     expect(wrapper.find('input').attributes('name')).toBe('first')
@@ -278,7 +278,7 @@ describe('checkBox', () => {
           resolveGuard = resolve
         }),
     )
-    const wrapper = mount(CcCheckBox, { props: { label: 'a', beforeChange: guard } })
+    const wrapper = mount(CheckBox, { props: { label: 'a', beforeChange: guard } })
 
     await wrapper.find('input').trigger('change')
     await wrapper.setProps({ disabled: true })
@@ -287,7 +287,7 @@ describe('checkBox', () => {
     await nextTick()
     expect(wrapper.emitted('change')).toBeUndefined()
 
-    const rejected = mount(CcCheckBox, {
+    const rejected = mount(CheckBox, {
       props: { label: 'b', beforeChange: () => Promise.reject(new Error('blocked')) },
     })
     await rejected.find('input').trigger('change')
@@ -296,7 +296,7 @@ describe('checkBox', () => {
     expect(rejected.emitted('change')).toBeUndefined()
 
     let resolveAfterUnmount!: (value: boolean) => void
-    const unmounted = mount(CcCheckBox, {
+    const unmounted = mount(CheckBox, {
       props: {
         label: 'c',
         beforeChange: () =>
@@ -314,7 +314,7 @@ describe('checkBox', () => {
 
   it('keeps the native checked state stable while an async guard is pending', async () => {
     let resolveGuard!: (value: boolean) => void
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         modelValue: false,
         beforeChange: () =>
@@ -337,7 +337,7 @@ describe('checkBox', () => {
 
   it('does not apply an async decision to a newer controlled state or label', async () => {
     let resolveGuard!: (value: boolean) => void
-    const wrapper = mount(CcCheckBox, {
+    const wrapper = mount(CheckBox, {
       props: {
         modelValue: false,
         label: 'old',
@@ -360,7 +360,7 @@ describe('checkBox', () => {
 
   it('invalidates an async decision after controlled and disabled ABA transitions', async () => {
     let resolveModelGuard!: (value: boolean) => void
-    const modelWrapper = mount(CcCheckBox, {
+    const modelWrapper = mount(CheckBox, {
       props: {
         modelValue: false,
         beforeChange: () =>
@@ -378,7 +378,7 @@ describe('checkBox', () => {
     expect(modelWrapper.emitted('change')).toBeUndefined()
 
     let resolveDisabledGuard!: (value: boolean) => void
-    const disabledWrapper = mount(CcCheckBox, {
+    const disabledWrapper = mount(CheckBox, {
       props: {
         disabled: false,
         beforeChange: () =>
@@ -398,7 +398,7 @@ describe('checkBox', () => {
 
   it('validates standalone and grouped checkboxes at FormItem boundaries', async () => {
     const standaloneValidate = vi.fn().mockResolvedValue(true)
-    const standalone = mount(CcCheckBox, {
+    const standalone = mount(CheckBox, {
       props: { label: 'a' },
       global: {
         provide: {
@@ -417,10 +417,10 @@ describe('checkBox', () => {
     expect(standaloneValidate).toHaveBeenNthCalledWith(2, 'blur')
 
     const groupValidate = vi.fn().mockResolvedValue(true)
-    const group = mount(CcCheckBoxGroup, {
+    const group = mount(CheckBoxGroup, {
       props: { modelValue: [] },
       slots: {
-        default: () => [h(CcCheckBox, { label: 'a' }), h(CcCheckBox, { label: 'b' })],
+        default: () => [h(CheckBox, { label: 'a' }), h(CheckBox, { label: 'b' })],
       },
       global: {
         provide: {
@@ -442,16 +442,16 @@ describe('checkBox', () => {
   })
 
   describe('XL-4 ARIA', () => {
-    it('CcCheckBoxGroup 根加 role="group"', () => {
-      const wrapper = mount(CcCheckBoxGroup, {
+    it('CCheckBoxGroup 根加 role="group"', () => {
+      const wrapper = mount(CheckBoxGroup, {
         props: { modelValue: [] },
-        slots: { default: () => h(CcCheckBox, { label: 'a' }) },
+        slots: { default: () => h(CheckBox, { label: 'a' }) },
       })
       expect(wrapper.attributes('role')).toBe('group')
     })
 
-    it('CcCheckBox input 加 aria-checked / aria-disabled', () => {
-      const wrapper = mount(CcCheckBox, { props: { modelValue: true, label: 'a', disabled: true } })
+    it('CheckBox input 加 aria-checked / aria-disabled', () => {
+      const wrapper = mount(CheckBox, { props: { modelValue: true, label: 'a', disabled: true } })
       const inp = wrapper.find('input')
       expect(inp.attributes('aria-checked')).toBe('true')
       expect(inp.attributes('aria-disabled')).toBe('true')

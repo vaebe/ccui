@@ -6,7 +6,7 @@ DatePicker.install = function (app: App): void {
   register(app, DatePicker)
 }
 
-export { DatePicker as CcDatePicker }
+export { DatePicker }
 
 export default {
   title: 'DatePicker 日期选择框',

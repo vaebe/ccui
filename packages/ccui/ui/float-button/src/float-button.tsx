@@ -5,7 +5,7 @@ import { floatButtonProps } from './float-button-types'
 import './float-button.scss'
 
 export default defineComponent({
-  name: 'CcFloatButton',
+  name: 'CFloatButton',
   props: floatButtonProps,
   emits: ['click'],
   setup(props: FloatButtonProps, { emit, slots }) {

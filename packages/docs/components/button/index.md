@@ -1,44 +1,25 @@
 # Button 按钮
 
-常用的操作按钮。
-
-## 何时使用
-
-按钮用于开始一个即时操作。
+点击按钮发起操作，例如保存、提交或取消。
 
 ## 基本使用
+
+使用 `type` 区分主要操作、次要操作和危险操作。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
-</script>
-
 <template>
-  <div>
-    <cc-button>默认按钮</cc-button>
-    <cc-button type="primary"> 主要按钮 </cc-button>
-    <cc-button type="success"> 成功按钮 </cc-button>
-    <cc-button type="warning"> 警告按钮 </cc-button>
-    <cc-button type="danger"> 危险按钮 </cc-button>
-    <cc-button type="info"> 信息按钮 </cc-button>
-    <cc-button type="text"> 文字按钮 </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button>默认按钮</c-button>
+    <c-button type="primary">主要按钮</c-button>
+    <c-button type="success">成功按钮</c-button>
+    <c-button type="warning">警告按钮</c-button>
+    <c-button type="danger">危险按钮</c-button>
+    <c-button type="info">信息按钮</c-button>
+    <c-button type="text">文字按钮</c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-  margin-bottom: 10px;
-}
-</style>
 ```
 
 :::
@@ -51,122 +32,57 @@ export default defineComponent({
 
 ```vue
 <template>
-  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <cc-button v-for="size in ['xs', 'sm', 'md', 'lg', 'xl']" :key="size" :size="size">{{ size }}</cc-button>
-  </div>
+  <c-space wrap>
+    <c-button v-for="size in ['xs', 'sm', 'md', 'lg', 'xl']" :key="size" :size="size">{{ size }}</c-button>
+  </c-space>
 </template>
-```
-
-:::
-
-## 定制按钮
-
-`class` 和 `ui.root` 都添加到根元素。`ui` 还接受 `icon`、`content`、`loadingIcon`，值为类名。使用 `#icon` 或 `#loadingIcon` 可以替换图形。纯图标按钮要设置 `aria-label`。
-
-默认按钮支持 `--ccui-button-bg`、`--ccui-button-color`、`--ccui-button-border`、`--ccui-button-radius`、`--ccui-button-height`、`--ccui-button-gap` 和 `--ccui-button-icon-size`。开启 `unstyled` 后，布局和键盘焦点仍保留。
-
-:::demo
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-import { Search } from '@vaebe/ccui-icons'
-const count = ref(0)
-</script>
-
-<template>
-  <cc-button type="primary" style="--ccui-button-radius: 12px" @click="count++">默认外观</cc-button>
-  <cc-button unstyled class="custom-action" :ui="{ content: 'action-caption' }" @click="count++">
-    <template #icon><Search /></template>
-    搜索记录
-  </cc-button>
-  已触发 {{ count }} 次
-</template>
-
-<style scoped>
-.custom-action {
-  margin-inline: 12px;
-  gap: 4px;
-  color: var(--ccui-info);
-}
-.action-caption {
-  text-decoration: underline;
-}
-</style>
 ```
 
 :::
 
 ## 禁用状态
 
+设置 `disabled` 后，用户无法操作该控件。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
-</script>
-
 <template>
-  <div>
-    <cc-button disabled> 默认按钮 </cc-button>
-    <cc-button type="primary" disabled> 主要按钮 </cc-button>
-    <cc-button type="success" disabled> 成功按钮 </cc-button>
-    <cc-button type="warning" disabled> 警告按钮 </cc-button>
-    <cc-button type="danger" disabled> 危险按钮 </cc-button>
-    <cc-button type="info" disabled> 信息按钮 </cc-button>
-    <cc-button type="text" disabled> 文字按钮 </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button disabled>默认按钮</c-button>
+    <c-button type="primary" disabled>主要按钮</c-button>
+    <c-button type="success" disabled>成功按钮</c-button>
+    <c-button type="warning" disabled>警告按钮</c-button>
+    <c-button type="danger" disabled>危险按钮</c-button>
+    <c-button type="info" disabled>信息按钮</c-button>
+    <c-button type="text" disabled>文字按钮</c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-  margin-bottom: 10px;
-}
-</style>
 ```
 
 :::
 
 ## 圆角按钮
 
+设置 `round` 使按钮两端呈圆弧形。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
-</script>
-
 <template>
-  <div>
-    <cc-button type="primary" round> 圆角按钮 </cc-button>
-    <cc-button type="success" round> 圆角按钮 </cc-button>
-    <cc-button type="warning" size="small" round> 小型圆角 </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button type="primary" round>圆角按钮</c-button>
+    <c-button type="success" round>圆角按钮</c-button>
+    <c-button type="warning" size="small" round>小型圆角</c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-}
-</style>
 ```
 
 :::
 
 ## 圆形按钮
+
+设置 `circle` 创建圆形按钮。只有图标时，请用 `aria-label` 说明操作。
 
 :::demo
 
@@ -176,167 +92,114 @@ import { ArrowUp, Check, Copy } from '@vaebe/ccui-icons'
 </script>
 
 <template>
-  <div>
-    <cc-button type="primary" circle> A </cc-button>
-    <cc-button type="success" circle> B </cc-button>
-    <cc-button type="warning" circle> C </cc-button>
-  </div>
-
-  <div style="margin-top: 10px;">
-    <cc-button type="primary" size="large" circle> D </cc-button>
-    <cc-button type="primary" circle> E </cc-button>
-    <cc-button type="primary" size="small" circle> F </cc-button>
-  </div>
-
-  <div style="margin-top: 10px;">
-    <cc-button type="primary" circle aria-label="发送">
+  <c-space wrap>
+    <c-button type="primary" circle aria-label="发送">
       <template #icon>
         <ArrowUp />
       </template>
-    </cc-button>
+    </c-button>
 
-    <cc-button type="success" circle aria-label="确认">
+    <c-button type="success" circle aria-label="确认">
       <template #icon>
         <Check />
       </template>
-    </cc-button>
+    </c-button>
 
-    <cc-button type="warning" size="small" circle aria-label="复制">
+    <c-button type="warning" size="small" circle aria-label="复制">
       <template #icon>
         <Copy />
       </template>
-    </cc-button>
-  </div>
+    </c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-}
-</style>
 ```
 
 :::
 
 ## 朴素按钮
 
+设置 `plain` 降低按钮背景的视觉强调。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
-</script>
-
 <template>
-  <div>
-    <cc-button type="primary" plain> 朴素按钮 </cc-button>
-    <cc-button type="success" plain> 朴素按钮 </cc-button>
-    <cc-button type="warning" plain> 朴素按钮 </cc-button>
-    <cc-button type="danger" plain> 朴素按钮 </cc-button>
-    <cc-button type="info" plain> 朴素按钮 </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button type="primary" plain>朴素按钮</c-button>
+    <c-button type="success" plain>朴素按钮</c-button>
+    <c-button type="warning" plain>朴素按钮</c-button>
+    <c-button type="danger" plain>朴素按钮</c-button>
+    <c-button type="info" plain>朴素按钮</c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-  margin-bottom: 10px;
-}
-</style>
 ```
 
 :::
 
 ## 加载状态
 
+将 `loading` 绑定到提交状态，防止重复点击。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const loading = ref(false)
-
-    const handleClick = () => {
-      loading.value = true
-      setTimeout(() => {
-        loading.value = false
-      }, 2000)
-    }
-
-    return {
-      loading,
-      handleClick,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const loading = ref(false)
+const handleClick = () => {
+  loading.value = true
+  setTimeout(() => {
+    loading.value = false
+  }, 2000)
+}
 </script>
 
 <template>
-  <div>
-    <cc-button type="primary" loading> 加载中 </cc-button>
-    <cc-button type="success" loading> 提交中 </cc-button>
-    <cc-button type="primary" :loading="loading" @click="handleClick"> 点击加载 </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button type="primary" loading>加载中</c-button>
+    <c-button type="success" loading>提交中</c-button>
+    <c-button type="primary" :loading="loading" @click="handleClick">点击加载</c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-}
-</style>
 ```
 
 :::
 
 ## 图标按钮
 
-纯图标按钮没有可见文字时，请通过 `aria-label` 提供明确操作名称，例如 `<cc-button icon="mdi:magnify" aria-label="搜索" />`。
+通过 `#icon` 插槽放入内置图标。使用 `icon-position="end"` 把图标放在文字右侧。纯图标按钮需要用 `aria-label` 说明操作。
 
 :::demo
 
 ```vue
-<script setup lang="ts">
-import { Search } from '@vaebe/ccui-icons'
-</script>
-
 <template>
-  <div>
-    <cc-button type="primary" icon="mdi:magnify"> 搜索 </cc-button>
-    <cc-button type="success" icon="mdi:pencil"> 编辑 </cc-button>
-    <cc-button type="warning" icon="mdi:delete"> 删除 </cc-button>
-    <cc-button type="danger" icon="mdi:plus"> 添加 </cc-button>
-  </div>
-
-  <div style="margin-top: 10px;">
-    <cc-button type="primary">
-      <template #icon>
-        <Search />
-      </template>
-      带图标的按钮
-    </cc-button>
-  </div>
+  <c-space wrap>
+    <c-button type="primary">
+      <template #icon><c-icon name="Add" /></template>
+      添加
+    </c-button>
+    <c-button>
+      <template #icon><c-icon name="Edit" /></template>
+      编辑
+    </c-button>
+    <c-button danger>
+      <template #icon><c-icon name="Delete" /></template>
+      删除
+    </c-button>
+    <c-button icon-position="end">
+      下一步
+      <template #icon><c-icon name="ArrowRight" /></template>
+    </c-button>
+    <c-button circle aria-label="搜索">
+      <template #icon><c-icon name="Search" /></template>
+    </c-button>
+  </c-space>
 </template>
-
-<style scoped>
-.ccui-button {
-  margin-right: 10px;
-  margin-bottom: 10px;
-}
-</style>
 ```
 
 :::
 
-## 自定义颜色 color
+## 自定义颜色
 
 `color` 接受任意 CSS color 字符串。实心 type（`primary`/`success`/`warning`/`danger`/`info`）注入 `background-color + border-color`；描边 type（`''`/`default`/`dashed`）注入 `color + border-color`；`text`/`link` 仅注入 `color`。hover/active 联动由使用方用 CSS class 自兜底。
 
@@ -344,56 +207,93 @@ import { Search } from '@vaebe/ccui-icons'
 
 ```vue
 <template>
-  <div style="display: flex; flex-wrap: wrap; gap: 10px">
-    <cc-button type="primary" color="#722ed1">实心紫</cc-button>
-    <cc-button type="success" color="#13c2c2">青色 success</cc-button>
-    <cc-button color="#fa541c">描边橙</cc-button>
-    <cc-button type="dashed" color="#eb2f96">描边粉</cc-button>
-    <cc-button type="text" color="#1677ff">文字蓝</cc-button>
-    <cc-button type="link" color="#52c41a">链接绿</cc-button>
-  </div>
+  <c-space wrap>
+    <c-button type="primary" color="#722ed1">实心紫</c-button>
+    <c-button type="success" color="#13c2c2">青色 success</c-button>
+    <c-button color="#fa541c">描边橙</c-button>
+    <c-button type="dashed" color="#eb2f96">描边粉</c-button>
+    <c-button type="text" color="#1677ff">文字蓝</c-button>
+    <c-button type="link" color="#52c41a">链接绿</c-button>
+  </c-space>
 </template>
 ```
 
 :::
 
-## CcButton参数
+## 按钮组
 
-| 参数            | 类型                                                  | 默认   | 说明                                                                                                                    |
-| --------------- | ----------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
-| size            | [ButtonSizeType](#buttonsizetype)                     | --     | 尺寸                                                                                                                    |
-| type            | [ButtonType](#buttontype)                             | --     | 类型：`'primary' \| 'default' \| 'dashed' \| 'link' \| 'text'`，加语义色 `'success' \| 'warning' \| 'danger' \| 'info'` |
-| plain           | boolean                                               | false  | 朴素按钮：背景透明，文字与边框跟主色                                                                                    |
-| round           | boolean                                               | false  | 圆角按钮                                                                                                                |
-| circle          | boolean                                               | false  | 圆形按钮（常用于纯图标场景）                                                                                            |
-| native-type     | [ButtonNativeType](#buttonnativetype)                 | button | 原生 `<button>` 的 type 属性                                                                                            |
-| danger          | boolean                                               | false  | 危险按钮（与 `type` 任意值叠加，渲染 `--dangerous` 类）                                                                 |
-| ghost           | boolean                                               | false  | 幽灵按钮（透明背景 + 描边色）                                                                                           |
-| block           | boolean                                               | false  | 撑满父宽度                                                                                                              |
-| autoInsertSpace | boolean                                               | true   | 两个 CJK 字符之间自动插入空格                                                                                           |
-| href            | string                                                | --     | 设置后用原生 `<a>` 渲染并保留链接键盘语义                                                                               |
-| target          | string                                                | --     | 配合 `href` 透传 `target`                                                                                               |
-| icon            | string                                                | --     | 图标名称；含 `:` 时按 Iconify 名称解析，否则作为 CSS 类名（也可用 `icon` slot）                                         |
-| iconPosition    | 'start' \| 'end'                                      | start  | 图标位置                                                                                                                |
-| disabled        | boolean                                               | false  | 是否为禁用状态                                                                                                          |
-| autofocus       | boolean                                               | false  | 原生 autofocus 属性                                                                                                     |
-| loading         | boolean \| { delay?: number; icon?: VNode \| string } | false  | 加载状态；对象形 `delay` 仅推迟图标显示，点击与表单提交会立即禁用；支持自定义 `icon`                                    |
-| color           | string                                                | --     | 自定义按钮颜色（任意 CSS color 字符串）；实心型 type 注入 bg + border；描边型注入 color + border；text/link 仅 color    |
+用 `c-button-group` 将相关操作放在一起，通过 `size` 统一设置组内按钮的尺寸。
 
-## CcButtonGroup 参数
+:::demo
+
+```vue
+<template>
+  <c-button-group size="sm" aria-label="预览导航">
+    <c-button>上一页</c-button>
+    <c-button>下一页</c-button>
+  </c-button-group>
+</template>
+```
+
+:::
+
+## API
+
+### Button Props
+
+| 属性名          | 说明                                                                                                                    | 类型                                                    | 默认值   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------- |
+| size            | 尺寸                                                                                                                    | [ButtonSizeType](#buttonsizetype)                       | —        |
+| type            | 类型：`'primary' \| 'default' \| 'dashed' \| 'link' \| 'text'`，加语义色 `'success' \| 'warning' \| 'danger' \| 'info'` | [ButtonType](#buttontype)                               | —        |
+| plain           | 朴素按钮：背景透明，文字与边框跟主色                                                                                    | `boolean`                                               | `false`  |
+| round           | 圆角按钮                                                                                                                | `boolean`                                               | `false`  |
+| circle          | 圆形按钮（常用于纯图标场景）                                                                                            | `boolean`                                               | `false`  |
+| nativeType      | 原生 `<button>` 的 type 属性                                                                                            | [ButtonNativeType](#buttonnativetype)                   | `button` |
+| danger          | 危险按钮（与 `type` 任意值叠加，渲染 `--dangerous` 类）                                                                 | `boolean`                                               | `false`  |
+| ghost           | 幽灵按钮（透明背景 + 描边色）                                                                                           | `boolean`                                               | `false`  |
+| block           | 撑满父宽度                                                                                                              | `boolean`                                               | `false`  |
+| autoInsertSpace | 两个 CJK 字符之间自动插入空格                                                                                           | `boolean`                                               | `true`   |
+| href            | 设置后用原生 `<a>` 渲染并保留链接键盘语义                                                                               | `string`                                                | —        |
+| target          | 配合 `href` 透传 `target`                                                                                               | `string`                                                | —        |
+| icon            | 图标类名。使用内置 SVG 图标时，推荐通过 `#icon` 插槽传入                                                                | `string`                                                | —        |
+| iconPosition    | 图标位置                                                                                                                | `'start' \| 'end'`                                      | `start`  |
+| disabled        | 是否为禁用状态                                                                                                          | `boolean`                                               | `false`  |
+| autofocus       | 原生 autofocus 属性                                                                                                     | `boolean`                                               | `false`  |
+| loading         | 加载状态；对象形 `delay` 仅推迟图标显示，点击与表单提交会立即禁用；支持自定义 `icon`                                    | `boolean \| { delay?: number; icon?: VNode \| string }` | `false`  |
+| color           | 自定义按钮颜色（任意 CSS color 字符串）；实心型 type 注入 bg + border；描边型注入 color + border；text/link 仅 color    | `string`                                                | —        |
+| ui              | 为指定区域添加类名，可用区域为 `root`、`content`、`icon`、`loadingIcon`                                                 | `Partial<Record<区域名, string>>`                       | —        |
+| unstyled        | 是否移除默认外观                                                                                                        | `boolean`                                               | `false`  |
+
+### Button Events
+
+| 事件名 | 说明                                             | 回调参数              |
+| ------ | ------------------------------------------------ | --------------------- |
+| click  | 点击时触发；禁用或加载状态下不会触发组件点击事件 | `(event: MouseEvent)` |
+
+### Button Slots
+
+| 插槽名      | 说明           | 作用域参数 |
+| ----------- | -------------- | ---------- |
+| default     | 按钮内容       | —          |
+| icon        | 自定义图标组件 | —          |
+| loadingIcon | 自定义加载图标 | —          |
+
+### ButtonGroup Props
 
 组支持 `class`、`ui.root` 和 `--ccui-button-group-gap`。设置 `unstyled` 可同时关闭组内普通和 3D 按钮的默认外观。
 
-`CcButtonGroup`（`<cc-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
+`ButtonGroup`（`<c-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
 
-| 参数     | 类型                              | 默认    | 说明                                       |
-| -------- | --------------------------------- | ------- | ------------------------------------------ |
-| size     | [ButtonSizeType](#buttonsizetype) | default | 注入给所有子按钮（子按钮显式 prop 仍优先） |
-| disabled | boolean                           | false   | 注入给所有子按钮                           |
+| 属性名   | 说明                                       | 类型                              | 默认值    |
+| -------- | ------------------------------------------ | --------------------------------- | --------- |
+| size     | 注入给所有子按钮（子按钮显式 prop 仍优先） | [ButtonSizeType](#buttonsizetype) | `default` |
+| disabled | 注入给所有子按钮                           | `boolean`                         | `false`   |
+| ui       | 为指定区域添加类名，可用区域为 `root`      | `Partial<Record<区域名, string>>` | —         |
+| unstyled | 是否移除默认外观                           | `boolean`                         | `false`   |
 
-## CcButton类型定义
+### Types
 
-### ButtonType
+#### ButtonType
 
 ```ts
 export type ButtonType =
@@ -410,27 +310,14 @@ export type ButtonType =
   | 'info'
 ```
 
-### ButtonSizeType
+#### ButtonSizeType
 
 ```ts
 export type ButtonSizeType = '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'large' | 'default' | 'small'
 ```
 
-### ButtonNativeType
+#### ButtonNativeType
 
 ```ts
 export type ButtonNativeType = 'button' | 'submit' | 'reset'
 ```
-
-## CcButton插槽
-
-| 插槽名  | 说明           |
-| ------- | -------------- |
-| default | 按钮内容       |
-| icon    | 自定义图标组件 |
-
-## CcButton事件
-
-| 事件名 | 回调参数              | 说明                                             |
-| ------ | --------------------- | ------------------------------------------------ |
-| click  | `(event: MouseEvent)` | 点击时触发；禁用或加载状态下不会触发组件点击事件 |

@@ -2,7 +2,8 @@ import type { App } from 'vue'
 import message from './src/message'
 import { useMessage } from './src/use-message'
 
-export { message as CcMessage, useMessage }
+export { message, useMessage }
+export const Message = message
 export type { MessageHandle, MessageOptions } from './src/message-types'
 export type { UseMessageReturn } from './src/use-message'
 

@@ -1,3 +1,4 @@
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { textComposition } from '../../input/src/text-composition'
 import type { CSSProperties, VNode } from 'vue'
 import type {
@@ -43,7 +44,7 @@ function measureRowsHeight(el: HTMLTextAreaElement, rows: number): number {
 }
 
 export default defineComponent({
-  name: 'CcTextarea',
+  name: 'CTextarea',
   props: textareaProps,
   emits: ['update:modelValue', 'input', 'change', 'focus', 'blur', 'clear', 'press-enter', 'resize'],
   setup(props: TextareaProps, { emit, slots }) {
@@ -235,7 +236,7 @@ export default defineComponent({
             onClick={clearValue}
             aria-label="清除输入"
           >
-            ×
+            <CloseCircle size={14} aria-hidden="true" />
           </button>
         )
       }

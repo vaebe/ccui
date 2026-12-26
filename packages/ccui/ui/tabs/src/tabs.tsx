@@ -6,7 +6,7 @@ import { tabsInjectionKey, tabsProps } from './tabs-types'
 import './tabs.scss'
 
 export default defineComponent({
-  name: 'CcTabs',
+  name: 'CTabs',
   props: tabsProps,
   emits: ['change', 'update:modelValue'],
   setup(props: TabsProps, { slots, emit }) {
@@ -54,6 +54,7 @@ export default defineComponent({
       return (
         <div
           class={[ns.b(), props.cssClass, props.ui?.root]}
+          data-position={props.tabPosition}
           data-unstyled={props.unstyled || undefined}
           style={props.customWidth ? { width: props.customWidth } : undefined}
         >

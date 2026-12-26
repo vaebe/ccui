@@ -8,7 +8,7 @@ Timeline.install = function (app: App) {
   register(app, TimelineItem)
 }
 
-export { Timeline as CcTimeline, TimelineItem as CcTimelineItem }
+export { Timeline, TimelineItem }
 export type { TimelineItemProps, TimelineItemType, TimelineProps } from './src/timeline-types'
 
 export default {

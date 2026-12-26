@@ -9,7 +9,7 @@ Result.install = function (app: App): void {
   register(app, Result)
 }
 
-export { Result as CcResult }
+export { Result }
 
 export default {
   title: 'Result 结果',

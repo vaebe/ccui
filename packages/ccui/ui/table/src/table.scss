@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../style-var/index.scss' as *;
 @use '../../shared/styles/control';
 
@@ -8,6 +9,7 @@
   &__container {
     position: relative;
     overflow: auto;
+    @include scrollbar.thin;
   }
 
   // Isolate the table from host document margins and display rules.

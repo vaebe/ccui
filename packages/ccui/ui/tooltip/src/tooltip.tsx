@@ -10,7 +10,7 @@ import './tooltip.scss'
 let tooltipIdCounter = 0
 
 export default defineComponent({
-  name: 'CcTooltip',
+  name: 'CTooltip',
   props: tooltipProps,
   emits: ['before-show', 'show', 'before-hide', 'hide', 'update:visible'],
   setup(props: TooltipProps, { emit, slots }) {

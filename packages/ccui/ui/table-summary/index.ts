@@ -6,7 +6,7 @@ TableSummary.install = function (app: App): void {
   register(app, TableSummary)
 }
 
-export { TableSummary as CcTableSummary }
+export { TableSummary }
 
 export type { TableSummaryProps } from './src/table-summary-types'
 

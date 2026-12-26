@@ -2,12 +2,6 @@
 
 可视化操作的完成度。
 
-## 何时使用
-
-- 操作耗时 ≥ 2 秒，需向用户反馈进度。
-- 文件上传 / 下载 / 后台任务的实时进度。
-- 数据填充率、目标完成率等"百分比"指标。
-
 ## 基本使用
 
 线形进度条，`percent` 取值 0–100。
@@ -16,9 +10,11 @@
 
 ```vue
 <template>
-  <cc-progress :percent="30" />
-  <cc-progress :percent="50" />
-  <cc-progress :percent="100" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="30" />
+    <c-progress :percent="50" />
+    <c-progress :percent="100" />
+  </c-flex>
 </template>
 ```
 
@@ -32,10 +28,12 @@
 
 ```vue
 <template>
-  <cc-progress :percent="30" status="normal" />
-  <cc-progress :percent="50" status="active" />
-  <cc-progress :percent="70" status="exception" />
-  <cc-progress :percent="100" status="success" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="30" status="normal" />
+    <c-progress :percent="50" status="active" />
+    <c-progress :percent="70" status="exception" />
+    <c-progress :percent="100" status="success" />
+  </c-flex>
 </template>
 ```
 
@@ -49,9 +47,11 @@
 
 ```vue
 <template>
-  <cc-progress :percent="60" stroke-color="#52c41a" />
-  <cc-progress :percent="60" stroke-color="#fa541c" />
-  <cc-progress :percent="60" stroke-color="#722ed1" trail-color="#f0e6ff" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="60" stroke-color="#52c41a" />
+    <c-progress :percent="60" stroke-color="#fa541c" />
+    <c-progress :percent="60" stroke-color="#722ed1" trail-color="#f0e6ff" />
+  </c-flex>
 </template>
 ```
 
@@ -64,16 +64,18 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { Check } from '@vaebe/ccui-icons/icons/check'
 </script>
 
 <template>
-  <cc-progress :percent="50" :format="(p) => `${p} / 100`" />
-  <cc-progress :percent="80" :format="(p) => `进度 ${p}%`" />
-  <cc-progress :percent="100">
-    <template #format>已完成 <Check /></template>
-  </cc-progress>
+  <c-flex vertical :gap="4">
+    <c-progress :percent="50" :format="(p) => `${p} / 100`" />
+    <c-progress :percent="80" :format="(p) => `进度 ${p}%`" />
+    <c-progress :percent="100">
+      <template #format>已完成 <Check /></template>
+    </c-progress>
+  </c-flex>
 </template>
 ```
 
@@ -88,10 +90,10 @@ import { Check } from '@vaebe/ccui-icons/icons/check'
 ```vue
 <template>
   <div style="display: flex; gap: 24px; flex-wrap: wrap">
-    <cc-progress type="circle" :percent="75" />
-    <cc-progress type="circle" :percent="70" status="exception" />
-    <cc-progress type="circle" :percent="100" />
-    <cc-progress type="circle" :percent="50" :width="80" />
+    <c-progress type="circle" :percent="75" />
+    <c-progress type="circle" :percent="70" status="exception" />
+    <c-progress type="circle" :percent="100" />
+    <c-progress type="circle" :percent="50" :width="80" />
   </div>
 </template>
 ```
@@ -107,9 +109,9 @@ import { Check } from '@vaebe/ccui-icons/icons/check'
 ```vue
 <template>
   <div style="display: flex; gap: 24px">
-    <cc-progress type="dashboard" :percent="60" />
-    <cc-progress type="dashboard" :percent="80" status="active" />
-    <cc-progress type="dashboard" :percent="92" status="exception" :format="(p) => `${p}%\n紧张`" />
+    <c-progress type="dashboard" :percent="60" />
+    <c-progress type="dashboard" :percent="80" status="active" />
+    <c-progress type="dashboard" :percent="92" status="exception" :format="(p) => `${p}%\n紧张`" />
   </div>
 </template>
 ```
@@ -123,7 +125,7 @@ import { Check } from '@vaebe/ccui-icons/icons/check'
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 
 const percent = ref(0)
@@ -151,10 +153,10 @@ onBeforeUnmount(stop)
 </script>
 
 <template>
-  <cc-progress :percent="percent" status="active" />
+  <c-progress :percent="percent" status="active" />
   <div style="margin-top: 12px">
-    <cc-button type="primary" @click="start">开始</cc-button>
-    <cc-button style="margin-inline-start: 8px" @click="stop">暂停</cc-button>
+    <c-button type="primary" @click="start">开始</c-button>
+    <c-button style="margin-inline-start: 8px" @click="stop">暂停</c-button>
   </div>
 </template>
 ```
@@ -170,19 +172,19 @@ onBeforeUnmount(stop)
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="60" size="small" />
+    <c-progress :percent="60" size="small" />
     <span style="color: var(--ccui-color-text-tertiary); font-size: 12px">size="small"</span>
   </div>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="60" />
+    <c-progress :percent="60" />
     <span style="color: var(--ccui-color-text-tertiary); font-size: 12px">size="default"</span>
   </div>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="60" :size="16" />
+    <c-progress :percent="60" :size="16" />
     <span style="color: var(--ccui-color-text-tertiary); font-size: 12px">:size="16"（线宽 16px）</span>
   </div>
   <div>
-    <cc-progress :percent="60" :size="[240, 12]" />
+    <c-progress :percent="60" :size="[240, 12]" />
     <span style="color: var(--ccui-color-text-tertiary); font-size: 12px">:size="[240, 12]"（宽 240 高 12）</span>
   </div>
 </template>
@@ -198,11 +200,13 @@ onBeforeUnmount(stop)
 
 ```vue
 <template>
-  <cc-progress :percent="40" :show-info="false" />
-  <cc-progress :percent="80" :show-info="false" stroke-color="#52c41a" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="40" :show-info="false" />
+    <c-progress :percent="80" :show-info="false" stroke-color="#52c41a" />
+  </c-flex>
   <div style="display: flex; gap: 16px; margin-top: 16px">
-    <cc-progress type="circle" :percent="70" :show-info="false" :width="60" />
-    <cc-progress type="dashboard" :percent="50" :show-info="false" :width="60" />
+    <c-progress type="circle" :percent="70" :show-info="false" :width="60" />
+    <c-progress type="dashboard" :percent="50" :show-info="false" :width="60" />
   </div>
 </template>
 ```
@@ -218,18 +222,18 @@ onBeforeUnmount(stop)
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="50" :stroke-width="4" />
+    <c-progress :percent="50" :stroke-width="4" />
   </div>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="50" :stroke-width="8" />
+    <c-progress :percent="50" :stroke-width="8" />
   </div>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="50" :stroke-width="16" />
+    <c-progress :percent="50" :stroke-width="16" />
   </div>
   <div style="display: flex; gap: 16px">
-    <cc-progress type="circle" :percent="75" :stroke-width="4" />
-    <cc-progress type="circle" :percent="75" :stroke-width="10" />
-    <cc-progress type="circle" :percent="75" :stroke-width="16" />
+    <c-progress type="circle" :percent="75" :stroke-width="4" />
+    <c-progress type="circle" :percent="75" :stroke-width="10" />
+    <c-progress type="circle" :percent="75" :stroke-width="16" />
   </div>
 </template>
 ```
@@ -245,17 +249,17 @@ onBeforeUnmount(stop)
 ```vue
 <template>
   <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap">
-    <cc-progress type="circle" :percent="60" :width="48" />
-    <cc-progress type="circle" :percent="60" :width="80" />
-    <cc-progress type="circle" :percent="60" :width="120" />
-    <cc-progress type="circle" :percent="60" :width="180" />
+    <c-progress type="circle" :percent="60" :width="48" />
+    <c-progress type="circle" :percent="60" :width="80" />
+    <c-progress type="circle" :percent="60" :width="120" />
+    <c-progress type="circle" :percent="60" :width="180" />
   </div>
 </template>
 ```
 
 :::
 
-## 渐变色（line-gradient）
+## 渐变色
 
 `stroke-color` 接受 CSS `linear-gradient` 字符串，实现渐变填充。
 
@@ -264,13 +268,13 @@ onBeforeUnmount(stop)
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="70" stroke-color="linear-gradient(90deg, #108ee9, #87d068)" />
+    <c-progress :percent="70" stroke-color="linear-gradient(90deg, #108ee9, #87d068)" />
   </div>
   <div style="margin-bottom: 12px">
-    <cc-progress :percent="85" stroke-color="linear-gradient(90deg, #faad14, #fa541c)" />
+    <c-progress :percent="85" stroke-color="linear-gradient(90deg, #faad14, #fa541c)" />
   </div>
   <div>
-    <cc-progress :percent="100" stroke-color="linear-gradient(90deg, #722ed1, #eb2f96, #fa541c)" />
+    <c-progress :percent="100" stroke-color="linear-gradient(90deg, #722ed1, #eb2f96, #fa541c)" />
   </div>
 </template>
 ```
@@ -279,12 +283,12 @@ onBeforeUnmount(stop)
 
 ## 步骤式进度（多段）
 
-通过多个 `<cc-progress>` 实现「步骤完成度」展示，每段代表一个步骤。
+通过多个 `<c-progress>` 实现「步骤完成度」展示，每段代表一个步骤。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 const step = ref(2)
 const steps = ['创建', '审核', '部署', '验收']
@@ -295,24 +299,26 @@ const segPercents = computed(() => steps.map((_, i) => (i < step.value ? 100 : i
   <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px">
     <div v-for="(p, i) in segPercents" :key="i">
       <div style="font-size: 12px; color: var(--ccui-color-text-secondary); margin-bottom: 4px">{{ steps[i] }}</div>
-      <cc-progress :percent="p" :show-info="false" size="small" :stroke-color="i < step ? '#52c41a' : '#1677ff'" />
+      <c-progress :percent="p" :show-info="false" size="small" :stroke-color="i < step ? '#52c41a' : '#1677ff'" />
     </div>
   </div>
-  <cc-button @click="step = Math.max(0, step - 1)">上一步</cc-button>
-  <cc-button style="margin-inline-start: 8px" type="primary" @click="step = Math.min(4, step + 1)">下一步</cc-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="step = Math.max(0, step - 1)">上一步</c-button>
+    <c-button type="primary" @click="step = Math.min(4, step + 1)">下一步</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 失败 + 重试
+## 失败重试
 
 `status="exception"` 显示失败态，业务侧改 percent 与 status 切回 `active` 即可重试。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 const percent = ref(45)
 const status = ref('exception')
@@ -340,24 +346,24 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 </script>
 
 <template>
-  <cc-progress :percent="percent" :status="status" />
+  <c-progress :percent="percent" :status="status" />
   <div style="margin-top: 12px">
-    <cc-button type="primary" @click="retry">重试</cc-button>
-    <cc-button style="margin-inline-start: 8px" type="danger" @click="fail">模拟失败</cc-button>
+    <c-button type="primary" @click="retry">重试</c-button>
+    <c-button style="margin-inline-start: 8px" type="danger" @click="fail">模拟失败</c-button>
   </div>
 </template>
 ```
 
 :::
 
-## 剩余时间提示（format 计算）
+## 显示剩余时间
 
 `format` 是普通函数，可结合外部状态计算 ETA。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 const percent = ref(0)
 const startedAt = ref(0)
@@ -388,8 +394,8 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 </script>
 
 <template>
-  <cc-progress :percent="percent" :format="fmt" status="active" />
-  <cc-button style="margin-top: 12px" type="primary" @click="start">开始</cc-button>
+  <c-progress :percent="percent" :format="fmt" status="active" />
+  <c-button style="margin-top: 12px" type="primary" @click="start">开始</c-button>
 </template>
 ```
 
@@ -399,19 +405,17 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 
 ### Props
 
-| 参数        | 类型                                                                                         | 默认值      | 说明                               |
-| ----------- | -------------------------------------------------------------------------------------------- | ----------- | ---------------------------------- |
-| percent     | number                                                                                       | `0`         | 百分比 0–100                       |
-| type        | `'line' \| 'circle' \| 'dashboard'`                                                          | `'line'`    | 形态                               |
-| status      | `'normal' \| 'active' \| 'success' \| 'exception'`                                           | `'normal'`  | 状态                               |
-| showInfo    | boolean                                                                                      | `true`      | 显示百分比数字                     |
-| strokeColor | string                                                                                       | —           | 进度条颜色（不传走主色 token）     |
-| trailColor  | string                                                                                       | —           | 未完成段颜色                       |
-| strokeWidth | number                                                                                       | —           | 线宽（line: px；circle: 描边粗细） |
-| width       | number                                                                                       | `120`       | 圆形 / 仪表盘的画布尺寸（px）      |
-| size        | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'default' \| 'small' \| number \| [number, number]` | `'default'` | 尺寸                               |
-| format      | `(percent: number) => string`                                                                | —           | 自定义中心 / 后置文案              |
-
-## 外观定制
-
-`ui` 可为`root`、`track`、`trail`、`text` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。
+| 属性名      | 说明                                                            | 类型                                                                                         | 默认值      |
+| ----------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------- |
+| percent     | 百分比 0–100                                                    | `number`                                                                                     | `0`         |
+| type        | 形态                                                            | `'line' \| 'circle' \| 'dashboard'`                                                          | `'line'`    |
+| status      | 状态                                                            | `'normal' \| 'active' \| 'success' \| 'exception'`                                           | `'normal'`  |
+| showInfo    | 显示百分比数字                                                  | `boolean`                                                                                    | `true`      |
+| strokeColor | 进度条颜色（不传走主色 token）                                  | `string`                                                                                     | —           |
+| trailColor  | 未完成段颜色                                                    | `string`                                                                                     | —           |
+| strokeWidth | 线宽（line: px；circle: 描边粗细）                              | `number`                                                                                     | —           |
+| width       | 圆形 / 仪表盘的画布尺寸（px）                                   | `number`                                                                                     | `120`       |
+| size        | 尺寸                                                            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'default' \| 'small' \| number \| [number, number]` | `'default'` |
+| format      | 自定义中心 / 后置文案                                           | `(percent: number) => string`                                                                | —           |
+| ui          | 为指定区域添加类名，可用区域为 `root`、`track`、`trail`、`text` | `Partial<Record<区域名, string>>`                                                            | —           |
+| unstyled    | 是否移除默认外观                                                | `boolean`                                                                                    | `false`     |

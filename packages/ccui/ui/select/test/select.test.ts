@@ -1,9 +1,9 @@
-import { CcConfigProvider } from '../../config-provider'
+import { ConfigProvider } from '../../config-provider'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { h, nextTick, ref } from 'vue'
-import { CcSelect } from '../index'
+import { Select } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
@@ -17,7 +17,7 @@ const manyOptions = options.concat({ label: 'Delta', value: 'delta' })
 const wrappers: VueWrapper[] = []
 
 function mountSelect(props = {}, slots = {}) {
-  const wrapper = mount(CcSelect, { props, slots })
+  const wrapper = mount(Select, { props, slots })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -35,11 +35,10 @@ describe('select', () => {
   })
 
   it('keeps the provider theme and UI hooks when the dropdown moves to body', async () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { theme: { palette: 'clay', mode: 'dark' } },
       slots: {
-        default: () =>
-          h(CcSelect, { options, popupAppendToBody: true, ui: { popup: 'pick-popup', option: 'pick-row' } }),
+        default: () => h(Select, { options, popupAppendToBody: true, ui: { popup: 'pick-popup', option: 'pick-row' } }),
       },
     })
     wrappers.push(wrapper)
@@ -399,7 +398,7 @@ describe('select', () => {
   it('inherits validateStatus from injected FormItem context', () => {
     const validateStatus = ref<'' | 'error'>('error')
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(CcSelect, {
+    const wrapper = mount(Select, {
       props: { options },
       global: {
         provide: {
@@ -419,7 +418,7 @@ describe('select', () => {
   it('triggers FormItem.validate on modelValue change and on close', async () => {
     const validateStatus = ref<'' | 'success'>('')
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(CcSelect, {
+    const wrapper = mount(Select, {
       props: { options },
       global: {
         provide: {
@@ -641,7 +640,7 @@ describe('select', () => {
   })
 
   it('autoFocus focuses the root on mount', async () => {
-    const wrapper = mount(CcSelect, {
+    const wrapper = mount(Select, {
       props: { options, autoFocus: true },
       attachTo: document.body,
     })

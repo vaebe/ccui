@@ -158,4 +158,4 @@ export function parseColor(input: string | null | undefined): RGB | null {
   return hexToRgb(input)
 }
 
-export const DEFAULT_COLOR_HEX = '#1677ff'
+export const DEFAULT_COLOR_HEX = '#954628'

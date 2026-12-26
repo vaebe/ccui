@@ -9,7 +9,7 @@ const components = [Layout, Header, Footer, Content, Sider]
   components.forEach((c) => register(app, c))
 }
 
-export { Content as CcContent, Footer as CcFooter, Header as CcHeader, Layout as CcLayout, Sider as CcSider }
+export { Content, Footer, Header, Layout, Sider }
 
 export default {
   title: 'Layout 布局',

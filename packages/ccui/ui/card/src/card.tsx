@@ -5,7 +5,7 @@ import { cardProps } from './card-types'
 import './card.scss'
 
 export default defineComponent({
-  name: 'CcCard',
+  name: 'CCard',
   props: cardProps,
   setup(props: CardProps, { slots }) {
     const ns = useNamespace('card')

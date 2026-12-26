@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcTaskPlan } from '@vaebe/ccui-ai'
 const steps = ref(['读取记录', '撰写摘要'])
@@ -14,10 +14,10 @@ const steps = ref(['读取记录', '撰写摘要'])
 <template>
   <cc-task-plan call-id="A" :steps="steps" />
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-    <cc-button
+    <Button
       size="sm"
       @click="steps = steps.length === 2 ? ['读取记录', '提取标题', '保存摘要'] : ['读取记录', '撰写摘要']"
-      >调整计划</cc-button
+      >调整计划</Button
     >
   </div>
 </template>

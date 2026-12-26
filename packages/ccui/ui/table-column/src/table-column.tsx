@@ -5,7 +5,7 @@ import { nextColumnOrder, tableColumnGroupCollectorKey, tableColumnsCollectorKey
 import { tableColumnProps } from './table-column-types'
 
 export default defineComponent({
-  name: 'CcTableColumn',
+  name: 'CTableColumn',
   props: {
     ...tableColumnProps,
     // Table 内部注入的声明位置；不属于公开 TableColumnProps，也不会渲染到 DOM。
@@ -17,7 +17,7 @@ export default defineComponent({
     const root = inject(tableColumnsCollectorKey, null)
     const collector: TableColumnsCollector | null = group ?? root
 
-    const id = Symbol('CcTableColumn')
+    const id = Symbol('CTableColumn')
     const order = nextColumnOrder()
     const instance = getCurrentInstance()!
 
@@ -88,7 +88,7 @@ export default defineComponent({
       })
       onBeforeUnmount(() => collector.unregister(id))
     }
-    // 脱离 <cc-table> 父级时静默渲染 null —— 用户语义错误由开发者审视，不打 warn 避免污染日志。
+    // 脱离 <c-table> 父级时静默渲染 null —— 用户语义错误由开发者审视，不打 warn 避免污染日志。
 
     // 自身不渲染 DOM；列定义已注册到 Table。
     return () => null

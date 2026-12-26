@@ -38,7 +38,7 @@ const DEFAULT_PUSH_DISTANCE = 180
 let drawerIdCounter = 0
 
 export default defineComponent({
-  name: 'CcDrawer',
+  name: 'CDrawer',
   inheritAttrs: false,
   props: drawerProps,
   emits: ['update:visible', 'open', 'opened', 'close', 'closed', 'after-open-change'],

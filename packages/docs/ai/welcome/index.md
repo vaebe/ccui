@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { Sparkles, ArrowRight } from '@vaebe/ccui-icons'
 import { CcWelcome } from '@vaebe/ccui-ai'
@@ -20,7 +20,7 @@ const started = ref(false)
         ><Sparkles :size="22" />欢迎回来</span
       ></template
     >
-    <cc-button @click="started = true">整理会议<ArrowRight :size="16" /></cc-button>
+    <Button @click="started = true">整理会议<ArrowRight :size="16" /></Button>
   </cc-welcome>
   <p v-if="started">请选择会议记录。</p>
 </template>

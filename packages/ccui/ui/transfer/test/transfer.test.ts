@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { CcTransfer } from '../index'
+import { Transfer } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('transfer', true)
@@ -17,7 +17,7 @@ const SAMPLE = [
 ]
 
 function mountT(props: Record<string, unknown> = {}) {
-  const wrapper = mount(CcTransfer, {
+  const wrapper = mount(Transfer, {
     props: { dataSource: SAMPLE, ...props },
     attachTo: document.body,
   })
@@ -244,7 +244,7 @@ describe('transfer v-model patterns', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcTransfer, {
+          h(Transfer, {
             dataSource: SAMPLE,
             targetKeys: target.value,
             selectedKeys: selected.value,
@@ -314,7 +314,7 @@ describe('transfer pagination', () => {
 
 describe('transfer selectAllLabels slot', () => {
   it('renders custom selectAllLabels slot content', () => {
-    const wrapper = mount(CcTransfer, {
+    const wrapper = mount(Transfer, {
       props: { dataSource: SAMPLE },
       slots: {
         selectAllLabels: ({ direction, selectedCount, totalCount }: any) =>
@@ -382,7 +382,7 @@ describe('transfer selectionsIcon', () => {
         const selected = ref<string[]>(['1', '4'])
         return () =>
           h(
-            CcTransfer,
+            Transfer,
             {
               dataSource: SAMPLE,
               targetKeys: target.value,

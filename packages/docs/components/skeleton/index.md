@@ -2,12 +2,6 @@
 
 在内容真正加载完成前先显示一个轮廓占位，缓解"白屏 + 跳动"的视觉割裂。
 
-## 何时使用
-
-- 网络较慢，加载需 1 秒以上。
-- 图文混排的列表 / 详情页。
-- 第一次加载数据时使用；后续刷新优先用 `loading` 状态。
-
 ## 基本使用
 
 完全无参时显示一个标题 + 三段段落的默认占位。
@@ -16,7 +10,7 @@
 
 ```vue
 <template>
-  <cc-skeleton />
+  <c-skeleton />
 </template>
 ```
 
@@ -30,7 +24,7 @@
 
 ```vue
 <template>
-  <cc-skeleton active />
+  <c-skeleton active />
 </template>
 ```
 
@@ -44,9 +38,9 @@
 
 ```vue
 <template>
-  <cc-skeleton avatar />
+  <c-skeleton avatar />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
+  <c-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
 </template>
 ```
 
@@ -60,9 +54,9 @@
 
 ```vue
 <template>
-  <cc-skeleton :paragraph="{ rows: 4 }" />
+  <c-skeleton :paragraph="{ rows: 4 }" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
+  <c-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
 </template>
 ```
 
@@ -76,9 +70,9 @@
 
 ```vue
 <template>
-  <cc-skeleton :title="{ width: 240 }" :paragraph="false" />
+  <c-skeleton :title="{ width: 240 }" :paragraph="false" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
+  <c-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
 </template>
 ```
 
@@ -92,7 +86,7 @@
 
 ```vue
 <template>
-  <cc-skeleton round active avatar :paragraph="{ rows: 3 }" />
+  <c-skeleton round active avatar :paragraph="{ rows: 3 }" />
 </template>
 ```
 
@@ -105,7 +99,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const loading = ref(true)
@@ -120,10 +114,10 @@ refresh()
 </script>
 
 <template>
-  <cc-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
+  <c-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
     <div style="display: flex; gap: 12px">
       <div
-        style="width: 48px; height: 48px; border-radius: 50%; background: #1677ff; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600"
+        style="width: 48px; height: 48px; border-radius: 50%; background: var(--ccui-primary); color: var(--ccui-on-primary); display: flex; align-items: center; justify-content: center; font-weight: 600"
       >
         CC
       </div>
@@ -132,8 +126,8 @@ refresh()
         <p style="margin: 4px 0; color: var(--ccui-color-text-secondary)">这里是异步取回的内容…</p>
       </div>
     </div>
-  </cc-skeleton>
-  <cc-button style="margin-top: 12px" @click="refresh">重新加载</cc-button>
+  </c-skeleton>
+  <c-button style="margin-top: 12px" @click="refresh">重新加载</c-button>
 </template>
 ```
 
@@ -143,21 +137,19 @@ refresh()
 
 ### Props
 
-| 参数      | 类型                         | 默认值  | 说明                       |
-| --------- | ---------------------------- | ------- | -------------------------- |
-| active    | boolean                      | `false` | 显示扫光动画               |
-| loading   | boolean                      | `true`  | `false` 时显示默认插槽内容 |
-| avatar    | `boolean \| { shape, size }` | `false` | 头像占位                   |
-| title     | `boolean \| { width }`       | `true`  | 标题占位                   |
-| paragraph | `boolean \| { rows, width }` | `true`  | 段落占位                   |
-| round     | boolean                      | `false` | 圆角化占位条               |
+| 属性名    | 说明                                                                                    | 类型                              | 默认值  |
+| --------- | --------------------------------------------------------------------------------------- | --------------------------------- | ------- |
+| active    | 显示扫光动画                                                                            | `boolean`                         | `false` |
+| loading   | `false` 时显示默认插槽内容                                                              | `boolean`                         | `true`  |
+| avatar    | 头像占位                                                                                | `boolean \| { shape, size }`      | `false` |
+| title     | 标题占位                                                                                | `boolean \| { width }`            | `true`  |
+| paragraph | 段落占位                                                                                | `boolean \| { rows, width }`      | `true`  |
+| round     | 圆角化占位条                                                                            | `boolean`                         | `false` |
+| ui        | 为指定区域添加类名，可用区域为 `root`、`avatar`、`title`、`content`、`paragraph`、`row` | `Partial<Record<区域名, string>>` | —       |
+| unstyled  | 是否移除默认外观                                                                        | `boolean`                         | `false` |
 
 ### Slots
 
-| 名称    | 说明                               |
-| ------- | ---------------------------------- |
-| default | `loading=false` 时的真实内容渲染区 |
-
-## 外观定制
-
-`ui` 可为`root`、`avatar`、`title`、`content`、`paragraph`、`row` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。
+| 插槽名  | 说明                               | 作用域参数 |
+| ------- | ---------------------------------- | ---------- |
+| default | `loading=false` 时的真实内容渲染区 | —          |

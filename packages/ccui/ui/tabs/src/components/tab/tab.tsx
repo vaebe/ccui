@@ -7,7 +7,7 @@ import { tabProps } from './tab-types'
 import './tab.scss'
 
 export default defineComponent({
-  name: 'CcTab',
+  name: 'CTab',
   props: tabProps,
   emits: [],
   setup(props: TabProps, { slots }) {

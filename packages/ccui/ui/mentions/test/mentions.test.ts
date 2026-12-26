@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { CcMentions } from '../index'
+import { Mentions } from '../index'
 import { findActiveMention } from '../src/mentions-types'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -13,7 +13,7 @@ const wrappers: VueWrapper[] = []
 const SAMPLE = ['anna', 'alice', 'bob', { value: 'charlie', label: 'Charlie' }, { value: 'dora', disabled: true }]
 
 function mountM(props: Record<string, unknown> = {}) {
-  const wrapper = mount(CcMentions, {
+  const wrapper = mount(Mentions, {
     props: { options: SAMPLE, ...props },
     attachTo: document.body,
   })
@@ -278,7 +278,7 @@ describe('mentions v-model', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcMentions, {
+          h(Mentions, {
             modelValue: value.value,
             options: SAMPLE,
             'onUpdate:modelValue': (v: string) => (value.value = v),
@@ -301,7 +301,7 @@ describe('mentions v-model', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcMentions, {
+          h(Mentions, {
             modelValue: value.value,
             options: SAMPLE,
             'onUpdate:modelValue': (next: string) => (value.value = next),
@@ -314,7 +314,7 @@ describe('mentions v-model', () => {
     await typeAt(wrapper, '@a')
     await nextTick()
 
-    expect(wrapper.findComponent(CcMentions).emitted('search')).toEqual([['a', '@']])
+    expect(wrapper.findComponent(Mentions).emitted('search')).toEqual([['a', '@']])
   })
 })
 
@@ -384,7 +384,7 @@ describe('mentions status（校验状态 + Form 联动）', () => {
 
   it('inherits validateStatus from injected FormItem context', () => {
     const validateStatus = ref<'' | 'error'>('error')
-    const wrapper = mount(CcMentions, {
+    const wrapper = mount(Mentions, {
       props: { options: SAMPLE },
       attachTo: document.body,
       global: {
@@ -403,7 +403,7 @@ describe('mentions status（校验状态 + Form 联动）', () => {
 
   it('显式 status prop 优先于 Form 注入的 validateStatus', () => {
     const validateStatus = ref<'' | 'error'>('error')
-    const wrapper = mount(CcMentions, {
+    const wrapper = mount(Mentions, {
       props: { options: SAMPLE, status: 'warning' },
       attachTo: document.body,
       global: {
@@ -624,7 +624,7 @@ describe('mentions hardened interaction regressions', () => {
 
   it('forwards native textarea attrs and merges FormItem description/status semantics', () => {
     const validate = vi.fn(async () => true)
-    const wrapper = mount(CcMentions, {
+    const wrapper = mount(Mentions, {
       props: { options: SAMPLE },
       attrs: {
         name: 'reviewers',
@@ -657,7 +657,7 @@ describe('mentions hardened interaction regressions', () => {
 
   it('validates FormItem once for change and once for blur', async () => {
     const validate = vi.fn(async (_trigger?: string) => true)
-    const wrapper = mount(CcMentions, {
+    const wrapper = mount(Mentions, {
       props: { options: SAMPLE },
       attachTo: document.body,
       global: {

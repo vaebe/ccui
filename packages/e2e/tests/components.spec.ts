@@ -5,19 +5,19 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'core', 'form-fixture')
 })
 
-test('[CcInput,CcForm] forwards native name and autocomplete attributes', async ({ page }) => {
+test('[Input,Form] forwards native name and autocomplete attributes', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).toHaveAttribute('name', 'email')
   await expect(input).toHaveAttribute('autocomplete', 'email')
 })
 
-test('[CcInput,CcForm] associates its visible label with the native control', async ({ page }) => {
+test('[Input,Form] associates its visible label with the native control', async ({ page }) => {
   const input = page.getByLabel('Email')
   await page.getByText('Email', { exact: true }).click()
   await expect(input).toBeFocused()
 })
 
-test('[CcInput,CcForm] exposes validation state and error descriptions after blur', async ({ page }) => {
+test('[Input,Form] exposes validation state and error descriptions after blur', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
@@ -29,7 +29,7 @@ test('[CcInput,CcForm] exposes validation state and error descriptions after blu
   }
 })
 
-test('[CcInput] follows the theme and focuses only the outer field', async ({ page }) => {
+test('[Input] follows the theme and focuses only the outer field', async ({ page }) => {
   const input = page.getByLabel('Email')
   const field = page.locator('.ccui-input').filter({ has: input })
   await input.focus()
@@ -42,7 +42,7 @@ test('[CcInput] follows the theme and focuses only the outer field', async ({ pa
   await expect(input).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })
 
-test('[CcInput] keeps typed text through its controlled v-model binding', async ({ page }) => {
+test('[Input] keeps typed text through its controlled v-model binding', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.fill('person@example.com')
   await expect(input).toHaveValue('person@example.com')
@@ -50,13 +50,13 @@ test('[CcInput] keeps typed text through its controlled v-model binding', async 
   await expect(input).not.toHaveAttribute('aria-invalid', 'true')
 })
 
-test('[CcInput,CcForm,CcFormItem] starts without an error description before interaction', async ({ page }) => {
+test('[Input,Form,FormItem] starts without an error description before interaction', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).not.toHaveAttribute('aria-invalid', /.+/)
   await expect(input).not.toHaveAttribute('aria-describedby', /.+/)
 })
 
-test('[CcInput,CcForm,CcFormItem] clears required validation after a valid value is entered', async ({ page }) => {
+test('[Input,Form,FormItem] clears required validation after a valid value is entered', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
@@ -67,7 +67,7 @@ test('[CcInput,CcForm,CcFormItem] clears required validation after a valid value
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
-test('[CcForm,CcFormItem] revalidates when a previously valid field is cleared', async ({ page }) => {
+test('[Form,FormItem] revalidates when a previously valid field is cleared', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.fill('valid@example.com')
   await input.blur()
@@ -76,19 +76,19 @@ test('[CcForm,CcFormItem] revalidates when a previously valid field is cleared',
   await expect(input).toHaveAttribute('aria-invalid', 'true')
 })
 
-test('[CcForm,CcFormItem] error message is exposed as an alert after validation', async ({ page }) => {
+test('[Form,FormItem] error message is exposed as an alert after validation', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
   await expect(page.getByRole('alert')).toHaveText('Email is required')
 })
 
-test('[CcForm,CcFormItem] label for points at the concrete input id', async ({ page }) => {
+test('[Form,FormItem] label for points at the concrete input id', async ({ page }) => {
   await expect(page.getByText('Email', { exact: true })).toHaveAttribute('for', 'email-input')
   await expect(page.getByLabel('Email')).toHaveAttribute('id', 'email-input')
 })
 
-test('[CcForm,CcFormItem] failed submit exposes validation DOM and failure events', async ({ page }) => {
+test('[Form,FormItem] failed submit exposes validation DOM and failure events', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -99,7 +99,7 @@ test('[CcForm,CcFormItem] failed submit exposes validation DOM and failure event
   await expect(fixture.getByTestId('workflow-failure-count')).toHaveText('1')
 })
 
-test('[CcForm,CcFormItem] successful submit emits valid with the current model', async ({ page }) => {
+test('[Form,FormItem] successful submit emits valid with the current model', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('Released workflow')
@@ -110,7 +110,7 @@ test('[CcForm,CcFormItem] successful submit emits valid with the current model',
   await expect(fixture.getByTestId('workflow-submit-result')).toHaveText('success:Released workflow')
 })
 
-test('[CcForm,CcFormItem] resetFields restores the initial model and clears validation DOM', async ({ page }) => {
+test('[Form,FormItem] resetFields restores the initial model and clears validation DOM', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -123,7 +123,7 @@ test('[CcForm,CcFormItem] resetFields restores the initial model and clears vali
   await expect(fixture.getByRole('alert')).toHaveCount(0)
 })
 
-test('[CcForm,CcFormItem] clearValidate removes error DOM without changing the model', async ({ page }) => {
+test('[Form,FormItem] clearValidate removes error DOM without changing the model', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -136,7 +136,7 @@ test('[CcForm,CcFormItem] clearValidate removes error DOM without changing the m
   await expect(fixture.getByRole('alert')).toHaveCount(0)
 })
 
-test('[CcForm,CcFormItem] async rule reports rejection and later success through DOM and events', async ({ page }) => {
+test('[Form,FormItem] async rule reports rejection and later success through DOM and events', async ({ page }) => {
   const fixture = page.getByTestId('async-form-fixture')
   const input = fixture.getByLabel('Approval code')
   await input.fill('denied')
@@ -151,7 +151,7 @@ test('[CcForm,CcFormItem] async rule reports rejection and later success through
   await expect(fixture.getByTestId('async-validation-event')).toHaveText('code:true:none')
 })
 
-test('[CcForm,CcFormItem] change and blur triggers select different validation rules', async ({ page }) => {
+test('[Form,FormItem] change and blur triggers select different validation rules', async ({ page }) => {
   const fixture = page.getByTestId('trigger-form-fixture')
   const input = fixture.getByLabel('Triggered value')
   await input.fill('letters')
@@ -164,7 +164,7 @@ test('[CcForm,CcFormItem] change and blur triggers select different validation r
   await expect(fixture.getByTestId('trigger-validation-event')).toHaveText('value:false:Blur requires a value')
 })
 
-test('[CcModal,CcDrawer] shares scroll locking and moves focus into the top overlay', async ({ page }) => {
+test('[Modal,Drawer] shares scroll locking and moves focus into the top overlay', async ({ page }) => {
   await page.getByTestId('open-overlays').click()
   const drawer = page.getByRole('dialog', { name: 'E2E drawer' })
   await expect(drawer).toBeVisible()
@@ -172,7 +172,7 @@ test('[CcModal,CcDrawer] shares scroll locking and moves focus into the top over
   await expect.poll(() => drawer.evaluate((element) => element.contains(document.activeElement))).toBe(true)
 })
 
-test('[CcModal,CcDrawer] closes only the top overlay on Escape and preserves underlying state', async ({ page }) => {
+test('[Modal,Drawer] closes only the top overlay on Escape and preserves underlying state', async ({ page }) => {
   await page.getByTestId('open-overlays').click()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog', { name: 'E2E drawer' })).toBeHidden()
@@ -180,13 +180,13 @@ test('[CcModal,CcDrawer] closes only the top overlay on Escape and preserves und
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('hidden')
 })
 
-test('[CcTable] sortable header starts with aria-sort none', async ({ page }) => {
+test('[Table] sortable header starts with aria-sort none', async ({ page }) => {
   const ageHeader = page.getByTestId('table-fixture').getByRole('columnheader', { name: 'Age' })
   await expect(ageHeader).toHaveAttribute('tabindex', '0')
   await expect(ageHeader).toHaveAttribute('aria-sort', 'none')
 })
 
-test('[CcTable] Enter sorts ascending and orders rows at the lower boundary first', async ({ page }) => {
+test('[Table] Enter sorts ascending and orders rows at the lower boundary first', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -195,7 +195,7 @@ test('[CcTable] Enter sorts ascending and orders rows at the lower boundary firs
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['10', '20', '30'])
 })
 
-test('[CcTable] repeated keyboard sorting reaches descending order', async ({ page }) => {
+test('[Table] repeated keyboard sorting reaches descending order', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -205,7 +205,7 @@ test('[CcTable] repeated keyboard sorting reaches descending order', async ({ pa
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['30', '20', '10'])
 })
 
-test('[CcTable] third sort activation resets order and row sequence', async ({ page }) => {
+test('[Table] third sort activation resets order and row sequence', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -216,31 +216,31 @@ test('[CcTable] third sort activation resets order and row sequence', async ({ p
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['30', '10', '20'])
 })
 
-test('[CcTable] renders the configured header columns', async ({ page }) => {
+test('[Table] renders the configured header columns', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   await expect(fixture.getByRole('columnheader')).toHaveCount(2)
   await expect(fixture.getByRole('columnheader', { name: 'Name' })).toBeVisible()
   await expect(fixture.getByRole('columnheader', { name: 'Age' })).toBeVisible()
 })
 
-test('[CcTable] renders one body row for every data source record', async ({ page }) => {
+test('[Table] renders one body row for every data source record', async ({ page }) => {
   await expect(page.getByTestId('table-fixture').locator('tbody tr')).toHaveCount(3)
 })
 
-test('[CcTable] preserves record-to-cell text mapping', async ({ page }) => {
+test('[Table] preserves record-to-cell text mapping', async ({ page }) => {
   const rows = page.getByTestId('table-fixture').locator('tbody tr')
   await expect(rows.nth(0)).toContainText('Alice30')
   await expect(rows.nth(1)).toContainText('Bob10')
   await expect(rows.nth(2)).toContainText('Carol20')
 })
 
-test('[CcTable] mouse activation follows the same ascending sort contract', async ({ page }) => {
+test('[Table] mouse activation follows the same ascending sort contract', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   await fixture.getByRole('columnheader', { name: 'Age' }).click()
   await expect(fixture.locator('tbody tr').first()).toContainText('Bob10')
 })
 
-test('[CcTable] controlled row selection updates checkbox DOM, row state, and change payload', async ({ page }) => {
+test('[Table] controlled row selection updates checkbox DOM, row state, and change payload', async ({ page }) => {
   const fixture = page.getByTestId('selection-table-fixture')
   const firstRowCheckbox = fixture.getByRole('checkbox', { name: 'Select row' }).first()
   await firstRowCheckbox.check()
@@ -249,7 +249,7 @@ test('[CcTable] controlled row selection updates checkbox DOM, row state, and ch
   await expect(fixture.getByTestId('selected-row-event')).toHaveText('1:Alice')
 })
 
-test('[CcTable] controlled row expansion renders details and emits record state', async ({ page }) => {
+test('[Table] controlled row expansion renders details and emits record state', async ({ page }) => {
   const fixture = page.getByTestId('expandable-table-fixture')
   const expand = fixture.getByRole('button', { name: 'Expand row' }).first()
   await expand.click()
@@ -258,7 +258,7 @@ test('[CcTable] controlled row expansion renders details and emits record state'
   await expect(fixture.getByTestId('expanded-row-event')).toHaveText('true:Alice')
 })
 
-test('[CcTable] custom empty state is rendered in the table body', async ({ page }) => {
+test('[Table] custom empty state is rendered in the table body', async ({ page }) => {
   const fixture = page.getByTestId('state-table-fixture')
   const empty = fixture.locator('.ccui-table__empty')
   await expect(empty).toBeVisible()
@@ -266,7 +266,7 @@ test('[CcTable] custom empty state is rendered in the table body', async ({ page
   await expect(empty).toHaveAttribute('colspan', '2')
 })
 
-test('[CcTable] loading overlay coexists with rows and can be removed', async ({ page }) => {
+test('[Table] loading overlay coexists with rows and can be removed', async ({ page }) => {
   const fixture = page.getByTestId('state-table-fixture')
   await fixture.getByRole('button', { name: 'Load table rows' }).click()
   await expect(fixture.locator('.ccui-table__loading')).toBeVisible()
@@ -276,7 +276,7 @@ test('[CcTable] loading overlay coexists with rows and can be removed', async ({
   await expect(fixture.locator('.ccui-table__loading')).toHaveCount(0)
 })
 
-test('[CcTable] controlled sorter updates aria, row order, and emitted sorter model', async ({ page }) => {
+test('[Table] controlled sorter updates aria, row order, and emitted sorter model', async ({ page }) => {
   const fixture = page.getByTestId('controlled-table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Controlled age' })
   await expect(ageHeader).toHaveAttribute('aria-sort', 'descending')
@@ -291,7 +291,7 @@ test('[CcTable] controlled sorter updates aria, row order, and emitted sorter mo
   await expect(fixture.getByTestId('controlled-sort-event')).toHaveText('age:ascend')
 })
 
-test('[CcTable] fixed columns and scroll dimensions reach sticky component DOM', async ({ page }) => {
+test('[Table] fixed columns and scroll dimensions reach sticky component DOM', async ({ page }) => {
   const fixture = page.getByTestId('controlled-table-fixture')
   const table = fixture.locator('table')
   const headers = fixture.getByRole('columnheader')
@@ -305,7 +305,7 @@ test('[CcTable] fixed columns and scroll dimensions reach sticky component DOM',
   await expect(headers.last()).toHaveCSS('right', '0px')
 })
 
-test('[CcTabs] disabled tabs remain unavailable and cannot activate', async ({ page }) => {
+test('[Tabs] disabled tabs remain unavailable and cannot activate', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await expect(tabs.nth(1)).toBeDisabled()
@@ -314,7 +314,7 @@ test('[CcTabs] disabled tabs remain unavailable and cannot activate', async ({ p
   await expect(fixture.getByTestId('tab-one-panel')).toBeVisible()
 })
 
-test('[CcTabs] ArrowRight skips a disabled tab and updates the panel', async ({ page }) => {
+test('[Tabs] ArrowRight skips a disabled tab and updates the panel', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await tabs.nth(0).focus()
@@ -324,7 +324,7 @@ test('[CcTabs] ArrowRight skips a disabled tab and updates the panel', async ({ 
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })
 
-test('[CcTabs] external model changes update selected tab and roving tabindex', async ({ page }) => {
+test('[Tabs] external model changes update selected tab and roving tabindex', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tabs = fixture.getByRole('tab')
   await fixture.getByTestId('activate-third-tab').click()
@@ -333,13 +333,13 @@ test('[CcTabs] external model changes update selected tab and roving tabindex', 
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1')
 })
 
-test('[CcTabs,CcTab] exposes a tablist containing every declared tab', async ({ page }) => {
+test('[Tabs,Tab] exposes a tablist containing every declared tab', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await expect(fixture.getByRole('tablist')).toBeVisible()
   await expect(fixture.getByRole('tab')).toHaveCount(3)
 })
 
-test('[CcTabs,CcTab] associates the selected tab with its tabpanel', async ({ page }) => {
+test('[Tabs,Tab] associates the selected tab with its tabpanel', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   const tab = fixture.getByRole('tab', { name: 'One' })
   const panelId = await tab.getAttribute('aria-controls')
@@ -347,21 +347,21 @@ test('[CcTabs,CcTab] associates the selected tab with its tabpanel', async ({ pa
   await expect(fixture.locator(`#${panelId}`)).toHaveAttribute('role', 'tabpanel')
 })
 
-test('[CcTabs,CcTab] End moves selection to the last enabled tab', async ({ page }) => {
+test('[Tabs,Tab] End moves selection to the last enabled tab', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await fixture.getByRole('tab', { name: 'One' }).focus()
   await page.keyboard.press('End')
   await expect(fixture.getByRole('tab', { name: 'Three' })).toHaveAttribute('aria-selected', 'true')
 })
 
-test('[CcTabs,CcTab] clicking an enabled tab updates selected and panel state', async ({ page }) => {
+test('[Tabs,Tab] clicking an enabled tab updates selected and panel state', async ({ page }) => {
   const fixture = page.getByTestId('tabs-fixture')
   await fixture.getByRole('tab', { name: 'Three' }).click()
   await expect(fixture.getByRole('tab', { name: 'Three' })).toHaveAttribute('aria-selected', 'true')
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })
 
-test('[CcUpload] native file selection exposes the active file in the list', async ({ page }) => {
+test('[Upload] native file selection exposes the active file in the list', async ({ page }) => {
   const fixture = page.getByTestId('basic-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'report.txt',
@@ -372,7 +372,7 @@ test('[CcUpload] native file selection exposes the active file in the list', asy
   await expect(fixture.getByRole('button', { name: '删除' })).toBeVisible()
 })
 
-test('[CcUpload] removing a file aborts its active custom request', async ({ page }) => {
+test('[Upload] removing a file aborts its active custom request', async ({ page }) => {
   const fixture = page.getByTestId('basic-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'report.txt',
@@ -384,7 +384,7 @@ test('[CcUpload] removing a file aborts its active custom request', async ({ pag
   await expect(fixture.getByTestId('upload-abort-count')).toHaveText('1')
 })
 
-test('[CcUpload] custom request success updates component DOM and emitted file model', async ({ page }) => {
+test('[Upload] custom request success updates component DOM and emitted file model', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('successful-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -397,7 +397,7 @@ test('[CcUpload] custom request success updates component DOM and emitted file m
   await expect(fixture.getByTestId('successful-request')).toHaveText('success.txt:text/plain')
 })
 
-test('[CcUpload] custom request failure exposes error DOM and response state', async ({ page }) => {
+test('[Upload] custom request failure exposes error DOM and response state', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('failed-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -409,7 +409,7 @@ test('[CcUpload] custom request failure exposes error DOM and response state', a
   await expect(fixture.getByTestId('failed-upload-state')).toHaveText('failure.txt:error:0:fixture upload failed')
 })
 
-test('[CcUpload] custom request progress updates visible percentage and emitted model state', async ({ page }) => {
+test('[Upload] custom request progress updates visible percentage and emitted model state', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('progressing-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
@@ -423,7 +423,7 @@ test('[CcUpload] custom request progress updates visible percentage and emitted 
   await expect(fixture.getByTestId('progressing-upload-state')).toHaveText('progress.txt:uploading:42:')
 })
 
-test('[CcUpload] beforeUpload rejection emits its reason and excludes the blocked file', async ({ page }) => {
+test('[Upload] beforeUpload rejection emits its reason and excludes the blocked file', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('guarded-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles([
@@ -436,7 +436,7 @@ test('[CcUpload] beforeUpload rejection emits its reason and excludes the blocke
   await expect(fixture.getByTestId('guarded-upload-reject')).toHaveText('secret.blocked:beforeUpload')
 })
 
-test('[CcUpload] maxCount keeps accepted files and emits the rejected overflow file', async ({ page }) => {
+test('[Upload] maxCount keeps accepted files and emits the rejected overflow file', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('limited-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles([
@@ -450,7 +450,7 @@ test('[CcUpload] maxCount keeps accepted files and emits the rejected overflow f
   await expect(fixture.getByTestId('limited-upload-reject')).toHaveText('three.txt:maxCount')
 })
 
-test('[CcUpload] forwards accept and multiple while preserving selected MIME types', async ({ page }) => {
+test('[Upload] forwards accept and multiple while preserving selected MIME types', async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
   const fixture = page.getByTestId('accepted-upload-fixture')
   const input = fixture.locator('input[type="file"]')
@@ -464,7 +464,7 @@ test('[CcUpload] forwards accept and multiple while preserving selected MIME typ
   await expect(fixture.getByTestId('accepted-upload-types')).toHaveText('image/png,text/plain')
 })
 
-test('[CcUpload] controlled fileList survives synchronous custom request state callbacks', async ({ page }) => {
+test('[Upload] controlled fileList survives synchronous custom request state callbacks', async ({ page }) => {
   const fixture = page.getByTestId('controlled-upload-fixture')
   await fixture.locator('input[type="file"]').setInputFiles({
     name: 'controlled.txt',
@@ -475,7 +475,7 @@ test('[CcUpload] controlled fileList survives synchronous custom request state c
   await expect(fixture.getByTestId('controlled-upload-state')).toHaveText('controlled.txt:done:100:controlled-success')
 })
 
-test('[CcSplitter,CcPanel] separator exposes orientation and numeric range semantics', async ({ page }) => {
+test('[Splitter,Panel] separator exposes orientation and numeric range semantics', async ({ page }) => {
   const separator = page.getByTestId('splitter-fixture').getByRole('separator').first()
   await expect(separator).toHaveAttribute('aria-orientation', 'vertical')
   await expect(separator).toHaveAttribute('aria-valuemin', '100')
@@ -483,7 +483,7 @@ test('[CcSplitter,CcPanel] separator exposes orientation and numeric range seman
   await expect(separator).toHaveAttribute('aria-valuenow', '200')
 })
 
-test('[CcSplitter,CcPanel] ArrowRight performs a keyboard resize step', async ({ page }) => {
+test('[Splitter,Panel] ArrowRight performs a keyboard resize step', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -492,7 +492,7 @@ test('[CcSplitter,CcPanel] ArrowRight performs a keyboard resize step', async ({
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '210px')
 })
 
-test('[CcSplitter] Home clamps the leading panel to its minimum boundary', async ({ page }) => {
+test('[Splitter] Home clamps the leading panel to its minimum boundary', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -501,7 +501,7 @@ test('[CcSplitter] Home clamps the leading panel to its minimum boundary', async
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '100px')
 })
 
-test('[CcSplitter] End clamps the leading panel to its maximum boundary', async ({ page }) => {
+test('[Splitter] End clamps the leading panel to its maximum boundary', async ({ page }) => {
   const fixture = page.getByTestId('splitter-fixture')
   const separator = fixture.getByRole('separator').first()
   await separator.focus()
@@ -510,14 +510,14 @@ test('[CcSplitter] End clamps the leading panel to its maximum boundary', async 
   await expect(fixture.locator('.ccui-splitter-panel').first()).toHaveCSS('width', '300px')
 })
 
-test('[CcSplitter] separator remains keyboard focusable at panel boundaries', async ({ page }) => {
+test('[Splitter] separator remains keyboard focusable at panel boundaries', async ({ page }) => {
   const separator = page.getByTestId('splitter-fixture').getByRole('separator').first()
   await expect(separator).toHaveAttribute('tabindex', '0')
   await separator.focus()
   await expect(separator).toBeFocused()
 })
 
-test('[CcModal,CcDrawer] closing the lower dialog keeps focus inside the active drawer', async ({ page }) => {
+test('[Modal,Drawer] closing the lower dialog keeps focus inside the active drawer', async ({ page }) => {
   await page.getByTestId('open-overlays').click()
   const action = page.getByTestId('close-underlying-modal')
   await action.click()

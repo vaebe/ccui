@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { CcMessageActions, CcBubbleList } from '@vaebe/ccui-ai'
-import { CcConfigProvider, zhCN, enUS } from '@vaebe/ccui'
+import { ConfigProvider, zhCN, enUS } from '@vaebe/ccui'
 const english = ref(false)
 const result = ref('')
 const items = ref([
@@ -10,7 +10,7 @@ const items = ref([
 ])
 </script>
 <template>
-  <cc-config-provider :locale="english ? enUS : zhCN">
+  <ConfigProvider :locale="english ? enUS : zhCN">
     <cc-bubble-list :items="items"
       ><template #footer="{ item }"
         ><cc-message-actions
@@ -20,5 +20,5 @@ const items = ref([
     ></cc-bubble-list>
     <button @click="items.reverse()">反转</button><button @click="english = true">English</button
     ><output>{{ result }}</output>
-  </cc-config-provider>
+  </ConfigProvider>
 </template>

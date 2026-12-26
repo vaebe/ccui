@@ -1,6 +1,6 @@
 # Cascader 级联选择
 
-多级联动选择控件。每一列展示一级选项，点击非叶子节点自动展开下一级。`v-model` 是路径数组 `[v1, v2, v3]`，输入框默认按 `separator` 拼接每级 label。
+按层级逐步选择选项，适合选择地区或分类路径。
 
 ## 基本使用
 
@@ -43,13 +43,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" />
+  <c-cascader size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" />
 </template>
 ```
 
 :::
 
-## 中间节点也可选 (changeOnSelect)
+## 选择中间节点
 
 `change-on-select` 让任何一级都能触发提交，面板继续保持打开直到点击叶子或点击外部关闭。
 
@@ -73,13 +73,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" change-on-select />
+  <c-cascader v-model="value" :options="options" change-on-select />
 </template>
 ```
 
 :::
 
-## 自定义字段名 (fieldNames)
+## 自定义字段名
 
 如果数据源字段不叫 `label / value / children / disabled`，用 `fieldNames` 映射。
 
@@ -107,7 +107,7 @@ const fieldNames = { label: 'l', value: 'v', children: 'kids' }
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :field-names="fieldNames" />
+  <c-cascader v-model="value" :options="options" :field-names="fieldNames" />
 </template>
 ```
 
@@ -137,7 +137,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" />
+  <c-cascader v-model="value" :options="options" />
 </template>
 ```
 
@@ -159,13 +159,15 @@ const displayRender = (labels: string[]) => labels.map((l) => `「${l}」`).join
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :display-render="displayRender" />
+  <c-cascader v-model="value" :options="options" :display-render="displayRender" />
 </template>
 ```
 
 :::
 
-## 三种尺寸
+## 不同尺寸
+
+使用 `size` 调整组件尺寸。
 
 :::demo
 
@@ -178,9 +180,11 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" size="small" />
-  <cc-cascader v-model="value" :options="options" />
-  <cc-cascader v-model="value" :options="options" size="large" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-cascader v-model="value" :options="options" size="small" />
+    <c-cascader v-model="value" :options="options" />
+    <c-cascader v-model="value" :options="options" size="large" />
+  </c-flex>
 </template>
 ```
 
@@ -188,7 +192,7 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -203,14 +207,14 @@ const options = [{ value: 'zhejiang', label: '浙江', children: [{ value: 'hang
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="region" label="地区" prop="region">
-      <cc-cascader v-model="form.region" :options="options" />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="region" label="地区" prop="region">
+      <c-cascader v-model="form.region" :options="options" />
+    </c-form-item>
+    <c-flex justify="flex-end">
+      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
+    </c-flex>
+  </c-form>
 </template>
 ```
 
@@ -231,13 +235,13 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" popup-append-to-body />
+  <c-cascader v-model="value" :options="options" popup-append-to-body />
 </template>
 ```
 
 :::
 
-## hover 触发
+## 悬停展开
 
 `expand-trigger="hover"` 时，鼠标移到非叶子节点即展开下一列；hover 不触发 emit。
 
@@ -261,13 +265,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" expand-trigger="hover" />
+  <c-cascader v-model="value" :options="options" expand-trigger="hover" />
 </template>
 ```
 
 :::
 
-## showSearch 搜索
+## 搜索选项
 
 `show-search` 时 input 可输入，面板换成扁平匹配列表；默认按 label includes 匹配，传 `{ filter }` 可自定义。
 
@@ -296,13 +300,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" show-search />
+  <c-cascader v-model="value" :options="options" show-search />
 </template>
 ```
 
 :::
 
-## 搜索结果上限与排序 showSearch.limit / sort
+## 搜索结果数量与排序
 
 `show-search` 还支持 `limit`（命中数上限，默认 `50`，超出后只渲染前 N 条）和 `sort`（命中结果排序器，签名同 `Array.sort` 比较器但多接 `input`）。例如「按命中节点 label 长度优先短的」帮助用户先看到精确匹配。
 
@@ -333,15 +337,15 @@ const showSearch = {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :show-search="showSearch" placeholder="搜地名（最多 8 条）" />
+  <c-cascader v-model="value" :options="options" :show-search="showSearch" placeholder="搜地名（最多 8 条）" />
 </template>
 ```
 
 :::
 
-## loadData 异步加载
+## 异步加载
 
-非叶子节点用 `isLeaf: false` 显式标记，配合 `loadData` 在展开时拉取 children；加载中显示 `⟳`。
+非叶子节点用 `isLeaf: false` 显式标记，配合 `loadData` 在展开时拉取 children；加载时显示旋转图标。
 
 :::demo
 
@@ -371,13 +375,13 @@ function loadData(path) {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :load-data="loadData" />
+  <c-cascader v-model="value" :options="options" :load-data="loadData" />
 </template>
 ```
 
 :::
 
-## 空数据占位 notFoundContent
+## 空数据提示
 
 `options` 为空时显示自定义文案；不传则取 ConfigProvider locale（默认中文「暂无数据」）。
 
@@ -391,15 +395,15 @@ const value = ref([])
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="[]" not-found-content="🙈 当前角色无任何可分配的部门" />
+  <c-cascader v-model="value" :options="[]" not-found-content="当前角色没有可分配的部门" />
 </template>
 ```
 
 :::
 
-## 校验状态 status
+## 校验状态
 
-`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<cc-form-item>` 时会自动继承。
+`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<c-form-item>` 时会自动继承。
 
 :::demo
 
@@ -415,16 +419,16 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 300px">
-    <cc-cascader v-model="v1" :options="options" status="error" placeholder="error" />
-    <cc-cascader v-model="v2" :options="options" status="warning" placeholder="warning" />
-    <cc-cascader v-model="v3" :options="options" status="success" placeholder="success" />
+    <c-cascader v-model="v1" :options="options" status="error" placeholder="error" />
+    <c-cascader v-model="v2" :options="options" status="warning" placeholder="warning" />
+    <c-cascader v-model="v3" :options="options" status="success" placeholder="success" />
   </div>
 </template>
 ```
 
 :::
 
-## 不可清除 clearable=false
+## 关闭清除功能
 
 锁定已选路径，避免误清除。常用于「填了就不能撤」的关键字段（如归属部门）。
 
@@ -445,13 +449,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :clearable="false" />
+  <c-cascader v-model="value" :options="options" :clearable="false" />
 </template>
 ```
 
 :::
 
-## 浮层方位 placement
+## 弹出位置
 
 `placement` 控制浮层四向起点，配合 `popup-append-to-body` 解决滚动容器内裁切。
 
@@ -470,19 +474,19 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 <template>
   <div style="display: flex; gap: 12px; flex-wrap: wrap">
-    <cc-cascader v-model="v1" :options="options" placement="bottomLeft" placeholder="bottomLeft（默认）" />
-    <cc-cascader v-model="v2" :options="options" placement="bottomRight" placeholder="bottomRight" />
-    <cc-cascader v-model="v3" :options="options" placement="topLeft" placeholder="topLeft" />
-    <cc-cascader v-model="v4" :options="options" placement="topRight" placeholder="topRight" />
+    <c-cascader v-model="v1" :options="options" placement="bottomLeft" placeholder="bottomLeft（默认）" />
+    <c-cascader v-model="v2" :options="options" placement="bottomRight" placeholder="bottomRight" />
+    <c-cascader v-model="v3" :options="options" placement="topLeft" placeholder="topLeft" />
+    <c-cascader v-model="v4" :options="options" placement="topRight" placeholder="topRight" />
   </div>
 </template>
 ```
 
 :::
 
-## 自定义展开图标 expandIcon + 自动聚焦
+## 自定义展开图标
 
-`expandIcon` 替换默认 `›`；`autoFocus` 让组件挂载后立即聚焦输入框，常用于「打开弹窗后第一个表单项」场景。
+通过 `#expandIcon` 插槽替换默认的 `ChevronRight` 图标；`autoFocus` 让组件挂载后立即聚焦输入框，常用于「打开弹窗后第一个表单项」场景。
 
 :::demo
 
@@ -500,17 +504,21 @@ const options = [
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 300px">
-    <cc-cascader v-model="v1" :options="options" expand-icon="→" placeholder="自定义箭头 →" />
-    <cc-cascader v-model="v2" :options="options" auto-focus placeholder="autoFocus 自动聚焦" />
+    <c-cascader v-model="v1" :options="options" placeholder="自定义展开图标">
+      <template #expandIcon><c-icon name="ArrowRight" /></template>
+    </c-cascader>
+    <c-cascader v-model="v2" :options="options" auto-focus placeholder="autoFocus 自动聚焦" />
   </div>
 </template>
 ```
 
 :::
 
-## multiple 多选
+## 多选
 
-`multiple` 时叶子节点渲染 checkbox，勾选聚合写入；input wrap 展示 tag，点 × 移除。`modelValue` 变 `CascaderValuePath[]`。
+`multiple` 时叶子节点渲染 checkbox，勾选聚合写入；input wrap 展示 tag，点击标签的关闭按钮移除。`modelValue` 变 `CascaderValuePath[]`。
+
+每条勾选路径都会单独返回，不会合并为父节点。
 
 :::demo
 
@@ -539,14 +547,14 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" multiple placeholder="多选城市" />
+  <c-cascader v-model="value" :options="options" multiple placeholder="多选城市" />
   <p style="margin-top: 8px">v-model: {{ value }}</p>
 </template>
 ```
 
 :::
 
-## tag 折叠 maxTagCount / max-tag-placeholder
+## 折叠标签
 
 多选超出 `max-tag-count` 时，多余 tag 折叠为「+N」摘要；`#max-tag-placeholder` slot 接 `{ omittedValues }` 可自定义折叠文案。常用于一行 input 容纳不下的勾选列表场景（如「批量推送地区」表单字段）。
 
@@ -587,15 +595,15 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="cities" :options="options" multiple :max-tag-count="2" placeholder="批量推送地区">
+  <c-cascader v-model="cities" :options="options" multiple :max-tag-count="2" placeholder="批量推送地区">
     <template #max-tag-placeholder="{ omittedValues }"> 还有 {{ omittedValues.length }} 个地区 </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
 :::
 
-## tag 文本截断 maxTagTextLength
+## 截断标签文字
 
 `max-tag-text-length` 限制单个 tag 显示的最大字符数，超出末尾以 `…` 截断。适合「行政区全名过长」「角色名缩写」等场景。
 
@@ -622,60 +630,13 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" multiple :max-tag-text-length="6" placeholder="选择团队" />
+  <c-cascader v-model="value" :options="options" multiple :max-tag-text-length="6" placeholder="选择团队" />
 </template>
 ```
 
 :::
 
-## 键盘导航
-
-输入框聚焦时可全键盘操作：
-
-- 关闭状态下：`Enter` / `Space` / `↓` 打开面板
-- 打开状态下：`Esc` / `Tab` 关闭面板
-- 列模式：`↑ ↓` 在当前列移动 focus / `→` 在非叶子上展开下一列 / `←` 回到上一列 / `Enter` 选中
-- 搜索模式：`↑ ↓` 在结果列表移动 / `Enter` 选中
-
-:::demo
-
-```vue
-<script setup lang="ts">
-import { ref } from 'vue'
-
-const value = ref<string[] | null>(null)
-const options = [
-  {
-    value: 'zhejiang',
-    label: '浙江',
-    children: [
-      {
-        value: 'hangzhou',
-        label: '杭州',
-        children: [
-          { value: 'xihu', label: '西湖' },
-          { value: 'binjiang', label: '滨江' },
-        ],
-      },
-      { value: 'ningbo', label: '宁波', children: [{ value: 'haishu', label: '海曙' }] },
-    ],
-  },
-  {
-    value: 'jiangsu',
-    label: '江苏',
-    children: [{ value: 'nanjing', label: '南京', children: [{ value: 'gulou', label: '鼓楼' }] }],
-  },
-]
-</script>
-
-<template>
-  <cc-cascader v-model="value" :options="options" placeholder="试试 Enter / 方向键 / Esc" />
-</template>
-```
-
-:::
-
-## 自定义选项渲染 #option slot
+## 自定义选项
 
 `#option` slot 接 `{ option, path, index }`，替换列内每个 option 的 label 渲染区，可加图标、徽标、说明文字等。适合「显示部门 + 在编人数」「带状态点的地区列表」。
 
@@ -713,7 +674,7 @@ const options: Dept[] = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" placeholder="选择部门">
+  <c-cascader v-model="value" :options="options" placeholder="选择部门">
     <template #option="{ option }">
       <span style="display: inline-flex; align-items: center; gap: 8px">
         <span>{{ option.label }}</span>
@@ -722,13 +683,13 @@ const options: Dept[] = [
         >
       </span>
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
 :::
 
-## 自定义面板容器 #popup slot
+## 自定义面板
 
 `#popup` slot 包裹整个 popup 内容，scope 暴露 `default()` 用于渲染默认面板（列 / 搜索结果）。常用于在面板顶部追加标题 / 操作条、底部追加说明。
 
@@ -753,7 +714,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" placeholder="选择派送区域">
+  <c-cascader v-model="value" :options="options" placeholder="选择派送区域">
     <template #popup="{ default: defaultPopup }">
       <div
         style="padding: 8px 12px; border-bottom: 1px solid var(--ccui-color-border-secondary); font-size: 12px; color: var(--ccui-color-text-tertiary)"
@@ -762,13 +723,13 @@ const options = [
       </div>
       <component :is="defaultPopup" />
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
 :::
 
-## 自定义搜索结果 #search-option slot
+## 自定义搜索结果
 
 `#search-option` 接 `{ option, path, query }`，控制搜索面板内每条结果的渲染。常配合 `query` 做命中关键字高亮。
 
@@ -813,7 +774,7 @@ function splitForHighlight(label: string, q: string) {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" show-search placeholder="输入「江」试试高亮">
+  <c-cascader v-model="value" :options="options" show-search placeholder="输入「江」试试高亮">
     <template #search-option="{ path, query }">
       <span>
         <template v-for="(node, i) in path" :key="i">
@@ -825,13 +786,13 @@ function splitForHighlight(label: string, q: string) {
         </template>
       </span>
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
 :::
 
-## Variants
+## 外观变体
 
 录入组件统一 `variant` 形态。四档：`outlined`（默认）/ `filled` / `borderless` / `underlined`。
 
@@ -840,12 +801,12 @@ function splitForHighlight(label: string, q: string) {
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-cascader v-model="value" :variant="variant" :options="opts" placeholder="请选择" />
+  <c-cascader v-model="value" :variant="variant" :options="opts" placeholder="请选择" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const variant = ref('outlined')
 const value = ref([])
@@ -869,61 +830,67 @@ const opts = [
 
 ### Props
 
-| 参数              | 类型                                                       | 默认值               | 说明                                                          |
-| ----------------- | ---------------------------------------------------------- | -------------------- | ------------------------------------------------------------- |
-| modelValue        | `(string \| number)[] \| (string \| number)[][] \| null`   | --                   | 单选：路径数组；多选：路径数组的数组                          |
-| options           | `CascaderOption[]`                                         | `[]`                 | 数据源（递归 children）                                       |
-| fieldNames        | `{ label?, value?, children?, disabled? }`                 | `{}`                 | 字段名映射                                                    |
-| placeholder       | string                                                     | `请选择`             | 占位文案                                                      |
-| separator         | string                                                     | `' / '`              | 默认 displayRender 的拼接符                                   |
-| displayRender     | `(labels, selectedOptions) => string`                      | --                   | 自定义路径展示                                                |
-| changeOnSelect    | boolean                                                    | `false`              | 中间节点也可选并提交                                          |
-| disabled          | boolean                                                    | `false`              | 是否禁用                                                      |
-| clearable         | boolean                                                    | `true`               | 是否显示清除按钮                                              |
-| size              | `xs / sm / md / lg / xl`                                   | `'default'`          | 输入框尺寸                                                    |
-| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                 | 校验状态；置于 `FormItem` 时自动继承                          |
-| placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`       | 浮层方位                                                      |
-| popupClassName    | string                                                     | --                   | 浮层根元素自定义 class                                        |
-| popupAppendToBody | boolean                                                    | `false`              | 是否把浮层 Teleport 到 `document.body`                        |
-| getPopupContainer | `(trigger: HTMLElement \| null) => HTMLElement \| null`    | --                   | 自定义浮层挂载点                                              |
-| autoFocus         | boolean                                                    | `false`              | 挂载后自动 focus 输入框                                       |
-| inputReadOnly     | boolean                                                    | `true`               | 输入框只读                                                    |
-| transitionName    | string                                                     | `ccui-cascader-fade` | 浮层过渡名                                                    |
-| expandIcon        | string                                                     | `›`                  | 非叶子节点的展开图标                                          |
-| notFoundContent   | string                                                     | `暂无数据`           | 空数据文案                                                    |
-| expandTrigger     | `'click' \| 'hover'`                                       | `'click'`            | 列展开触发方式                                                |
-| multiple          | boolean                                                    | `false`              | 多选模式，modelValue 类型变为路径数组的数组                   |
-| maxTagCount       | number                                                     | `0`                  | 多选时 tag 最多显示数，超出折叠为「+N」摘要；0 表示不折叠     |
-| maxTagTextLength  | number                                                     | `0`                  | 单个 tag 显示的最大字符数，超出末尾以 `…` 截断；0 不截断      |
-| showSearch        | `boolean \| { filter?, sort?, limit? }`                    | `false`              | 启用搜索；对象形态支持 `filter` / `sort` / `limit`（默认 50） |
-| loadData          | `(path: CascaderOption[]) => Promise<void> \| void`        | --                   | 异步加载非叶子 children；option 用 `isLeaf:false` 显式标记    |
+| 属性名            | 说明                                                              | 类型                                                       | 默认值               |
+| ----------------- | ----------------------------------------------------------------- | ---------------------------------------------------------- | -------------------- |
+| modelValue        | 单选：路径数组；多选：路径数组的数组                              | `(string \| number)[] \| (string \| number)[][] \| null`   | —                    |
+| options           | 数据源（递归 children）                                           | `CascaderOption[]`                                         | `[]`                 |
+| fieldNames        | 字段名映射                                                        | `{ label?, value?, children?, disabled? }`                 | `{}`                 |
+| placeholder       | 占位文案                                                          | `string`                                                   | `请选择`             |
+| separator         | 默认 displayRender 的拼接符                                       | `string`                                                   | `' / '`              |
+| displayRender     | 自定义路径展示                                                    | `(labels, selectedOptions) => string`                      | —                    |
+| changeOnSelect    | 中间节点也可选并提交                                              | `boolean`                                                  | `false`              |
+| disabled          | 是否禁用                                                          | `boolean`                                                  | `false`              |
+| clearable         | 是否显示清除按钮                                                  | `boolean`                                                  | `true`               |
+| size              | 输入框尺寸                                                        | `xs / sm / md / lg / xl`                                   | `'default'`          |
+| status            | 校验状态；置于 `FormItem` 时自动继承                              | `'' \| 'error' \| 'warning' \| ...`                        | `''`                 |
+| placement         | 浮层方位                                                          | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`       |
+| popupClassName    | 浮层根元素自定义 class                                            | `string`                                                   | —                    |
+| popupAppendToBody | 是否把浮层 Teleport 到 `document.body`                            | `boolean`                                                  | `false`              |
+| getPopupContainer | 自定义浮层挂载点                                                  | `(trigger: HTMLElement \| null) => HTMLElement \| null`    | —                    |
+| autoFocus         | 挂载后自动 focus 输入框                                           | `boolean`                                                  | `false`              |
+| inputReadOnly     | 输入框只读                                                        | `boolean`                                                  | `true`               |
+| transitionName    | 浮层过渡名                                                        | `string`                                                   | `ccui-cascader-fade` |
+| expandIcon        | 非叶子节点的展开图标                                              | `string \| VNode`                                          | —                    |
+| notFoundContent   | 空数据文案                                                        | `string`                                                   | `暂无数据`           |
+| expandTrigger     | 列展开触发方式                                                    | `'click' \| 'hover'`                                       | `'click'`            |
+| multiple          | 多选模式，modelValue 类型变为路径数组的数组                       | `boolean`                                                  | `false`              |
+| maxTagCount       | 多选时 tag 最多显示数，超出折叠为「+N」摘要；0 表示不折叠         | `number`                                                   | `0`                  |
+| maxTagTextLength  | 单个 tag 显示的最大字符数，超出末尾以 `…` 截断；0 不截断          | `number`                                                   | `0`                  |
+| showSearch        | 启用搜索；对象形态支持 `filter` / `sort` / `limit`（默认 50）     | `boolean \| { filter?, sort?, limit? }`                    | `false`              |
+| loadData          | 异步加载非叶子 children；option 用 `isLeaf:false` 显式标记        | `(path: CascaderOption[]) => Promise<void> \| void`        | —                    |
+| classNames        | 为指定区域添加类名，可用区域为 `root`、`inputWrap`、`popup`       | `Partial<Record<区域名, string>>`                          | —                    |
+| styles            | 设置与 `classNames` 相同区域的内联样式                            | `Partial<Record<区域名, CSSProperties>>`                   | —                    |
+| ui                | 为指定区域添加类名，可用区域为 `root`、`input`、`popup`、`option` | `Partial<Record<区域名, string>>`                          | —                    |
+| unstyled          | 是否移除默认外观                                                  | `boolean`                                                  | `false`              |
 
 ### Events
 
-| 事件名               | 回调签名                                     | 触发时机                           |
-| -------------------- | -------------------------------------------- | ---------------------------------- |
-| update:modelValue    | `(value: (string \| number)[] \| null)`      | 路径提交或清除时                   |
-| change               | `(value, selectedOptions: CascaderOption[])` | 路径提交或清除时（带原始节点路径） |
-| popup-visible-change | `(open: boolean)`                            | 浮层打开 / 关闭时                  |
-| focus                | --                                           | 输入框聚焦                         |
-| blur                 | --                                           | 输入框失焦                         |
+| 事件名               | 说明                               | 回调参数                                     |
+| -------------------- | ---------------------------------- | -------------------------------------------- |
+| update:modelValue    | 路径提交或清除时                   | `(value: (string \| number)[] \| null)`      |
+| change               | 路径提交或清除时（带原始节点路径） | `(value, selectedOptions: CascaderOption[])` |
+| popup-visible-change | 浮层打开 / 关闭时                  | `(open: boolean)`                            |
+| focus                | 输入框聚焦                         | —                                            |
+| blur                 | 输入框失焦                         | —                                            |
 
 ### Slots
 
-| 名称                | scope                                    | 说明                                            |
-| ------------------- | ---------------------------------------- | ----------------------------------------------- |
-| option              | `{ option, path, index }`                | 自定义列内 option 渲染                          |
-| popup               | `{ default: () => VNode }`               | 包裹整个浮层内容；调用 `default()` 渲染默认面板 |
-| search-option       | `{ option, path, query }`                | 自定义搜索结果项渲染                            |
-| max-tag-placeholder | `{ omittedValues: CascaderValuePath[] }` | 多选 `maxTagCount` 折叠摘要 tag 内容            |
-| expandIcon          | `{ item, level }`                        | 非叶子节点展开箭头                              |
-| suffixIcon          | --                                       | 输入框后缀图标                                  |
-| clearIcon           | --                                       | 清除按钮图标                                    |
-| removeIcon          | --                                       | 多选 tag 删除图标                               |
+| 插槽名              | 说明                                            | 作用域参数                               |
+| ------------------- | ----------------------------------------------- | ---------------------------------------- |
+| option              | 自定义列内 option 渲染                          | `{ option, path, index }`                |
+| popup               | 包裹整个浮层内容；调用 `default()` 渲染默认面板 | `{ default: () => VNode }`               |
+| search-option       | 自定义搜索结果项渲染                            | `{ option, path, query }`                |
+| max-tag-placeholder | 多选 `maxTagCount` 折叠摘要 tag 内容            | `{ omittedValues: CascaderValuePath[] }` |
+| expandIcon          | 非叶子节点展开箭头                              | `{ item, level }`                        |
+| suffixIcon          | 输入框后缀图标                                  | —                                        |
+| clearIcon           | 清除按钮图标                                    | —                                        |
+| removeIcon          | 多选 tag 删除图标                               | —                                        |
 
-## 顶层常量
+### Types
 
-`showCheckedStrategy` 的取值常量：**不挂命名空间**，从 `@vaebe/ccui` 顶层 export。
+#### 顶层常量
+
+以下常量可从 `@vaebe/ccui` 导入。当前组件不支持通过 `showCheckedStrategy` 切换返回策略。
 
 ```ts
 import { CASCADER_SHOW_CHILD, CASCADER_SHOW_PARENT } from '@vaebe/ccui'
@@ -936,13 +903,3 @@ import { CASCADER_SHOW_CHILD, CASCADER_SHOW_PARENT } from '@vaebe/ccui'
 | -------------------- | ---------------------------------------------------------------- |
 | CASCADER_SHOW_CHILD  | `showCheckedStrategy` 取值：只输出最末级叶子节点（默认）         |
 | CASCADER_SHOW_PARENT | `showCheckedStrategy` 取值：父节点全部子节点都选中时只输出父节点 |
-
-> 当前 Cascader 尚未接入 `showCheckedStrategy` 这条 API；常量先 export 出去，方便外部代码提前引用，待后续接入实际逻辑时直接对接。
-
-## 已知限制（未交付）
-
-- **showCheckedStrategy**：multiple 模式下当前为「all」语义（每条勾选路径独立提交），未提供 `parent` / `child` 折叠策略。常量符号已顶层 export，未来接入实际逻辑后即可直接使用。
-
-## 尺寸与定制
-
-`size` 支持 `xs`、`sm`、`md`（默认外观）、`lg` 和 `xl`。兼容旧值 `small`、`default` 和 `large`。通过 `ui` 分别给根节点（`root`）、输入框（`input`）、弹层（`popup`）和选项（`option`）添加类名。设置 `unstyled` 可去掉默认外观，保留布局与键盘焦点。

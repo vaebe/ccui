@@ -6,7 +6,7 @@ Transfer.install = function (app: App): void {
   register(app, Transfer)
 }
 
-export { Transfer as CcTransfer }
+export { Transfer }
 
 export default {
   title: 'Transfer 穿梭框',

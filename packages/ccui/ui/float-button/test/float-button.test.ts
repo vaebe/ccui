@@ -5,7 +5,7 @@ import { compile } from 'sass'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { h, nextTick, ref } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcBackTop, CcFloatButton } from '../index'
+import { BackTop, FloatButton } from '../index'
 
 const ns = useNamespace('float-button', true)
 // 编译真实 SCSS 后检查最终选择器，避免只比较源码片段而漏掉 Sass 嵌套展开结果。
@@ -28,7 +28,7 @@ describe('floatButton', () => {
   })
 
   it('renders as button by default', () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { description: 'Help' },
     })
     expect(wrapper.element.tagName).toBe('BUTTON')
@@ -36,7 +36,7 @@ describe('floatButton', () => {
   })
 
   it('renders as anchor when href is set', () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { href: 'https://example.com', target: '_blank' },
     })
     expect(wrapper.element.tagName).toBe('A')
@@ -45,13 +45,13 @@ describe('floatButton', () => {
   })
 
   it('emits click event', async () => {
-    const wrapper = mount(CcFloatButton)
+    const wrapper = mount(FloatButton)
     await wrapper.trigger('click')
     expect(wrapper.emitted('click')).toBeTruthy()
   })
 
   it('renders badge when set', () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { badge: 9 },
     })
     expect(wrapper.find(ns.e('badge')).text()).toBe('9')
@@ -59,7 +59,7 @@ describe('floatButton', () => {
   })
 
   it('applies shape and type modifiers', () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { shape: 'square', type: 'primary' },
     })
     expect(wrapper.find(ns.m('square')).exists()).toBe(true)
@@ -67,7 +67,7 @@ describe('floatButton', () => {
   })
 
   it('description、icon、badge 与样式 props 动态更新', async () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { description: 'Help', icon: 'icon-help', badge: 1, shape: 'circle', type: 'default' },
     })
     expect(wrapper.find(ns.e('description')).text()).toBe('Help')
@@ -87,7 +87,7 @@ describe('floatButton', () => {
   it('description 与 icon slot 使用最新响应式内容', async () => {
     const description = ref('Help')
     const iconClass = ref('icon-help')
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       slots: {
         description: () => description.value,
         icon: () => h('i', { class: iconClass.value }),
@@ -106,7 +106,7 @@ describe('floatButton', () => {
   })
 
   it('透传纯图标按钮的可访问名称与原生 attrs', () => {
-    const wrapper = mount(CcFloatButton, {
+    const wrapper = mount(FloatButton, {
       props: { icon: 'icon-help' },
       attrs: { 'aria-label': '帮助', 'data-track': 'help' },
     })
@@ -147,7 +147,7 @@ describe('backTop', () => {
   })
 
   it('hidden initially when scroll is below threshold', () => {
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 400 },
     })
     expect(wrapper.find(ns.b()).exists()).toBe(false)
@@ -160,7 +160,7 @@ describe('backTop', () => {
     target.scrollTop = 120
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation(rafNow)
 
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, duration: 0, target },
       attachTo: document.body,
     })
@@ -178,7 +178,7 @@ describe('backTop', () => {
     target.id = 'scroll-root'
     document.body.appendChild(target)
 
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 10, target: '#scroll-root' },
       attachTo: document.body,
     })
@@ -199,7 +199,7 @@ describe('backTop', () => {
     target.scrollTop = 160
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation(rafNow)
 
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, duration: 0, target: () => target },
     })
     await nextTick()
@@ -212,7 +212,7 @@ describe('backTop', () => {
   it('visibilityHeight 动态变化时立即重算显隐', async () => {
     const target = document.createElement('div')
     target.scrollTop = 50
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, target },
     })
     await nextTick()
@@ -237,7 +237,7 @@ describe('backTop', () => {
     const cancelRaf = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {})
     const firstRemove = vi.spyOn(first, 'removeEventListener')
     const secondRemove = vi.spyOn(second, 'removeEventListener')
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, duration: 450, target: first },
     })
     await nextTick()
@@ -269,7 +269,7 @@ describe('backTop', () => {
       vi.fn(() => ({ matches: true }) as MediaQueryList),
     )
     vi.spyOn(window, 'requestAnimationFrame').mockImplementation(rafNow)
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, duration: 450, target },
       attrs: { 'aria-label': '返回顶部', 'data-track': 'back-top' },
     })
@@ -289,7 +289,7 @@ describe('backTop', () => {
   ])('BackTop 规范化%s class 且每个 token 只渲染一次', async (_kind, externalClass, expectedTokens) => {
     const target = document.createElement('div')
     target.scrollTop = 120
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, target },
       attrs: { class: externalClass },
     })
@@ -309,7 +309,7 @@ describe('backTop', () => {
     // jsdom 的 scrollY 在 window 自身或原型上，用 defineProperty 覆盖
     Object.defineProperty(window, 'scrollY', { get: () => 160, configurable: true })
 
-    const wrapper = mount(CcBackTop, {
+    const wrapper = mount(BackTop, {
       props: { visibilityHeight: 100, duration: 0 },
       attachTo: document.body,
     })

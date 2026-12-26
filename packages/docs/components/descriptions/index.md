@@ -2,11 +2,6 @@
 
 成组展示多个只读字段，常用于详情页 / 资料卡。
 
-## 何时使用
-
-- 详情页展示订单 / 用户 / 资源的属性。
-- 接口返回的多字段以"标签 + 值"形式呈现。
-
 ## 基本使用
 
 `items` 描述每条字段；默认 `column=3` 三列均分。
@@ -15,7 +10,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="用户信息"
     :items="[
       { label: '用户名', value: 'Alice' },
@@ -39,7 +34,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="订阅详情"
     bordered
     :column="2"
@@ -57,13 +52,13 @@
 
 ## 控制列数
 
-`column` 改变列数；某项的 `span` 可让它跨多列。
+`column` 设置每行的列数，`span` 设置单项占用的列数。下例中收件地址独占一行，上一行的电话会自动填满剩余两列。
 
 :::demo
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     bordered
     :column="3"
     :items="[
@@ -88,7 +83,7 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 6px">small</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     size="small"
     :column="3"
@@ -100,7 +95,7 @@
   />
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 6px">default</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     :column="3"
     :items="[
@@ -111,7 +106,7 @@
   />
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 6px">middle</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     size="middle"
     :column="3"
@@ -134,7 +129,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="商品详情"
     layout="vertical"
     bordered
@@ -150,7 +145,7 @@
 
 :::
 
-## 隐藏冒号 / 自定义样式
+## 字段标签与内容格式
 
 `colon=false` 隐藏冒号；每项可单独传 `labelStyle` / `contentStyle`。
 
@@ -158,19 +153,19 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     :colon="false"
     :column="2"
     :items="[
       {
         label: '用户名',
         value: 'Alice',
-        labelStyle: { color: '#1677ff', fontWeight: 600 },
+        labelStyle: { color: 'var(--ccui-primary)', fontWeight: 600 },
       },
       {
         label: '余额',
         value: '¥168.00',
-        contentStyle: { color: '#52c41a', fontWeight: 700 },
+        contentStyle: { color: 'var(--ccui-success)', fontWeight: 700 },
       },
     ]"
   />
@@ -181,34 +176,31 @@
 
 ## API
 
-### CcDescriptions Props
+### Props
 
-| 参数     | 类型                               | 默认值         | 说明               |
-| -------- | ---------------------------------- | -------------- | ------------------ |
-| title    | string                             | `''`           | 顶部标题           |
-| extra    | string                             | `''`           | 标题右端附加内容   |
-| bordered | boolean                            | `false`        | 表格风格的边框     |
-| column   | number                             | `3`            | 列数               |
-| size     | `'small' \| 'default' \| 'middle'` | `'default'`    | 尺寸               |
-| layout   | `'horizontal' \| 'vertical'`       | `'horizontal'` | label / value 排布 |
-| colon    | boolean                            | `true`         | 显示冒号           |
-| items    | `CcDescriptionsItem[]`             | —              | 描述项数据         |
+| 属性名   | 说明                                                                                                         | 类型                               | 默认值         |
+| -------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------- | -------------- |
+| title    | 顶部标题                                                                                                     | `string`                           | `''`           |
+| extra    | 标题右端附加内容                                                                                             | `string`                           | `''`           |
+| bordered | 表格风格的边框                                                                                               | `boolean`                          | `false`        |
+| column   | 列数                                                                                                         | `number`                           | `3`            |
+| size     | 尺寸                                                                                                         | `'small' \| 'default' \| 'middle'` | `'default'`    |
+| layout   | label / value 排布                                                                                           | `'horizontal' \| 'vertical'`       | `'horizontal'` |
+| colon    | 显示冒号                                                                                                     | `boolean`                          | `true`         |
+| items    | 描述项数据                                                                                                   | `CDescriptionsItem[]`              | —              |
+| ui       | 为指定区域添加类名，可用区域为 `root`、`header`、`title`、`extra`、`view`、`row`、`cell`、`label`、`content` | `Partial<Record<区域名, string>>`  | —              |
+| unstyled | 是否移除默认外观                                                                                             | `boolean`                          | `false`        |
 
-### CcDescriptionsItem
+### Types
 
-| 字段         | 类型               | 说明             |
-| ------------ | ------------------ | ---------------- |
-| label        | string             | 标签             |
-| value        | `string \| number` | 值               |
-| span         | number             | 跨列数（默认 1） |
-| labelStyle   | `CSSProperties`    | 单项 label 样式  |
-| contentStyle | `CSSProperties`    | 单项内容样式     |
+#### DescriptionsItem
+
+| 字段         | 说明             | 类型               |
+| ------------ | ---------------- | ------------------ |
+| label        | 标签             | `string`           |
+| value        | 值               | `string \| number` |
+| span         | 跨列数（默认 1） | `number`           |
+| labelStyle   | 单项 label 样式  | `CSSProperties`    |
+| contentStyle | 单项内容样式     | `CSSProperties`    |
 
 `id`、`aria-*`、`data-*` 等原生属性会透传到根节点。`column` 和 `span` 应使用正整数；无效值会按 1 列处理。
-
-## 样式定制
-
-通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
-
-- `CcDescriptions` 支持 `root`、`header`、`title`、`extra`、`view`、`row`、`cell`、`label`、`content`。
-- `CcDescriptionsItem` 支持 `root`、`label`、`content`。

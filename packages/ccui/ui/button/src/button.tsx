@@ -21,7 +21,7 @@ function isLoadingObject(value: unknown): value is ButtonLoadingObject {
 }
 
 export default defineComponent({
-  name: 'CcButton',
+  name: 'CButton',
   props: buttonProps,
   emits: ['click'],
   setup(props: ButtonProps, { slots, emit }) {

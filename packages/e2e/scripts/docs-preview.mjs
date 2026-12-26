@@ -16,9 +16,34 @@ try {
     await expect(page).toHaveURL(new URL(path, base).href)
     await page.reload()
     await expect(page.getByRole('heading', { level: 1 })).toContainText(name)
-    if (path === 'components/' || path === 'ai/') {
+    if (path === 'ai/') await expect(main.locator('a[href*="/ai/sender/"]')).toBeVisible()
+    if (path === 'components/') {
       const links = await main.getByRole('link').evaluateAll((nodes) => nodes.map((node) => node.href))
-      if (path === 'components/') expect(links).toContain(new URL('components/button/', base).href)
+      const cards = main.locator('.catalog > article > a')
+      const total = await cards.count()
+      expect(total).toBeGreaterThan(0)
+      const previews = main.locator('.catalog [data-preview][inert]')
+      await expect(previews.locator('.sample > *:first-child')).toHaveCount(total)
+      const time = main.locator('[data-preview="time-picker"] .ccui-time-picker')
+      await expect(time.locator('input')).toHaveValue('09:30:00')
+      await expect(time.locator('.ccui-time-picker__suffix svg')).toBeVisible()
+      await expect(page.locator('body')).not.toHaveAttribute('data-ccui-overlay-count')
+      for (const kind of ['modal', 'drawer']) {
+        const frame = main.locator(`[data-preview="${kind}"] iframe`)
+        await frame.scrollIntoViewIfNeeded()
+        await expect(frame.contentFrame().getByRole('dialog')).toBeVisible()
+      }
+      const search = main.getByRole('searchbox', { name: '搜索组件' })
+      await search.fill('按钮')
+      await expect(cards.filter({ hasText: 'Button 按钮' })).toBeVisible()
+      await search.fill('input-otp')
+      await expect(cards).toHaveCount(1)
+      await expect(cards).toHaveAttribute('href', new URL('components/input-otp/', base).pathname)
+      await search.press('Tab')
+      await expect(cards).toBeFocused()
+      await search.fill('')
+      await expect(cards).toHaveCount(total)
+      expect(links).toContain(new URL('components/button/', base).href)
       for (const link of new Set(links)) {
         if (link.startsWith(new URL(path, base).href)) {
           const response = await page.request.head(link)

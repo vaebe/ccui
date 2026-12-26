@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcCodeDiff } from '@vaebe/ccui-ai'
 const diff = ref('-周四发布\n+周五发布')
@@ -14,8 +14,8 @@ const diff = ref('-周四发布\n+周五发布')
 <template>
   <cc-code-diff call-id="A" :diff="diff" />
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-    <cc-button size="sm" @click="diff = diff.includes('周五') ? '-上午发布\n+下午发布' : '-周四发布\n+周五发布'"
-      >切换差异</cc-button
+    <Button size="sm" @click="diff = diff.includes('周五') ? '-上午发布\n+下午发布' : '-周四发布\n+周五发布'"
+      >切换差异</Button
     >
   </div>
 </template>

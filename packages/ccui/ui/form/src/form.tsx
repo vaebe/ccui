@@ -13,7 +13,7 @@ import { getPathKey } from './utils'
 import './form.scss'
 
 export default defineComponent({
-  name: 'CcForm',
+  name: 'CForm',
   props: formProps,
   emits: ['submit', 'validate', 'validate-failed', 'values-change'],
   setup(props: FormProps, { emit, expose, slots }) {

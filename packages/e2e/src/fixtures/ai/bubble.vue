@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcConfigProvider, enUS, zhCN } from '@vaebe/ccui'
+import { ConfigProvider, enUS, zhCN } from '@vaebe/ccui'
 import { CcBubble } from '@vaebe/ccui-ai'
 const alternate = ref(false)
 const expanded = ref(false)
 </script>
 <template>
-  <CcConfigProvider
+  <ConfigProvider
     :locale="alternate ? enUS : zhCN"
     :theme="{ mode: alternate ? 'dark' : 'light', token: { text: alternate ? '#abcdef' : '#123456' } }"
   >
@@ -19,5 +19,5 @@ const expanded = ref(false)
         ><button @click="expanded = !expanded">{{ expanded ? '收起' : '展开' }}</button></template
       >
     </CcBubble>
-  </CcConfigProvider>
+  </ConfigProvider>
 </template>

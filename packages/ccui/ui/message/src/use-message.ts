@@ -115,7 +115,7 @@ export function useMessage(): UseMessageReturn {
   }
 
   const holder: Component = defineComponent({
-    name: 'CcMessageHolder',
+    name: 'CMessageHolder',
     setup() {
       const cfg = useConfig()
       onBeforeUnmount(() => message.destroy())

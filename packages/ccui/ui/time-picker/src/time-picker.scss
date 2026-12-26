@@ -1,3 +1,4 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/picker';
 @use '../../shared/styles/suggestion';
 @use '../../style-var/index.scss' as *;
@@ -15,25 +16,29 @@
 
   &__columns {
     display: flex;
-    @include picker.styled {
-      border-bottom: 1px solid $ccui-color-border-secondary;
-    }
+    padding: 8px 4px;
+    font-variant-numeric: tabular-nums;
   }
 
   &__column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
     flex: 1;
+    gap: 4px;
     width: 56px;
-    max-height: 224px;
+    // 七行时间选项，行间留出六个间隙。
+    max-height: calc(7 * 28px + 6 * 4px);
     margin: 0;
-    padding: 4px 0;
+    padding: 0;
     list-style: none;
     overflow-y: auto;
+    @include scrollbar.thin;
+    overscroll-behavior: contain;
     @include picker.styled {
-      border-right: 1px solid $ccui-color-border-secondary;
-    }
-
-    &:last-child {
-      border-right: none;
+      &:not(:last-child) {
+        border-inline-end: 1px solid $ccui-color-border-secondary;
+      }
     }
   }
 
@@ -41,11 +46,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     height: 28px;
     margin: 0 4px;
     padding: 0 8px;
     @include picker.styled {
-      border-radius: $ccui-border-radius;
+      border-radius: var(--ccui-radius-small);
       color: $ccui-text;
     }
     cursor: pointer;
@@ -59,8 +65,9 @@
     &--selected,
     &--selected:hover {
       @include picker.styled {
-        background-color: $ccui-primary;
-        color: var(--ccui-on-primary);
+        background-color: var(--ccui-selected);
+        color: var(--ccui-primary);
+        font-weight: 600;
       }
     }
 
@@ -86,7 +93,10 @@
     display: flex;
     justify-content: flex-end;
     gap: 8px;
-    padding: 6px 8px;
+    padding: 8px;
+    @include picker.styled {
+      border-top: 1px solid $ccui-color-border-secondary;
+    }
   }
 
   &__footer-btn {

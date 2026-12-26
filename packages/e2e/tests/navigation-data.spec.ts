@@ -5,13 +5,13 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'navigation-data', 'navigation-data-fixtures')
 })
 
-test('[CcAffix] starts in normal flow before its target scrolls', async ({ page }) => {
+test('[Affix] starts in normal flow before its target scrolls', async ({ page }) => {
   const inner = page.getByTestId('affix-fixture').locator('.ccui-affix__inner')
   await expect(inner).not.toHaveClass(/fixed/)
   await expect(inner).not.toHaveCSS('position', 'fixed')
 })
 
-test('[CcAffix] pins to the viewport after crossing the configured offset', async ({ page }) => {
+test('[Affix] pins to the viewport after crossing the configured offset', async ({ page }) => {
   const fixture = page.getByTestId('affix-fixture')
   await fixture.locator('#e2e-affix-scroll').evaluate((element) => {
     element.scrollTop = 210
@@ -22,13 +22,13 @@ test('[CcAffix] pins to the viewport after crossing the configured offset', asyn
   await expect(inner).toHaveCSS('position', 'fixed')
 })
 
-test('[CcAnchor] renders configured destinations as links', async ({ page }) => {
+test('[Anchor] renders configured destinations as links', async ({ page }) => {
   const fixture = page.getByTestId('anchor-fixture')
   await expect(fixture.getByRole('link')).toHaveCount(2)
   await expect(fixture.getByRole('link', { name: 'Anchor section A' })).toHaveAttribute('href', '#e2e-anchor-a')
 })
 
-test('[CcAnchor] activates and scrolls to a clicked local target', async ({ page }) => {
+test('[Anchor] activates and scrolls to a clicked local target', async ({ page }) => {
   const fixture = page.getByTestId('anchor-fixture')
   const target = fixture.getByRole('link', { name: 'Anchor section B' })
   await target.click()
@@ -38,13 +38,13 @@ test('[CcAnchor] activates and scrolls to a clicked local target', async ({ page
     .toBeGreaterThan(100)
 })
 
-test('[CcCalendar] exposes the controlled initial month and selected date', async ({ page }) => {
+test('[Calendar] exposes the controlled initial month and selected date', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await expect(fixture.getByTestId('calendar-month')).toHaveText('2026-03')
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-03-15')
 })
 
-test('[CcCalendar] updates month and selected day through its header and grid', async ({ page }) => {
+test('[Calendar] updates month and selected day through its header and grid', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await fixture.getByTestId('calendar-next').click()
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-04-01')
@@ -52,7 +52,7 @@ test('[CcCalendar] updates month and selected day through its header and grid', 
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-04-20')
 })
 
-test('[CcCarousel] exposes region, tabs, and the initial visible panel', async ({ page }) => {
+test('[Carousel] exposes region, tabs, and the initial visible panel', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await expect(fixture.getByRole('region', { name: 'Carousel' })).toBeVisible()
   await expect(fixture.locator('[role="tabpanel"]').filter({ hasText: 'Carousel slide one' })).toHaveAttribute(
@@ -61,7 +61,7 @@ test('[CcCarousel] exposes region, tabs, and the initial visible panel', async (
   )
 })
 
-test('[CcCarousel] advances and synchronizes its controlled model', async ({ page }) => {
+test('[Carousel] advances and synchronizes its controlled model', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await fixture.getByRole('button', { name: 'Next slide' }).click()
   await expect(fixture.locator('[role="tabpanel"]').filter({ hasText: 'Carousel slide two' })).toHaveAttribute(
@@ -71,7 +71,7 @@ test('[CcCarousel] advances and synchronizes its controlled model', async ({ pag
   await expect(fixture.getByTestId('carousel-value')).toHaveText('1')
 })
 
-test('[CcCarousel] wraps to the previous slide from the controlled first slide', async ({ page }) => {
+test('[Carousel] wraps to the previous slide from the controlled first slide', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await fixture.getByRole('button', { name: 'Previous slide' }).click()
   await expect(fixture.getByTestId('carousel-value')).toHaveText('2')
@@ -81,7 +81,7 @@ test('[CcCarousel] wraps to the previous slide from the controlled first slide',
   )
 })
 
-test('[CcCarousel] indicator activation selects a specific slide', async ({ page }) => {
+test('[Carousel] indicator activation selects a specific slide', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   // 指示器按 WAI-ARIA Tabs 模式暴露为 tab，而不是普通按钮。
   const third = fixture.getByRole('tab', { name: 'Go to slide 3' })
@@ -90,7 +90,7 @@ test('[CcCarousel] indicator activation selects a specific slide', async ({ page
   await expect(fixture.getByTestId('carousel-value')).toHaveText('2')
 })
 
-test('[CcCarousel] supports ArrowRight and Home keyboard navigation', async ({ page }) => {
+test('[Carousel] supports ArrowRight and Home keyboard navigation', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   const carousel = fixture.getByRole('region', { name: 'Carousel' })
   await carousel.focus()
@@ -100,7 +100,7 @@ test('[CcCarousel] supports ArrowRight and Home keyboard navigation', async ({ p
   await expect(fixture.getByTestId('carousel-value')).toHaveText('0')
 })
 
-test('[CcCollapse] unstyled accordion keeps visible focus and keyboard operation', async ({ page }) => {
+test('[Collapse] unstyled accordion keeps visible focus and keyboard operation', async ({ page }) => {
   const group = page.locator('.custom-group')
   await expect(group).toHaveCSS('border-top-width', '0px')
   const header = group.locator('.custom-header')
@@ -110,13 +110,13 @@ test('[CcCollapse] unstyled accordion keeps visible focus and keyboard operation
   await expect(group.getByRole('region', { name: 'Accordion one' })).toBeVisible()
 })
 
-test('[CcCollapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
+test('[Collapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await expect(fixture.getByRole('button')).toHaveCount(3)
   await expect(fixture.getByRole('button', { name: 'Collapse panel one' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[CcCollapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
+test('[Collapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   await header.focus()
@@ -124,7 +124,7 @@ test('[CcCollapse] keeps a keyboard-expanded item controlled and visible', async
   await expect(header).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CcCollapseItem] links each item header to its panel', async ({ page }) => {
+test('[CollapseItem] links each item header to its panel', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   const controls = await header.getAttribute('aria-controls')
@@ -137,13 +137,13 @@ test('[CcCollapseItem] links each item header to its panel', async ({ page }) =>
   await expect(page.locator(`#${id}`)).toHaveCount(1)
 })
 
-test('[CcCollapseItem] reveals slotted item content after activation', async ({ page }) => {
+test('[CollapseItem] reveals slotted item content after activation', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await fixture.getByRole('button', { name: 'Collapse panel two' }).click()
   await expect(fixture.getByRole('region', { name: 'Collapse panel two' })).toContainText('Collapse content two')
 })
 
-test('[CcCollapse] accordion mode closes the previous item', async ({ page }) => {
+test('[Collapse] accordion mode closes the previous item', async ({ page }) => {
   const fixture = page.getByTestId('accordion-collapse')
   const first = fixture.getByRole('button', { name: 'Accordion one' })
   const second = fixture.getByRole('button', { name: 'Accordion two' })
@@ -154,7 +154,7 @@ test('[CcCollapse] accordion mode closes the previous item', async ({ page }) =>
   await expect(second).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CcCollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
+test('[CollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
   const item = page.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
   await item.click({ force: true })
@@ -163,7 +163,7 @@ test('[CcCollapseItem] disabled item ignores pointer and keyboard activation', a
   await expect(item).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[CcCollapse] external model updates replace the expanded set', async ({ page }) => {
+test('[Collapse] external model updates replace the expanded set', async ({ page }) => {
   const fixture = page.getByTestId('collapse-fixture')
   await fixture.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse panel one' }).click()
   await fixture.getByTestId('collapse-external').click()
@@ -171,23 +171,23 @@ test('[CcCollapse] external model updates replace the expanded set', async ({ pa
   await expect(fixture.getByRole('button', { name: 'Collapse panel two' })).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CcFloatButton] renders its description and badge count', async ({ page }) => {
+test('[FloatButton] renders its description and badge count', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   await expect(fixture.getByRole('button', { name: 'Fixture action' })).toBeVisible()
   await expect(fixture.locator('.ccui-float-button')).toContainText('2')
 })
 
-test('[CcFloatButton] emits clicks through its button semantics', async ({ page }) => {
+test('[FloatButton] emits clicks through its button semantics', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   await fixture.getByRole('button', { name: 'Fixture action' }).click()
   await expect(fixture.getByTestId('float-button-clicks')).toHaveText('1')
 })
 
-test('[CcBackTop] remains hidden below its visibility threshold', async ({ page }) => {
+test('[BackTop] remains hidden below its visibility threshold', async ({ page }) => {
   await expect(page.getByTestId('float-button-fixture').getByRole('button', { name: 'Back to top' })).toBeHidden()
 })
 
-test('[CcBackTop] becomes visible and restores its element scroll target', async ({ page }) => {
+test('[BackTop] becomes visible and restores its element scroll target', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   const scroller = fixture.locator('#e2e-backtop-scroll')
   await scroller.evaluate((element) => {
@@ -200,7 +200,7 @@ test('[CcBackTop] becomes visible and restores its element scroll target', async
   await expect.poll(() => scroller.evaluate((element) => element.scrollTop)).toBe(0)
 })
 
-test('[CcImage] loads its data source with explicit dimensions and alt text', async ({ page }) => {
+test('[Image] loads its data source with explicit dimensions and alt text', async ({ page }) => {
   // 可预览图片本身是带 button 角色的 img，名称仍由 alt 提供。
   const image = page.getByTestId('image-fixture').getByRole('button', { name: 'Fixture image' })
   await expect(image).toHaveCSS('width', '160px')
@@ -209,7 +209,7 @@ test('[CcImage] loads its data source with explicit dimensions and alt text', as
     .toBe(true)
 })
 
-test('[CcImage] opens its own preview and supports toolbar zoom', async ({ page }) => {
+test('[Image] opens its own preview and supports toolbar zoom', async ({ page }) => {
   await page.getByRole('button', { name: 'Fixture image' }).click()
   const overlay = page.locator('.ccui-image__preview-mask')
   await expect(overlay).toBeVisible()
@@ -217,7 +217,7 @@ test('[CcImage] opens its own preview and supports toolbar zoom', async ({ page 
   await expect(overlay.locator('.ccui-image__preview-img')).toHaveCSS('transform', /matrix\(1\.25/)
 })
 
-test('[CcImage] replaces a failed source with the configured fallback image', async ({ page }) => {
+test('[Image] replaces a failed source with the configured fallback image', async ({ page }) => {
   const image = page.getByTestId('image-fixture').getByRole('img', { name: 'Fallback image' })
   await expect.poll(() => image.getAttribute('src')).toContain('data:image/svg+xml')
   await expect
@@ -225,13 +225,13 @@ test('[CcImage] replaces a failed source with the configured fallback image', as
     .toBe(true)
 })
 
-test('[CcImagePreview] opens at the selected item and reports its counter', async ({ page }) => {
+test('[ImagePreview] opens at the selected item and reports its counter', async ({ page }) => {
   const fixture = page.getByTestId('image-fixture')
   await fixture.getByRole('button', { name: 'Preview B' }).click()
   await expect(page.locator('.ccui-image-preview__counter')).toHaveText('2 / 3')
 })
 
-test('[CcImagePreview] supports keyboard navigation and Escape dismissal', async ({ page }) => {
+test('[ImagePreview] supports keyboard navigation and Escape dismissal', async ({ page }) => {
   await page.getByRole('button', { name: 'Preview B' }).click()
   const overlay = page.locator('.ccui-image-preview__mask')
   await page.keyboard.press('ArrowRight')
@@ -241,20 +241,20 @@ test('[CcImagePreview] supports keyboard navigation and Escape dismissal', async
   await expect(page.getByRole('button', { name: 'Preview B' })).toBeFocused()
 })
 
-test('[CcImagePreview] renders every supplied item as a keyboard-reachable thumbnail', async ({ page }) => {
+test('[ImagePreview] renders every supplied item as a keyboard-reachable thumbnail', async ({ page }) => {
   const thumbnails = page.getByTestId('image-fixture').locator('.ccui-image-preview__thumb')
   await expect(thumbnails).toHaveCount(3)
   await expect(thumbnails.first()).toHaveAttribute('tabindex', '0')
 })
 
-test('[CcImagePreview] opens a thumbnail through Enter keyboard activation', async ({ page }) => {
+test('[ImagePreview] opens a thumbnail through Enter keyboard activation', async ({ page }) => {
   const thumbnail = page.getByRole('button', { name: 'Preview A' })
   await thumbnail.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.ccui-image-preview__img')).toHaveAttribute('alt', 'Preview A')
 })
 
-test('[CcImagePreview] resets zoom after toolbar zoom changes', async ({ page }) => {
+test('[ImagePreview] resets zoom after toolbar zoom changes', async ({ page }) => {
   await page.getByRole('button', { name: 'Preview A' }).click()
   const overlay = page.locator('.ccui-image-preview__mask')
   await overlay.getByRole('button', { name: 'zoom in' }).click()
@@ -262,13 +262,13 @@ test('[CcImagePreview] resets zoom after toolbar zoom changes', async ({ page })
   await expect(overlay.locator('.ccui-image-preview__img')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
 })
 
-test('[CcMasonry] distributes all items across configured columns', async ({ page }) => {
+test('[Masonry] distributes all items across configured columns', async ({ page }) => {
   const fixture = page.getByTestId('masonry-fixture')
   await expect(fixture.locator('.ccui-masonry__column')).toHaveCount(3)
   await expect(fixture.locator('.ccui-masonry__item')).toHaveCount(7)
 })
 
-test('[CcMasonry] creates three distinct nonzero geometric columns', async ({ page }) => {
+test('[Masonry] creates three distinct nonzero geometric columns', async ({ page }) => {
   const geometry = await page
     .getByTestId('masonry-fixture')
     .locator('.ccui-masonry__column')
@@ -279,7 +279,7 @@ test('[CcMasonry] creates three distinct nonzero geometric columns', async ({ pa
   expect(geometry.every(({ width }) => width > 0)).toBe(true)
 })
 
-test('[CcMasonry] recomputes responsive columns after a narrow viewport resize', async ({ page }) => {
+test('[Masonry] recomputes responsive columns after a narrow viewport resize', async ({ page }) => {
   const fixture = page.getByTestId('masonry-fixture')
   await expect(fixture.locator('.ccui-masonry__column')).toHaveCount(3)
   await page.setViewportSize({ width: 500, height: 800 })
@@ -287,7 +287,7 @@ test('[CcMasonry] recomputes responsive columns after a narrow viewport resize',
   await expect(fixture.locator('.ccui-masonry__item')).toHaveCount(7)
 })
 
-test('[CcMasonry] keeps item rectangles non-overlapping within each column', async ({ page }) => {
+test('[Masonry] keeps item rectangles non-overlapping within each column', async ({ page }) => {
   const overlaps = await page
     .getByTestId('masonry-fixture')
     .locator('.ccui-masonry__column')
@@ -302,13 +302,13 @@ test('[CcMasonry] keeps item rectangles non-overlapping within each column', asy
   expect(overlaps).not.toContain(true)
 })
 
-test('[CcMenu] exposes vertical menu orientation and initially unselected items', async ({ page }) => {
+test('[Menu] exposes vertical menu orientation and initially unselected items', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await expect(fixture.getByRole('menu').first()).toHaveAttribute('aria-orientation', 'vertical')
   await expect(fixture.getByRole('menuitemradio', { name: 'Menu Home' })).toHaveAttribute('aria-checked', 'false')
 })
 
-test('[CcMenu] synchronizes item selection and submenu expansion', async ({ page }) => {
+test('[Menu] synchronizes item selection and submenu expansion', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await fixture.getByRole('menuitem', { name: 'Menu Group' }).click()
   await expect(fixture.getByRole('menuitem', { name: 'Menu Group' })).toHaveAttribute('aria-expanded', 'true')
@@ -316,13 +316,13 @@ test('[CcMenu] synchronizes item selection and submenu expansion', async ({ page
   await expect(fixture.getByTestId('menu-selection')).toHaveText('sub-one')
 })
 
-test('[CcMenu] exposes disabled submenu items to assistive technology', async ({ page }) => {
+test('[Menu] exposes disabled submenu items to assistive technology', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await fixture.getByRole('menuitem', { name: 'Menu Group' }).click()
   await expect(fixture.getByRole('menuitemradio', { name: 'Sub Disabled' })).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('[CcMenu] selects a top-level item and updates its controlled output', async ({ page }) => {
+test('[Menu] selects a top-level item and updates its controlled output', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   const home = fixture.getByRole('menuitemradio', { name: 'Menu Home' })
   await home.click()
@@ -330,7 +330,7 @@ test('[CcMenu] selects a top-level item and updates its controlled output', asyn
   await expect(fixture.getByTestId('menu-selection')).toHaveText('home')
 })
 
-test('[CcMenu] moves keyboard focus between enabled top-level items', async ({ page }) => {
+test('[Menu] moves keyboard focus between enabled top-level items', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   const home = fixture.getByRole('menuitemradio', { name: 'Menu Home' })
   await home.focus()
@@ -338,34 +338,34 @@ test('[CcMenu] moves keyboard focus between enabled top-level items', async ({ p
   await expect(fixture.getByRole('menuitem', { name: 'Menu Group' })).toBeFocused()
 })
 
-test('[CcMenu] expands the focused submenu with ArrowRight', async ({ page }) => {
+test('[Menu] expands the focused submenu with ArrowRight', async ({ page }) => {
   const group = page.getByTestId('menu-fixture').getByRole('menuitem', { name: 'Menu Group' })
   await group.focus()
   await page.keyboard.press('ArrowRight')
   await expect(group).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CcPagination] marks the controlled current page in its navigation landmark', async ({ page }) => {
+test('[Pagination] marks the controlled current page in its navigation landmark', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await expect(fixture.getByRole('navigation')).toBeVisible()
   await expect(fixture.getByRole('button', { name: '1', exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('[CcPagination] updates controlled state when a page button is activated', async ({ page }) => {
+test('[Pagination] updates controlled state when a page button is activated', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '3', exact: true }).click()
   await expect(fixture.getByTestId('pagination-value')).toHaveText('3')
   await expect(fixture.getByRole('button', { name: '3', exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('[CcPagination] exposes disabled previous control at the first-page boundary', async ({ page }) => {
+test('[Pagination] exposes disabled previous control at the first-page boundary', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   const previous = fixture.getByRole('button', { name: '上一页' })
   await expect(previous).toHaveAttribute('aria-disabled', 'true')
   await expect(previous).toHaveAttribute('tabindex', '-1')
 })
 
-test('[CcPagination] next and previous controls synchronize the current page', async ({ page }) => {
+test('[Pagination] next and previous controls synchronize the current page', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '下一页' }).click()
   await expect(fixture.getByTestId('pagination-value')).toHaveText('2')
@@ -373,7 +373,7 @@ test('[CcPagination] next and previous controls synchronize the current page', a
   await expect(fixture.getByTestId('pagination-value')).toHaveText('1')
 })
 
-test('[CcPagination] disables next at the final page boundary', async ({ page }) => {
+test('[Pagination] disables next at the final page boundary', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.getByRole('button', { name: '5', exact: true }).click()
   const next = fixture.getByRole('button', { name: '下一页' })
@@ -381,7 +381,7 @@ test('[CcPagination] disables next at the final page boundary', async ({ page })
   await expect(next).toHaveAttribute('tabindex', '-1')
 })
 
-test('[CcPagination] page-size selection updates controlled size and page count', async ({ page }) => {
+test('[Pagination] page-size selection updates controlled size and page count', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   await fixture.locator('.ccui-pagination__size-select').selectOption('20')
   await expect(fixture.getByTestId('pagination-size')).toHaveText('20')
@@ -389,7 +389,7 @@ test('[CcPagination] page-size selection updates controlled size and page count'
   await expect(fixture.getByRole('button', { name: '4', exact: true })).toHaveCount(0)
 })
 
-test('[CcPagination] quick jumper clamps values to the final page', async ({ page }) => {
+test('[Pagination] quick jumper clamps values to the final page', async ({ page }) => {
   const fixture = page.getByTestId('pagination-fixture')
   const jumper = fixture.locator('.ccui-pagination__jumper-input')
   await jumper.fill('99')
@@ -398,13 +398,13 @@ test('[CcPagination] quick jumper clamps values to the final page', async ({ pag
   await expect(jumper).toHaveValue('5')
 })
 
-test('[CcTable] renders body rows from its data source', async ({ page }) => {
+test('[Table] renders body rows from its data source', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await expect(fixture.locator('tbody tr')).toHaveCount(3)
   await expect(fixture.locator('tbody tr').first()).toContainText('AliceAdams30')
 })
 
-test('[CcTable] sorts rows and updates aria-sort through its sortable header', async ({ page }) => {
+test('[Table] sorts rows and updates aria-sort through its sortable header', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   const age = fixture.getByRole('columnheader', { name: 'Age' })
   await age.click()
@@ -412,44 +412,44 @@ test('[CcTable] sorts rows and updates aria-sort through its sortable header', a
   await expect(fixture.locator('tbody tr').first()).toContainText('BobBrown10')
 })
 
-test('[CcTableColumn] renders each leaf declaration as a column header', async ({ page }) => {
+test('[TableColumn] renders each leaf declaration as a column header', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await expect(fixture.getByRole('columnheader', { name: 'First name' })).toBeVisible()
   await expect(fixture.getByRole('columnheader', { name: 'Last name' })).toBeVisible()
 })
 
-test('[CcTableColumn] resolves declared data indexes into cells', async ({ page }) => {
+test('[TableColumn] resolves declared data indexes into cells', async ({ page }) => {
   const row = page.getByTestId('declarative-table-fixture').locator('tbody tr').nth(1)
   await expect(row.locator('td')).toHaveText(['Bob', 'Brown', '10'])
 })
 
-test('[CcTableColumnGroup] spans its two declared child columns', async ({ page }) => {
+test('[TableColumnGroup] spans its two declared child columns', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: 'Person' })).toHaveAttribute('colspan', '2')
 })
 
-test('[CcTableColumnGroup] produces a two-row grouped table header', async ({ page }) => {
+test('[TableColumnGroup] produces a two-row grouped table header', async ({ page }) => {
   await expect(page.getByTestId('declarative-table-fixture').locator('thead tr')).toHaveCount(2)
 })
 
-test('[CcTableSummary] renders slotted summary content after body rows', async ({ page }) => {
+test('[TableSummary] renders slotted summary content after body rows', async ({ page }) => {
   const summary = page.getByTestId('table-summary-row')
   await expect(summary).toContainText('Total age60')
   await expect(summary.locator('td')).toHaveCount(2)
 })
 
-test('[CcTableSummary] remains stable when the body is sorted', async ({ page }) => {
+test('[TableSummary] remains stable when the body is sorted', async ({ page }) => {
   const fixture = page.getByTestId('declarative-table-fixture')
   await fixture.getByRole('columnheader', { name: 'Age' }).click()
   await expect(fixture.getByTestId('table-summary-row')).toContainText('Total age60')
 })
 
-test('[CcTree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
+test('[Tree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await expect(fixture.getByRole('tree')).toBeVisible()
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[CcTree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
+test('[Tree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('ArrowRight')
@@ -459,7 +459,7 @@ test('[CcTree] expands by keyboard and synchronizes selected child state', async
   await expect(page.getByTestId('tree-selection')).toHaveText('child-one')
 })
 
-test('[CcTree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
+test('[Tree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await expect(root).toHaveAttribute('aria-level', '1')
@@ -468,21 +468,21 @@ test('[CcTree] assigns correct hierarchy levels to roots and children', async ({
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toHaveAttribute('aria-level', '2')
 })
 
-test('[CcTree] omits expansion state from leaf nodes', async ({ page }) => {
+test('[Tree] omits expansion state from leaf nodes', async ({ page }) => {
   await expect(page.getByTestId('basic-tree').getByRole('treeitem', { name: 'Tree Leaf' })).not.toHaveAttribute(
     'aria-expanded',
     /.+/,
   )
 })
 
-test('[CcTree] moves focus to the last visible node with End', async ({ page }) => {
+test('[Tree] moves focus to the last visible node with End', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
   await expect(fixture.getByRole('treeitem', { name: 'Tree Leaf' })).toBeFocused()
 })
 
-test('[CcTree] returns focus to the first node with Home', async ({ page }) => {
+test('[Tree] returns focus to the first node with Home', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
@@ -490,7 +490,7 @@ test('[CcTree] returns focus to the first node with Home', async ({ page }) => {
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toBeFocused()
 })
 
-test('[CcTree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
+test('[Tree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -499,7 +499,7 @@ test('[CcTree] moves into the first child when ArrowRight is pressed twice', asy
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toBeFocused()
 })
 
-test('[CcTree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
+test('[Tree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -509,7 +509,7 @@ test('[CcTree] collapses an expanded parent with ArrowLeft', async ({ page }) =>
   await expect(root).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[CcTree] checkable mode updates checked state and controlled keys', async ({ page }) => {
+test('[Tree] checkable mode updates checked state and controlled keys', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check One' })
   await item.getByRole('checkbox').click()
@@ -517,7 +517,7 @@ test('[CcTree] checkable mode updates checked state and controlled keys', async 
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
 })
 
-test('[CcTree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
+test('[Tree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check Disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
@@ -527,7 +527,7 @@ test('[CcTree] disabled nodes ignore selection and checkbox operations', async (
   await expect(item.getByRole('checkbox')).toHaveAttribute('aria-checked', 'false')
 })
 
-test('[CcTree] lazy nodes load children on first expansion only', async ({ page }) => {
+test('[Tree] lazy nodes load children on first expansion only', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const lazy = fixture.getByRole('treeitem', { name: 'Lazy Root' })
   await lazy.locator('.ccui-tree__content').click()
@@ -538,7 +538,7 @@ test('[CcTree] lazy nodes load children on first expansion only', async ({ page 
   await expect(page.getByTestId('tree-load-count')).toHaveText('1')
 })
 
-test('[CcTree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
+test('[Tree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-filter').click()
   await expect(fixture.getByRole('treeitem', { name: 'Advanced Root' })).toBeVisible()
@@ -546,7 +546,7 @@ test('[CcTree] filter predicate retains matching nodes and their ancestors', asy
   await expect(fixture.getByRole('treeitem', { name: 'Check One' })).toHaveCount(0)
 })
 
-test('[CcTree] external controlled updates synchronize selection and checks', async ({ page }) => {
+test('[Tree] external controlled updates synchronize selection and checks', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-external-update').click()
   const selected = fixture.getByRole('treeitem', { name: 'Filter Match' })
@@ -556,7 +556,7 @@ test('[CcTree] external controlled updates synchronize selection and checks', as
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
 })
 
-test('[CcTable] unstyled data and pagination keep keyboard interaction without borders', async ({ page }) => {
+test('[Table] unstyled data and pagination keep keyboard interaction without borders', async ({ page }) => {
   const bare = page.getByTestId('bare-grid')
   const column = bare.getByRole('columnheader')
   await expect(column).toHaveCSS('border-bottom-width', '0px')
@@ -570,7 +570,7 @@ test('[CcTable] unstyled data and pagination keep keyboard interaction without b
   await expect(page.getByTestId('pagination-fixture').locator('[aria-current]')).toHaveCSS('border-bottom-width', '1px')
 })
 
-test('[CcImage] keeps the provider theme and returns keyboard focus after Escape', async ({ page }) => {
+test('[Image] keeps the provider theme and returns keyboard focus after Escape', async ({ page }) => {
   const source = page.getByRole('button', { name: 'Fixture image' })
   await source.press('Enter')
   const dialog = page.getByRole('dialog', { name: 'Fixture image' })
@@ -581,13 +581,13 @@ test('[CcImage] keeps the provider theme and returns keyboard focus after Escape
   await expect(source).toBeFocused()
 })
 
-test('[CcAvatar] falls back to unstyled custom text when the source fails', async ({ page }) => {
+test('[Avatar] falls back to unstyled custom text when the source fails', async ({ page }) => {
   const guest = page.getByTestId('image-fixture').locator('.guest')
   await expect(guest).toHaveText('VIP')
   await expect(guest).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
 })
 
-test('[CcUpload] previews and removes a local photo without uploading it', async ({ page }) => {
+test('[Upload] previews and removes a local photo without uploading it', async ({ page }) => {
   const fixture = page.getByTestId('image-fixture')
   await fixture.locator('input[type=file]').setInputFiles({
     name: 'local.svg',

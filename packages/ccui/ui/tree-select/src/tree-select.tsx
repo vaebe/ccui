@@ -29,7 +29,7 @@ import { useConfig } from '../../config-provider/src/config-provider'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcTree } from '../../tree'
+import { Tree } from '../../tree'
 import { treeSelectProps } from './tree-select-types'
 import './tree-select.scss'
 
@@ -56,7 +56,7 @@ function resolveFieldNames(input: TreeSelectFieldNames | undefined): ResolvedFie
   }
 }
 
-// 把 TreeSelect 的 fieldNames（label/value/children/disabled）映射到 cc-tree 的（title/key/children/disabled）。
+// 把 TreeSelect 的 fieldNames（label/value/children/disabled）映射到 c-tree 的（title/key/children/disabled）。
 function toTreeFieldNames(fn: ResolvedFieldNames): TreeFieldNames {
   return {
     title: fn.label,
@@ -107,7 +107,7 @@ function normalizeMultipleValue(v: unknown): TreeNodeKey[] {
 }
 
 export default defineComponent({
-  name: 'CcTreeSelect',
+  name: 'CTreeSelect',
   props: treeSelectProps,
   emits: ['update:modelValue', 'change', 'popup-visible-change', 'focus', 'blur'],
   setup(props: TreeSelectProps, { emit, slots }) {
@@ -136,8 +136,8 @@ export default defineComponent({
     })
     const searchValue = shallowRef('')
     // showSearch 启用时：
-    // - 用户传 filterTreeNode：包装为 cc-tree 的 (node, parentKeys) 签名，input 来自 searchValue
-    // - 未传 filterTreeNode：返回 undefined → cc-tree 走内置 title 子串匹配（基于 searchValue）
+    // - 用户传 filterTreeNode：包装为 c-tree 的 (node, parentKeys) 签名，input 来自 searchValue
+    // - 未传 filterTreeNode：返回 undefined → c-tree 走内置 title 子串匹配（基于 searchValue）
     // 当用户传 treeNodeFilterProp 且 fieldNames.label 不一致时，用 prop 字段子串匹配
     const effectiveFilter = computed<TreeFilterPredicate | undefined>(() => {
       if (!showSearchActive.value) return undefined
@@ -157,7 +157,7 @@ export default defineComponent({
           return String(v).toLowerCase().includes(inputVal.toLowerCase())
         }
       }
-      // 走 cc-tree 内置 title 子串匹配
+      // 走 c-tree 内置 title 子串匹配
       return undefined
     })
     const searchPlaceholderText = computed(
@@ -261,7 +261,7 @@ export default defineComponent({
         closePopup()
         return
       }
-      // 多选 + 非 checkable：用 cc-tree 的 multiple selectable
+      // 多选 + 非 checkable：用 c-tree 的 multiple selectable
       if (!props.treeCheckable) {
         emitChange(keys.length === 0 ? null : keys)
       }
@@ -341,7 +341,7 @@ export default defineComponent({
         baseProps.selectedKeys = selectedKeys.value
         baseProps.onSelect = (keys: TreeNodeKey[]) => onTreeSelect(keys)
       }
-      return h(CcTree, baseProps)
+      return h(Tree, baseProps)
     }
 
     function renderSearchBox() {

@@ -130,9 +130,10 @@ async function consume(dir, combined, archives, reportDir, result, offline) {
   pnpm(dir, 'exec', 'vite', 'build')
   result.build = 'passed'
   const declarations = read(join(dir, 'components.d.ts'))
-  for (const name of ['CcButton', combined ? 'CcSender' : 'CcModal']) {
+  for (const name of ['Button', combined ? 'CcSender' : 'Modal']) {
     const owner = name === 'CcSender' ? ai : base
-    assert.ok(declarations.includes(name + ": typeof import('" + owner + "')['" + name + "']"), name)
+    const registration = owner === ai ? name : 'C' + name
+    assert.ok(declarations.includes(registration + ": typeof import('" + owner + "')['" + name + "']"), name)
   }
   pnpm(dir, 'exec', 'vue-tsc', '--noEmit')
   result.types = 'passed'

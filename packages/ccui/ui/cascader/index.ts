@@ -6,7 +6,7 @@ Cascader.install = function (app: App): void {
   register(app, Cascader)
 }
 
-export { Cascader as CcCascader }
+export { Cascader }
 
 export { CASCADER_SHOW_CHILD, CASCADER_SHOW_PARENT } from './src/cascader-types'
 export type { CascaderShowCheckedStrategy } from './src/cascader-types'

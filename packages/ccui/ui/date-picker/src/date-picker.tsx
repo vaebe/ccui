@@ -1,3 +1,7 @@
+import { LastPage } from '@vaebe/ccui-icons/icons/last-page'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { FirstPage } from '@vaebe/ccui-icons/icons/first-page'
 import { Calendar } from '@vaebe/ccui-icons/icons/calendar'
 import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Dayjs } from 'dayjs'
@@ -101,7 +105,7 @@ function pad2(n: number): string {
 }
 
 export default defineComponent({
-  name: 'CcDatePicker',
+  name: 'CDatePicker',
   props: datePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur', 'panel-change'],
   setup(props: DatePickerProps, { emit, slots }) {
@@ -532,7 +536,7 @@ export default defineComponent({
               aria-label={superPrevAria}
               onClick={navSuperPrev}
             >
-              «
+              <FirstPage size={16} aria-hidden="true" />
             </button>
           )}
           <button
@@ -541,7 +545,7 @@ export default defineComponent({
             aria-label={prevAria}
             onClick={navPrev}
           >
-            ‹
+            <ChevronLeft size={16} aria-hidden="true" />
           </button>
           <span
             class={[ns.e('panel-label'), mode !== 'year' && ns.em('panel-label', 'clickable')]}
@@ -556,7 +560,7 @@ export default defineComponent({
             aria-label={nextAria}
             onClick={navNext}
           >
-            ›
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
           {showSuper && (
             <button
@@ -565,7 +569,7 @@ export default defineComponent({
               aria-label={superNextAria}
               onClick={navSuperNext}
             >
-              »
+              <LastPage size={16} aria-hidden="true" />
             </button>
           )}
         </div>

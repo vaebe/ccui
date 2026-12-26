@@ -1,4 +1,6 @@
-import { CcButton } from '../../button'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { Button } from '../../button'
 import type { Ref } from 'vue'
 import type { CalendarProps, dateItem } from './calendar-types'
 import dayjs from 'dayjs'
@@ -12,7 +14,7 @@ import './calendar.scss'
 const DEFAULT_WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
 export default defineComponent({
-  name: 'CcCalendar',
+  name: 'CCalendar',
   props: calendarProps,
   emits: ['change', 'update:modelValue'],
   setup(props: CalendarProps, { emit, slots }) {
@@ -202,7 +204,7 @@ export default defineComponent({
             class={[className, props.classNames?.cell, props.ui?.cell]}
             style={props.styles?.cell}
           >
-            {slots.dateCell ? slots.dateCell(dateCellOpts) : dateCellOpts.day}
+            {slots.dateCell ? slots.dateCell(dateCellOpts) : <span class={ns.e('number')}>{dateCellOpts.day}</span>}
           </div>
         )
       })
@@ -231,41 +233,38 @@ export default defineComponent({
       return (
         <div class={[ns.e('header'), props.classNames?.header, props.ui?.header]} style={props.styles?.header}>
           <div>{monthLabel.value}</div>
-          <div>
-            <CcButton
-              unstyled={props.unstyled}
-              type="primary"
-              plain={true}
-              disabled={props.readOnly}
-              onClick={() => {
-                changeMonth('lastMonth')
-              }}
-            >
-              {prevLabel.value}
-            </CcButton>
-            <CcButton
-              unstyled={props.unstyled}
-              type="primary"
-              plain={true}
-              disabled={props.readOnly || !!props.disabledDate?.(dayjs())}
-              onClick={() => {
-                setCurrentDate(dayjs().format('YYYY-MM-DD'))
-              }}
-            >
-              {todayLabel.value}
-            </CcButton>
-            <CcButton
-              unstyled={props.unstyled}
-              type="primary"
-              plain={true}
-              disabled={props.readOnly}
-              onClick={() => {
-                changeMonth('nextMonth')
-              }}
-            >
-              {nextLabel.value}
-            </CcButton>
-          </div>
+          {!props.readOnly && (
+            <div class={ns.e('actions')}>
+              <Button
+                unstyled={props.unstyled}
+                type="text"
+                size="sm"
+                circle
+                aria-label={prevLabel.value}
+                onClick={() => changeMonth('lastMonth')}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </Button>
+              <Button
+                unstyled={props.unstyled}
+                size="sm"
+                disabled={!!props.disabledDate?.(dayjs())}
+                onClick={() => setCurrentDate(dayjs().format('YYYY-MM-DD'))}
+              >
+                {todayLabel.value}
+              </Button>
+              <Button
+                unstyled={props.unstyled}
+                type="text"
+                size="sm"
+                circle
+                aria-label={nextLabel.value}
+                onClick={() => changeMonth('nextMonth')}
+              >
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </div>
+          )}
         </div>
       )
     }
@@ -292,7 +291,12 @@ export default defineComponent({
           role="grid"
           aria-readonly={props.readOnly}
           aria-label={monthLabel.value}
-          class={[ns.e('day-box'), props.classNames?.body, props.ui?.body]}
+          class={[
+            ns.e('day-box'),
+            slots.dateCell && ns.em('day-box', 'custom'),
+            props.classNames?.body,
+            props.ui?.body,
+          ]}
           style={props.styles?.body}
         >
           <div role="row" class={ns.e('week')}>

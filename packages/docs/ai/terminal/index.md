@@ -6,7 +6,7 @@
 
 ```vue
 <script setup lang="ts">
-import { CcButton } from '@vaebe/ccui'
+import { Button } from '@vaebe/ccui'
 import { ref } from 'vue'
 import { CcTerminal } from '@vaebe/ccui-ai'
 const output = ref('开始处理会议记录')
@@ -14,10 +14,10 @@ const output = ref('开始处理会议记录')
 <template>
   <cc-terminal call-id="A" :output="output" />
   <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px">
-    <cc-button size="sm" :disabled="output.includes('处理完毕')" @click="output += '\n提取 3 条待办\n处理完毕'"
-      >追加输出</cc-button
+    <Button size="sm" :disabled="output.includes('处理完毕')" @click="output += '\n提取 3 条待办\n处理完毕'"
+      >追加输出</Button
     >
-    <cc-button size="sm" @click="output = '开始处理会议记录'">重置</cc-button>
+    <Button size="sm" @click="output = '开始处理会议记录'">重置</Button>
   </div>
 </template>
 ```

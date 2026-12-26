@@ -1,36 +1,36 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcContent, CcFooter, CcHeader, CcLayout, CcSider } from '../index'
+import { Content, Footer, Header, Layout, Sider } from '../index'
 
 const ns = useNamespace('layout', true)
 const siderNs = useNamespace('layout-sider', true)
 
 describe('layout', () => {
-  it('renders CcLayout container', () => {
-    const wrapper = mount(CcLayout, { slots: { default: '<div>x</div>' } })
+  it('renders Layout container', () => {
+    const wrapper = mount(Layout, { slots: { default: '<div>x</div>' } })
     expect(wrapper.find(ns.b()).exists()).toBe(true)
   })
 
   it('forwards root attrs across layout primitives', () => {
-    expect(mount(CcLayout, { attrs: { 'data-testid': 'layout' } }).attributes('data-testid')).toBe('layout')
-    expect(mount(CcHeader, { attrs: { 'aria-label': 'header' } }).attributes('aria-label')).toBe('header')
-    expect(mount(CcContent, { attrs: { 'data-testid': 'content' } }).attributes('data-testid')).toBe('content')
-    expect(mount(CcFooter, { attrs: { 'data-testid': 'footer' } }).attributes('data-testid')).toBe('footer')
-    expect(mount(CcSider, { attrs: { 'aria-label': 'navigation' } }).attributes('aria-label')).toBe('navigation')
+    expect(mount(Layout, { attrs: { 'data-testid': 'layout' } }).attributes('data-testid')).toBe('layout')
+    expect(mount(Header, { attrs: { 'aria-label': 'header' } }).attributes('aria-label')).toBe('header')
+    expect(mount(Content, { attrs: { 'data-testid': 'content' } }).attributes('data-testid')).toBe('content')
+    expect(mount(Footer, { attrs: { 'data-testid': 'footer' } }).attributes('data-testid')).toBe('footer')
+    expect(mount(Sider, { attrs: { 'aria-label': 'navigation' } }).attributes('aria-label')).toBe('navigation')
   })
 
-  it('header / CcFooter / CcContent render proper tags', () => {
-    const w1 = mount(CcHeader, { slots: { default: 'h' } })
+  it('header / Footer / Content render proper tags', () => {
+    const w1 = mount(Header, { slots: { default: 'h' } })
     expect(w1.element.tagName).toBe('HEADER')
-    const w2 = mount(CcFooter, { slots: { default: 'f' } })
+    const w2 = mount(Footer, { slots: { default: 'f' } })
     expect(w2.element.tagName).toBe('FOOTER')
-    const w3 = mount(CcContent, { slots: { default: 'c' } })
+    const w3 = mount(Content, { slots: { default: 'c' } })
     expect(w3.element.tagName).toBe('MAIN')
   })
 
   it('sider renders aside with collapsed state', async () => {
-    const wrapper = mount(CcSider, { props: { defaultCollapsed: false }, slots: { default: 'menu' } })
+    const wrapper = mount(Sider, { props: { defaultCollapsed: false }, slots: { default: 'menu' } })
     expect(wrapper.element.tagName).toBe('ASIDE')
     expect(wrapper.find(siderNs.m('dark')).exists()).toBe(true)
     await wrapper.setProps({ collapsed: true })
@@ -38,20 +38,20 @@ describe('layout', () => {
   })
 
   it('sider trigger toggles collapsed', async () => {
-    const wrapper = mount(CcSider, { props: { collapsible: true }, slots: { default: 'menu' } })
+    const wrapper = mount(Sider, { props: { collapsible: true }, slots: { default: 'menu' } })
     await wrapper.find(siderNs.e('trigger')).trigger('click')
     expect(wrapper.emitted('update:collapsed')?.[0]).toEqual([true])
   })
 
   it('supports null trigger to hide the collapsible control', () => {
-    const wrapper = mount(CcSider, { props: { collapsible: true, trigger: null } })
+    const wrapper = mount(Sider, { props: { collapsible: true, trigger: null } })
     expect(wrapper.find(siderNs.e('trigger')).exists()).toBe(false)
   })
 
-  it('layout adds has-sider modifier when CcSider is registered', async () => {
+  it('layout adds has-sider modifier when Sider is registered', async () => {
     const wrapper = mount({
-      components: { CcLayout, CcSider, CcContent },
-      template: `<cc-layout><cc-sider>menu</cc-sider><cc-content>main</cc-content></cc-layout>`,
+      components: { Layout, Sider, Content },
+      template: `<Layout><Sider>menu</Sider><Content>main</Content></Layout>`,
     })
     await wrapper.vm.$nextTick()
     expect(wrapper.find(ns.m('has-sider')).exists()).toBe(true)
@@ -71,7 +71,7 @@ describe('layout', () => {
     const origMatchMedia = (window as any).matchMedia
     ;(window as any).matchMedia = () => fakeMql
 
-    const wrapper = mount(CcSider, {
+    const wrapper = mount(Sider, {
       props: { breakpoint: 'md', collapsible: true },
       slots: { default: 'menu' },
     })
@@ -99,7 +99,7 @@ describe('layout', () => {
     const origMatchMedia = (window as any).matchMedia
     ;(window as any).matchMedia = () => fakeMql
 
-    const wrapper = mount(CcSider, {
+    const wrapper = mount(Sider, {
       props: { breakpoint: 'md', collapsed: false, collapsible: true },
       slots: { default: 'menu' },
     })
@@ -115,7 +115,7 @@ describe('layout', () => {
   })
 
   it('zeroWidthTriggerStyle：collapsedWidth=0 + collapsed 时触发器应用 inline style', async () => {
-    const wrapper = mount(CcSider, {
+    const wrapper = mount(Sider, {
       props: {
         collapsible: true,
         collapsedWidth: 0,
@@ -134,7 +134,7 @@ describe('layout', () => {
   })
 
   it('zeroWidthTriggerStyle：仅在折叠态生效，展开态不挂', async () => {
-    const wrapper = mount(CcSider, {
+    const wrapper = mount(Sider, {
       props: {
         collapsible: true,
         collapsedWidth: 0,
@@ -152,7 +152,7 @@ describe('layout', () => {
 })
 
 it('allows styling the bare sidebar and its trigger independently', () => {
-  const sidebar = mount(CcSider, {
+  const sidebar = mount(Sider, {
     props: { unstyled: true, collapsible: true, ui: { root: 'rail', trigger: 'toggle' } },
     attrs: { class: 'navigation' },
   })

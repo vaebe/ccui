@@ -1,36 +1,36 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { CcAlert } from '@ccui/alert'
-import { CcAvatar } from '@ccui/avatar'
-import { CcBadge } from '@ccui/badge'
-import { CcBadgeRibbon } from '@ccui/badge-ribbon'
-import { CcBorderBeam } from '@ccui/border-beam'
-import { CcBreadcrumb, CcBreadcrumbItem } from '@ccui/breadcrumb'
-import { CcButton, CcButtonGroup } from '@ccui/button'
-import { CcButton3d } from '@ccui/button-3d'
-import { CcCard } from '@ccui/card'
-import { CcCardMeta } from '@ccui/card-meta'
-import { CcConfigProvider } from '@ccui/config-provider'
-import { CcDescriptions, CcDescriptionsItem } from '@ccui/descriptions'
-import { CcDivider } from '@ccui/divider'
-import { CcEmpty } from '@ccui/empty'
-import { CcFlex } from '@ccui/flex'
-import { CcCol, CcRow } from '@ccui/grid'
-import { CcIcon } from '@ccui/icon'
-import { CcContent, CcFooter, CcHeader, CcLayout, CcSider } from '@ccui/layout'
-import { CcProgress } from '@ccui/progress'
-import { CcResult } from '@ccui/result'
-import { CcSkeleton } from '@ccui/skeleton'
-import { CcSkeletonNode } from '@ccui/skeleton-node'
-import { CcPanel, CcSplitter } from '@ccui/splitter'
-import { CcSpace } from '@ccui/space'
-import { CcSpaceCompact } from '@ccui/space-compact'
-import { CcSpin } from '@ccui/spin'
-import { CcSteps } from '@ccui/steps'
-import { CcTag } from '@ccui/tag'
-import { CcTimeline, CcTimelineItem } from '@ccui/timeline'
-import { CcLink, CcParagraph, CcText, CcTitle, CcTypography } from '@ccui/typography'
-import { CcWatermark } from '@ccui/watermark'
+import { Alert } from '@ccui/alert'
+import { Avatar } from '@ccui/avatar'
+import { Badge } from '@ccui/badge'
+import { BadgeRibbon } from '@ccui/badge-ribbon'
+import { BorderBeam } from '@ccui/border-beam'
+import { Breadcrumb, BreadcrumbItem } from '@ccui/breadcrumb'
+import { Button, ButtonGroup } from '@ccui/button'
+import { Button3d } from '@ccui/button-3d'
+import { Card } from '@ccui/card'
+import { CardMeta } from '@ccui/card-meta'
+import { ConfigProvider } from '@ccui/config-provider'
+import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
+import { Divider } from '@ccui/divider'
+import { Empty } from '@ccui/empty'
+import { Flex } from '@ccui/flex'
+import { Col, Row } from '@ccui/grid'
+import { Icon } from '@ccui/icon'
+import { Content, Footer, Header, Layout, Sider } from '@ccui/layout'
+import { Progress } from '@ccui/progress'
+import { Result } from '@ccui/result'
+import { Skeleton } from '@ccui/skeleton'
+import { SkeletonNode } from '@ccui/skeleton-node'
+import { Panel, Splitter } from '@ccui/splitter'
+import { Space } from '@ccui/space'
+import { SpaceCompact } from '@ccui/space-compact'
+import { Spin } from '@ccui/spin'
+import { Steps } from '@ccui/steps'
+import { Tag } from '@ccui/tag'
+import { Timeline, TimelineItem } from '@ccui/timeline'
+import { Link, Paragraph, Text, Title, Typography } from '@ccui/typography'
+import { Watermark } from '@ccui/watermark'
 
 const plainCard = ref(false)
 const buttonClicks = ref(0)
@@ -50,7 +50,7 @@ function widenBorderBeamHost(): void {
 <template>
   <section class="display-fixtures" data-testid="display-fixtures">
     <section data-testid="display-feedback">
-      <CcAlert
+      <Alert
         type="warning"
         message="Storage almost full"
         description="Remove unused files"
@@ -59,44 +59,44 @@ function widenBorderBeamHost(): void {
         @close="alertCloses++"
       />
       <output data-testid="alert-close-count">{{ alertCloses }}</output>
-      <CcProgress :percent="42" />
-      <CcResult status="success" title="Payment complete" sub-title="Receipt is ready" />
-      <CcSpin tip="Loading preview"><div>Preview content</div></CcSpin>
+      <Progress :percent="42" />
+      <Result status="success" title="Payment complete" sub-title="Receipt is ready" />
+      <Spin tip="Loading preview"><div>Preview content</div></Spin>
     </section>
 
     <section data-testid="display-identity">
-      <cc-avatar name="Ada Lovelace" :width="48" :height="48" />
-      <cc-badge :count="120"><span>Inbox</span></cc-badge>
+      <Avatar name="Ada Lovelace" :width="48" :height="48" />
+      <Badge :count="120"><span>Inbox</span></Badge>
       <button @click="motion = false">Disable motion</button>
-      <cc-config-provider :motion="motion">
-        <cc-tag color="processing">Processing</cc-tag>
-        <cc-badge status="processing" />
-      </cc-config-provider>
-      <cc-badge-ribbon text="Featured" placement="end"><div>Ribbon content</div></cc-badge-ribbon>
-      <cc-border-beam color="#1677ff"><div>Beam content</div></cc-border-beam>
-      <cc-border-beam as-child :count="3" border-width="2px">
+      <ConfigProvider :motion="motion">
+        <Tag color="processing">Processing</Tag>
+        <Badge status="processing" />
+      </ConfigProvider>
+      <BadgeRibbon text="Featured" placement="end"><div>Ribbon content</div></BadgeRibbon>
+      <BorderBeam color="#1677ff"><div>Beam content</div></BorderBeam>
+      <BorderBeam as-child :count="3" border-width="2px">
         <div
           data-testid="border-beam-child-host"
           style="position: relative; overflow: hidden; border: 2px solid transparent; border-radius: 12px 12px 0 0"
         >
           Clipped beam content
         </div>
-      </cc-border-beam>
+      </BorderBeam>
       <div class="border-beam-dynamic-wrap" data-testid="border-beam-dynamic-wrap">
         <button type="button" @click="widenBorderBeamHost">Widen beam border</button>
-        <cc-border-beam as-child>
+        <BorderBeam as-child>
           <div class="border-beam-dynamic-host" data-testid="border-beam-dynamic-host">Dynamic beam content</div>
-        </cc-border-beam>
+        </BorderBeam>
       </div>
-      <cc-tag v-if="!tagClosed" color="success" closable @close="tagClosed = true">Stable</cc-tag>
+      <Tag v-if="!tagClosed" color="success" closable @close="tagClosed = true">Stable</Tag>
     </section>
 
     <section data-testid="display-navigation">
-      <CcBreadcrumb>
-        <CcBreadcrumbItem href="/home">Home</CcBreadcrumbItem>
-        <CcBreadcrumbItem>Components</CcBreadcrumbItem>
-      </CcBreadcrumb>
-      <CcSteps
+      <Breadcrumb>
+        <BreadcrumbItem href="/home">Home</BreadcrumbItem>
+        <BreadcrumbItem>Components</BreadcrumbItem>
+      </Breadcrumb>
+      <Steps
         v-model:current="currentStep"
         type="navigation"
         :items="[
@@ -105,89 +105,89 @@ function widenBorderBeamHost(): void {
           { title: 'Done', description: 'Finish setup' },
         ]"
       />
-      <cc-timeline>
-        <cc-timeline-item color="green">Project created</cc-timeline-item>
-        <cc-timeline-item type="warning">Review requested</cc-timeline-item>
-      </cc-timeline>
+      <Timeline>
+        <TimelineItem color="green">Project created</TimelineItem>
+        <TimelineItem type="warning">Review requested</TimelineItem>
+      </Timeline>
     </section>
 
     <section data-testid="display-actions">
-      <cc-button-group size="small">
-        <cc-button type="primary" @click="buttonClicks++">Primary action</cc-button>
-        <cc-button disabled>Unavailable action</cc-button>
-      </cc-button-group>
-      <cc-button-3d type="success" @click="buttonClicks++">3D action</cc-button-3d>
+      <ButtonGroup size="small">
+        <Button type="primary" @click="buttonClicks++">Primary action</Button>
+        <Button disabled>Unavailable action</Button>
+      </ButtonGroup>
+      <Button3d type="success" @click="buttonClicks++">3D action</Button3d>
       <output data-testid="display-button-clicks">{{ buttonClicks }}</output>
-      <cc-icon aria-label="Settings icon" size="24px" color="rgb(255, 0, 0)">
+      <Icon aria-label="Settings icon" size="24px" color="rgb(255, 0, 0)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" /></svg>
-      </cc-icon>
-      <cc-icon aria-label="Clickable icon" clickable @click="iconClicks++">+</cc-icon>
+      </Icon>
+      <Icon aria-label="Clickable icon" clickable @click="iconClicks++">+</Icon>
       <output data-testid="icon-click-count">{{ iconClicks }}</output>
     </section>
 
     <section data-testid="display-content">
       <button type="button" @click="plainCard = !plainCard">Toggle card style</button>
-      <cc-config-provider :theme="{ mode: 'dark', token: { text: '#ededab' } }">
-        <cc-card header="Release notes" :unstyled="plainCard" :ui="{ body: 'release-body' }">
-          <cc-card-meta title="Version 2" description="A stable release" />
-        </cc-card>
-      </cc-config-provider>
-      <cc-descriptions title="User profile" bordered :column="2">
-        <cc-descriptions-item label="Name">Grace Hopper</cc-descriptions-item>
-        <cc-descriptions-item label="Role">Admiral</cc-descriptions-item>
-      </cc-descriptions>
-      <cc-divider>More content</cc-divider>
-      <CcEmpty description="Nothing to display" />
+      <ConfigProvider :theme="{ mode: 'dark', token: { text: '#ededab' } }">
+        <Card header="Release notes" :unstyled="plainCard" :ui="{ body: 'release-body' }">
+          <CardMeta title="Version 2" description="A stable release" />
+        </Card>
+      </ConfigProvider>
+      <Descriptions title="User profile" bordered :column="2">
+        <DescriptionsItem label="Name">Grace Hopper</DescriptionsItem>
+        <DescriptionsItem label="Role">Admiral</DescriptionsItem>
+      </Descriptions>
+      <Divider>More content</Divider>
+      <Empty description="Nothing to display" />
     </section>
 
     <section data-testid="display-layout">
-      <cc-flex justify="space-between" align="center" :gap="12"><span>Flex A</span><span>Flex B</span></cc-flex>
-      <cc-row :gutter="16"><cc-col :span="8">Column A</cc-col><cc-col :span="16">Column B</cc-col></cc-row>
-      <cc-layout>
-        <cc-header>Site header</cc-header>
-        <cc-layout>
-          <cc-sider v-model:collapsed="siderCollapsed" :width="160" :collapsed-width="64" collapsible breakpoint="md">
+      <Flex justify="space-between" align="center" :gap="12"><span>Flex A</span><span>Flex B</span></Flex>
+      <Row :gutter="16"><Col :span="8">Column A</Col><Col :span="16">Column B</Col></Row>
+      <Layout>
+        <Header>Site header</Header>
+        <Layout>
+          <Sider v-model:collapsed="siderCollapsed" :width="160" :collapsed-width="64" collapsible breakpoint="md">
             Side navigation
-          </cc-sider>
-          <cc-content>Page content</cc-content>
-        </cc-layout>
-        <cc-footer>Site footer</cc-footer>
-      </cc-layout>
-      <cc-space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></cc-space>
-      <cc-space-compact><cc-button>Compact A</cc-button><cc-button>Compact B</cc-button></cc-space-compact>
+          </Sider>
+          <Content>Page content</Content>
+        </Layout>
+        <Footer>Site footer</Footer>
+      </Layout>
+      <Space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></Space>
+      <SpaceCompact><Button>Compact A</Button><Button>Compact B</Button></SpaceCompact>
       <output data-testid="sider-collapsed">{{ siderCollapsed }}</output>
     </section>
 
     <section data-testid="reading-layout" style="width: min(600px, 80vw); padding: 0; border: 0">
-      <cc-splitter style="height: 180px">
-        <cc-panel default-size="30%" min="20%" max="50%" :ui="{ root: 'left-pane' }">Notes</cc-panel>
-        <cc-panel>
-          <cc-content>
-            <cc-flex wrap :gap="8"
-              ><span style="width: 100px">Actions</span><span style="width: 100px">History</span></cc-flex
+      <Splitter style="height: 180px">
+        <Panel default-size="30%" min="20%" max="50%" :ui="{ root: 'left-pane' }">Notes</Panel>
+        <Panel>
+          <Content>
+            <Flex wrap :gap="8"
+              ><span style="width: 100px">Actions</span><span style="width: 100px">History</span></Flex
             >
-            <cc-paragraph :ellipsis="{ rows: 2, expandable: true }">{{ 'longword'.repeat(50) }}</cc-paragraph>
-          </cc-content>
-        </cc-panel>
-      </cc-splitter>
+            <Paragraph :ellipsis="{ rows: 2, expandable: true }">{{ 'longword'.repeat(50) }}</Paragraph>
+          </Content>
+        </Panel>
+      </Splitter>
     </section>
 
     <section data-testid="display-loading">
-      <CcSkeleton active avatar :paragraph="{ rows: 2 }" />
-      <CcSkeletonNode active width="80px" height="24px"><span>CcSkeleton custom node</span></CcSkeletonNode>
+      <Skeleton active avatar :paragraph="{ rows: 2 }" />
+      <SkeletonNode active width="80px" height="24px"><span>Skeleton custom node</span></SkeletonNode>
     </section>
 
     <section data-testid="display-typography">
-      <cc-typography>
-        <cc-title :level="3">Typography title</cc-title>
-        <cc-text strong>Strong text</cc-text>
-        <cc-paragraph code>const answer = 42</cc-paragraph>
-        <cc-link href="#display-target" target="_self">Documentation link</cc-link>
-      </cc-typography>
+      <Typography>
+        <Title :level="3">Typography title</Title>
+        <Text strong>Strong text</Text>
+        <Paragraph code>const answer = 42</Paragraph>
+        <Link href="#display-target" target="_self">Documentation link</Link>
+      </Typography>
     </section>
 
     <section id="display-target" data-testid="display-watermark">
-      <cc-watermark content="CCUI E2E"><div>Protected document</div></cc-watermark>
+      <Watermark content="CCUI E2E"><div>Protected document</div></Watermark>
     </section>
   </section>
 </template>

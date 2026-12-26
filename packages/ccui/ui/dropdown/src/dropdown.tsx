@@ -1,13 +1,13 @@
 import type { HTMLAttributes } from 'vue'
 import type { DropdownItem, DropdownProps } from './dropdown-types'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
-import CcPopover from '../../popover/src/popover'
+import Popover from '../../popover/src/popover'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { dropdownProps } from './dropdown-types'
 import './dropdown.scss'
 
 export default defineComponent({
-  name: 'CcDropdown',
+  name: 'CDropdown',
   props: dropdownProps,
   emits: ['select', 'update:visible', 'visible-change'],
   setup(props: DropdownProps, { emit, slots }) {
@@ -87,7 +87,7 @@ export default defineComponent({
     } satisfies HTMLAttributes
 
     return () => (
-      <CcPopover
+      <Popover
         {...triggerListeners}
         trigger={props.trigger}
         placement={props.placement}

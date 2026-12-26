@@ -1,3 +1,5 @@
+import { Remove } from '@vaebe/ccui-icons/icons/remove'
+import { Add } from '@vaebe/ccui-icons/icons/add'
 import type { CSSProperties, Slot, VNode, VNodeChild } from 'vue'
 import type {
   TableCellRenderProps,
@@ -99,7 +101,7 @@ function widthStyle(value: string | number | undefined): string | undefined {
 }
 
 export default defineComponent({
-  name: 'CcTable',
+  name: 'CTable',
   props: tableProps,
   emits: ['change', 'update:filters', 'update:sorter', 'update:selectedRowKeys', 'update:expandedRowKeys', 'expand'],
   setup(props: TableProps, { emit, slots }) {
@@ -109,7 +111,7 @@ export default defineComponent({
     const innerSelectedRowKeys = ref<TableSelectionKey[]>([])
     const innerExpandedRowKeys = ref<TableSelectionKey[]>([])
 
-    // L-2.12 模板式列收集：`<cc-table-column>` / `<cc-table-column-group>` 在挂载时调用 register。
+    // L-2.12 模板式列收集：`<c-table-column>` / `<c-table-column-group>` 在挂载时调用 register。
     // shallowRef + 手动 trigger 比 reactive Map 更稳，避免深层代理串扰 column 对象。
     const collectedEntries = new Map<symbol, { column: TableColumn; order: number; declarationOrder?: number }>()
     const collectedColumns = shallowRef<TableColumn[]>([])
@@ -738,7 +740,7 @@ export default defineComponent({
                     toggleExpand(record, key)
                   },
                 },
-                expanded ? '−' : '+',
+                h(expanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
               )
             : null,
         ],
@@ -1011,7 +1013,7 @@ export default defineComponent({
                               toggleExpand(record, key)
                             },
                           },
-                          isTreeExpanded ? '−' : '+',
+                          h(isTreeExpanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
                         )
                       : h('span', { style: { width: '14px', display: 'inline-block' } }),
                     cellContent,
@@ -1125,7 +1127,7 @@ export default defineComponent({
       return { fixedPosition, vnode: h('tfoot', tfootAttrs, content) }
     }
 
-    // L-2.12 渲染默认 slot：让 `<cc-table-column>` / `<cc-table-column-group>` / `<cc-table-summary>` 走完 setup
+    // L-2.12 渲染默认 slot：让 `<c-table-column>` / `<c-table-column-group>` / `<c-table-summary>` 走完 setup
     // 触发 register；这些组件自身 render() 返回 null，所以不会产生额外 DOM。
     // 用一层 display:none 包装保护：万一未来用户在 default slot 里混入了真实 DOM，也不会破坏表格布局。
     const renderHiddenChildren = () => {
@@ -1139,10 +1141,10 @@ export default defineComponent({
       const attachDeclarationOrder = (vnode: VNode): VNode => {
         const componentName =
           typeof vnode.type === 'object' && vnode.type !== null ? (vnode.type as { name?: string }).name : undefined
-        if (componentName === 'CcTableColumn' || componentName === 'CcTableColumnGroup') {
+        if (componentName === 'CTableColumn' || componentName === 'CTableColumnGroup') {
           return cloneVNode(vnode, { __ccuiDeclarationOrder: declarationOrder++ })
         }
-        if (componentName === 'CcTableSummary') {
+        if (componentName === 'CTableSummary') {
           return cloneVNode(vnode, { __ccuiDeclarationOrder: summaryDeclarationOrder++ })
         }
         if (vnode.type === Fragment && Array.isArray(vnode.children)) {

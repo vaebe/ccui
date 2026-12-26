@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { CcParagraph, CcText, CcTitle } from '../index'
+import { Paragraph, Text, Title } from '../index'
 
 // 给 jsdom 注入 navigator.clipboard
 const writeText = vi.fn(() => Promise.resolve())
@@ -18,26 +18,26 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-describe('CcTypography copyable (L-3.7)', () => {
+describe('Typography copyable (L-3.7)', () => {
   it('renders copy button when copyable=true', () => {
-    const wrapper = mount(CcText, { props: { copyable: true }, slots: { default: 'hello' } })
+    const wrapper = mount(Text, { props: { copyable: true }, slots: { default: 'hello' } })
     expect(wrapper.find('.ccui-typography__copy').exists()).toBe(true)
   })
 
   it('does not render copy button when copyable=false', () => {
-    const wrapper = mount(CcText, { props: { copyable: false }, slots: { default: 'hello' } })
+    const wrapper = mount(Text, { props: { copyable: false }, slots: { default: 'hello' } })
     expect(wrapper.find('.ccui-typography__copy').exists()).toBe(false)
   })
 
   it('click copy button calls navigator.clipboard.writeText with slot text', async () => {
-    const wrapper = mount(CcText, { props: { copyable: true }, slots: { default: 'hello world' } })
+    const wrapper = mount(Text, { props: { copyable: true }, slots: { default: 'hello world' } })
     await wrapper.find('.ccui-typography__copy').trigger('click')
     await nextTick()
     expect(writeText).toHaveBeenCalledWith('hello world')
   })
 
   it('copyable.text overrides slot text', async () => {
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { copyable: { text: 'override' } },
       slots: { default: 'visible' },
     })
@@ -47,7 +47,7 @@ describe('CcTypography copyable (L-3.7)', () => {
 
   it('onCopy callback fires with copied text', async () => {
     const onCopy = vi.fn()
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { copyable: { onCopy, text: 'x' } },
       slots: { default: 'foo' },
     })
@@ -58,7 +58,7 @@ describe('CcTypography copyable (L-3.7)', () => {
 
   it('icon swaps to copied state after click then resets', async () => {
     vi.useFakeTimers()
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { copyable: { copyableDelay: 100 } },
       slots: { default: 'a' },
     })
@@ -73,7 +73,7 @@ describe('CcTypography copyable (L-3.7)', () => {
   })
 
   it('uses copy-icon slot when provided with { copied } scope', async () => {
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { copyable: true },
       slots: {
         default: 'a',
@@ -88,7 +88,7 @@ describe('CcTypography copyable (L-3.7)', () => {
   })
 
   it('renders custom tooltips array as title attribute', async () => {
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { copyable: { tooltips: ['复制我', '搞定了'] } },
       slots: { default: 'a' },
     })
@@ -96,21 +96,21 @@ describe('CcTypography copyable (L-3.7)', () => {
   })
 })
 
-describe('CcTypography editable (L-3.7)', () => {
+describe('Typography editable (L-3.7)', () => {
   it('renders edit button when editable=true', () => {
-    const wrapper = mount(CcText, { props: { editable: true }, slots: { default: 'hi' } })
+    const wrapper = mount(Text, { props: { editable: true }, slots: { default: 'hi' } })
     expect(wrapper.find('.ccui-typography__edit').exists()).toBe(true)
   })
 
   it('click edit button switches to textarea editing mode', async () => {
-    const wrapper = mount(CcText, { props: { editable: true }, slots: { default: 'hi' } })
+    const wrapper = mount(Text, { props: { editable: true }, slots: { default: 'hi' } })
     await wrapper.find('.ccui-typography__edit').trigger('click')
     expect(wrapper.find('.ccui-typography__edit-input').exists()).toBe(true)
   })
 
   it('Enter key emits onChange with new value', async () => {
     const onChange = vi.fn()
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { editable: { onChange } },
       slots: { default: 'old' },
     })
@@ -125,7 +125,7 @@ describe('CcTypography editable (L-3.7)', () => {
   it('Escape key cancels edit without onChange', async () => {
     const onChange = vi.fn()
     const onCancel = vi.fn()
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { editable: { onChange, onCancel } },
       slots: { default: 'old' },
     })
@@ -136,7 +136,7 @@ describe('CcTypography editable (L-3.7)', () => {
   })
 
   it("triggerType=['text'] makes the text itself clickable to edit", async () => {
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { editable: { triggerType: ['text'] } },
       slots: { default: 'hi' },
     })
@@ -147,7 +147,7 @@ describe('CcTypography editable (L-3.7)', () => {
   })
 
   it('uses edit-icon slot', async () => {
-    const wrapper = mount(CcText, {
+    const wrapper = mount(Text, {
       props: { editable: true },
       slots: { default: 'a', 'edit-icon': () => 'EDIT' },
     })
@@ -155,14 +155,14 @@ describe('CcTypography editable (L-3.7)', () => {
   })
 })
 
-describe('CcTypography ellipsis (L-3.7)', () => {
+describe('Typography ellipsis (L-3.7)', () => {
   it('applies --ellipsis modifier when ellipsis=true', () => {
-    const wrapper = mount(CcParagraph, { props: { ellipsis: true }, slots: { default: 'long text' } })
+    const wrapper = mount(Paragraph, { props: { ellipsis: true }, slots: { default: 'long text' } })
     expect(wrapper.find('.ccui-typography--ellipsis').exists()).toBe(true)
   })
 
   it('applies --ellipsis-N modifier for multi rows', () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 3 } },
       slots: { default: 'long text' },
     })
@@ -170,7 +170,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('renders expand button when expandable=true', () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 2, expandable: true } },
       slots: { default: 'long text' },
     })
@@ -180,7 +180,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
 
   it('click expand toggles state and removes --ellipsis class', async () => {
     const onExpand = vi.fn()
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 2, expandable: true, onExpand } },
       slots: { default: 'long text' },
     })
@@ -190,7 +190,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('collapsible mode shows collapse button after expanding', async () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 2, expandable: 'collapsible' } },
       slots: { default: 'long' },
     })
@@ -200,7 +200,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('uses expand-text / collapse-text slots', async () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 2, expandable: 'collapsible' } },
       slots: {
         default: 'a',
@@ -214,7 +214,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('tooltip=true sets title attribute from slot text', () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { tooltip: true } },
       slots: { default: 'long content here' },
     })
@@ -222,15 +222,15 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('tooltip=string uses string as title', () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { tooltip: 'custom tip' } },
       slots: { default: 'a' },
     })
     expect(wrapper.attributes('title')).toBe('custom tip')
   })
 
-  it('CcTitle component supports ellipsis with rows', () => {
-    const wrapper = mount(CcTitle, {
+  it('Title component supports ellipsis with rows', () => {
+    const wrapper = mount(Title, {
       props: { level: 2, ellipsis: { rows: 2 } },
       slots: { default: 'long title' },
     })
@@ -238,7 +238,7 @@ describe('CcTypography ellipsis (L-3.7)', () => {
   })
 
   it('expandable=true expanded does not show collapse (one-way)', async () => {
-    const wrapper = mount(CcParagraph, {
+    const wrapper = mount(Paragraph, {
       props: { ellipsis: { rows: 2, expandable: true } },
       slots: { default: 'a' },
     })

@@ -33,7 +33,7 @@ function normalizeMask(mask: boolean | string): string | null {
 const MAX_OTP_LENGTH = 64
 
 export default defineComponent({
-  name: 'CcInputOtp',
+  name: 'CInputOtp',
   inheritAttrs: false,
   props: inputOtpProps,
   emits: ['update:modelValue', 'change', 'complete', 'focus', 'blur'],

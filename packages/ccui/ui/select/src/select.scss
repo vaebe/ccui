@@ -1,5 +1,10 @@
+@use '../../shared/styles/scrollbar';
 @use '../../shared/styles/suggestion';
 .ccui-select {
+  &__virtual {
+    @include scrollbar.thin;
+  }
+
   @include suggestion.trigger(ccui-select, selector, 220px);
   @include suggestion.tags(ccui-select);
   &__selector {
@@ -44,6 +49,7 @@
   &__list {
     max-height: 240px;
     overflow: auto;
+    @include scrollbar.thin;
   }
   &__virtual &__list {
     max-height: none;
