@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -22,6 +23,8 @@ export type MentionsVariant = 'outlined' | 'filled' | 'borderless' | 'underlined
 export type MentionsStatus = '' | 'error' | 'warning'
 
 export const mentionsProps = {
+  ...uiProps<'input' | 'popup' | 'option'>(),
+  size: { type: String as PropType<ControlSize>, default: 'md' },
   modelValue: {
     type: String as PropType<string | null>,
     default: undefined,

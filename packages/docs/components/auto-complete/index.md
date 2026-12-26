@@ -1,4 +1,4 @@
-# AutoComplete 自动完成
+# CcAutoComplete 自动完成
 
 输入框 + 浮层下拉建议项。区别于 Select：值可以是任意字符串（不限于选项），适合做地址、邮箱、商品名、关键词等"补全"场景。
 
@@ -17,7 +17,13 @@ const options = ['张三', '李四', '王五', '赵六']
 </script>
 
 <template>
-  <c-auto-complete v-model="value" :options="options" placeholder="输入名字" />
+  <cc-auto-complete
+    size="md"
+    :ui="{ popup: 'suggestions' }"
+    v-model="value"
+    :options="options"
+    placeholder="输入名字"
+  />
   <div style="margin-top: 8px; color: var(--ccui-color-text-tertiary)">value: {{ value }}</div>
 </template>
 ```
@@ -44,7 +50,7 @@ const options = [
 </script>
 
 <template>
-  <c-auto-complete v-model="value" :options="options" placeholder="输入邮箱后缀" allow-clear />
+  <cc-auto-complete v-model="value" :options="options" placeholder="输入邮箱后缀" allow-clear />
 </template>
 ```
 
@@ -75,9 +81,9 @@ function startsWith(input: string, option: { value: string }) {
 </script>
 
 <template>
-  <c-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
-  <c-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
-  <c-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
+  <cc-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
+  <cc-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
+  <cc-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
 </template>
 ```
 
@@ -97,7 +103,12 @@ const value = ref('')
 </script>
 
 <template>
-  <c-auto-complete v-model="value" :options="['Apple', 'apple', 'APPLE']" case-sensitive placeholder="case-sensitive" />
+  <cc-auto-complete
+    v-model="value"
+    :options="['Apple', 'apple', 'APPLE']"
+    case-sensitive
+    placeholder="case-sensitive"
+  />
 </template>
 ```
 
@@ -124,9 +135,9 @@ const opts = ['Apple', 'Banana', 'Cherry']
 </script>
 
 <template>
-  <c-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
-  <c-auto-complete v-model="v" :options="opts" placeholder="default" />
-  <c-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
+  <cc-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
+  <cc-auto-complete v-model="v" :options="opts" placeholder="default" />
+  <cc-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
 </template>
 ```
 
@@ -150,7 +161,7 @@ const rules = { keyword: [{ required: true, message: '请输入关键词', trigg
 <template>
   <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
     <c-form-item name="keyword" label="关键词" prop="keyword">
-      <c-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
+      <cc-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
     </c-form-item>
     <c-form-item :wrapper-col="{ span: 24 }">
       <c-button type="primary" @click="formRef?.validate()">校验</c-button>
@@ -174,7 +185,7 @@ const v = ref('')
 </script>
 
 <template>
-  <c-auto-complete v-model="v" :options="['Apple', 'Banana', 'Cherry']" popup-append-to-body />
+  <cc-auto-complete v-model="v" :options="['Apple', 'Banana', 'Cherry']" popup-append-to-body />
 </template>
 ```
 
@@ -191,7 +202,7 @@ const v = ref('')
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
+  <cc-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
 </template>
 
 <script setup>
@@ -218,7 +229,7 @@ const opts = ['gmail.com', 'qq.com', '163.com']
 | readonly                 | boolean                                                    | `false`                   | 是否只读；只读时不打开候选浮层                   |
 | allowClear               | boolean                                                    | `false`                   | 显示一键清空按钮                                 |
 | clearIcon                | `string \| VNode`                                          | --                        | 自定义清除图标，也可使用 `clearIcon` 插槽        |
-| size                     | `'small' \| 'default' \| 'large'`                          | `'default'`               | 输入框尺寸                                       |
+| size                     | `xs / sm / md / lg / xl`                                   | `'default'`               | 输入框尺寸                                       |
 | status                   | `'' \| 'error' \| 'warning' \| 'success' \| 'validating'`  | `''`                      | 校验状态；置于 `FormItem` 时自动继承             |
 | filterOption             | `boolean \| (input, option) => boolean`                    | `true`                    | 过滤逻辑                                         |
 | caseSensitive            | boolean                                                    | `false`                   | 是否区分大小写（仅默认 includes 过滤生效）       |
@@ -259,3 +270,7 @@ const opts = ['gmail.com', 'qq.com', '163.com']
 ## 已知限制（未交付）
 
 - **virtual list（候选项虚拟滚动）**：选项 > 1000 时性能未优化，复用 Tree/Select 的 use-virtual-list 留后续。
+
+## 尺寸与定制
+
+`size` 支持 `xs`、`sm`、`md`（默认外观）、`lg` 和 `xl`。兼容旧值 `small`、`default` 和 `large`。通过 `ui` 分别给根节点（`root`）、输入框（`input`）、弹层（`popup`）和选项（`option`）添加类名。设置 `unstyled` 可去掉默认外观，保留布局与键盘焦点。

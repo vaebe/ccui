@@ -1,4 +1,4 @@
-# Mentions 提及
+# CcMentions 提及
 
 带「@提及」语法的多行输入框。在 textarea 中输入特定 prefix（默认 `@`）后弹出候选浮层，选中后插入 `@username ` 到光标位置。常见于评论、IM、协作工具的 @ 队友、`#` 话题、`/` 命令场景。
 
@@ -17,7 +17,14 @@ const users = ['anna', 'alice', 'bob', 'charlie', 'dora']
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="users" placeholder="输入 @ 提及别人" :rows="4" />
+  <cc-mentions
+    size="md"
+    :ui="{ popup: 'suggestions' }"
+    v-model="value"
+    :options="users"
+    placeholder="输入 @ 提及别人"
+    :rows="4"
+  />
 </template>
 ```
 
@@ -43,7 +50,7 @@ const team = [
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="team" :rows="3" />
+  <cc-mentions v-model="value" :options="team" :rows="3" />
 </template>
 ```
 
@@ -64,7 +71,7 @@ const allOpts = ['anna', 'todo', 'bug', 'feature']
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="allOpts" :prefix="['@', '#']" placeholder="@ 提及人 / # 关联标签" :rows="3" />
+  <cc-mentions v-model="value" :options="allOpts" :prefix="['@', '#']" placeholder="@ 提及人 / # 关联标签" :rows="3" />
 </template>
 ```
 
@@ -84,7 +91,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="['anna', 'bob']" split=", " :rows="2" />
+  <cc-mentions v-model="value" :options="['anna', 'bob']" split=", " :rows="2" />
 </template>
 ```
 
@@ -109,7 +116,7 @@ function startsWith(input: string, opt: { value: string }) {
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="opts" :filter-option="startsWith" :rows="2" />
+  <cc-mentions v-model="value" :options="opts" :filter-option="startsWith" :rows="2" />
 </template>
 ```
 
@@ -132,9 +139,9 @@ const opts = ['Anna', 'ALICE', 'bob']
 
 <template>
   <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">caseSensitive=false（默认，An 也能匹配 Anna）</p>
-  <c-mentions v-model="v1" :options="opts" :rows="2" />
+  <cc-mentions v-model="v1" :options="opts" :rows="2" />
   <p style="margin: 12px 0 4px; color: var(--ccui-color-text-secondary)">caseSensitive=true（必须严格大小写）</p>
-  <c-mentions v-model="v2" :options="opts" case-sensitive :rows="2" />
+  <cc-mentions v-model="v2" :options="opts" case-sensitive :rows="2" />
 </template>
 ```
 
@@ -156,11 +163,11 @@ const v2 = ref('')
 
 <template>
   <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">autoSize=true（无限制）</p>
-  <c-mentions v-model="v1" :options="['anna', 'bob']" auto-size placeholder="多输几行回车试试" />
+  <cc-mentions v-model="v1" :options="['anna', 'bob']" auto-size placeholder="多输几行回车试试" />
   <p style="margin: 12px 0 4px; color: var(--ccui-color-text-secondary)">
     autoSize=&#123; minRows: 2, maxRows: 6 &#125;
   </p>
-  <c-mentions
+  <cc-mentions
     v-model="v2"
     :options="['anna', 'bob']"
     :auto-size="{ minRows: 2, maxRows: 6 }"
@@ -186,7 +193,7 @@ const value = ref('')
 
 <template>
   <div style="height: 80px"></div>
-  <c-mentions
+  <cc-mentions
     v-model="value"
     :options="['anna', 'bob', 'charlie']"
     placement="top"
@@ -212,7 +219,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-mentions
+  <cc-mentions
     v-model="value"
     :options="['anna', 'bob']"
     not-found-content="🙈 找不到相关成员，去通讯录搜搜？"
@@ -244,7 +251,7 @@ const team = [
 </script>
 
 <template>
-  <c-mentions v-model="value" :options="team" :rows="3" placeholder="输入 @ 看自定义选项">
+  <cc-mentions v-model="value" :options="team" :rows="3" placeholder="输入 @ 看自定义选项">
     <template #option="{ option }">
       <div style="display: flex; align-items: center; gap: 8px; padding: 2px 0">
         <span
@@ -270,7 +277,7 @@ const team = [
         </span>
       </div>
     </template>
-  </c-mentions>
+  </cc-mentions>
 </template>
 ```
 
@@ -287,7 +294,7 @@ const team = [
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-mentions v-model="value" :variant="variant" :options="opts" placeholder="@ 触发提示" />
+  <cc-mentions v-model="value" :variant="variant" :options="opts" placeholder="@ 触发提示" />
 </template>
 
 <script setup>
@@ -309,9 +316,9 @@ const opts = ['alice', 'bob', 'charlie']
 ```vue
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px">
-    <c-mentions v-model="v1" status="error" :options="opts" placeholder="error" />
-    <c-mentions v-model="v2" status="warning" :options="opts" placeholder="warning" />
-    <c-mentions v-model="v3" :options="opts" placeholder="normal" />
+    <cc-mentions v-model="v1" status="error" :options="opts" placeholder="error" />
+    <cc-mentions v-model="v2" status="warning" :options="opts" placeholder="warning" />
+    <cc-mentions v-model="v3" :options="opts" placeholder="normal" />
   </div>
 </template>
 
@@ -375,3 +382,7 @@ const opts = ['alice', 'bob', 'charlie']
 - **光标精确定位**：浮层固定在 textarea 下方左侧，不会跟随光标位置精确浮动（需要 mirror div 测量字符宽度，工程量较大）。
 - **彩色 token 渲染**：textarea 不支持富文本，`@user` 在编辑态保持纯文本。要彩色高亮需要切到 contenteditable，留到独立体验型组件 RichMentions。
 - **trigger slot**：textarea 不支持替换为 input 或自定义触发器。
+
+## 尺寸与定制
+
+`size` 支持 `xs`、`sm`、`md`（默认外观）、`lg` 和 `xl`。通过 `ui` 分别给根节点（`root`）、输入框（`input`）、弹层（`popup`）和选项（`option`）添加类名。设置 `unstyled` 可去掉默认外观，保留布局与键盘焦点。

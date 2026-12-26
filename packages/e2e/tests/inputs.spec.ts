@@ -13,13 +13,13 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'inputs', 'input-fixtures')
 })
 
-test('[AutoComplete] exposes combobox defaults', async ({ page }) => {
+test('[CcAutoComplete] exposes combobox defaults', async ({ page }) => {
   const input = page.getByTestId('auto-complete-fixture').getByPlaceholder('Find fruit')
   await expect(input).toHaveAttribute('role', 'combobox')
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[AutoComplete] filters and selects with the keyboard', async ({ page }) => {
+test('[CcAutoComplete] filters and selects with the keyboard', async ({ page }) => {
   const fixture = page.getByTestId('auto-complete-fixture')
   const input = fixture.getByPlaceholder('Find fruit')
   await input.fill('ban')
@@ -28,7 +28,7 @@ test('[AutoComplete] filters and selects with the keyboard', async ({ page }) =>
   await expect(fixture.getByTestId('auto-complete-value')).toHaveText('Banana')
 })
 
-test('[AutoComplete] closes suggestions with Escape', async ({ page }) => {
+test('[CcAutoComplete] closes suggestions with Escape', async ({ page }) => {
   const input = page.getByTestId('auto-complete-fixture').getByPlaceholder('Find fruit')
   await input.fill('a')
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -36,36 +36,36 @@ test('[AutoComplete] closes suggestions with Escape', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[AutoComplete] follows an external controlled update', async ({ page }) => {
+test('[CcAutoComplete] follows an external controlled update', async ({ page }) => {
   const fixture = page.getByTestId('auto-complete-fixture')
   await fixture.getByTestId('auto-complete-external').click()
   await expect(fixture.getByPlaceholder('Find fruit')).toHaveValue('Cherry')
   await expect(fixture.getByTestId('auto-complete-value')).toHaveText('Cherry')
 })
 
-test('[AutoComplete] disables native editing', async ({ page }) => {
+test('[CcAutoComplete] disables native editing', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled fruit')).toBeDisabled()
 })
 
-test('[Cascader] renders a controlled label path', async ({ page }) => {
+test('[CcCascader] renders a controlled label path', async ({ page }) => {
   await expect(page.getByTestId('cascader-fixture').locator('input').first()).toHaveValue('Asia / China / Shanghai')
 })
 
-test('[Cascader] opens and exposes expanded state', async ({ page }) => {
+test('[CcCascader] opens and exposes expanded state', async ({ page }) => {
   const input = page.getByTestId('cascader-fixture').locator('input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByTestId('cascader-fixture').getByText('Asia', { exact: true })).toBeVisible()
 })
 
-test('[Cascader] clears a selected path', async ({ page }) => {
+test('[CcCascader] clears a selected path', async ({ page }) => {
   const fixture = page.getByTestId('cascader-fixture')
   await fixture.locator('.ccui-cascader').first().hover()
   await fixture.locator('.ccui-cascader__clear').click()
   await expect(fixture.getByTestId('cascader-value')).toHaveText('null')
 })
 
-test('[Cascader] follows an external reset', async ({ page }) => {
+test('[CcCascader] follows an external reset', async ({ page }) => {
   const fixture = page.getByTestId('cascader-fixture')
   await fixture.locator('.ccui-cascader').first().hover()
   await fixture.locator('.ccui-cascader__clear').click()
@@ -73,7 +73,7 @@ test('[Cascader] follows an external reset', async ({ page }) => {
   await expect(fixture.locator('input').first()).toHaveValue('Asia / China / Shanghai')
 })
 
-test('[Cascader] prevents opening while disabled', async ({ page }) => {
+test('[CcCascader] prevents opening while disabled', async ({ page }) => {
   const fixture = page.getByTestId('cascader-fixture')
   const input = page.getByPlaceholder('Disabled cascader')
   await expect(input).toBeDisabled()
@@ -452,13 +452,13 @@ test('[CcTextarea] prevents editing while readonly', async ({ page }) => {
   await expect(textarea).toHaveValue('fixed')
 })
 
-test('[Mentions] exposes combobox ARIA', async ({ page }) => {
+test('[CcMentions] exposes combobox ARIA', async ({ page }) => {
   const mentions = page.getByPlaceholder('Mention a person')
   await expect(mentions).toHaveAttribute('role', 'combobox')
   await expect(mentions).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Mentions] filters and inserts a mention', async ({ page }) => {
+test('[CcMentions] filters and inserts a mention', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   const mentions = fixture.getByPlaceholder('Mention a person')
   await mentions.fill('@a')
@@ -467,7 +467,7 @@ test('[Mentions] filters and inserts a mention', async ({ page }) => {
   await expect(fixture.getByTestId('mentions-value')).toHaveText('@alice ')
 })
 
-test('[Mentions] closes its listbox on an outside pointer', async ({ page }) => {
+test('[CcMentions] closes its listbox on an outside pointer', async ({ page }) => {
   const mentions = page.getByPlaceholder('Mention a person')
   await mentions.fill('@')
   await expect(mentions).toHaveAttribute('aria-expanded', 'true')
@@ -475,13 +475,13 @@ test('[Mentions] closes its listbox on an outside pointer', async ({ page }) => 
   await expect(mentions).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Mentions] follows an external controlled update', async ({ page }) => {
+test('[CcMentions] follows an external controlled update', async ({ page }) => {
   const fixture = page.getByTestId('textarea-mentions-fixture')
   await fixture.getByTestId('mentions-external').click()
   await expect(fixture.getByPlaceholder('Mention a person')).toHaveValue('@bob ')
 })
 
-test('[Mentions] disables the textarea', async ({ page }) => {
+test('[CcMentions] disables the textarea', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled mentions')).toBeDisabled()
 })
 
@@ -564,13 +564,13 @@ test('[CcSegmented] follows an external selected value', async ({ page }) => {
   await expect(fixture.locator('.ccui-segmented').getByRole('radio', { name: 'weekly' })).toBeChecked()
 })
 
-test('[Select] exposes collapsed combobox semantics', async ({ page }) => {
+test('[CcSelect] exposes collapsed combobox semantics', async ({ page }) => {
   const select = page.getByTestId('choice-fixture').locator('.ccui-select').first()
   await expect(select).toHaveAttribute('role', 'combobox')
   await expect(select).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Select] opens and selects an option', async ({ page }) => {
+test('[CcSelect] opens and selects an option', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const select = fixture.locator('.ccui-select').first()
   await select.click()
@@ -579,7 +579,7 @@ test('[Select] opens and selects an option', async ({ page }) => {
   await expect(fixture.getByTestId('select-value')).toHaveText('large')
 })
 
-test('[Select] rejects a disabled option', async ({ page }) => {
+test('[CcSelect] rejects a disabled option', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const select = fixture.locator('.ccui-select').first()
   await select.click()
@@ -590,14 +590,14 @@ test('[Select] rejects a disabled option', async ({ page }) => {
   await expect(select).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[Select] follows an external controlled update', async ({ page }) => {
+test('[CcSelect] follows an external controlled update', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('select-external').click()
   await expect(fixture.getByTestId('select-value')).toHaveText('small')
   await expect(fixture.locator('.ccui-select').first().locator('.ccui-select__selection')).toContainText('Small')
 })
 
-test('[Select] clears a selected option', async ({ page }) => {
+test('[CcSelect] clears a selected option', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('select-external').click()
   await fixture.locator('.ccui-select').first().hover()
@@ -605,13 +605,13 @@ test('[Select] clears a selected option', async ({ page }) => {
   await expect(fixture.getByTestId('select-value')).toHaveText('')
 })
 
-test('[Select] prevents focus interaction while disabled', async ({ page }) => {
+test('[CcSelect] prevents focus interaction while disabled', async ({ page }) => {
   const select = page.getByTestId('choice-fixture').locator('.ccui-select[aria-disabled="true"]')
   await expect(select).toHaveAttribute('aria-disabled', 'true')
   await expect(select).not.toHaveAttribute('tabindex', '0')
 })
 
-test('[Select] navigates enabled options with the keyboard', async ({ page }) => {
+test('[CcSelect] navigates enabled options with the keyboard', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const select = fixture.locator('.ccui-select').first()
   await select.focus()
@@ -624,7 +624,7 @@ test('[Select] navigates enabled options with the keyboard', async ({ page }) =>
   await expect(fixture.getByTestId('select-value')).toHaveText('large')
 })
 
-test('[Select] filters searchable options and commits the result', async ({ page }) => {
+test('[CcSelect] filters searchable options and commits the result', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const select = fixture.getByTestId('searchable-select').locator('.ccui-select')
   await select.click()
@@ -636,7 +636,7 @@ test('[Select] filters searchable options and commits the result', async ({ page
   await expect(fixture.getByTestId('searchable-select-value')).toHaveText('beta')
 })
 
-test('[Select] keeps multiple user selections in its controlled array', async ({ page }) => {
+test('[CcSelect] keeps multiple user selections in its controlled array', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const select = fixture.getByTestId('multiple-select').locator('.ccui-select')
   await select.click()
@@ -914,7 +914,7 @@ test('[TreeSelect] prevents selecting a disabled node', async ({ page }) => {
   await expect(fixture.locator('input').first()).toHaveValue('Leaf A')
 })
 
-test('[Cascader] selects a complete leaf path through columns', async ({ page }) => {
+test('[CcCascader] selects a complete leaf path through columns', async ({ page }) => {
   const fixture = page.getByTestId('cascader-fixture')
   await fixture.locator('.ccui-cascader').first().hover()
   await fixture.locator('.ccui-cascader__clear').click()
@@ -939,7 +939,7 @@ test('[RangePicker] renders the configured separator', async ({ page }) => {
   ).toHaveText('~')
 })
 
-test('[Select] closes its listbox with Escape', async ({ page }) => {
+test('[CcSelect] closes its listbox with Escape', async ({ page }) => {
   const select = page.getByTestId('choice-fixture').locator('.ccui-select').first()
   await select.click()
   await expect(select).toHaveAttribute('aria-expanded', 'true')
@@ -985,7 +985,7 @@ test('[RangePicker] keeps its dual calendar panel inside a narrow viewport', asy
   expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth)
 })
 
-test('[Cascader] keeps all three menu levels accessible inside a narrow viewport', async ({ page }) => {
+test('[CcCascader] keeps all three menu levels accessible inside a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   const cascader = page.getByTestId('cascader-fixture').locator('.ccui-cascader').first()
@@ -1186,4 +1186,15 @@ test('[CcRadioGroup] arrows wrap around the disabled option', async ({ page }) =
   await fixture.getByRole('radio', { name: 'Alpha' }).press('ArrowLeft')
   await expect(fixture.getByRole('radio', { name: 'Beta' })).toBeChecked()
   await expect(fixture.getByTestId('radio-value')).toHaveText('beta')
+})
+
+test('[CcAutoComplete] body popup inherits the scoped overlay and matches its trigger width', async ({ page }) => {
+  const input = page.getByPlaceholder('Scoped fruit')
+  await input.fill('Pe')
+  const popup = page.locator('body > .fruit-popup')
+  await expect(popup).toHaveCSS('background-color', 'rgb(67, 50, 34)')
+  await expect(popup).toHaveAttribute('data-mode', 'dark')
+  expect((await popup.boundingBox())!.width).toBeGreaterThanOrEqual((await input.boundingBox())!.width)
+  await input.press('Escape')
+  await expect(popup).toBeHidden()
 })

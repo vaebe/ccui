@@ -1,3 +1,5 @@
+import { suggestionWidth } from '../../shared/hooks/suggestion-width'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Placement } from '@floating-ui/vue'
 import type { CSSProperties, VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
@@ -6,6 +8,7 @@ import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
 import {
   computed,
   defineComponent,
+  h,
   getCurrentInstance,
   inject,
   onMounted,
@@ -32,7 +35,7 @@ const PLACEMENT_TO_FLOATING: Record<AutoCompletePlacement, Placement> = {
 }
 
 export default defineComponent({
-  name: 'CAutoComplete',
+  name: 'CcAutoComplete',
   props: autoCompleteProps,
   emits: ['update:modelValue', 'change', 'select', 'search', 'focus', 'blur', 'open-change'],
   setup(props: AutoCompleteProps, { emit, slots }) {
@@ -90,7 +93,7 @@ export default defineComponent({
       placement: placement as never,
       open,
       whileElementsMounted: autoUpdate,
-      middleware: [offset(4), flip(), shift({ padding: 8 })],
+      middleware: [offset(4), flip(), shift({ padding: 8 }), suggestionWidth()],
       strategy: computed(() => (teleported.value ? 'fixed' : 'absolute')) as never,
     })
 
@@ -326,7 +329,7 @@ export default defineComponent({
       ) : (
         <input
           ref={inputRef}
-          class={ns.e('input')}
+          class={[ns.e('input'), props.ui?.input]}
           type="text"
           value={inputDisplay.value}
           placeholder={props.placeholder}
@@ -350,9 +353,7 @@ export default defineComponent({
           onCompositionend={onCompositionend}
         />
       )
-      const clearIconNode = slots.clearIcon
-        ? slots.clearIcon()
-        : (renderIconNode(props.clearIcon) ?? renderIconNode('mdi:close-circle'))
+      const clearIconNode = slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(CloseCircle))
       const clearNode = showClear.value ? (
         <span
           class={ns.e('clear')}
@@ -378,6 +379,7 @@ export default defineComponent({
     function renderOption(opt: NormalizedOption, index: number): VNode {
       const cls = [
         ns.e('option'),
+        props.ui?.option,
         index === activeIndex.value ? ns.is('active') : '',
         opt.disabled ? ns.is('disabled') : '',
       ]
@@ -415,9 +417,11 @@ export default defineComponent({
         <Teleport to={popupContainer.value as HTMLElement | null} disabled={!teleported.value}>
           <Transition name={props.transitionName} appear>
             <div
+              {...(teleported.value ? cfg.scopeAttrs : {})}
               ref={popupRef}
-              class={[popupCls, props.classNames?.popup]}
+              class={[popupCls, props.ui?.popup, props.classNames?.popup]}
               style={[panelStyle, props.styles?.popup] as any}
+              data-unstyled={props.unstyled || undefined}
               id={popupId}
               role="listbox"
             >
@@ -436,7 +440,14 @@ export default defineComponent({
 
     return () => (
       <div
-        class={[ns.b(), props.variant ? ns.m(`variant-${props.variant}`) : '', props.classNames?.root]}
+        class={[
+          ns.b(),
+          props.variant ? ns.m(`variant-${props.variant}`) : '',
+          ns.m(props.size),
+          props.ui?.root,
+          props.classNames?.root,
+        ]}
+        data-unstyled={props.unstyled || undefined}
         style={props.styles?.root}
       >
         {renderInput()}
