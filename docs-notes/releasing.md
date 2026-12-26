@@ -1,14 +1,15 @@
 # 发布流程
 
-> 当前脚本仍处理三个公开包。CCUI 3.0 计划在任务 5.1 接入 AI 包，届时同步更新下方包表、版本、依赖顺序、预演与中断恢复步骤。按[规格中的同批产物验收要求](./specs/ccui-3.md)完成 5.7 和 7.1 复核。以下操作说明描述当前版本。
+四个包共用版本，依次构建和打包。基础项目无需安装 AI 包。AI 包通过 peer 依赖复用基础包和 Vue。质量门禁和 CI 运行同一个 `pnpm test:unit`，分别统计 AI、基础包和解析器的用例，零执行或断言失败都会阻止发布。
 
-仓库一次发 3 个公开包到 npm：
+仓库一次发 4 个公开包到 npm：
 
-| 包名                                  | 角色                                      | 工作目录                              | 发布工具       |
-| ------------------------------------- | ----------------------------------------- | ------------------------------------- | -------------- |
-| `@vaebe/ccui-icons`                   | 离线 SVG 图标库（Tree switcher 等内部用） | `packages/icons/`                     | `pnpm publish` |
-| `@vaebe/ccui`                         | 组件主包                                  | `packages/ccui/build/`（由 cli 生成） | `npm publish`  |
-| `@vaebe/unplugin-vue-components-ccui` | 按需引入 resolver                         | `packages/resolver/`                  | `pnpm publish` |
+| 包名                                  | 角色                                      | 工作目录                              | 发布工具      |
+| ------------------------------------- | ----------------------------------------- | ------------------------------------- | ------------- |
+| `@vaebe/ccui-icons`                   | 离线 SVG 图标库（Tree switcher 等内部用） | `packages/icons/`                     | `npm publish` |
+| `@vaebe/ccui`                         | 组件主包                                  | `packages/ccui/build/`（由 cli 生成） | `npm publish` |
+| `@vaebe/ccui-ai`                      | AI 组件、全量注册及子路径                 | `packages/ai/`                        | `npm publish` |
+| `@vaebe/unplugin-vue-components-ccui` | 按需引入 resolver                         | `packages/resolver/`                  | `npm publish` |
 
 私有包（不上 npm）：`@vaebe/ccui-theme`、`ccui-cli`，都标了 `private: true`。
 
@@ -26,20 +27,21 @@ node scripts/publish.mjs --use-current-version --resume    # 中断后续发
 
 1. **发布来源检查** —— 真实发布只能从 `main` 执行；脚本 fetch 后要求 `HEAD === origin/main`。续发仅额外允许本地存在一个尚未推送的 release commit。
 2. **工作区与质量门禁** —— 除允许提前编辑的根 `CHANGELOG.md` 外，工作区必须干净；在修改版本文件前依次执行 `pnpm check`、`pnpm test`、`pnpm check:e2e-coverage`。
-3. **版本号 bump** —— 用 `bumpp` 同步更新三个公开包版本。
-4. **Changelog 检查** —— 根 `CHANGELOG.md` 必须存在 `## [目标版本]` 标题。它是唯一正式发布说明，会和三个版本文件一起进入 release commit。
+3. **版本号 bump** —— 用 `bumpp` 同步更新四个公开包版本。
+4. **Changelog 检查** —— 根 `CHANGELOG.md` 必须存在 `## [目标版本]` 标题。它是唯一正式发布说明，会和四个版本文件一起进入 release commit。
 5. **本地 release commit** —— 构建和发包前固定源码版本；成功前不推送。
 6. **顺序构建**：
    - icons：`pnpm --filter @vaebe/ccui-icons build`（tsdown 出 `dist/`）
    - ccui：`cli generate:theme` → `cli create -t ccui` → `cli build` → `cli release`
+   - ai：`pnpm --filter @vaebe/ccui-ai build`，使用基础包声明生成 AI 类型和样式
    - resolver：`pnpm --filter @vaebe/unplugin-vue-components-ccui build`
    - consumer fixture：验证主入口、组件 subpath、CSS 与 resolver 能被下游构建
-7. **固定 pack 产物** —— 三个包全部通过 `pnpm pack` 生成临时 tarball，发布阶段不再重新构建。
-8. **Registry 预检** —— 普通发布要求三个目标版本都不存在；只有显式 `--resume` 才能跳过已存在包。
-9. **隔离发布** —— 先发布到 `release-<version>` 临时 dist-tag；三个包全部成功后，再统一提升到目标 `beta` / `latest`。
+7. **固定 pack 产物** —— 四个包全部通过 `pnpm pack` 生成临时 tarball，发布阶段不再重新构建。
+8. **Registry 预检** —— 普通发布要求四个目标版本都不存在；只有显式 `--resume` 才能跳过已存在包。
+9. **隔离发布** —— 先发布到 `release-<version>` 临时 dist-tag；四个包全部成功后，再统一提升到目标 `beta` / `latest`。
 10. **Git 收尾** —— 创建 annotated tag `v<version>`，最后 push release commit 与 tag。
 
-`pnpm release:dry` 会运行质量门禁、构建和 pack，但不会 fetch、bump、查询 registry、创建 commit/tag、修改 dist-tag 或 push。npm 的 `publish --dry-run` 仍会查询 registry 并对已发布版本报 E409，因此离线预演以三个固定 tarball 成功生成为完成标准。
+`pnpm release:dry` 会运行质量门禁、构建和 pack，但不会 fetch、bump、查询 registry、创建 commit/tag、修改 dist-tag 或 push。npm 的 `publish --dry-run` 仍会查询 registry 并对已发布版本报 E409，因此离线预演以四个固定 tarball 成功生成为完成标准。
 
 ## 2FA / 鉴权（重点）
 
@@ -117,26 +119,27 @@ node scripts/publish.mjs --use-current-version --resume --tag beta
 
 某个包 devDependencies 写了 `"vue": "catalog:"` 但 `pnpm-workspace.yaml` 的 catalog 里没登记。要么把它加进 catalog，要么写显式版本号（如 `"vue": "^3.5.33"`）。
 
-### Icons / resolver 的 workspace dep 在发布产物里仍是 `workspace:^`
+### Icons / AI / resolver 的 workspace dep 在发布产物里仍是 `workspace:^`
 
-确认走的是 `pnpm publish` 而不是 `npm publish` —— 后者不展开 workspace 协议。`@vaebe/ccui` 主包是例外：它从 `packages/ccui/build/` 用 `npm publish` 发，但 build/ 里的 `package.json` 已由 `cli prepare-release` 提前展开。
+使用 `pnpm pack` 展开工作区依赖，并检查 tarball 中的 package.json。发布脚本使用 `npm publish <tarball>` 上传同批文件。临时目录在进程退出时清理，续发会重新构建和打包。
 
 ## 版本号管理
 
-三包 version **必须保持一致**，由发布脚本强制校验：
+四包 version **必须保持一致**，由发布脚本强制校验：
 
 ```
 packages/icons/package.json
 packages/ccui/package.json
+packages/ai/package.json
 packages/resolver/package.json
 ```
 
-正常情况**不用手动改**——`pnpm release` 内部已用 [`bumpp`](https://github.com/antfu/bumpp)（已在根 devDeps）一把同步 bump 三个包（交互选档，或 `--release patch|minor|major|<version>` 非交互）。
+正常情况**不用手动改**——`pnpm release` 内部已用 [`bumpp`](https://github.com/antfu/bumpp)（已在根 devDeps）一把同步 bump 四个包（交互选档，或 `--release patch|minor|major|<version>` 非交互）。
 
 需要在发布前单独 bump（比如先开 PR 改版本号）时再手动跑：
 
 ```bash
-npx bumpp packages/icons/package.json packages/ccui/package.json packages/resolver/package.json
+npx bumpp packages/icons/package.json packages/ccui/package.json packages/ai/package.json packages/resolver/package.json
 ```
 
 提前升版时必须同时更新根 `CHANGELOG.md`，把版本文件和 Changelog 提交到 `main`，然后使用：
@@ -158,5 +161,5 @@ node scripts/publish.mjs --use-current-version
 
 - release commit 已创建但尚未发布：修复环境后使用 `--use-current-version --resume`。
 - 部分包已经发布到临时 tag：同一命令会显式跳过已存在版本并继续。
-- 三包已发布但最终 tag 或 Git push 失败：续发会幂等地重做 dist-tag 提升并补推 Git。
+- 四包已发布但最终 tag 或 Git push 失败：续发会幂等地重做 dist-tag 提升并补推 Git。
 - 不确认 registry 中的版本是否属于当前 release commit 时，不要使用 `--resume`。

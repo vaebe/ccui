@@ -5,7 +5,7 @@ import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' 
 import { coverageRequirements, coverageSuites } from '../coverage-manifest.mjs'
 
 const e2eRoot = fileURLToPath(new URL('..', import.meta.url))
-const uiRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
+const baseRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
 const entries = manifest.packages['@vaebe/ccui']
 const aliases = new Map()
 for (const [name, entry] of Object.entries(entries)) {
@@ -17,34 +17,40 @@ for (const [name, entry] of Object.entries(entries)) {
 const canonical = (name) => aliases.get(name) ?? name
 const publicComponents = new Set()
 const publicExports = new Set()
-function recordExport(name) {
+const errors = []
+if (!(coverageRequirements.minimumTotalTests >= 280 && coverageRequirements.defaultMinimumScenarios >= 2)) {
+  errors.push('Global minimums must retain 280 tests and two scenarios per component')
+}
+function recordExport(name, ai) {
+  if (ai && (!manifest.packages['@vaebe/ccui-ai'][name] || publicExports.has(name)))
+    errors.push(name + ': missing or duplicate AI registration')
   publicExports.add(name)
   publicComponents.add(canonical(name))
 }
 
-for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
-  const indexFile = `${uiRoot}/${entry.name}/index.ts`
-  if (!entry.isDirectory() || entry.name === 'locale' || !existsSync(indexFile)) continue
-  const source = readFileSync(indexFile, 'utf8')
-  for (const match of source.matchAll(/export\s*\{([^}]+)\}/g)) {
-    for (const rawExport of match[1].split(',')) {
-      const name = rawExport
-        .trim()
-        .split(/\s+as\s+/)
-        .at(-1)
-      if (/^[A-Z][A-Za-z0-9]*$/.test(name) && !/^[A-Z0-9_]+$/.test(name)) {
-        recordExport(name)
+for (const uiRoot of [baseRoot, fileURLToPath(new URL('../../ai/ui', import.meta.url))]) {
+  for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
+    const indexFile = `${uiRoot}/${entry.name}/index.ts`
+    if (!entry.isDirectory() || entry.name === 'locale' || !existsSync(indexFile)) continue
+    const source = readFileSync(indexFile, 'utf8')
+    for (const match of source.matchAll(/export\s*\{([^}]+)\}/g)) {
+      for (const rawExport of match[1].split(',')) {
+        const name = rawExport
+          .trim()
+          .split(/\s+as\s+/)
+          .at(-1)
+        if (/^[A-Z][A-Za-z0-9]*$/.test(name) && !/^[A-Z0-9_]+$/.test(name)) {
+          recordExport(name, uiRoot !== baseRoot)
+        }
       }
     }
-  }
-  for (const match of source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9]*)\b/g)) {
-    const name = match[1]
-    if (!/^[A-Z0-9_]+$/.test(name)) recordExport(name)
+    for (const match of source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9]*)\b/g)) {
+      const name = match[1]
+      if (!/^[A-Z0-9_]+$/.test(name)) recordExport(name, uiRoot !== baseRoot)
+    }
   }
 }
-
 const assigned = new Map()
-const errors = []
 for (const name of Object.keys(entries)) {
   if (!entries[name].globalOnly && !publicExports.has(name)) errors.push(`${name}: missing public export`)
 }
@@ -93,6 +99,7 @@ const scenarioCounts = new Map()
 const scenarioTitles = new Set()
 let totalTests = 0
 const fixtureBySpec = {
+  'theme.spec.ts': 'src/fixtures/ThemeFixtures.vue',
   'components.spec.ts': 'src/App.vue',
   'display.spec.ts': 'src/fixtures/DisplayFixtures.vue',
   'inputs.spec.ts': 'src/fixtures/InputFixtures.vue',
@@ -102,16 +109,30 @@ const fixtureBySpec = {
 for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
   const specSource = readFileSync(specFile, 'utf8')
   const specName = specFile.split('/').at(-1)
-  const fixtureFile = fixtureBySpec[specName]
+  const fixtureFile = specFile.includes('/tests/ai/')
+    ? coverageSuites['ai/' + specName.replace('.spec.ts', '')]?.fixture
+    : fixtureBySpec[specName]
+  if (!fixtureFile) errors.push(specFile + ': missing fixture mapping')
   const fixtureSource = fixtureFile ? readFileSync(`${e2eRoot}/${fixtureFile}`, 'utf8') : ''
   const mountedComponents = new Set()
-  for (const match of fixtureSource.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]@ccui\//g)) {
+  for (const match of fixtureSource.matchAll(
+    /import\s*\{([^}]+)\}\s*from\s*['"](?:@ccui\/|@vaebe\/ccui(?:-ai)?['"])/g,
+  )) {
     for (const rawImport of match[1].split(',')) {
       const name = rawImport
         .trim()
         .split(/\s+as\s+/)
         .at(0)
-      mountedComponents.add(canonical(name))
+      const localName = rawImport
+        .trim()
+        .split(/\s+as\s+/)
+        .at(-1)
+      const kebab = localName.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()
+      const tag = new RegExp('<(?:' + localName + '|' + kebab + ')(?=[\\s/>])')
+      const command = entries[canonical(name)]?.imperative && new RegExp('\\b' + localName + '[.(]').test(fixtureSource)
+      const render = new RegExp('\\bh\\(\\s*' + localName + '\\s*[,)]')
+      if (command || render.test(fixtureSource) || tag.test(fixtureSource.replace(/<!--[\s\S]*?-->/g, '')))
+        mountedComponents.add(canonical(name))
     }
   }
   if (/\btest(?:\.describe)?\.(?:only|skip|fixme|fail)\s*\(/.test(specSource)) {
@@ -138,7 +159,7 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
         continue
       }
       if (fixtureFile && !mountedComponents.has(component)) {
-        errors.push(`${specFile}: ${component} is tagged but not directly imported by ${fixtureFile}`)
+        errors.push(`${specFile}: ${component} is tagged but not mounted by ${fixtureFile}`)
       }
       scenarioCounts.set(component, (scenarioCounts.get(component) ?? 0) + 1)
     }
@@ -170,6 +191,11 @@ if (playwright.status !== 0 || !registeredMatch) {
   errors.push(`Playwright registers ${registeredTests} tests, requires ${coverageRequirements.minimumTotalTests}`)
 }
 
+for (const title of scenarioTitles) {
+  const parts = title.split(/\$\{[^}]+\}/g)
+  if (!listOutput.split('\n').some((line) => parts.every((part) => line.includes(part))))
+    errors.push('Playwright did not register ' + title)
+}
 if (errors.length) {
   console.error(`E2E coverage check failed:\n- ${errors.join('\n- ')}`)
   process.exitCode = 1

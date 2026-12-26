@@ -9,6 +9,11 @@
     "jsxImportSource": "vue",
     "types": ["node"],
     "skipLibCheck": true,
+    "paths": {
+      "@ccui/*": ["../ccui/ui/*"],
+      "@vaebe/ccui-ai": ["../ai/ui/index.ts"],
+      "@vaebe/ccui": ["../ccui/ui/vue-ccui.ts"]
+    },
     "noEmit": true
   },
   "include": ["src/**/*.ts", "src/**/*.vue", "tests/**/*.ts", "playwright.config.ts", "vite.config.ts"]

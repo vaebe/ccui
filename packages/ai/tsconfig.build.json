@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "rootDir": "ui",
+    "paths": { "@vaebe/ccui": ["../ccui/build/index.d.ts"] }
+  },
+  "exclude": ["**/__tests__/**", "**/*.test.*"]
+}
