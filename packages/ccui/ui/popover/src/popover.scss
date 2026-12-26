@@ -1,128 +1,24 @@
-@use '../../style-var/index.scss' as *;
+@use '../../shared/styles/floating';
+@include floating.layer(ccui-popover);
 
-.ccui-popover {
-  position: relative;
-  display: inline-block;
-
-  &__trigger {
-    display: inline-block;
-  }
-
-  &__popper {
-    z-index: 2000;
-    border-radius: 4px;
-    font-size: 14px;
-    line-height: 1.4;
-    min-width: 10px;
-    width: max-content;
-    max-width: 400px;
-    word-wrap: break-word;
-    padding: 12px;
-    box-sizing: border-box;
-
-    &--dark {
-      background: $ccui-feedback-overlay-bg;
-      color: $ccui-feedback-overlay-text;
-      border: 1px solid $ccui-feedback-overlay-bg;
-      box-shadow: $ccui-box-shadow-secondary;
-    }
-
-    &--light {
-      background: $ccui-base-bg;
-      color: $ccui-aide-text-stress;
-      border: 1px solid $ccui-color-border;
-      box-shadow: $ccui-box-shadow-secondary;
-    }
-  }
-
-  &__header {
-    padding: 0 0 8px 0;
+.ccui-popover__popper:where(:not([data-unstyled])) {
+  padding: 12px;
+  .ccui-popover__header {
+    padding-block-end: 8px;
     font-weight: 500;
     font-size: 16px;
-    color: $ccui-text;
-    border-radius: inherit;
-
-    .ccui-popover__popper--dark & {
-      color: $ccui-feedback-overlay-text;
-    }
-  }
-
-  &__content {
-    padding: 0;
-    text-align: left;
-    border-radius: inherit;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  &__arrow {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: inherit;
-    border: inherit;
-    transform: rotate(45deg);
-    z-index: -1;
-
-    // 箭头方位以 flip 翻转后的实际方位为准：旋转 45° 的方块只保留指向外侧的两条边，
-    // 朝向浮层内部（被浮层盖住）的两条设为 transparent，避免出现多余边框
-    &--top {
-      border-top-color: transparent;
-      border-left-color: transparent;
-    }
-
-    &--bottom {
-      border-bottom-color: transparent;
-      border-right-color: transparent;
-    }
-
-    &--left {
-      border-bottom-color: transparent;
-      border-left-color: transparent;
-    }
-
-    &--right {
-      border-top-color: transparent;
-      border-right-color: transparent;
-    }
   }
 }
 
 .ccui-popover-fade-enter-active,
-.ccui-popover-fade-leave-active {
-  transition: opacity 0.15s ease;
-}
-
-.ccui-popover-fade-enter-from,
-.ccui-popover-fade-leave-to {
-  opacity: 0;
-}
-
-// Element Plus 兼容的动画
+.ccui-popover-fade-leave-active,
 .el-fade-in-linear-enter-active,
 .el-fade-in-linear-leave-active {
-  transition: opacity 0.2s linear;
+  transition: opacity 0.15s ease;
 }
-
+.ccui-popover-fade-enter-from,
+.ccui-popover-fade-leave-to,
 .el-fade-in-linear-enter-from,
 .el-fade-in-linear-leave-to {
   opacity: 0;
-}
-
-.ccui-popover--disabled {
-  cursor: not-allowed;
-
-  .ccui-popover__trigger {
-    pointer-events: none;
-    opacity: 0.6;
-  }
-}
-
-@media (max-width: 768px) {
-  .ccui-popover {
-    &__popper {
-      font-size: 14px;
-      max-width: calc(100vw - 20px);
-    }
-  }
 }

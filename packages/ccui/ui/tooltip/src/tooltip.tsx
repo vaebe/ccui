@@ -1,6 +1,8 @@
+import { useConfig } from '../../config-provider/src/config-provider'
+import { useFloatingLayer } from '../../shared/hooks/use-floating-layer'
 import type { TooltipProps } from './tooltip-types'
-import { arrow, autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
-import { computed, defineComponent, nextTick, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
+import { arrow, flip, offset, shift, useFloating } from '@floating-ui/vue'
+import { computed, defineComponent, nextTick, cloneVNode, Teleport, onUnmounted, ref, toRef, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { tooltipProps } from './tooltip-types'
 import './tooltip.scss'
@@ -8,10 +10,11 @@ import './tooltip.scss'
 let tooltipIdCounter = 0
 
 export default defineComponent({
-  name: 'CTooltip',
+  name: 'CcTooltip',
   props: tooltipProps,
   emits: ['before-show', 'show', 'before-hide', 'hide', 'update:visible'],
   setup(props: TooltipProps, { emit, slots }) {
+    const cfg = useConfig()
     const ns = useNamespace('tooltip')
     const popperId = `${ns.e('popper')}-${++tooltipIdCounter}`
 
@@ -39,15 +42,17 @@ export default defineComponent({
     // autoAdjustOverflow=true 时启用 flip middleware；否则不翻转
     const { floatingStyles, middlewareData, placement, update } = useFloating(triggerRef, popperRef, {
       // 传响应式 placement，保证 placement prop 变化与 flip 翻转都能被 floating-ui 跟踪
-      placement: toRef(props, 'placement') as any,
+      placement: toRef(props, 'placement'),
       // middleware 用 computed 包裹，让 floating-ui 通过 toValue 重新求值，
       // 保证运行时切换 offset / autoAdjustOverflow / showArrow 能重建中间件链
       middleware: computed(() => [
-        offset(props.offset),
+        props.align?.offset
+          ? offset({ mainAxis: props.align.offset[0], crossAxis: props.align.offset[1] })
+          : offset(props.offset),
         ...(props.autoAdjustOverflow ? [flip()] : []),
         shift({ padding: 8 }),
         ...(props.showArrow ? [arrow({ element: arrowRef })] : []),
-      ]) as any,
+      ]),
     })
 
     // 实际生效的方位（flip 翻转后可能与 props.placement 不同），箭头/样式都以此为准
@@ -99,6 +104,15 @@ export default defineComponent({
       }
     }
 
+    watch(
+      () => props.disabled,
+      (disabled) => {
+        if (!disabled) return
+        if (actualVisible.value) doHide(true)
+        else clearTimers()
+      },
+    )
+
     const doShow = () => {
       if (props.disabled) return
 
@@ -123,7 +137,7 @@ export default defineComponent({
       }
     }
 
-    const doHide = () => {
+    const doHide = (immediate = false) => {
       clearTimers()
 
       const hideTooltip = () => {
@@ -135,7 +149,7 @@ export default defineComponent({
         emit('hide')
       }
 
-      if (props.hideAfter > 0 && props.trigger !== 'click') {
+      if (!immediate && props.hideAfter > 0 && props.trigger !== 'click') {
         hideTimer.value = window.setTimeout(hideTooltip, props.hideAfter)
       } else {
         hideTooltip()
@@ -165,22 +179,25 @@ export default defineComponent({
       }
     }
 
-    const handleFocus = () => {
+    const handleFocus = (event: FocusEvent) => {
+      if (isRestoring()) return
+      if (props.trigger === 'hover' && event.target instanceof HTMLElement && event.target.matches(':focus-visible'))
+        doShow()
       if (props.trigger === 'focus') {
         doShow()
       }
     }
 
     const handleBlur = () => {
-      if (props.trigger === 'focus') {
+      if (props.trigger === 'focus' || props.trigger === 'hover') {
         doHide()
       }
     }
 
     const handleKeydown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !actualVisible.value) return
+      if (event.defaultPrevented || event.key !== 'Escape' || !actualVisible.value) return
       event.preventDefault()
-      doHide()
+      doHide(true)
     }
 
     const handlePopperMouseEnter = () => {
@@ -195,41 +212,23 @@ export default defineComponent({
       }
     }
 
-    // 自动更新位置
-    let cleanup: (() => void) | undefined
-
-    // 生命周期
-    onMounted(() => {
-      if (actualVisible.value && triggerRef.value && popperRef.value) {
-        cleanup = autoUpdate(triggerRef.value, popperRef.value, update)
-      }
+    const { isRestoring } = useFloatingLayer({
+      open: actualVisible,
+      trigger: triggerRef,
+      panel: popperRef,
+      update,
+      onOutside: () => {
+        if (props.trigger === 'click') doHide(true)
+      },
+      onEscape: handleKeydown,
     })
-
-    onUnmounted(() => {
-      clearTimers()
-      cleanup?.()
+    onUnmounted(clearTimers)
+    watch(actualVisible, (open) => {
+      if (!open) clearTimers()
     })
-
-    // 监听 visible prop 变化（外部受控）
-    watch(externalOpen, (newVal) => {
-      if (newVal !== undefined && newVal) {
-        void nextTick(() => update())
-      }
-    })
-
-    // fresh：关闭后强制销毁缓存。fresh=true 时与 destroyTooltipOnHide 行为重叠，统一在 actualVisible 切 false 后清理 DOM
-    // 当前实现：actualVisible 已经决定是否渲染浮层 DOM；fresh/destroyTooltipOnHide 不需要额外清理（每次都重新渲染）
-
-    // 监听显示状态变化，设置自动更新
-    watch(actualVisible, (newVal) => {
-      if (newVal && triggerRef.value && popperRef.value) {
-        cleanup?.()
-        cleanup = autoUpdate(triggerRef.value, popperRef.value, update)
-      } else {
-        cleanup?.()
-        cleanup = undefined
-      }
-    })
+    const container = computed(() =>
+      props.getPopupContainer ? props.getPopupContainer(triggerRef.value ?? null) : 'body',
+    )
 
     // 渲染箭头
     const renderArrow = () => {
@@ -237,7 +236,7 @@ export default defineComponent({
 
       const arrowClass = [ns.e('arrow'), ns.em('arrow', actualSide.value)].join(' ')
 
-      return <div ref={arrowRef} class={arrowClass} style={arrowStyles.value}></div>
+      return <div ref={arrowRef} class={[arrowClass, props.ui?.arrow]} style={arrowStyles.value}></div>
     }
 
     // 渲染弹出层内容：content slot > content prop（rawContent 时按 HTML 渲染）
@@ -250,7 +249,7 @@ export default defineComponent({
     }
 
     return () => {
-      const triggerEvents: Record<string, any> = {}
+      const triggerEvents: Record<string, unknown> = {}
 
       if (props.trigger === 'hover') {
         triggerEvents.onMouseenter = handleMouseEnter
@@ -262,41 +261,60 @@ export default defineComponent({
         triggerEvents.onBlur = handleBlur
       }
 
+      const nodes = slots.default?.() ?? []
+      const trigger =
+        nodes.length === 1 && actualVisible.value
+          ? [
+              cloneVNode(nodes[0], {
+                'aria-describedby': [nodes[0].props?.['aria-describedby'], popperId].filter(Boolean).join(' '),
+              }),
+            ]
+          : nodes
       return (
-        <div class={ns.b()}>
+        <div
+          class={[ns.b(), props.ui?.root, props.disabled && ns.m('disabled')]}
+          data-unstyled={props.unstyled || undefined}
+        >
           {/* 触发器 */}
           <div
             ref={triggerRef}
-            class={ns.e('trigger')}
+            class={[ns.e('trigger'), props.ui?.trigger]}
             aria-describedby={actualVisible.value ? popperId : undefined}
             aria-label={props.ariaLabel}
             aria-disabled={props.disabled || undefined}
-            tabindex={props.disabled ? -1 : props.trigger === 'focus' ? 0 : undefined}
+            tabindex={props.disabled ? -1 : undefined}
+            onFocusin={handleFocus}
+            onFocusout={handleBlur}
             onKeydown={handleKeydown}
             {...triggerEvents}
           >
-            {slots.default?.()}
+            {trigger}
           </div>
 
           {/* 弹出层 */}
           {actualVisible.value && (
-            <div
-              ref={popperRef}
-              class={popperClass.value}
-              role="tooltip"
-              id={popperId}
-              style={{
-                ...floatingStyles.value,
-                ...inlineColorStyle.value,
-                zIndex: 2000,
-                pointerEvents: props.enterable ? 'auto' : 'none',
-              }}
-              onMouseenter={handlePopperMouseEnter}
-              onMouseleave={handlePopperMouseLeave}
-            >
-              {renderArrow()}
-              <div class={ns.e('content')}>{renderContent()}</div>
-            </div>
+            <Teleport to={container.value ?? 'body'} disabled={!props.teleported || !container.value}>
+              <div
+                ref={popperRef}
+                data-placement={placement.value}
+                {...cfg.scopeAttrs}
+                data-unstyled={props.unstyled || undefined}
+                class={[popperClass.value, props.ui?.popper]}
+                role="tooltip"
+                id={popperId}
+                style={{
+                  ...floatingStyles.value,
+                  ...inlineColorStyle.value,
+                  zIndex: 2000,
+                  pointerEvents: props.enterable ? 'auto' : 'none',
+                }}
+                onMouseenter={handlePopperMouseEnter}
+                onMouseleave={handlePopperMouseLeave}
+              >
+                {renderArrow()}
+                <div class={[ns.e('content'), props.ui?.content]}>{renderContent()}</div>
+              </div>
+            </Teleport>
           )}
         </div>
       )

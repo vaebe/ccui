@@ -1,3 +1,4 @@
+import { textComposition } from '../../input/src/text-composition'
 import type { CSSProperties, VNode } from 'vue'
 import type {
   TextareaAllowClearObject,
@@ -42,7 +43,7 @@ function measureRowsHeight(el: HTMLTextAreaElement, rows: number): number {
 }
 
 export default defineComponent({
-  name: 'CTextarea',
+  name: 'CcTextarea',
   props: textareaProps,
   emits: ['update:modelValue', 'input', 'change', 'focus', 'blur', 'clear', 'press-enter', 'resize'],
   setup(props: TextareaProps, { emit, slots }) {
@@ -147,15 +148,10 @@ export default defineComponent({
       innerValue.value = value
       emit('update:modelValue', value)
       emit('input', value)
+      if (autoSizeEnabled.value) void nextTick(resizeTextarea)
     }
 
-    const handleInput = (e: Event) => {
-      const target = e.target as HTMLTextAreaElement
-      updateValue(target.value)
-      if (autoSizeEnabled.value) {
-        void nextTick(resizeTextarea)
-      }
-    }
+    const composition = textComposition(() => props.disabled || props.readonly, updateValue)
 
     const handleChange = (e: Event) => {
       const target = e.target as HTMLTextAreaElement
@@ -167,7 +163,7 @@ export default defineComponent({
 
     const handleKeydown = (e: KeyboardEvent) => {
       // 输入法合成态（选词/确认候选）不触发 press-enter
-      if (e.isComposing || e.keyCode === 229) return
+      if (composition.isComposing(e)) return
       // Enter（不含 shift/ctrl/alt/meta）触发 press-enter
       if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
         emit('press-enter', e)
@@ -178,9 +174,6 @@ export default defineComponent({
       updateValue('')
       emit('clear')
       textareaRef.value?.focus()
-      if (autoSizeEnabled.value) {
-        void nextTick(resizeTextarea)
-      }
     }
 
     watch(
@@ -237,7 +230,7 @@ export default defineComponent({
         return (
           <button
             type="button"
-            class={ns.e('clear')}
+            class={[ns.e('clear'), props.ui?.clear]}
             onMousedown={(event: MouseEvent) => event.preventDefault()}
             onClick={clearValue}
             aria-label="清除输入"
@@ -250,7 +243,7 @@ export default defineComponent({
         return isIconifyName(custom) ? (
           <button
             type="button"
-            class={ns.e('clear')}
+            class={[ns.e('clear'), props.ui?.clear]}
             onMousedown={(event: MouseEvent) => event.preventDefault()}
             onClick={clearValue}
             aria-label="清除输入"
@@ -260,7 +253,7 @@ export default defineComponent({
         ) : (
           <button
             type="button"
-            class={[ns.e('clear'), custom]}
+            class={[ns.e('clear'), props.ui?.clear, custom]}
             onMousedown={(event: MouseEvent) => event.preventDefault()}
             onClick={clearValue}
             aria-label="清除输入"
@@ -270,7 +263,7 @@ export default defineComponent({
       return (
         <button
           type="button"
-          class={ns.e('clear')}
+          class={[ns.e('clear'), props.ui?.clear]}
           onMousedown={(event: MouseEvent) => event.preventDefault()}
           onClick={clearValue}
           aria-label="清除输入"
@@ -281,10 +274,14 @@ export default defineComponent({
     }
 
     return () => (
-      <div class={[wrapperCls.value, props.classNames?.root]} style={props.styles?.root}>
+      <div
+        class={[wrapperCls.value, props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={props.styles?.root}
+      >
         <textarea
           ref={textareaRef}
-          class={[ns.e('inner'), props.classNames?.textarea]}
+          class={[ns.e('inner'), props.classNames?.textarea, props.ui?.textarea]}
           style={[textareaStyle.value, props.styles?.textarea] as any}
           placeholder={props.placeholder}
           disabled={props.disabled}
@@ -295,7 +292,7 @@ export default defineComponent({
           aria-invalid={props.status === 'error' ? true : undefined}
           aria-disabled={props.disabled ? true : undefined}
           aria-readonly={props.readonly ? true : undefined}
-          onInput={handleInput}
+          {...composition.events}
           onChange={handleChange}
           onFocus={handleFocus}
           onBlur={handleBlur}
@@ -303,11 +300,11 @@ export default defineComponent({
         />
         {renderClearIcon()}
         {showCountEnabled.value && (
-          <span class={[ns.e('count'), props.classNames?.count]} style={props.styles?.count}>
+          <span class={[ns.e('count'), props.classNames?.count, props.ui?.count]} style={props.styles?.count}>
             {countText.value}
           </span>
         )}
-        {slots.suffix && <div class={ns.e('suffix')}>{slots.suffix()}</div>}
+        {slots.suffix && <div class={[ns.e('suffix'), props.ui?.suffix]}>{slots.suffix()}</div>}
       </div>
     )
   },

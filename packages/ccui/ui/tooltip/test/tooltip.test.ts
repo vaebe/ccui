@@ -1,11 +1,11 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { nextTick } from 'vue'
-import { Tooltip } from '../index'
+import { CcTooltip } from '../index'
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(Tooltip, {
+  return mount(CcTooltip, {
     props: {
       teleported: false,
       ...props,
@@ -18,7 +18,7 @@ function createWrapper(props = {}, slots = {}) {
 }
 
 function createShallowWrapper(props = {}, slots = {}) {
-  return shallowMount(Tooltip, {
+  return shallowMount(CcTooltip, {
     props: {
       teleported: false,
       ...props,
@@ -51,6 +51,20 @@ describe('tooltip', () => {
       wrapper.unmount()
     }
     vi.clearAllTimers()
+  })
+
+  it('cancels a pending hover when disabled before the delay expires', async () => {
+    vi.useFakeTimers()
+    try {
+      wrapper = createWrapper({ showAfter: 100, trigger: 'hover' })
+      await wrapper.find('.ccui-tooltip__trigger').trigger('mouseenter')
+      await wrapper.setProps({ disabled: true })
+      await vi.advanceTimersByTimeAsync(100)
+      expect(wrapper.emitted('show')).toBeUndefined()
+      expect(wrapper.find('.ccui-tooltip__popper').exists()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   describe('基础功能', () => {
@@ -282,8 +296,8 @@ describe('tooltip', () => {
 
   describe('visible & 样式', () => {
     it('visible=true 显示浮层', async () => {
-      const wrapper = mount(Tooltip, {
-        props: { visible: true, content: 'X' },
+      const wrapper = mount(CcTooltip, {
+        props: { teleported: false, visible: true, content: 'X' },
         slots: { default: '<button>T</button>' },
       })
       await nextTick()
@@ -291,8 +305,8 @@ describe('tooltip', () => {
     })
 
     it('visible=false 隐藏浮层', async () => {
-      const wrapper = mount(Tooltip, {
-        props: { visible: false, content: 'X' },
+      const wrapper = mount(CcTooltip, {
+        props: { teleported: false, visible: false, content: 'X' },
         slots: { default: '<button>T</button>' },
       })
       await nextTick()
@@ -300,8 +314,8 @@ describe('tooltip', () => {
     })
 
     it('color 应用到 popper 背景 inline style', async () => {
-      const wrapper = mount(Tooltip, {
-        props: { visible: true, content: 'X', color: '#ff7875' },
+      const wrapper = mount(CcTooltip, {
+        props: { teleported: false, visible: true, content: 'X', color: '#ff7875' },
         slots: { default: '<button>T</button>' },
       })
       await nextTick()
@@ -310,8 +324,8 @@ describe('tooltip', () => {
     })
 
     it('popperClass 注入 popper 根类', async () => {
-      const wrapper = mount(Tooltip, {
-        props: { visible: true, content: 'X', popperClass: 'custom-popper' },
+      const wrapper = mount(CcTooltip, {
+        props: { teleported: false, visible: true, content: 'X', popperClass: 'custom-popper' },
         slots: { default: '<button>T</button>' },
       })
       await nextTick()
@@ -319,8 +333,8 @@ describe('tooltip', () => {
     })
 
     it('update:visible 同步触发', async () => {
-      const wrapper = mount(Tooltip, {
-        props: { content: 'X', trigger: 'click' },
+      const wrapper = mount(CcTooltip, {
+        props: { teleported: false, content: 'X', trigger: 'click' },
         slots: { default: '<button>T</button>' },
       })
       await wrapper.find('.ccui-tooltip__trigger').trigger('click')

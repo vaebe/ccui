@@ -1,8 +1,9 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
 export type InputType = 'text' | 'password'
-export type InputSize = 'large' | 'default' | 'small'
+export type InputSize = ControlSize | 'large' | 'default' | 'small'
 
 /**
  * 校验状态。Form 联动会自动透传。
@@ -31,6 +32,7 @@ export interface InputShowCountObject {
 export type InputShowCount = boolean | InputShowCountObject
 
 export const inputProps = {
+  ...uiProps<'wrapper' | 'input' | 'prefix' | 'suffix' | 'clear' | 'count' | 'prepend' | 'append'>(),
   type: {
     type: String as PropType<InputType>,
     default: 'text',

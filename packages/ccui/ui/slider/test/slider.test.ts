@@ -224,7 +224,7 @@ describe('slider', () => {
     const wrapper = mount(Slider, { props: { showTooltip: true, modelValue: 50 } })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
 
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
@@ -233,7 +233,7 @@ describe('slider', () => {
 
   it('hides tooltip when showTooltip is false', () => {
     const wrapper = mount(Slider, { props: { showTooltip: false } })
-    expect(wrapper.findComponent({ name: 'CTooltip' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).exists()).toBe(false)
     wrapper.unmount()
   })
 
@@ -242,13 +242,13 @@ describe('slider', () => {
       props: { modelValue: 5, tipsRenderer: (v: number) => `${v} apples`, showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CTooltip' }).props('content')).toBe('5 apples')
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('content')).toBe('5 apples')
     wrapper.unmount()
   })
 
   it('tipsRenderer=null clears tooltip content', () => {
     const wrapper = mount(Slider, { props: { modelValue: 50, tipsRenderer: null } })
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('content')).toBe('')
     wrapper.unmount()
@@ -259,7 +259,7 @@ describe('slider', () => {
       props: { modelValue: 50, placement: 'bottom', showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CTooltip' }).props('placement')).toBe('bottom')
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('placement')).toBe('bottom')
     wrapper.unmount()
   })
 
@@ -344,7 +344,7 @@ describe('slider', () => {
       props: { modelValue: 50, tipsRenderer: null, showTooltip: true, showDefaultTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
     wrapper.unmount()

@@ -1,6 +1,6 @@
-# InputOtp 一次性密码
+# CcInputOtp 一次性密码
 
-分格的一次性密码 / 验证码输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
+分格的一次性密码 / 验证码输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
 
 ## 何时使用
 
@@ -30,7 +30,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-otp v-model="value" @change="onChange" />
+  <cc-input-otp v-model="value" @change="onChange" />
 </template>
 ```
 
@@ -55,8 +55,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-otp v-model="v1" :length="4" />
-  <c-input-otp v-model="v2" :length="8" style="margin-top: 12px" />
+  <cc-input-otp v-model="v1" :length="4" />
+  <cc-input-otp v-model="v2" :length="8" style="margin-top: 12px" />
 </template>
 ```
 
@@ -81,8 +81,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-otp v-model="value" :length="4" :mask="true" />
-  <c-input-otp v-model="value" :length="4" mask="#" style="margin-top: 12px" />
+  <cc-input-otp v-model="value" :length="4" :mask="true" />
+  <cc-input-otp v-model="value" :length="4" mask="#" style="margin-top: 12px" />
 </template>
 ```
 
@@ -110,8 +110,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-otp v-model="v1" type="text" :length="6" :formatter="upper" />
-  <c-input-otp v-model="v2" :length="6" :formatter="digit" style="margin-top: 12px" />
+  <cc-input-otp v-model="v1" type="text" :length="6" :formatter="upper" />
+  <cc-input-otp v-model="v2" :length="6" :formatter="digit" style="margin-top: 12px" />
 </template>
 ```
 
@@ -123,8 +123,8 @@ export default defineComponent({
 
 ```vue
 <template>
-  <c-input-otp status="error" :length="6" />
-  <c-input-otp status="warning" :length="6" style="margin-top: 12px" />
+  <cc-input-otp status="error" :length="6" />
+  <cc-input-otp status="warning" :length="6" style="margin-top: 12px" />
 </template>
 ```
 
@@ -136,31 +136,31 @@ export default defineComponent({
 
 ```vue
 <template>
-  <c-input-otp size="large" :length="4" />
-  <c-input-otp :length="4" style="margin-top: 12px" />
-  <c-input-otp size="small" :length="4" style="margin-top: 12px" />
+  <cc-input-otp size="large" :length="4" />
+  <cc-input-otp :length="4" style="margin-top: 12px" />
+  <cc-input-otp size="small" :length="4" style="margin-top: 12px" />
 </template>
 ```
 
 :::
 
-## InputOtp 参数
+## CcInputOtp 参数
 
-| 参数         | 类型                            | 默认    | 说明                                          |
-| ------------ | ------------------------------- | ------- | --------------------------------------------- |
-| modelValue   | string                          | ''      | 完整字符串（长度 ≤ length），v-model          |
-| defaultValue | string                          | --      | 非受控初值                                    |
-| length       | number                          | 6       | 单元格数量；取整并限制在 1–64                 |
-| type         | 'number' \| 'text'              | number  | 移动端软键盘类型；字符过滤仍由 formatter 控制 |
-| mask         | boolean \| string               | false   | true 用 `•`；string 用任意单字符；仅影响显示  |
-| formatter    | (v: string) => string           | --      | 单字符变换器，写入 cell 前调用                |
-| autoFocus    | boolean                         | false   | 挂载时聚焦首格                                |
-| disabled     | boolean                         | false   | 整体禁用                                      |
-| readOnly     | boolean                         | false   | 只读；仍可聚焦和选择                          |
-| size         | 'large' \| 'default' \| 'small' | default | 尺寸                                          |
-| status       | '' \| 'error' \| 'warning'      | ''      | 校验状态                                      |
+| 参数         | 类型                         | 默认      | 说明                                                  |
+| ------------ | ---------------------------- | --------- | ----------------------------------------------------- |
+| modelValue   | string                       | ''        | 完整字符串（长度 ≤ length），v-model                  |
+| defaultValue | string                       | --        | 非受控初值                                            |
+| length       | number                       | 6         | 单元格数量；取整并限制在 1–64                         |
+| type         | 'number' \| 'text'           | number    | 移动端软键盘类型；字符过滤仍由 formatter 控制         |
+| mask         | boolean \| string            | false     | true 用 `•`；string 用任意单字符；仅影响显示          |
+| formatter    | (v: string) => string        | --        | 单字符变换器，写入 cell 前调用                        |
+| autoFocus    | boolean                      | false     | 挂载时聚焦首格                                        |
+| disabled     | boolean                      | false     | 整体禁用                                              |
+| readOnly     | boolean                      | false     | 只读；仍可聚焦和选择                                  |
+| size         | `xs`、`sm`、`md`、`lg`、`xl` | `default` | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg |
+| status       | '' \| 'error' \| 'warning'   | ''        | 校验状态                                              |
 
-## InputOtp 事件
+## CcInputOtp 事件
 
 | 事件名            | 参数               | 说明                                       |
 | ----------------- | ------------------ | ------------------------------------------ |
@@ -178,3 +178,17 @@ export default defineComponent({
 - **`autocomplete="one-time-code"`**：首格设置该属性，配合 iOS / Android 系统自动填充短信验证码。
 - **移动端键盘**：`type="number"` 使用 `inputmode="numeric"`，`type="text"` 使用文本键盘；字符过滤请使用 `formatter`。
 - **焦点事件**：cell 之间移动不会重复触发 `focus` / `blur`；仅进入或离开整个组件时触发。
+
+## 外观定制
+
+`class` 作用于根节点。使用 `ui` 为指定区域添加类名，可用区域有 `root`、`cell`。设置 `unstyled` 可关闭默认外观，保留布局和键盘焦点。
+
+:::demo
+
+```vue
+<template>
+  <cc-input-otp size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+</template>
+```
+
+:::
