@@ -6,4 +6,6 @@
 import Catalog from '../.vitepress/theme/components/Catalog.vue'
 </script>
 
+[试用会议助手](./assistant/) · 从发送附件到授权保存和查看结果。
+
 <Catalog section="/ai/" />

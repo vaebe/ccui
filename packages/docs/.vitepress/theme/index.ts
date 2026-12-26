@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import type { EnhanceAppContext } from 'vitepress'
 import DemoPreview, { useComponents } from '@vitepress-code-preview/container'
 import DefaultTheme from 'vitepress/theme'
@@ -11,6 +12,9 @@ import './styles/index.css'
 import '@vaebe/ccui-theme/darkTheme.css'
 import '@vitepress-code-preview/container/dist/style.css'
 import 'virtual:uno.css'
+
+// 文档站直接引用 AI 源码，生产构建会跳过组件的转发入口及其样式。
+import.meta.glob('../../../ai/ui/*/src/*.scss', { eager: true })
 
 export default {
   ...DefaultTheme,
