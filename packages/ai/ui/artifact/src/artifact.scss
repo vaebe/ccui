@@ -1,0 +1,8 @@
+@use '../../shared/styles/content-card';
+.ccui-artifact {
+  @include content-card.card;
+  &__content {
+    white-space: pre-wrap;
+    overflow: auto;
+  }
+}

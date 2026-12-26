@@ -1,0 +1,4 @@
+@use '../../shared/styles/content-card';
+.ccui-link-preview {
+  @include content-card.card;
+}

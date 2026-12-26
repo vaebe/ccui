@@ -1,0 +1,37 @@
+@use '../../shared/styles/control';
+.ccui-sources {
+  :where(&) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  &__item {
+    @include control.reset-button;
+    display: flex;
+    gap: var(--ccui-space-8);
+    width: 100%;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  &__detail {
+    display: block;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    > li > button {
+      border-radius: var(--ccui-radius-control);
+      padding: var(--ccui-space-8);
+      &:hover {
+        background: var(--ccui-hover);
+      }
+      &[aria-current='true'] {
+        background: var(--ccui-selected);
+      }
+    }
+    .ccui-sources__detail {
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font-sm);
+    }
+  }
+}
