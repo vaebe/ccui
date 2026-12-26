@@ -1,6 +1,8 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-color-picker {
+  @include control.sizes(ccui-color-picker);
   display: inline-block;
   position: relative;
   vertical-align: middle;
@@ -26,52 +28,56 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 6px;
-    border: 1px solid $ccui-form-control-line;
-    border-radius: 6px;
-    background: $ccui-color-bg-container;
-    cursor: pointer;
-    line-height: 1;
-    transition:
-      border-color 0.2s,
-      box-shadow 0.2s;
+    @include control.reset-button;
+    :where(.ccui-color-picker:not([data-unstyled])) & {
+      min-height: var(--_height, 36px);
+      padding: 4px 6px;
+      border: 1px solid $ccui-form-control-line;
+      border-radius: var(--_radius, 8px);
+      background: $ccui-color-bg-container;
+      cursor: pointer;
+      line-height: 1;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
 
-    &:hover {
-      border-color: $ccui-color-primary-hover;
-    }
+      &:hover {
+        border-color: $ccui-color-primary-hover;
+      }
 
-    &.is-open {
-      border-color: $ccui-color-primary;
-      box-shadow: 0 0 0 2px $ccui-control-outline;
-    }
+      &.is-open {
+        border-color: $ccui-color-primary;
+        box-shadow: 0 0 0 2px $ccui-control-outline;
+      }
 
-    &.is-disabled {
-      border-color: $ccui-form-control-line;
-      background: $ccui-list-item-hover-bg;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
+      &.is-disabled {
+        border-color: $ccui-form-control-line;
+        background: $ccui-list-item-hover-bg;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
 
-    &--size-small {
-      padding: 2px 4px;
-    }
+      &--size-small {
+        padding: 2px 4px;
+      }
 
-    &--size-large {
-      padding: 6px 8px;
-    }
+      &--size-large {
+        padding: 6px 8px;
+      }
 
-    &--status-error {
-      border-color: $ccui-color-error;
-    }
-    &--status-warning {
-      border-color: $ccui-color-warning;
+      &--status-error {
+        border-color: $ccui-color-error;
+      }
+      &--status-warning {
+        border-color: $ccui-color-warning;
+      }
     }
   }
 
   &__swatch {
     position: relative;
-    width: 20px;
-    height: 20px;
+    width: var(--_icon-size);
+    height: var(--_icon-size);
     border-radius: 4px;
     overflow: hidden;
     background-image:
@@ -119,14 +125,16 @@
   }
 
   &__panel {
-    width: 240px;
-    padding: 12px;
-    background: $ccui-color-bg-elevated;
-    border: 1px solid $ccui-dividing-line;
-    border-radius: 8px;
-    box-shadow:
-      0 6px 16px rgba(0, 0, 0, 0.08),
-      0 3px 6px -4px rgba(0, 0, 0, 0.12);
+    width: min(280px, calc(100vw - 16px));
+    &:where(:not([data-unstyled])) {
+      padding: 12px;
+      background: $ccui-color-bg-elevated;
+      border: 1px solid $ccui-dividing-line;
+      border-radius: 8px;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.08),
+        0 3px 6px -4px rgba(0, 0, 0, 0.12);
+    }
     box-sizing: border-box;
     z-index: 1050;
   }
@@ -223,7 +231,35 @@
     pointer-events: none;
   }
 
+  &__trigger-custom,
+  &__clear,
+  &__sv,
+  &__hue,
+  &__alpha,
+  &__preset,
+  &__rgb-input {
+    @include control.focus-ring;
+  }
+  &__rgb-inputs {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    flex: 1 0 100%;
+    order: 1;
+  }
+  &__rgb-input {
+    min-width: 0;
+    flex: 1;
+    height: 28px;
+    :where(.ccui-color-picker__panel:not([data-unstyled])) & {
+      color: $ccui-color-text;
+      background: $ccui-color-bg-container;
+      border: 1px solid $ccui-form-control-line;
+      border-radius: 4px;
+    }
+  }
   &__inputs {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -236,13 +272,20 @@
     align-items: center;
     padding: 0 8px;
     height: 28px;
-    border: 1px solid $ccui-form-control-line;
-    border-radius: 4px;
-    background: $ccui-color-bg-container;
-    transition: border-color 0.2s;
+    min-width: 0;
+    &:has(:focus-visible) {
+      outline: 2px solid var(--ccui-focus, currentColor);
+      outline-offset: 2px;
+    }
+    :where(.ccui-color-picker__panel:not([data-unstyled])) & {
+      border: 1px solid $ccui-form-control-line;
+      border-radius: 4px;
+      background: $ccui-color-bg-container;
+      transition: border-color 0.2s;
 
-    &:focus-within {
-      border-color: $ccui-color-primary;
+      &:focus-within {
+        border-color: $ccui-color-primary;
+      }
     }
   }
 
@@ -270,12 +313,19 @@
     width: 64px;
     height: 28px;
     padding: 0 8px;
-    border: 1px solid $ccui-form-control-line;
-    border-radius: 4px;
-    background: $ccui-color-bg-container;
+    min-width: 0;
+    &:has(:focus-visible) {
+      outline: 2px solid var(--ccui-focus, currentColor);
+      outline-offset: 2px;
+    }
+    :where(.ccui-color-picker__panel:not([data-unstyled])) & {
+      border: 1px solid $ccui-form-control-line;
+      border-radius: 4px;
+      background: $ccui-color-bg-container;
 
-    &:focus-within {
-      border-color: $ccui-color-primary;
+      &:focus-within {
+        border-color: $ccui-color-primary;
+      }
     }
   }
 
@@ -360,4 +410,12 @@
 .ccui-color-picker-fade-enter-from,
 .ccui-color-picker-fade-leave-to {
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccui-color-picker *,
+  .ccui-color-picker__panel,
+  .ccui-color-picker__panel * {
+    transition: none;
+  }
 }

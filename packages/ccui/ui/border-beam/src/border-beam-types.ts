@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface BorderBeamColorStop {
@@ -13,6 +14,7 @@ export type BorderBeamColor = string | BorderBeamColorStop[]
 export const MAX_BEAM_COLOR_STOP_PERCENT = 70
 
 export const borderBeamProps = {
+  ...uiProps<'effect'>(),
   /** 流光颜色，单色字符串或渐变停靠点数组；不传时使用主题主色渐变 */
   color: {
     type: [String, Array] as PropType<BorderBeamColor>,

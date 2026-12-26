@@ -46,17 +46,17 @@ test('[BadgeRibbon] applies end placement state', async ({ page }) => {
   await expect(page.locator('.ccui-badge-ribbon')).toHaveClass(/end/)
 })
 
-test('[BorderBeam] renders its decorative layer as hidden from assistive technology', async ({ page }) => {
+test('[CcBorderBeam] renders its decorative layer as hidden from assistive technology', async ({ page }) => {
   await expect(page.locator('.ccui-border-beam__effect').first()).toHaveAttribute('aria-hidden', 'true')
 })
 
-test('[BorderBeam] exposes configured animation geometry and content', async ({ page }) => {
+test('[CcBorderBeam] exposes configured animation geometry and content', async ({ page }) => {
   const beam = page.locator('.ccui-border-beam')
   await expect(beam).toContainText('Beam content')
   await expect(beam).toHaveCSS('--ccui-bb-border-width', '1px')
 })
 
-test('[BorderBeam] keeps evenly delayed effects inside a clipping asChild host', async ({ page }) => {
+test('[CcBorderBeam] keeps evenly delayed effects inside a clipping asChild host', async ({ page }) => {
   const host = page.getByTestId('border-beam-child-host')
   const effects = host.locator('.ccui-border-beam__effect--child')
   await expect(effects).toHaveCount(3)
@@ -65,7 +65,7 @@ test('[BorderBeam] keeps evenly delayed effects inside a clipping asChild host',
   await expect(effects.first()).toHaveCSS('border-radius', '12px 12px 0px 0px')
 })
 
-test('[BorderBeam] refreshes inferred inset when an ancestor class changes the border box', async ({ page }) => {
+test('[CcBorderBeam] refreshes inferred inset when an ancestor class changes the border box', async ({ page }) => {
   const host = page.getByTestId('border-beam-dynamic-host')
   const effect = host.locator('.ccui-border-beam__effect--child')
   await expect(host).toHaveCSS('border-top-width', '2px')
@@ -444,13 +444,13 @@ test('[CcLink] preserves an explicit same-context target', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Documentation link' })).toHaveAttribute('target', '_self')
 })
 
-test('[Watermark] inserts a noninteractive overlay above slotted content', async ({ page }) => {
+test('[CcWatermark] inserts a noninteractive overlay above slotted content', async ({ page }) => {
   const fixture = page.getByTestId('display-watermark')
   await expect(fixture.getByText('Protected document')).toBeVisible()
   await expect(fixture.locator('[data-ccui-watermark="1"]')).toHaveCSS('pointer-events', 'none')
 })
 
-test('[Watermark] repairs its overlay after external DOM removal', async ({ page }) => {
+test('[CcWatermark] repairs its overlay after external DOM removal', async ({ page }) => {
   const fixture = page.getByTestId('display-watermark')
   await fixture.locator('[data-ccui-watermark="1"]').evaluate((element) => element.remove())
   await expect(fixture.locator('[data-ccui-watermark="1"]')).toHaveCount(1)

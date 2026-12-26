@@ -6,7 +6,7 @@ import { CcCascader } from '@ccui/cascader'
 import { CcCheckBox } from '@ccui/check-box'
 import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
 import { CcConfigProvider } from '@ccui/config-provider'
-import { ColorPicker } from '@ccui/color-picker'
+import { CcColorPicker } from '@ccui/color-picker'
 import { DatePicker } from '@ccui/date-picker'
 import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
 import { CcInput } from '@ccui/input'
@@ -16,10 +16,10 @@ import { CcInputSearch } from '@ccui/input-search'
 import { CcMentions } from '@ccui/mentions'
 import { CcRadio, CcRadioGroup } from '@ccui/radio'
 import { RangePicker } from '@ccui/range-picker'
-import { Rate } from '@ccui/rate'
+import { CcRate } from '@ccui/rate'
 import { CcSegmented } from '@ccui/segmented'
 import { CcSelect } from '@ccui/select'
-import { Slider } from '@ccui/slider'
+import { CcSlider } from '@ccui/slider'
 import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
 import { TimePicker } from '@ccui/time-picker'
@@ -276,8 +276,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="color-picker-fixture">
       <h2>ColorPicker</h2>
-      <ColorPicker v-model="colorValue" show-text allow-clear />
-      <ColorPicker model-value="#000000" disabled />
+      <cc-color-picker v-model="colorValue" show-text allow-clear />
+      <cc-color-picker model-value="#000000" disabled />
       <Button data-testid="color-external" native-type="button" @click="colorValue = '#0000ff'">Set blue</Button>
       <output data-testid="color-value">{{ colorValue || 'empty' }}</output>
     </section>
@@ -367,8 +367,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         <cc-radio label="beta">Beta</cc-radio>
         <cc-radio label="gamma" disabled>Gamma</cc-radio>
       </cc-radio-group>
-      <Rate v-model="rateValue" />
-      <Rate :model-value="4" read-only />
+      <cc-rate v-model="rateValue" />
+      <cc-rate :model-value="4" read-only />
       <cc-segmented
         v-model="segmentedValue"
         :options="['daily', 'weekly', { label: 'monthly', value: 'monthly', disabled: true }]"
@@ -407,11 +407,11 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           multiple
         />
       </div>
-      <Slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
+      <cc-slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
       <cc-switch v-model="switchValue" @change="switchChanges++" />
       <output data-testid="switch-changes">{{ switchChanges }}</output>
       <cc-select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
-      <Slider :model-value="50" disabled aria-label="Disabled slider" />
+      <cc-slider :model-value="50" disabled aria-label="Disabled slider" />
       <cc-switch disabled />
       <Button data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</Button>
       <Button data-testid="segmented-external" native-type="button" @click="segmentedValue = 'weekly'"

@@ -69,7 +69,7 @@ function drawText(ctx: CanvasRenderingContext2D, lines: string[], width: number,
 }
 
 export default defineComponent({
-  name: 'CWatermark',
+  name: 'CcWatermark',
   props: watermarkProps,
   setup(props: WatermarkProps, { slots }) {
     const ns = useNamespace('watermark')
@@ -201,6 +201,7 @@ export default defineComponent({
         watermarkEl.value.setAttribute('aria-hidden', 'true')
         containerRef.value.appendChild(watermarkEl.value)
       }
+      watermarkEl.value.className = props.ui?.overlay ?? ''
       const styleStr = result
         ? buildStyleString(
             normalizeNumber(props.zIndex, 9),
@@ -226,6 +227,7 @@ export default defineComponent({
 
     watch(
       () => [
+        props.ui?.overlay,
         props.content,
         props.image,
         props.width,
@@ -243,7 +245,10 @@ export default defineComponent({
     )
 
     return () => (
-      <div ref={containerRef} {...mergeProps(attrs, { class: ns.b() })}>
+      <div
+        ref={containerRef}
+        {...mergeProps(attrs, { class: [ns.b(), props.ui?.root], 'data-unstyled': props.unstyled || undefined })}
+      >
         {slots.default?.()}
       </div>
     )

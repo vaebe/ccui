@@ -5,12 +5,12 @@ import { CcAffix } from '@ccui/affix'
 import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
 import { Calendar } from '@ccui/calendar'
-import { Carousel } from '@ccui/carousel'
+import { CcCarousel } from '@ccui/carousel'
 import { Collapse, CollapseItem } from '@ccui/collapse'
 import { CcBackTop, CcFloatButton } from '@ccui/float-button'
 import { Image } from '@ccui/image'
 import { ImagePreview } from '@ccui/image-preview'
-import { Masonry } from '@ccui/masonry'
+import { CcMasonry } from '@ccui/masonry'
 import { CcMenu } from '@ccui/menu'
 import { Pagination } from '@ccui/pagination'
 import { Table } from '@ccui/table'
@@ -158,11 +158,11 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="carousel-fixture">
       <h2>Carousel</h2>
-      <Carousel v-model="carouselValue" :autoplay="false" :arrows="true" :duration="0">
+      <cc-carousel v-model="carouselValue" :autoplay="false" :arrows="true" :duration="0">
         <div class="carousel-slide">Carousel slide one</div>
         <div class="carousel-slide">Carousel slide two</div>
         <div class="carousel-slide">Carousel slide three</div>
-      </Carousel>
+      </cc-carousel>
       <output data-testid="carousel-value">{{ carouselValue }}</output>
     </section>
 
@@ -207,9 +207,9 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="masonry-fixture">
       <h2>Masonry</h2>
-      <Masonry :columns="{ xs: 1, sm: 2, lg: 3 }" :gutter="12" sequential>
+      <cc-masonry :columns="{ xs: 1, sm: 2, lg: 3 }" :gutter="12" sequential>
         <div v-for="item in 7" :key="item" class="masonry-card">Masonry {{ item }}</div>
-      </Masonry>
+      </cc-masonry>
     </section>
 
     <section class="fixture" data-testid="menu-fixture">

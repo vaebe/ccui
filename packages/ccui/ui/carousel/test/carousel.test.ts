@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { Carousel } from '../index'
+import { CcCarousel } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('carousel', true)
@@ -16,12 +16,12 @@ interface MountOptions {
 function mountCarousel(opts: MountOptions = {}) {
   const slides = opts.slides ?? 3
   const Host = defineComponent({
-    components: { Carousel },
+    components: { CcCarousel },
     props: ['outer'],
     setup(_, { attrs }) {
       return () =>
         h(
-          Carousel,
+          CcCarousel,
           { ...(attrs as Record<string, unknown>) },
           {
             default: () =>
@@ -101,8 +101,8 @@ describe('carousel dot click and emits', () => {
     const wrapper = mountCarousel()
     await wrapper.findAll(`${ns.e('dot')} button`)[2].trigger('click')
     await nextTick()
-    expect(wrapper.findComponent(Carousel).emitted('update:modelValue')?.[0]).toEqual([2])
-    const change = wrapper.findComponent(Carousel).emitted('change')?.[0]
+    expect(wrapper.findComponent(CcCarousel).emitted('update:modelValue')?.[0]).toEqual([2])
+    const change = wrapper.findComponent(CcCarousel).emitted('change')?.[0]
     expect(change).toEqual([2, 0])
     const slides = wrapper.findAll(ns.e('slide'))
     expect(slides[2].classes()).toContain('is-active')
@@ -112,7 +112,7 @@ describe('carousel dot click and emits', () => {
     const wrapper = mountCarousel()
     await wrapper.findAll(`${ns.e('dot')} button`)[0].trigger('click')
     await nextTick()
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeUndefined()
   })
 
   it('respects controlled modelValue and does not change inner state', async () => {
@@ -121,7 +121,7 @@ describe('carousel dot click and emits', () => {
       setup() {
         return () =>
           h(
-            Carousel,
+            CcCarousel,
             {
               modelValue: value.value,
               'onUpdate:modelValue': (_next: number) => {
@@ -166,7 +166,7 @@ describe('carousel arrows', () => {
     await wrapper.findAll(ns.e('arrow'))[0].trigger('click')
     await nextTick()
     expect(wrapper.findAll(ns.e('slide'))[0].classes()).toContain('is-active')
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeUndefined()
   })
 
   it('next button on last slide stays put when infinite=false', async () => {
@@ -174,7 +174,7 @@ describe('carousel arrows', () => {
     await wrapper.findAll(ns.e('arrow'))[1].trigger('click')
     await nextTick()
     expect(wrapper.findAll(ns.e('slide'))[2].classes()).toContain('is-active')
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeUndefined()
   })
 })
 
@@ -228,7 +228,7 @@ describe('carousel autoplay', () => {
     vi.advanceTimersByTime(3000)
     await nextTick()
     // 期间无切换
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeUndefined()
     await wrapper.find(ns.b()).trigger('mouseleave')
     vi.advanceTimersByTime(1000)
     await nextTick()
@@ -242,7 +242,7 @@ describe('carousel autoplay', () => {
       setup() {
         return () =>
           h(
-            Carousel,
+            CcCarousel,
             { autoplay: true, autoplaySpeed: speed.value },
             { default: () => [0, 1, 2].map((i) => h('div', { key: i }, String(i))) },
           )
@@ -271,7 +271,7 @@ describe('carousel exposed methods', () => {
       },
       render() {
         return h(
-          Carousel,
+          CcCarousel,
           { ref: 'carouselRef', ...props },
           {
             default: () => [0, 1, 2].map((i) => h('div', { key: i }, String(i))),
@@ -428,14 +428,14 @@ describe('carousel afterChange event', () => {
     await nextTick()
 
     // change fires immediately
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeDefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeDefined()
     // afterChange has NOT fired yet
-    expect(wrapper.findComponent(Carousel).emitted('afterChange')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('afterChange')).toBeUndefined()
 
     // advance past duration
     vi.advanceTimersByTime(300)
     await nextTick()
-    const afterChange = wrapper.findComponent(Carousel).emitted('afterChange')
+    const afterChange = wrapper.findComponent(CcCarousel).emitted('afterChange')
     expect(afterChange).toBeDefined()
     expect(afterChange![0]).toEqual([1])
   })
@@ -448,7 +448,7 @@ describe('carousel afterChange event', () => {
       },
       render() {
         return h(
-          Carousel,
+          CcCarousel,
           { ref: 'carouselRef' },
           { default: () => [0, 1, 2].map((i) => h('div', { key: i }, String(i))) },
         )
@@ -459,7 +459,7 @@ describe('carousel afterChange event', () => {
 
     carouselRef.value.goTo(2, true)
     await nextTick()
-    expect(wrapper.findComponent(Carousel).emitted('afterChange')?.[0]).toEqual([2])
+    expect(wrapper.findComponent(CcCarousel).emitted('afterChange')?.[0]).toEqual([2])
   })
 })
 
@@ -469,7 +469,7 @@ describe('carousel customDot slot', () => {
       setup() {
         return () =>
           h(
-            Carousel,
+            CcCarousel,
             {},
             {
               default: () => [0, 1, 2].map((i) => h('div', { key: i }, String(i))),
@@ -494,7 +494,7 @@ describe('carousel customDot slot', () => {
       setup() {
         return () =>
           h(
-            Carousel,
+            CcCarousel,
             {},
             {
               default: () => [0, 1, 2].map((i) => h('div', { key: i }, String(i))),
@@ -594,7 +594,7 @@ describe('carousel slidesToScroll', () => {
     expect(dotButtons).toHaveLength(3)
     await dotButtons[1].trigger('click')
     await nextTick()
-    expect(wrapper.findComponent(Carousel).emitted('update:modelValue')?.[0]).toEqual([2])
+    expect(wrapper.findComponent(CcCarousel).emitted('update:modelValue')?.[0]).toEqual([2])
   })
 
   it('autoplay 步进 = slidesToScroll', async () => {
@@ -633,6 +633,22 @@ describe('carousel edge cases', () => {
     const wrapper = mountCarousel({ slides: 1, props: { autoplay: true, autoplaySpeed: 100 } })
     vi.advanceTimersByTime(500)
     await nextTick()
-    expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
+    expect(wrapper.findComponent(CcCarousel).emitted('change')).toBeUndefined()
   })
+})
+
+it('honors reduced motion without blocking manual navigation', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  try {
+    const wrapper = mountCarousel({ props: { autoplay: true, autoplaySpeed: 100, duration: 300 } })
+    await nextTick()
+    vi.advanceTimersByTime(150)
+    await nextTick()
+    expect(wrapper.get('.is-active').text()).toBe('slide 0')
+    expect(wrapper.get<HTMLElement>(ns.e('track')).element.style.transitionDuration).toBe('0ms')
+    await wrapper.get(ns.b()).trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.get('.is-active').text()).toBe('slide 1')
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })

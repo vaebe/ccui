@@ -1,13 +1,15 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type OnChangeType = (value: number) => void
 export type OnTouchedType = () => void
 export const rateProps = {
+  ...uiProps<'icon' | 'info'>(),
   modelValue: {
     type: Number,
     default: 0,
   },
-  // todo 替换为 disabled
+  disabled: Boolean,
   readOnly: {
     type: Boolean,
     default: false,

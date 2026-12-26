@@ -1,10 +1,13 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-rate {
   display: inline-flex;
   align-items: center;
-  color: $ccui-color-warning;
-  font-size: 20px;
+  &:where(:not([data-unstyled])) {
+    color: $ccui-color-warning;
+    font-size: 20px;
+  }
   line-height: 1;
 
   &--read-only {
@@ -18,7 +21,10 @@
     width: 20px;
     height: 20px;
     margin-inline-end: 8px;
-    color: $ccui-color-fill;
+    @include control.focus-ring;
+    :where(.ccui-rate:not([data-unstyled])) & {
+      color: $ccui-color-fill;
+    }
     cursor: pointer;
     fill: currentColor;
     transition:
@@ -41,20 +47,31 @@
       fill: currentColor;
     }
 
-    &:hover {
-      transform: scale(1.1);
+    @media (prefers-reduced-motion: no-preference) {
+      :where(.ccui-rate:not([data-unstyled], .ccui-rate--read-only)) &:hover {
+        transform: scale(1.1);
+      }
     }
   }
 
-  &--active {
+  &:where(:not([data-unstyled])) &--active {
     color: $ccui-color-warning;
     fill: currentColor;
   }
 
   &__info {
     margin-inline-start: 8px;
-    color: $ccui-color-text;
+    :where(.ccui-rate:not([data-unstyled])) & {
+      color: $ccui-color-text;
+    }
     font-size: $ccui-font-size;
     line-height: $ccui-line-height-base;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccui-rate *,
+  .ccui-rate {
+    transition: none;
   }
 }

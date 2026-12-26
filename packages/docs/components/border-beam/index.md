@@ -1,4 +1,4 @@
-# BorderBeam 边框流光
+# CcBorderBeam 边框流光
 
 一道渐变光沿容器边框循环流动，用于给卡片、容器等内容加一层灵动的视觉强调。
 
@@ -17,9 +17,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <c-border-beam style="width: 280px">
-    <c-card header="智能助手">边框流光让卡片更有氛围感。</c-card>
-  </c-border-beam>
+  <cc-border-beam style="width: 280px">
+    <cc-card header="智能助手">边框流光让卡片更有氛围感。</cc-card>
+  </cc-border-beam>
 </template>
 ```
 
@@ -35,9 +35,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <c-border-beam color="#ff4d4f" style="width: 280px">
-    <c-card header="限时活动">距开始还有 2 天，先到先得。</c-card>
-  </c-border-beam>
+  <cc-border-beam color="#ff4d4f" style="width: 280px">
+    <cc-card header="限时活动">距开始还有 2 天，先到先得。</cc-card>
+  </cc-border-beam>
 </template>
 ```
 
@@ -59,9 +59,9 @@ const beamColor = [
 </script>
 
 <template>
-  <c-border-beam :color="beamColor" style="width: 280px">
-    <c-card header="多色渐变">蓝 → 青 → 绿 的流光。</c-card>
-  </c-border-beam>
+  <cc-border-beam :color="beamColor" style="width: 280px">
+    <cc-card header="多色渐变">蓝 → 青 → 绿 的流光。</cc-card>
+  </cc-border-beam>
 </template>
 ```
 
@@ -86,11 +86,11 @@ const preset = computed(() => borderBeamPresets[current.value])
 <template>
   <div style="max-width: 380px">
     <cc-segmented v-model="current" :options="options" block style="margin-bottom: 16px" />
-    <c-border-beam :color="preset.color">
-      <c-card :header="preset.name">
+    <cc-border-beam :color="preset.color">
+      <cc-card :header="preset.name">
         内置 {{ borderBeamPresetKeys.length }} 套配色，可直接传给 <code>color</code>。
-      </c-card>
-    </c-border-beam>
+      </cc-card>
+    </cc-border-beam>
   </div>
 </template>
 ```
@@ -108,12 +108,12 @@ const preset = computed(() => borderBeamPresets[current.value])
 
 <template>
   <div style="display: flex; gap: 24px">
-    <c-border-beam :duration="3" style="width: 200px">
-      <c-card header="快速">3s 一圈</c-card>
-    </c-border-beam>
-    <c-border-beam :duration="10" style="width: 200px">
-      <c-card header="慢速">10s 一圈</c-card>
-    </c-border-beam>
+    <cc-border-beam :duration="3" style="width: 200px">
+      <cc-card header="快速">3s 一圈</cc-card>
+    </cc-border-beam>
+    <cc-border-beam :duration="10" style="width: 200px">
+      <cc-card header="慢速">10s 一圈</cc-card>
+    </cc-border-beam>
   </div>
 </template>
 ```
@@ -130,9 +130,9 @@ const preset = computed(() => borderBeamPresets[current.value])
 <script setup lang="ts"></script>
 
 <template>
-  <c-border-beam :count="3" :duration="9" style="width: 280px">
-    <c-card header="三条流光">三条光束每隔 3 秒经过同一位置。</c-card>
-  </c-border-beam>
+  <cc-border-beam :count="3" :duration="9" style="width: 280px">
+    <cc-card header="三条流光">三条光束每隔 3 秒经过同一位置。</cc-card>
+  </cc-border-beam>
 </template>
 ```
 
@@ -148,9 +148,9 @@ const preset = computed(() => borderBeamPresets[current.value])
 <script setup lang="ts"></script>
 
 <template>
-  <c-border-beam :outset="6" :border-width="2" :border-radius="16" :size="40" style="width: 240px">
-    <c-card>外扩 6px、2px 粗光带</c-card>
-  </c-border-beam>
+  <cc-border-beam :outset="6" :border-width="2" :border-radius="16" :size="40" style="width: 240px">
+    <cc-card>外扩 6px、2px 粗光带</cc-card>
+  </cc-border-beam>
 </template>
 ```
 
@@ -170,7 +170,7 @@ const preset = computed(() => borderBeamPresets[current.value])
 <script setup lang="ts"></script>
 
 <template>
-  <c-border-beam as-child :count="2" border-width="0.125rem" size="3rem">
+  <cc-border-beam as-child :count="2" border-width="0.125rem" size="3rem">
     <div
       style="
         position: relative;
@@ -182,7 +182,7 @@ const preset = computed(() => borderBeamPresets[current.value])
     >
       自动读取 2px 边框，并继承非对称圆角。
     </div>
-  </c-border-beam>
+  </cc-border-beam>
 </template>
 ```
 
@@ -228,7 +228,7 @@ const preset = computed(() => borderBeamPresets[current.value])
 | ------- | ---------------- |
 | default | 被流光包裹的内容 |
 
-## BorderBeam 类型定义
+## CcBorderBeam 类型定义
 
 ### BorderBeamColor
 
@@ -259,3 +259,7 @@ export interface BorderBeamPreset {
   color: BorderBeamColorStop[]
 }
 ```
+
+## 外观定制
+
+通过 `ui` 为 `root`、`effect` 添加类名。使用 `unstyled` 关闭默认装饰并保留结构。

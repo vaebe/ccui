@@ -152,15 +152,17 @@ test('[CcCheckableTagGroup] rejects a disabled option', async ({ page }) => {
   await expect(fixture.getByTestId('tag-group-value')).toHaveText('["vue"]')
 })
 
-test('[ColorPicker] opens an accessible color dialog', async ({ page }) => {
+test('[CcColorPicker] opens an accessible color dialog', async ({ page }) => {
   const trigger = page.getByTestId('color-picker-fixture').locator('.ccui-color-picker__trigger').first()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('dialog', { name: '选择颜色' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: '选择颜色' })
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
 
-test('[ColorPicker] changes hue with an arrow key', async ({ page }) => {
+test('[CcColorPicker] changes hue with an arrow key', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.locator('.ccui-color-picker__trigger').first().click()
   const hue = page.getByRole('slider', { name: 'hue' })
@@ -170,20 +172,20 @@ test('[ColorPicker] changes hue with an arrow key', async ({ page }) => {
   await expect(fixture.getByTestId('color-value')).not.toHaveText('#ff0000')
 })
 
-test('[ColorPicker] clears a controlled color', async ({ page }) => {
+test('[CcColorPicker] clears a controlled color', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.getByRole('button', { name: '清空颜色', exact: true }).click()
   await expect(fixture.getByTestId('color-value')).toHaveText('empty')
 })
 
-test('[ColorPicker] follows an external color update', async ({ page }) => {
+test('[CcColorPicker] follows an external color update', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.getByTestId('color-external').click()
   await expect(fixture.getByTestId('color-value')).toHaveText('#0000ff')
   await expect(fixture.locator('.ccui-color-picker__value-text')).toHaveText('#0000FF')
 })
 
-test('[ColorPicker] disables its trigger', async ({ page }) => {
+test('[CcColorPicker] disables its trigger', async ({ page }) => {
   await expect(page.getByTestId('color-picker-fixture').locator('.ccui-color-picker__trigger').nth(1)).toBeDisabled()
 })
 
@@ -520,13 +522,13 @@ test('[CcRadioGroup] rejects a disabled radio', async ({ page }) => {
   await expect(fixture.getByTestId('radio-value')).toHaveText('alpha')
 })
 
-test('[Rate] selects a star rating', async ({ page }) => {
+test('[CcRate] selects a star rating', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('radiogroup', { name: 'rate' }).first().getByRole('radio', { name: '3 stars' }).click()
   await expect(fixture.getByTestId('rate-value')).toHaveText('3')
 })
 
-test('[Rate] follows an external rating update', async ({ page }) => {
+test('[CcRate] follows an external rating update', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('rate-external').click()
   await expect(fixture.getByTestId('rate-value')).toHaveText('5')
@@ -535,7 +537,7 @@ test('[Rate] follows an external rating update', async ({ page }) => {
   ).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[Rate] marks readonly stars as disabled', async ({ page }) => {
+test('[CcRate] marks readonly stars as disabled', async ({ page }) => {
   const readonly = page.getByTestId('choice-fixture').getByRole('radiogroup', { name: 'rate' }).nth(1)
   await expect(readonly).toHaveAttribute('aria-readonly', 'true')
   await expect(readonly.getByRole('radio', { name: '4 stars' })).toHaveAttribute('aria-disabled', 'true')
@@ -647,26 +649,26 @@ test('[CcSelect] keeps multiple user selections in its controlled array', async 
   await expect(select.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true')
 })
 
-test('[Slider] exposes value and range ARIA', async ({ page }) => {
+test('[CcSlider] exposes value and range ARIA', async ({ page }) => {
   const slider = page.getByTestId('choice-fixture').getByRole('slider', { name: 'Volume' })
   await expect(slider).toHaveAttribute('aria-valuemin', '0')
   await expect(slider).toHaveAttribute('aria-valuemax', '100')
   await expect(slider).toHaveAttribute('aria-valuenow', '20')
 })
 
-test('[Slider] increments by step with ArrowRight', async ({ page }) => {
+test('[CcSlider] increments by step with ArrowRight', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('slider', { name: 'Volume' }).press('ArrowRight')
   await expect(fixture.getByTestId('slider-value')).toHaveText('30')
 })
 
-test('[Slider] decrements by step with ArrowLeft', async ({ page }) => {
+test('[CcSlider] decrements by step with ArrowLeft', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('slider', { name: 'Volume' }).press('ArrowLeft')
   await expect(fixture.getByTestId('slider-value')).toHaveText('10')
 })
 
-test('[Slider] follows external boundary updates', async ({ page }) => {
+test('[CcSlider] follows external boundary updates', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const thumb = fixture.getByRole('slider', { name: 'Volume' })
   const thumbWrapper = fixture.locator('.ccui-slider').first().locator('.ccui-slider__button-wrapper').first()
@@ -686,7 +688,7 @@ test('[Slider] follows external boundary updates', async ({ page }) => {
   expect(thumbLeft).toBeCloseTo(trackWidth, 0)
 })
 
-test('[Slider] exposes disabled semantics', async ({ page }) => {
+test('[CcSlider] exposes disabled semantics', async ({ page }) => {
   const disabled = page.getByTestId('choice-fixture').locator('.ccui-slider').nth(1)
   await expect(disabled).toHaveAttribute('aria-disabled', 'true')
 })
