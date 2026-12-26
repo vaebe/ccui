@@ -1,4 +1,5 @@
 import type { ExtractPropTypes, PropType } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 export type BadgeRibbonPlacement = 'start' | 'end'
 
@@ -26,6 +27,7 @@ export function isRibbonPresetColor(color: string): boolean {
 }
 
 export const badgeRibbonProps = {
+  ...uiProps<'ribbon' | 'text' | 'corner'>(),
   /**
    * 缎带文字。slot 同名 `text` 优先级更高。
    */

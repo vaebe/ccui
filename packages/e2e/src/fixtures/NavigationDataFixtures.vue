@@ -6,7 +6,7 @@ import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
 import { CcCalendar } from '@ccui/calendar'
 import { CcCarousel } from '@ccui/carousel'
-import { Collapse, CollapseItem } from '@ccui/collapse'
+import { CcCollapse, CcCollapseItem } from '@ccui/collapse'
 import { CcBackTop, CcFloatButton } from '@ccui/float-button'
 import { Image } from '@ccui/image'
 import { ImagePreview } from '@ccui/image-preview'
@@ -169,20 +169,22 @@ function updateAdvancedTreeExternally() {
     <section class="fixture" data-testid="collapse-fixture">
       <h2>Collapse</h2>
       <div data-testid="regular-collapse">
-        <Collapse v-model="collapseValue">
-          <CollapseItem name="one" title="Collapse panel one">Collapse content one</CollapseItem>
-          <CollapseItem name="two" title="Collapse panel two">Collapse content two</CollapseItem>
-          <CollapseItem name="disabled" title="Collapse disabled" disabled>Disabled content</CollapseItem>
-        </Collapse>
+        <cc-collapse v-model="collapseValue">
+          <cc-collapse-item name="one" title="Collapse panel one">Collapse content one</cc-collapse-item>
+          <cc-collapse-item name="two" title="Collapse panel two">Collapse content two</cc-collapse-item>
+          <cc-collapse-item name="disabled" title="Collapse disabled" disabled>Disabled content</cc-collapse-item>
+        </cc-collapse>
       </div>
       <Button data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
         >Open panel two</Button
       >
       <div data-testid="accordion-collapse">
-        <Collapse v-model="accordionValue" accordion>
-          <CollapseItem name="one" title="Accordion one">Accordion content one</CollapseItem>
-          <CollapseItem name="two" title="Accordion two">Accordion content two</CollapseItem>
-        </Collapse>
+        <cc-collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
+          <cc-collapse-item name="one" title="Accordion one" :ui="{ header: 'custom-header' }"
+            >Accordion content one</cc-collapse-item
+          >
+          <cc-collapse-item name="two" title="Accordion two">Accordion content two</cc-collapse-item>
+        </cc-collapse>
       </div>
     </section>
 

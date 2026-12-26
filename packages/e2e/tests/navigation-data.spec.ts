@@ -100,13 +100,13 @@ test('[CcCarousel] supports ArrowRight and Home keyboard navigation', async ({ p
   await expect(fixture.getByTestId('carousel-value')).toHaveText('0')
 })
 
-test('[Collapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
+test('[CcCollapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await expect(fixture.getByRole('button')).toHaveCount(3)
   await expect(fixture.getByRole('button', { name: 'Collapse panel one' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Collapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
+test('[CcCollapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   await header.focus()
@@ -114,23 +114,26 @@ test('[Collapse] keeps a keyboard-expanded item controlled and visible', async (
   await expect(header).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CollapseItem] links each item header to its panel', async ({ page }) => {
+test('[CcCollapseItem] links each item header to its panel', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   const controls = await header.getAttribute('aria-controls')
   expect(controls).toBeTruthy()
   await header.click()
   await expect(fixture.locator(`#${controls}`)).toHaveAttribute('role', 'region')
-  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', 'c-collapse-header-one')
+  const id = await header.getAttribute('id')
+  expect(id).toBeTruthy()
+  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', id!)
+  await expect(page.locator(`#${id}`)).toHaveCount(1)
 })
 
-test('[CollapseItem] reveals slotted item content after activation', async ({ page }) => {
+test('[CcCollapseItem] reveals slotted item content after activation', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await fixture.getByRole('button', { name: 'Collapse panel two' }).click()
   await expect(fixture.getByRole('region', { name: 'Collapse panel two' })).toContainText('Collapse content two')
 })
 
-test('[Collapse] accordion mode closes the previous item', async ({ page }) => {
+test('[CcCollapse] accordion mode closes the previous item', async ({ page }) => {
   const fixture = page.getByTestId('accordion-collapse')
   const first = fixture.getByRole('button', { name: 'Accordion one' })
   const second = fixture.getByRole('button', { name: 'Accordion two' })
@@ -141,7 +144,7 @@ test('[Collapse] accordion mode closes the previous item', async ({ page }) => {
   await expect(second).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
+test('[CcCollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
   const item = page.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
   await item.click({ force: true })
@@ -150,7 +153,7 @@ test('[CollapseItem] disabled item ignores pointer and keyboard activation', asy
   await expect(item).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Collapse] external model updates replace the expanded set', async ({ page }) => {
+test('[CcCollapse] external model updates replace the expanded set', async ({ page }) => {
   const fixture = page.getByTestId('collapse-fixture')
   await fixture.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse panel one' }).click()
   await fixture.getByTestId('collapse-external').click()
@@ -540,4 +543,14 @@ test('[Tree] external controlled updates synchronize selection and checks', asyn
   await expect(selected).toHaveAttribute('aria-selected', 'true')
   await expect(checked).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
+})
+
+test('[CcCollapse] unstyled accordion keeps visible focus and keyboard operation', async ({ page }) => {
+  const group = page.locator('.custom-group')
+  await expect(group).toHaveCSS('border-top-width', '0px')
+  const header = group.locator('.custom-header')
+  await header.focus()
+  await expect(header).toHaveCSS('outline-style', 'solid')
+  await header.press('Space')
+  await expect(group.getByRole('region', { name: 'Accordion one' })).toBeVisible()
 })

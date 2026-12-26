@@ -2,54 +2,56 @@
 
 .ccui-timeline {
   margin: 0;
-  font-size: $ccui-font-size-lg;
+  &:where(:not([data-unstyled])) {
+    font-size: $ccui-font-size;
+  }
   list-style: none;
   padding: 0;
 
   // 最后一个时间线项目不显示尾部连接线
-  .ccui-timeline-item:last-child {
-    .ccui-timeline-item__tail {
+  > .ccui-timeline-item:last-child {
+    > .ccui-timeline-item__tail {
       display: none;
     }
   }
 
   // 垂直居中的时间线项目
-  .ccui-timeline-item.ccui-timeline-item__center {
+  > .ccui-timeline-item.ccui-timeline-item__center {
     display: flex;
     align-items: center;
     min-height: 60px;
 
-    .ccui-timeline-item__wrapper {
+    > .ccui-timeline-item__wrapper {
       width: 100%;
     }
 
-    .ccui-timeline-item__tail {
+    > .ccui-timeline-item__tail {
       top: 6px;
       height: calc(100% + 14px);
     }
 
-    .ccui-timeline-item__node {
+    > .ccui-timeline-item__node {
       top: 50%;
       transform: translateY(-50%);
     }
 
-    .ccui-timeline-item__dot {
+    > .ccui-timeline-item__dot {
       top: 50%;
       transform: translateY(-50%);
     }
   }
 
   // 第一个垂直居中项目的特殊处理
-  .ccui-timeline-item.ccui-timeline-item__center:first-child {
-    .ccui-timeline-item__tail {
+  > .ccui-timeline-item.ccui-timeline-item__center:first-child {
+    > .ccui-timeline-item__tail {
       top: 50%;
       height: calc(50% + 20px);
     }
   }
 
   // 最后一个垂直居中项目的特殊处理
-  .ccui-timeline-item.ccui-timeline-item__center:last-child {
-    .ccui-timeline-item__tail {
+  > .ccui-timeline-item.ccui-timeline-item__center:last-child {
+    > .ccui-timeline-item__tail {
       display: block;
       height: 50%;
       top: 6px;
@@ -65,39 +67,48 @@
   // 内容包装器
   &__wrapper {
     position: relative;
-    padding-left: 28px;
+    padding-inline-start: 28px;
     top: -3px;
   }
 
   // 连接线
   &__tail {
     position: absolute;
-    left: 4px;
+    inset-inline-start: 4px;
     top: 0;
     height: calc(100% + 20px);
-    border-left: 2px solid $ccui-dividing-line;
   }
 
+  &__node,
+  &__dot {
+    position: absolute;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+:where(.ccui-timeline:not([data-unstyled])) > .ccui-timeline-item:where(:not([data-unstyled])) {
+  > .ccui-timeline-item__tail {
+    border-inline-start: 2px solid var(--ccui-border);
+  }
   // 图标样式
-  &__icon {
-    color: $ccui-light-text;
+  > .ccui-timeline-item__node > .ccui-timeline-item__icon {
+    color: var(--ccui-on-primary);
     font-size: $ccui-font-size-sm;
   }
 
   // 节点
-  &__node {
-    position: absolute;
-    background-color: $ccui-dividing-line;
-    border-color: $ccui-dividing-line;
+  > .ccui-timeline-item__node {
+    background-color: var(--ccui-border);
+    border-color: var(--ccui-border);
     border-radius: 50%;
     box-sizing: border-box;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
     // 普通尺寸
     &--normal {
-      left: -1px;
+      inset-inline-start: -1px;
       top: 0;
       width: 12px;
       height: 12px;
@@ -105,7 +116,7 @@
 
     // 大尺寸
     &--large {
-      left: -2px;
+      inset-inline-start: -2px;
       top: 0;
       width: 14px;
       height: 14px;
@@ -113,7 +124,7 @@
 
     // 空心样式
     &.is-hollow {
-      background: $ccui-base-bg;
+      background: var(--ccui-input);
       border-style: solid;
       border-width: 2px;
     }
@@ -135,8 +146,8 @@
     }
 
     &--danger {
-      background-color: $ccui-danger;
-      border-color: $ccui-danger;
+      background-color: var(--ccui-error);
+      border-color: var(--ccui-error);
     }
 
     &--info {
@@ -146,23 +157,19 @@
   }
 
   // 自定义节点
-  &__dot {
-    position: absolute;
+  > .ccui-timeline-item__dot {
     top: 0;
-    left: -6px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    inset-inline-start: -6px;
   }
 
   // 内容区域
-  &__content {
+  > .ccui-timeline-item__wrapper > .ccui-timeline-item__content {
     color: $ccui-text;
   }
 
   // 时间戳
-  &__timestamp {
-    color: $ccui-aide-text;
+  > .ccui-timeline-item__wrapper > .ccui-timeline-item__timestamp {
+    color: var(--ccui-text-secondary);
     line-height: $ccui-line-height-base;
     font-size: $ccui-font-size-sm;
 
