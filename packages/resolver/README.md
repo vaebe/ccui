@@ -2,7 +2,7 @@
 
 `@vaebe/ccui` 组件按需自动导入解析器，搭配 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 使用。
 
-无需手写 `import`、无需在入口处全量引入样式 —— 直接在模板里写 `<c-button>` / `<c-form>` 等即可，组件代码与对应样式会被插件自动注入。
+无需手写 `import`、无需在入口处全量引入样式 —— 直接在模板里写 `<cc-button>` / `<cc-form>` 等即可，组件代码与对应样式会被插件自动注入。
 
 ## 安装
 
@@ -46,14 +46,14 @@ export default defineConfig({
 
 ```vue
 <template>
-  <c-form :model="form">
-    <c-form-item label="用户名">
-      <c-input v-model="form.username" />
-    </c-form-item>
-    <c-form-item>
-      <c-button type="primary" @click="submit">提交</c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form :model="form">
+    <cc-form-item label="用户名">
+      <cc-input v-model="form.username" />
+    </cc-form-item>
+    <cc-form-item>
+      <cc-button type="primary" @click="submit">提交</cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -65,9 +65,7 @@ export default defineConfig({
 Vue3CCUIResolver({
   importStyle: 'css', // 'css' | 'scss' | false   默认 'css'
   prefix: 'C', //                         默认 'C'
-  exclude: [/^CIcon/], // string | RegExp | (string | RegExp)[]
-  importFrom: '@vaebe/ccui',
-  cssBundlePath: '@vaebe/ccui/style.css',
+  exclude: [/^CcIcon/], // string | RegExp | (string | RegExp)[]
 })
 ```
 
@@ -85,8 +83,7 @@ Vue3CCUIResolver({
 
 ### `prefix`
 
-模板组件名前缀。`@vaebe/ccui` 所有组件在源码里注册为 `name: 'C<Name>'`，所以默认是 `'C'`。
-仅在你用自定义 installer 把组件以另一个前缀注册时才需要改。
+仅筛选完整注册名。过渡期默认值 `'C'` 同时允许 `CcButton` 和 `CButton`，设置为 `'Cc'` 可只接受新名称。
 
 ### `exclude`
 
@@ -94,8 +91,8 @@ Vue3CCUIResolver({
 
 ```ts
 Vue3CCUIResolver({
-  // 让 <c-icon> 不走本 resolver（例如让位给 unplugin-icons）
-  exclude: ['CIcon'],
+  // 让 <cc-icon> 不走本 resolver（例如让位给 unplugin-icons）
+  exclude: ['CcIcon'],
 })
 ```
 
@@ -105,17 +102,15 @@ monorepo 内做了 re-export、或者你自定义了 CSS bundle 文件名时使�
 
 ## 与 Volar / `<script setup>` 配合
 
-`unplugin-vue-components` 默认会生成 `components.d.ts`，把按需解析的组件类型暴露给 Volar / `vue-tsc`，这样模板里的 `<c-button>` 同样能享受类型推导和跳转。
+`unplugin-vue-components` 默认会生成 `components.d.ts`，把按需解析的组件类型暴露给 Volar / `vue-tsc`，这样模板里的 `<cc-button>` 同样能享受类型推导和跳转。
 
 如果你在新项目里第一次接入，记得让 `components.d.ts` 跟随 git 提交（或加进 `.gitignore` 也行，看团队偏好）。
 
 ## 支持的组件列表
 
-`message` / `notification` / `util` 为命令式或工具入口，不是模板组件，不在此列。当前 resolver 映射与 `src/components.ts` 一致：
+通过包导出的 `componentNames` 获取模板名称列表，兼容别名不重复计数。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `CcButton`、`CcHeader`、`CcPanel`。预留的 `CcSender` 指向 `@vaebe/ccui-ai`，需配套安装提供该组件的 AI 包。
 
-`Affix · Alert · Anchor · AutoComplete · Avatar · BackTop · Badge · BadgeRibbon · BorderBeam · Breadcrumb · BreadcrumbItem · Button · Button3d · ButtonGroup · Calendar · Card · CardMeta · Carousel · Cascader · CheckBox · CheckableTag · CheckableTagGroup · Col · Collapse · CollapseItem · ColorPicker · ConfigProvider · DatePicker · Descriptions · DescriptionsItem · Divider · Drawer · Dropdown · Empty · Flex · FloatButton · Form · FormItem · FormList · FormProvider · Icon · Image · ImagePreview · Input · InputNumber · InputOtp · InputSearch · Layout · LayoutContent · LayoutFooter · LayoutHeader · LayoutSider · Masonry · Mentions · Menu · Modal · Pagination · Popconfirm · Popover · Progress · Radio · RadioGroup · RangePicker · Rate · Result · Row · Segmented · Select · Skeleton · SkeletonNode · Slider · Space · SpaceCompact · Spin · Splitter · SplitterPanel · Steps · Switch · Tab · Table · TableColumn · TableColumnGroup · TableSummary · Tabs · Tag · Textarea · TimePicker · TimeRangePicker · Timeline · TimelineItem · Tooltip · Transfer · Tree · TreeSelect · Typography · TypographyLink · TypographyParagraph · TypographyText · TypographyTitle · Upload · Watermark`
-
-不包含 `message` / `notification` —— 它们是命令式 API，不在模板里使用。直接 `import { message, notification } from '@vaebe/ccui'` 即可，按需引入由 ESM tree-shaking 直接处理。
+命令式入口使用 `import { CcMessage, CcNotification } from '@vaebe/ccui'`。仅全局注册的 `CcCheckBoxGroup` 随 CheckBox 插件安装。
 
 ## License
 

@@ -1,11 +1,26 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import { coverageRequirements, coverageSuites } from '../coverage-manifest.mjs'
 
 const e2eRoot = fileURLToPath(new URL('..', import.meta.url))
 const uiRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
+const entries = manifest.packages['@vaebe/ccui']
+const aliases = new Map()
+for (const [name, entry] of Object.entries(entries)) {
+  if (!entry.legacy) continue
+  aliases.set(name.slice(manifest.prefix.length), name)
+  aliases.set(entry.legacy, name)
+  if (entry.imperative) aliases.set(entry.legacy.slice(1), name)
+}
+const canonical = (name) => aliases.get(name) ?? name
 const publicComponents = new Set()
+const publicExports = new Set()
+function recordExport(name) {
+  publicExports.add(name)
+  publicComponents.add(canonical(name))
+}
 
 for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
   const indexFile = `${uiRoot}/${entry.name}/index.ts`
@@ -18,18 +33,32 @@ for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
         .split(/\s+as\s+/)
         .at(-1)
       if (/^[A-Z][A-Za-z0-9]*$/.test(name) && !/^[A-Z0-9_]+$/.test(name)) {
-        publicComponents.add(name)
+        recordExport(name)
       }
     }
   }
   for (const match of source.matchAll(/export\s+const\s+([A-Z][A-Za-z0-9]*)\b/g)) {
     const name = match[1]
-    if (!/^[A-Z0-9_]+$/.test(name)) publicComponents.add(name)
+    if (!/^[A-Z0-9_]+$/.test(name)) recordExport(name)
   }
 }
 
 const assigned = new Map()
 const errors = []
+for (const name of Object.keys(entries)) {
+  if (!entries[name].globalOnly && !publicExports.has(name)) errors.push(`${name}: missing public export`)
+}
+
+// 与迁移前的独立基线比较，防止改名时显式门槛悄悄回退到默认值。
+const baseline = readFileSync(new URL('../../../docs-notes/specs/baseline/entries.tsv', import.meta.url), 'utf8')
+for (const line of baseline.trim().split(/\r?\n/).slice(1)) {
+  const [legacy, , , minimum] = line.split('\t')
+  const name = manifest.prefix + legacy
+  if (!publicComponents.has(name)) errors.push(`${name}: missing baseline component`)
+  if (Number(minimum) > 2 && !(coverageRequirements.minimumScenarios[name] >= Number(minimum))) {
+    errors.push(`${name}: must retain minimum of ${minimum} scenarios`)
+  }
+}
 
 for (const [suiteName, suite] of Object.entries(coverageSuites)) {
   for (const relativePath of [suite.spec, suite.fixture].filter(Boolean)) {
@@ -81,9 +110,8 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
       const name = rawImport
         .trim()
         .split(/\s+as\s+/)
-        .at(-1)
-      mountedComponents.add(name)
-      mountedComponents.add(`${name.charAt(0).toUpperCase()}${name.slice(1)}`)
+        .at(0)
+      mountedComponents.add(canonical(name))
     }
   }
   if (/\btest(?:\.describe)?\.(?:only|skip|fixme|fail)\s*\(/.test(specSource)) {
@@ -100,7 +128,7 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
     const title = match[2]
     if (scenarioTitles.has(title)) errors.push(`${specFile}: duplicate test title ${title}`)
     scenarioTitles.add(title)
-    const taggedComponents = match[3].split(',').map((name) => name.trim())
+    const taggedComponents = match[3].split(',').map((name) => canonical(name.trim()))
     if (new Set(taggedComponents).size !== taggedComponents.length) {
       errors.push(`${specFile}: duplicate component tag in ${title}`)
     }

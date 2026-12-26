@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Table from './src/table'
 
 Table.install = function (app: App): void {
-  app.component(Table.name!, Table)
+  register(app, Table)
 }
 
-export { Table }
+export { Table, Table as CcTable }
 export type {
   TableCellRenderProps,
   TableColumn,
@@ -24,6 +25,6 @@ export default {
   category: '数据展示',
   status: '95%',
   install(app: App): void {
-    app.component(Table.name!, Table)
+    register(app, Table)
   },
 }

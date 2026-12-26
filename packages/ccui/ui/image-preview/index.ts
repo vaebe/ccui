@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import ImagePreview from './src/image-preview'
 
 ImagePreview.install = function (app: App): void {
-  app.component(ImagePreview.name!, ImagePreview)
+  register(app, ImagePreview)
 }
 
-export { ImagePreview }
+export { ImagePreview, ImagePreview as CcImagePreview }
 
 export type { ImagePreviewControl, ImagePreviewProps, ImagePreviewItem } from './src/image-preview-types'
 
@@ -14,6 +15,6 @@ export default {
   category: '数据展示',
   status: '80%',
   install(app: App): void {
-    app.component(ImagePreview.name!, ImagePreview)
+    register(app, ImagePreview)
   },
 }

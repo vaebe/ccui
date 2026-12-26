@@ -6,6 +6,8 @@ export { message, useMessage }
 export type { UseMessageReturn } from './src/use-message'
 export const Message = message
 
+export { Message as CcMessage }
+
 export default {
   title: 'Message 全局提示',
   category: '反馈',

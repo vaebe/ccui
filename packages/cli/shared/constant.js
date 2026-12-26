@@ -1,4 +1,5 @@
 import { resolve } from 'node:path'
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import pkg from '../package.json' with { type: 'json' }
 import ccuiPkg from '../../ccui/package.json' with { type: 'json' }
 
@@ -69,7 +70,8 @@ export {
   CREATE_SUPPORT_TYPE_MAP,
   CREATE_SUPPORT_TYPES,
 }
-export const UI_NAMESPACE = 'c'
+export const UI_NAMESPACE = manifest.prefix.toLowerCase()
+export const publicName = (name) => manifest.prefix + name
 export const CSS_CLASS_PREFIX = 'ccui'
 export const TESTS_DIR_NAME = 'test'
 export const INDEX_FILE_NAME = 'index.ts'

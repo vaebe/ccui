@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import TableColumn from './src/table-column'
 
 TableColumn.install = function (app: App): void {
-  app.component(TableColumn.name!, TableColumn)
+  register(app, TableColumn)
 }
 
-export { TableColumn }
+export { TableColumn, TableColumn as CcTableColumn }
 
 export type { TableColumnProps } from './src/table-column-types'
 
@@ -14,6 +15,6 @@ export default {
   category: '数据展示',
   status: '90%',
   install(app: App): void {
-    app.component(TableColumn.name!, TableColumn)
+    register(app, TableColumn)
   },
 }

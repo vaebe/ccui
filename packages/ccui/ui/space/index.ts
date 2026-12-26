@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Space from './src/space'
 
 Space.install = function (app: App): void {
-  app.component(Space.name!, Space)
+  register(app, Space)
 }
 
-export { Space }
+export { Space, Space as CcSpace }
 
 export type { SpaceAlign, SpaceDirection, SpaceProps, SpaceSize } from './src/space-types'
 
@@ -14,6 +15,6 @@ export default {
   category: '布局',
   status: '100%',
   install(app: App): void {
-    app.component(Space.name!, Space)
+    register(app, Space)
   },
 }
