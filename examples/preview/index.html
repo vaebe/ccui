@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" class="ccui-theme" data-palette="graphite" data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CCUI · 交互预览</title>
+    <link rel="stylesheet" href="../../packages/theme/v3/tokens.css" />
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <header class="ccui-row" id="appearance">
+      <h1>CCUI · 交互预览</h1>
+      <label
+        >页面配色
+        <select name="palette">
+          <option value="graphite">石墨</option>
+          <option value="clay">陶土</option>
+        </select></label
+      >
+      <label
+        >页面模式
+        <select name="mode">
+          <option value="light">亮色</option>
+          <option value="dark">暗色</option>
+        </select></label
+      >
+    </header>
+    <main>
+      <section id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">对话设置</h2>
+        <div class="ccui-row">
+          <label>对话名称 <input type="text" placeholder="新对话" maxlength="60" /></label>
+          <label
+            >回答风格
+            <select>
+              <option>简洁</option>
+              <option>详细</option>
+            </select></label
+          >
+          <label><input type="checkbox" /> 标注来源</label>
+        </div>
+        <div class="ccui-row">
+          <button popovertarget="presets">常用设置 ▾</button>
+          <div id="presets" popover class="ccui-overlay" role="group" aria-label="常用设置">
+            <button autofocus value="简洁">快速问答</button>
+            <button value="详细" data-citations>资料研究</button>
+          </div>
+          <button class="ccui-primary" id="save">保存设置</button>
+          <span role="status"></span>
+        </div>
+        <dialog aria-labelledby="confirm-title" class="ccui-overlay">
+          <h2 id="confirm-title">确认对话设置</h2>
+          <p></p>
+          <form method="dialog" class="ccui-row">
+            <button value="cancel" autofocus>取消</button>
+            <button value="save" class="ccui-primary">确认保存</button>
+          </form>
+        </dialog>
+      </section>
+      <div id="local-theme"></div>
+      <div id="assistant"></div>
+    </main>
+    <script src="preview.js"></script>
+  </body>
+</html>
