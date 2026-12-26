@@ -48,11 +48,11 @@ const visible = computed(() => (compact.value && !expanded.value ? results.value
 function copyIcon(name: string) {
   const source = props.named
     ? `<script setup>
-import { CcIcon } from '@vaebe/ccui'
+import { Icon } from '@vaebe/ccui'
 ${'</' + 'script>'}
 
 <template>
-  <CcIcon name="${name}" :size="20" />
+  <Icon name="${name}" :size="20" />
 </template>`
     : `<script setup>
 import { ${name} } from '@vaebe/ccui-icons'
@@ -96,7 +96,7 @@ ${'</' + 'script>'}
         :aria-label="'复制图标 ' + name"
         @click="copyIcon(name)"
       >
-        <cc-icon v-if="named" :name="name" :size="24" />
+        <c-icon v-if="named" :name="name" :size="24" />
         <component v-else :is="icon" :size="24" />
         <span>{{ name }}</span>
       </button>

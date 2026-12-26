@@ -8,7 +8,7 @@ import { flexProps, PRESET_GAP } from './flex-types'
 import './flex.scss'
 
 export default defineComponent({
-  name: 'CcFlex',
+  name: 'CFlex',
   inheritAttrs: false,
   props: flexProps,
   setup(props: FlexProps, { attrs, slots }) {

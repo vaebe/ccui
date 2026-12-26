@@ -4,7 +4,7 @@
 
 ## 浮层主题与样式
 
-浮层默认挂到 `body`，跟随触发器所在的 `CcConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
+浮层默认挂到 `body`，跟随触发器所在的 `ConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
 根节点可传 `class`。通过 `:ui="{ popper: 'record-layer' }"` 单独设置浮层类名，支持 root、trigger、popper、inner、header、icon、text、title、description、actions、cancel、confirm。使用 `unstyled` 可保留定位和交互，自行定义外观。
 
 ## 基本使用
@@ -15,20 +15,20 @@
 
 ```vue
 <script setup>
-import { CcMessage } from '@vaebe/ccui'
+import { Message } from '@vaebe/ccui'
 
 function onConfirm() {
-  CcMessage.success('已删除')
+  Message.success('已删除')
 }
 function onCancel() {
-  CcMessage.info('已取消')
+  Message.info('已取消')
 }
 </script>
 
 <template>
-  <cc-popconfirm title="确认删除？" description="此操作不可恢复" @confirm="onConfirm" @cancel="onCancel">
-    <cc-button type="danger">删除</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="确认删除？" description="此操作不可恢复" @confirm="onConfirm" @cancel="onCancel">
+    <c-button type="danger">删除</c-button>
+  </c-popconfirm>
 </template>
 ```
 
@@ -42,9 +42,9 @@ function onCancel() {
 
 ```vue
 <template>
-  <cc-popconfirm title="保存修改？" confirm-text="保存" cancel-text="放弃">
-    <cc-button type="primary">保存</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="保存修改？" confirm-text="保存" cancel-text="放弃">
+    <c-button type="primary">保存</c-button>
+  </c-popconfirm>
 </template>
 ```
 
@@ -58,17 +58,17 @@ function onCancel() {
 
 ```vue
 <template>
-  <cc-popconfirm title="确定执行？" confirm-type="primary">
-    <cc-button type="primary">primary</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="确定执行？" confirm-type="primary">
+    <c-button type="primary">primary</c-button>
+  </c-popconfirm>
   &nbsp;
-  <cc-popconfirm title="确定删除？" confirm-type="danger">
-    <cc-button type="danger">danger</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="确定删除？" confirm-type="danger">
+    <c-button type="danger">danger</c-button>
+  </c-popconfirm>
   &nbsp;
-  <cc-popconfirm title="保留旧数据？" confirm-type="default">
-    <cc-button>default</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="保留旧数据？" confirm-type="default">
+    <c-button>default</c-button>
+  </c-popconfirm>
 </template>
 ```
 
@@ -82,17 +82,17 @@ function onCancel() {
 
 ```vue
 <template>
-  <cc-popconfirm title="弹向上方？" placement="top">
-    <cc-button>top</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="弹向上方？" placement="top">
+    <c-button>top</c-button>
+  </c-popconfirm>
   &nbsp;
-  <cc-popconfirm title="弹向右侧？" placement="right">
-    <cc-button>right</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="弹向右侧？" placement="right">
+    <c-button>right</c-button>
+  </c-popconfirm>
   &nbsp;
-  <cc-popconfirm title="弹向左下？" placement="bottom-end">
-    <cc-button>bottom-end</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="弹向左下？" placement="bottom-end">
+    <c-button>bottom-end</c-button>
+  </c-popconfirm>
 </template>
 ```
 
@@ -106,13 +106,13 @@ function onCancel() {
 
 ```vue
 <template>
-  <cc-popconfirm title="主色感叹号" icon-color="#1677ff">
-    <cc-button>蓝色图标</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="主色感叹号" icon-color="#1677ff">
+    <c-button>蓝色图标</c-button>
+  </c-popconfirm>
   &nbsp;
-  <cc-popconfirm title="无图标" hide-icon>
-    <cc-button>无图标</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm title="无图标" hide-icon>
+    <c-button>无图标</c-button>
+  </c-popconfirm>
 </template>
 ```
 
@@ -127,7 +127,7 @@ function onCancel() {
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { CcMessage } from '@vaebe/ccui'
+import { Message } from '@vaebe/ccui'
 
 const visible = ref(false)
 
@@ -138,15 +138,15 @@ async function tryDelete() {
 }
 
 function confirm() {
-  CcMessage.success('已删除')
+  Message.success('已删除')
   visible.value = false
 }
 </script>
 
 <template>
-  <cc-popconfirm v-model:visible="visible" title="后端校验通过，确认删除？" trigger="manual" @confirm="confirm">
-    <cc-button type="danger" @click="tryDelete">校验后再删</cc-button>
-  </cc-popconfirm>
+  <c-popconfirm v-model:visible="visible" title="后端校验通过，确认删除？" trigger="manual" @confirm="confirm">
+    <c-button type="danger" @click="tryDelete">校验后再删</c-button>
+  </c-popconfirm>
 </template>
 ```
 

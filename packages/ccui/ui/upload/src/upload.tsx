@@ -55,7 +55,7 @@ interface RequestRecord {
 }
 
 export default defineComponent({
-  name: 'CcUpload',
+  name: 'CUpload',
   props: uploadProps,
   emits: ['update:fileList', 'change', 'remove', 'reject', 'drop', 'preview', 'download'],
   setup(props: UploadProps, { emit, slots }) {

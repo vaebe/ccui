@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Fragment, h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcMasonry } from '../index'
+import { Masonry } from '../index'
 
 const ns = useNamespace('masonry', true)
 
@@ -12,7 +12,7 @@ describe('masonry', () => {
   })
 
   it('splits items into N columns', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 3 },
       slots: {
         default: '<div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>',
@@ -22,7 +22,7 @@ describe('masonry', () => {
   })
 
   it('clamps columns to at least 1', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 0 },
       slots: { default: '<div>1</div>' },
     })
@@ -30,7 +30,7 @@ describe('masonry', () => {
   })
 
   it('applies gutter as inline style', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 2, gutter: [8, 12] },
       slots: { default: '<div>1</div><div>2</div>' },
     })
@@ -39,7 +39,7 @@ describe('masonry', () => {
   })
 
   it('applies numeric gutter to horizontal and vertical spacing', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 2, gutter: 10 },
       slots: { default: '<div>1</div><div>2</div>' },
     })
@@ -52,7 +52,7 @@ describe('masonry', () => {
 
   it('resolves responsive columns and updates on resize', async () => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(800)
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: { xs: 1, md: 3, lg: 4 } },
       slots: { default: '<div>1</div><div>2</div><div>3</div><div>4</div>' },
     })
@@ -69,7 +69,7 @@ describe('masonry', () => {
 
   it('switches from the hydration-safe default to the client viewport', async () => {
     vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(500)
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: { xs: 1, sm: 2 } },
       slots: { default: '<div>1</div><div>2</div>' },
     })
@@ -80,7 +80,7 @@ describe('masonry', () => {
   })
 
   it('flattens fragment slot children before distributing items', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 2 },
       slots: {
         default: () =>
@@ -98,7 +98,7 @@ describe('masonry', () => {
   })
 
   it('keeps sequential distribution stable', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: 2, sequential: true },
       slots: { default: '<span>A</span><span>B</span><span>C</span>' },
     })
@@ -109,7 +109,7 @@ describe('masonry', () => {
   })
 
   it('falls back to one column for non-finite responsive values', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       props: { columns: { xs: Number.NaN } },
       slots: { default: '<div>1</div>' },
     })
@@ -117,7 +117,7 @@ describe('masonry', () => {
   })
 
   it('forwards root attributes', () => {
-    const wrapper = mount(CcMasonry, {
+    const wrapper = mount(Masonry, {
       attrs: { id: 'gallery', 'aria-label': 'gallery' },
       slots: { default: '<div>1</div>' },
     })

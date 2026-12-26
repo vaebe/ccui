@@ -2,7 +2,7 @@
 
 `@vaebe/ccui` 组件按需自动导入解析器，搭配 [`unplugin-vue-components`](https://github.com/unplugin/unplugin-vue-components) 使用。
 
-无需手写 `import`、无需在入口处全量引入样式 —— 直接在模板里写 `<cc-button>` / `<cc-form>` 等即可，组件代码与对应样式会被插件自动注入。
+无需手写 `import`、无需在入口处全量引入样式 —— 直接在模板里写 `<c-button>` / `<c-form>` 等即可，组件代码与对应样式会被插件自动注入。
 
 ## 安装
 
@@ -46,14 +46,14 @@ export default defineConfig({
 
 ```vue
 <template>
-  <cc-form :model="form">
-    <cc-form-item label="用户名">
-      <cc-input v-model="form.username" />
-    </cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" @click="submit">提交</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="form">
+    <c-form-item label="用户名">
+      <c-input v-model="form.username" />
+    </c-form-item>
+    <c-form-item>
+      <c-button type="primary" @click="submit">提交</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -64,8 +64,8 @@ export default defineConfig({
 ```ts
 Vue3CCUIResolver({
   importStyle: 'css', // 'css' | 'scss' | false   默认 'css'
-  prefix: 'Cc', //                         默认 'Cc'
-  exclude: [/^CcIcon/], // string | RegExp | (string | RegExp)[]
+  prefix: 'C', //                         默认 'C'
+  exclude: [/^CIcon/], // string | RegExp | (string | RegExp)[]
 })
 ```
 
@@ -83,7 +83,7 @@ Vue3CCUIResolver({
 
 ### `prefix`
 
-默认只解析以 `Cc` 开头的完整注册名。
+默认只解析以 `C` 开头的完整注册名。
 
 ### `exclude`
 
@@ -91,8 +91,8 @@ Vue3CCUIResolver({
 
 ```ts
 Vue3CCUIResolver({
-  // 让 <cc-icon> 不走本 resolver（例如让位给 unplugin-icons）
-  exclude: ['CcIcon'],
+  // 让 <c-icon> 不走本 resolver（例如让位给 unplugin-icons）
+  exclude: ['CIcon'],
 })
 ```
 
@@ -102,15 +102,15 @@ monorepo 内做了 re-export、或者你自定义了 CSS bundle 文件名时使�
 
 ## 与 Volar / `<script setup>` 配合
 
-`unplugin-vue-components` 默认会生成 `components.d.ts`，把按需解析的组件类型暴露给 Volar / `vue-tsc`，这样模板里的 `<cc-button>` 同样能享受类型推导和跳转。
+`unplugin-vue-components` 默认会生成 `components.d.ts`，把按需解析的组件类型暴露给 Volar / `vue-tsc`，这样模板里的 `<c-button>` 同样能享受类型推导和跳转。
 
 如果你在新项目里第一次接入，记得让 `components.d.ts` 跟随 git 提交（或加进 `.gitignore` 也行，看团队偏好）。
 
 ## 支持的组件列表
 
-通过包导出的 `componentNames` 获取模板名称列表。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `CcButton`、`CcHeader`、`CcPanel`。
+通过包导出的 `componentNames` 获取模板名称列表。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `Button`、`Header`、`Panel`。
 
-命令式入口使用 `import { CcMessage, CcNotification } from '@vaebe/ccui'`。仅全局注册的 `CcCheckBoxGroup` 随 CcCheckBox 插件安装。
+命令式入口使用 `import { Message, Notification } from '@vaebe/ccui'`。仅全局注册的 `CheckBoxGroup` 随 CheckBox 插件安装。
 
 ## License
 

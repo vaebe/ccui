@@ -5,7 +5,7 @@
 ## 何时使用
 
 - 需要表示开关状态/两种状态之间的切换时。
-- 与 Checkbox 的区别：切换 CcSwitch 会直接触发状态改变。
+- 与 Checkbox 的区别：切换 Switch 会直接触发状态改变。
 
 ## 基本使用
 
@@ -20,7 +20,7 @@ const v = ref(true)
 </script>
 
 <template>
-  <cc-switch v-model="v" />
+  <c-switch v-model="v" />
   <span style="margin-left: 12px">{{ v }}</span>
 </template>
 ```
@@ -35,9 +35,9 @@ const v = ref(true)
 
 ```vue
 <template>
-  <cc-switch checked-children="开" unchecked-children="关" :model-value="true" />
+  <c-switch checked-children="开" unchecked-children="关" :model-value="true" />
   &nbsp;
-  <cc-switch checked-children="ON" unchecked-children="OFF" :model-value="false" />
+  <c-switch checked-children="ON" unchecked-children="OFF" :model-value="false" />
 </template>
 ```
 
@@ -49,9 +49,9 @@ const v = ref(true)
 
 ```vue
 <template>
-  <cc-switch :model-value="true" />
+  <c-switch :model-value="true" />
   &nbsp;
-  <cc-switch size="sm" :model-value="true" />
+  <c-switch size="sm" :model-value="true" />
 </template>
 ```
 
@@ -63,13 +63,13 @@ const v = ref(true)
 
 ```vue
 <template>
-  <cc-switch disabled :model-value="false" />
+  <c-switch disabled :model-value="false" />
   &nbsp;
-  <cc-switch disabled :model-value="true" />
+  <c-switch disabled :model-value="true" />
   &nbsp;
-  <cc-switch loading :model-value="true" />
+  <c-switch loading :model-value="true" />
   &nbsp;
-  <cc-switch loading :model-value="false" />
+  <c-switch loading :model-value="false" />
 </template>
 ```
 
@@ -88,7 +88,7 @@ const status = ref('on')
 </script>
 
 <template>
-  <cc-switch v-model="status" checked-value="on" unchecked-value="off" />
+  <c-switch v-model="status" checked-value="on" unchecked-value="off" />
   <span style="margin-left: 12px">当前状态：{{ status }}</span>
 </template>
 ```
@@ -114,7 +114,7 @@ function onChange(val: boolean) {
 </script>
 
 <template>
-  <cc-switch v-model="enabled" @change="onChange" />
+  <c-switch v-model="enabled" @change="onChange" />
   <ul style="margin-top: 12px; color: #888; font-size: 12px">
     <li v-for="(item, i) in log" :key="i">{{ item }}</li>
   </ul>
@@ -148,7 +148,7 @@ function onChange(val: boolean) {
 | click  | `(e: MouseEvent)`        | 点击切换成功时触发 |
 | blur   | `(e: FocusEvent)`        | 失去焦点时触发     |
 
-`beforeChange` 等待期间 CcSwitch 保持不可切换；守卫抛错、Promise rejection 或返回 `false` 时不触发更新事件。
+`beforeChange` 等待期间 Switch 保持不可切换；守卫抛错、Promise rejection 或返回 `false` 时不触发更新事件。
 
 ## 键盘与样式定制
 

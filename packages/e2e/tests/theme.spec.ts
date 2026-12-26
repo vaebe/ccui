@@ -1,6 +1,6 @@
 import { test, expect } from './support/test'
 
-test('[CcConfigProvider] switches a local theme and its portal without changing outer controls', async ({ page }) => {
+test('[ConfigProvider] switches a local theme and its portal without changing outer controls', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/theme.html')
   await expect(page.getByRole('button', { name: 'Default' })).toHaveCSS('background-color', 'rgb(33, 34, 37)')
@@ -21,7 +21,7 @@ test('[CcConfigProvider] switches a local theme and its portal without changing 
   await expect(portal).toHaveCSS('--ccui-primary', '#e6a17c')
 })
 
-test('[CcButton] keeps keyboard behavior and user styles when unstyled beside a themed button', async ({ page }) => {
+test('[Button] keeps keyboard behavior and user styles when unstyled beside a themed button', async ({ page }) => {
   await page.goto('/theme.html')
   const styled = page.getByRole('button', { name: 'Styled' })
   const custom = page.getByRole('button', { name: 'Custom' })
@@ -48,7 +48,7 @@ test('[CcButton] keeps keyboard behavior and user styles when unstyled beside a 
   await expect(page.locator('output')).toHaveText('2')
 })
 
-test('[CcButtonGroup] sizes flat and raised buttons together and keeps bare controls free of decoration', async ({
+test('[ButtonGroup] sizes flat and raised buttons together and keeps bare controls free of decoration', async ({
   page,
 }) => {
   await page.goto('/theme.html')

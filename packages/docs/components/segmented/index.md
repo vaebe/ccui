@@ -1,6 +1,6 @@
 # Segmented 分段控制器
 
-在两个或多个互斥选项之间切换，比 CcRadio 更紧凑。
+在两个或多个互斥选项之间切换，比 Radio 更紧凑。
 
 ## 何时使用
 
@@ -21,7 +21,7 @@ const v = ref('Daily')
 </script>
 
 <template>
-  <cc-segmented v-model="v" :options="['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly']" />
+  <c-segmented v-model="v" :options="['Daily', 'Weekly', 'Monthly', 'Quarterly', 'Yearly']" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前：{{ v }}</p>
 </template>
 ```
@@ -42,7 +42,7 @@ const v = ref('list')
 </script>
 
 <template>
-  <cc-segmented
+  <c-segmented
     v-model="v"
     :options="[
       { label: '列表', value: 'list' },
@@ -63,11 +63,11 @@ const v = ref('list')
 
 ```vue
 <template>
-  <cc-segmented size="sm" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <c-segmented size="sm" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
   <br /><br />
-  <cc-segmented :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <c-segmented :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
   <br /><br />
-  <cc-segmented size="lg" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
+  <c-segmented size="lg" :options="['Daily', 'Weekly', 'Monthly']" model-value="Daily" />
 </template>
 ```
 
@@ -81,7 +81,7 @@ const v = ref('list')
 
 ```vue
 <template>
-  <cc-segmented block :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
+  <c-segmented block :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
 </template>
 ```
 
@@ -95,7 +95,7 @@ const v = ref('list')
 
 ```vue
 <template>
-  <cc-segmented disabled :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
+  <c-segmented disabled :options="['Map', 'Transit', 'Satellite']" model-value="Map" />
 </template>
 ```
 
@@ -120,7 +120,7 @@ function onChange(val) {
 </script>
 
 <template>
-  <cc-segmented v-model="v" :options="['all', 'todo', 'done']" @change="onChange" />
+  <c-segmented v-model="v" :options="['all', 'todo', 'done']" @change="onChange" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">最近 change：{{ log }}</p>
 </template>
 ```
@@ -141,7 +141,7 @@ const pageSize = ref(20)
 </script>
 
 <template>
-  <cc-segmented v-model="pageSize" :options="[10, 20, 50, 100]" />
+  <c-segmented v-model="pageSize" :options="[10, 20, 50, 100]" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">
     每页 {{ pageSize }} 条（typeof = {{ typeof pageSize }}）
   </p>
@@ -164,7 +164,7 @@ const view = ref('list')
 </script>
 
 <template>
-  <cc-segmented
+  <c-segmented
     v-model="view"
     :options="[
       { label: '列表', value: 'list', icon: 'icon-menu' },
@@ -197,7 +197,7 @@ const members = [
 </script>
 
 <template>
-  <cc-segmented v-model="member" :options="members">
+  <c-segmented v-model="member" :options="members">
     <template #default="{ option }">
       <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px">
         <span
@@ -218,7 +218,7 @@ const members = [
         <span>{{ option.label }}</span>
       </div>
     </template>
-  </cc-segmented>
+  </c-segmented>
 </template>
 ```
 
@@ -238,7 +238,7 @@ const level = ref('basic')
 </script>
 
 <template>
-  <cc-segmented
+  <c-segmented
     v-model="level"
     :options="[
       { label: '免费版', value: 'basic' },
@@ -265,7 +265,7 @@ const view = ref('list')
 </script>
 
 <template>
-  <cc-segmented v-model="view" :options="['list', 'kanban', 'chart']" style="margin-bottom: 12px" />
+  <c-segmented v-model="view" :options="['list', 'kanban', 'chart']" style="margin-bottom: 12px" />
   <div
     style="
       background: var(--ccui-area);

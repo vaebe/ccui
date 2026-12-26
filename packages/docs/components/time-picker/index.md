@@ -18,7 +18,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" />
+  <c-time-picker v-model="value" />
 </template>
 ```
 
@@ -38,7 +38,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" :show-ok="false" :show-now="false" />
+  <c-time-picker v-model="value" :show-ok="false" :show-now="false" />
 </template>
 ```
 
@@ -64,9 +64,9 @@ const c = ref<number | null>(null)
 </script>
 
 <template>
-  <cc-time-picker v-model="a" format="HH:mm" :show-second="false" />
-  <cc-time-picker v-model="b" value-format="date" />
-  <cc-time-picker v-model="c" value-format="number" />
+  <c-time-picker v-model="a" format="HH:mm" :show-second="false" />
+  <c-time-picker v-model="b" value-format="date" />
+  <c-time-picker v-model="c" value-format="number" />
 </template>
 ```
 
@@ -88,7 +88,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" :minute-step="5" :second-step="15" />
+  <c-time-picker v-model="value" :minute-step="5" :second-step="15" />
 </template>
 ```
 
@@ -117,7 +117,7 @@ function disabledMinutes(h: number) {
 </script>
 
 <template>
-  <cc-time-picker v-model="value" :disabled-hours="disabledHours" :disabled-minutes="disabledMinutes" />
+  <c-time-picker v-model="value" :disabled-hours="disabledHours" :disabled-minutes="disabledMinutes" />
 </template>
 ```
 
@@ -138,8 +138,8 @@ const onlyHour = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="onlyHourMinute" format="HH:mm" :show-second="false" />
-  <cc-time-picker v-model="onlyHour" format="HH" :show-minute="false" :show-second="false" />
+  <c-time-picker v-model="onlyHourMinute" format="HH:mm" :show-second="false" />
+  <c-time-picker v-model="onlyHour" format="HH" :show-minute="false" :show-second="false" />
 </template>
 ```
 
@@ -157,9 +157,9 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" size="sm" placeholder="small" />
-  <cc-time-picker v-model="value" placeholder="default" />
-  <cc-time-picker v-model="value" size="lg" placeholder="large" />
+  <c-time-picker v-model="value" size="sm" placeholder="small" />
+  <c-time-picker v-model="value" placeholder="default" />
+  <c-time-picker v-model="value" size="lg" placeholder="large" />
 </template>
 ```
 
@@ -167,7 +167,7 @@ const value = ref('')
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `CcFormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -181,14 +181,14 @@ const rules = { meeting: [{ required: true, message: '请选择会议时间' }] 
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="meeting" label="会议时间" prop="meeting">
-      <cc-time-picker v-model="form.meeting" />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="meeting" label="会议时间" prop="meeting">
+      <c-time-picker v-model="form.meeting" />
+    </c-form-item>
+    <c-form-item :wrapper-col="{ span: 24 }">
+      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -208,7 +208,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" popup-append-to-body />
+  <c-time-picker v-model="value" popup-append-to-body />
 </template>
 ```
 
@@ -228,7 +228,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" use-12-hours />
+  <c-time-picker v-model="value" use-12-hours />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
@@ -254,7 +254,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" />
+  <c-time-picker v-model="value" />
 </template>
 ```
 
@@ -274,7 +274,7 @@ const value = ref('14:30:45')
 </script>
 
 <template>
-  <cc-time-picker v-model="value" />
+  <c-time-picker v-model="value" />
 </template>
 ```
 
@@ -289,9 +289,9 @@ const value = ref('14:30:45')
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-time-picker v-model="value" :variant="variant" />
+  <c-time-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -320,13 +320,13 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 </script>
 
 <template>
-  <cc-time-picker v-model="value">
+  <c-time-picker v-model="value">
     <template #cell="{ value: v, type, label }">
       <span :class="['my-time-cell', type === 'hour' && BIZ_HOURS.has(v) ? 'my-time-cell--biz' : '']">
         {{ label }}
       </span>
     </template>
-  </cc-time-picker>
+  </c-time-picker>
 </template>
 
 <style scoped>
@@ -353,7 +353,7 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 | disabled          | boolean                                                                   | `false`                 | 是否禁用                                                                                                   |
 | clearable         | boolean                                                                   | `true`                  | 是否显示清除按钮                                                                                           |
 | size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'`             | 输入框尺寸                                                                                                 |
-| status            | `'' \| 'error' \| 'warning' \| ...`                                       | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                     |
+| status            | `'' \| 'error' \| 'warning' \| ...`                                       | `''`                    | 校验状态；置于 `CFormItem` 时自动继承                                                                      |
 | placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'`                | `'bottomLeft'`          | 浮层方位                                                                                                   |
 | popupClassName    | string                                                                    | --                      | 浮层根元素自定义 class                                                                                     |
 | popupAppendToBody | boolean                                                                   | `false`                 | 是否把浮层 Teleport 到 `document.body`                                                                     |
@@ -393,9 +393,9 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 | clearIcon  | --                                                                                                                         | 自定义清除图标                                             |
 | suffixIcon | --                                                                                                                         | 自定义时钟图标                                             |
 
-## 范围选择 CcTimeRangePicker
+## 范围选择 TimeRangePicker
 
-时间区间选择请使用独立的 [`CcTimeRangePicker`](/components/time-range-picker/) 组件，`v-model` 是 `[start, end]` 元组，两端各自独立的 `disabled` / `allowEmpty` / `placeholder`。
+时间区间选择请使用独立的 [`TimeRangePicker`](/components/time-range-picker/) 组件，`v-model` 是 `[start, end]` 元组，两端各自独立的 `disabled` / `allowEmpty` / `placeholder`。
 
 ## 已知限制（未交付）
 

@@ -1,14 +1,14 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcAvatar } from '../index'
+import { Avatar } from '../index'
 
 const ns = useNamespace('avatar', true)
 const styleClass = ns.e('style')
 
 describe('avatar', () => {
   it('chinese name pick last two character', async () => {
-    const wrapper = shallowMount(CcAvatar, {
+    const wrapper = shallowMount(Avatar, {
       props: {
         name: '组件头像',
       },
@@ -19,7 +19,7 @@ describe('avatar', () => {
   })
 
   it('should only show one character when width less than 30', () => {
-    const wrapper = shallowMount(CcAvatar, {
+    const wrapper = shallowMount(Avatar, {
       props: {
         name: '组件头像',
         width: 25,
@@ -32,7 +32,7 @@ describe('avatar', () => {
 
   it('one word name pick first two character', () => {
     const name = 'MyAvatar'
-    const wrapper = shallowMount(CcAvatar, {
+    const wrapper = shallowMount(Avatar, {
       props: {
         name,
       },
@@ -43,7 +43,7 @@ describe('avatar', () => {
   })
 
   it('display origin name when name length less than 2', () => {
-    const wrapper = shallowMount(CcAvatar, {
+    const wrapper = shallowMount(Avatar, {
       props: {
         name: 'A',
       },
@@ -55,7 +55,7 @@ describe('avatar', () => {
   })
 
   it('renders image when imgSrc is provided', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         imgSrc: 'https://example.com/avatar.jpg',
       },
@@ -68,7 +68,7 @@ describe('avatar', () => {
   })
 
   it('falls back to the display name when image fails to load', async () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         imgSrc: 'https://example.com/avatar.jpg',
@@ -87,7 +87,7 @@ describe('avatar', () => {
   })
 
   it('shows default icon when no name or imgSrc is provided', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: '',
       },
@@ -99,7 +99,7 @@ describe('avatar', () => {
   })
 
   it('applies round style when isRound is true', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         isRound: true,
@@ -113,7 +113,7 @@ describe('avatar', () => {
   })
 
   it('applies square style when isRound is false', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         isRound: false,
@@ -127,7 +127,7 @@ describe('avatar', () => {
   })
 
   it('computes correct font size based on dimensions', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         width: 40,
@@ -143,7 +143,7 @@ describe('avatar', () => {
   })
 
   it('uses custom text when provided', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         customText: 'CA',
@@ -156,7 +156,7 @@ describe('avatar', () => {
   })
 
   it('renders custom text without requiring a name', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: { customText: 'VIP' },
     })
 
@@ -166,7 +166,7 @@ describe('avatar', () => {
   })
 
   it('retries a replacement image after the previous source fails', async () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: { name: 'Avatar', imgSrc: 'broken-image' },
     })
 
@@ -179,7 +179,7 @@ describe('avatar', () => {
   })
 
   it('forwards native attributes to the avatar root', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       attrs: { id: 'profile-avatar', 'aria-label': '用户头像' },
     })
 
@@ -189,7 +189,7 @@ describe('avatar', () => {
   })
 
   it('computes background color based on gender', () => {
-    const wrapper = mount(CcAvatar, {
+    const wrapper = mount(Avatar, {
       props: {
         name: 'Avatar',
         gender: 'male',
@@ -204,7 +204,7 @@ describe('avatar', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', () => {
-      const wrapper = mount(CcAvatar, {
+      const wrapper = mount(Avatar, {
         props: { name: 'A', classNames: { root: 'my-root' } },
       })
       expect(wrapper.find('.ccui-avatar').classes()).toContain('my-root')
@@ -212,7 +212,7 @@ describe('avatar', () => {
     })
 
     it('styles.root 注入到根节点 style', () => {
-      const wrapper = mount(CcAvatar, {
+      const wrapper = mount(Avatar, {
         props: { name: 'A', styles: { root: { color: 'red' } } },
       })
       expect(wrapper.find('.ccui-avatar').attributes('style') || '').toContain('red')

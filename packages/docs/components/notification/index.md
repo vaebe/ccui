@@ -4,16 +4,16 @@
 
 ## 基本使用
 
-`CcNotification.success` / `info` / `warning` / `error` 都接受 `{ title, description }` 形式的对象。
+`Notification.success` / `info` / `warning` / `error` 都接受 `{ title, description }` 形式的对象。
 
 :::demo
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 function open() {
-  CcNotification.success({
+  Notification.success({
     title: '操作成功',
     description: '您的操作已完成，可以继续下一步。',
   })
@@ -21,7 +21,7 @@ function open() {
 </script>
 
 <template>
-  <cc-button type="primary" @click="open">显示通知</cc-button>
+  <c-button type="primary" @click="open">显示通知</c-button>
 </template>
 ```
 
@@ -35,7 +35,7 @@ function open() {
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 const items = [
   { type: 'info', title: '提示', desc: '有一份新报表生成了。' },
@@ -45,14 +45,14 @@ const items = [
 ]
 
 function open(item) {
-  CcNotification[item.type]({ title: item.title, description: item.desc })
+  Notification[item.type]({ title: item.title, description: item.desc })
 }
 </script>
 
 <template>
-  <cc-button v-for="it in items" :key="it.type" @click="open(it)">
+  <c-button v-for="it in items" :key="it.type" @click="open(it)">
     {{ it.title }}
-  </cc-button>
+  </c-button>
 </template>
 ```
 
@@ -66,12 +66,12 @@ function open(item) {
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 const placements = ['top', 'topLeft', 'topRight', 'bottom', 'bottomLeft', 'bottomRight']
 
 function open(placement) {
-  CcNotification.info({
+  Notification.info({
     title: placement,
     description: `从 ${placement} 弹入`,
     placement,
@@ -80,7 +80,7 @@ function open(placement) {
 </script>
 
 <template>
-  <cc-button v-for="p in placements" :key="p" @click="open(p)">{{ p }}</cc-button>
+  <c-button v-for="p in placements" :key="p" @click="open(p)">{{ p }}</c-button>
 </template>
 ```
 
@@ -102,24 +102,24 @@ function open(placement) {
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 function shortToast() {
-  CcNotification.success({
+  Notification.success({
     title: '快闪',
     description: '1.5 秒后自动消失',
     duration: 1.5, // 秒
   })
 }
 function sticky() {
-  CcNotification.warning({
+  Notification.warning({
     title: '常驻提醒',
     description: '不会自动消失，需要点 × 关闭',
     duration: 0,
   })
 }
 function msUnit() {
-  CcNotification.info({
+  Notification.info({
     title: '毫秒写法',
     description: '4500ms = 4.5s',
     duration: 4500,
@@ -128,44 +128,44 @@ function msUnit() {
 </script>
 
 <template>
-  <cc-button @click="shortToast">短 (1.5s)</cc-button>
-  <cc-button @click="sticky">常驻 (duration=0)</cc-button>
-  <cc-button @click="msUnit">毫秒 (4500)</cc-button>
+  <c-button @click="shortToast">短 (1.5s)</c-button>
+  <c-button @click="sticky">常驻 (duration=0)</c-button>
+  <c-button @click="msUnit">毫秒 (4500)</c-button>
 </template>
 ```
 
 :::
 
-## 全局配置 CcNotification.config
+## 全局配置 Notification.config
 
-`CcNotification.config(...)` 设置 `maxCount` / `stack` / `pauseOnHover` / `role` / `duration` / `top` / `bottom` / `placement` / `getContainer` 等全局默认值。再次调用以覆盖前一次配置。
+`Notification.config(...)` 设置 `maxCount` / `stack` / `pauseOnHover` / `role` / `duration` / `top` / `bottom` / `placement` / `getContainer` 等全局默认值。再次调用以覆盖前一次配置。
 
 :::demo
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 function setupStack() {
-  CcNotification.config({ maxCount: 3, stack: true })
+  Notification.config({ maxCount: 3, stack: true })
   for (let i = 1; i <= 5; i += 1) {
-    CcNotification.info({ title: `第 ${i} 条`, duration: 0 })
+    Notification.info({ title: `第 ${i} 条`, duration: 0 })
   }
 }
 function setupOffset() {
-  CcNotification.config({ top: 100 })
-  CcNotification.success({ title: '顶部偏移 100px', duration: 3 })
+  Notification.config({ top: 100 })
+  Notification.success({ title: '顶部偏移 100px', duration: 3 })
 }
 function reset() {
-  CcNotification.destroy()
-  CcNotification.config({ maxCount: Infinity, stack: false, top: undefined })
+  Notification.destroy()
+  Notification.config({ maxCount: Infinity, stack: false, top: undefined })
 }
 </script>
 
 <template>
-  <cc-button @click="setupStack">maxCount=3 + stack</cc-button>
-  <cc-button @click="setupOffset">top=100px</cc-button>
-  <cc-button @click="reset">还原</cc-button>
+  <c-button @click="setupStack">maxCount=3 + stack</c-button>
+  <c-button @click="setupOffset">top=100px</c-button>
+  <c-button @click="reset">还原</c-button>
 </template>
 ```
 
@@ -179,14 +179,14 @@ function reset() {
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 import { ref } from 'vue'
 
 const handle = ref(null)
 const closedTimes = ref(0)
 
 function openControlled() {
-  handle.value = CcNotification.info({
+  handle.value = Notification.info({
     title: '受控通知',
     description: '可手动关，也会触发回调',
     duration: 0,
@@ -203,8 +203,8 @@ function closeManually() {
 </script>
 
 <template>
-  <cc-button @click="openControlled">弹出受控通知</cc-button>
-  <cc-button :disabled="!handle" @click="closeManually">手动关闭</cc-button>
+  <c-button @click="openControlled">弹出受控通知</c-button>
+  <c-button :disabled="!handle" @click="closeManually">手动关闭</c-button>
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">已关闭：{{ closedTimes }} 次</span>
 </template>
 ```
@@ -213,28 +213,28 @@ function closeManually() {
 
 ## 全局清空
 
-`CcNotification.destroy()` 会关闭四个角的全部通知，并卸载容器；下次再调用会重新挂载。
+`Notification.destroy()` 会关闭四个角的全部通知，并卸载容器；下次再调用会重新挂载。
 
 :::demo
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 function spam() {
-  CcNotification.info({ title: '左上', description: '内容', placement: 'topLeft' })
-  CcNotification.success({ title: '右上', description: '内容', placement: 'topRight' })
-  CcNotification.warning({ title: '左下', description: '内容', placement: 'bottomLeft' })
-  CcNotification.error({ title: '右下', description: '内容', placement: 'bottomRight' })
+  Notification.info({ title: '左上', description: '内容', placement: 'topLeft' })
+  Notification.success({ title: '右上', description: '内容', placement: 'topRight' })
+  Notification.warning({ title: '左下', description: '内容', placement: 'bottomLeft' })
+  Notification.error({ title: '右下', description: '内容', placement: 'bottomRight' })
 }
 function clear() {
-  CcNotification.destroy()
+  Notification.destroy()
 }
 </script>
 
 <template>
-  <cc-button @click="spam">四角各发一条</cc-button>
-  <cc-button type="danger" @click="clear">全部清空</cc-button>
+  <c-button @click="spam">四角各发一条</c-button>
+  <c-button type="danger" @click="clear">全部清空</c-button>
 </template>
 ```
 
@@ -246,7 +246,7 @@ function clear() {
 
 ::: tip 何时用模块级 vs Hook 版？
 
-- **模块级 `import { CcNotification } from '@vaebe/ccui'`**：脚手架 / utils / 命令式弹一条，简单直接，但容器走独立 `createApp`，**拿不到调用方 app 的 inject**（自定义 ConfigProvider、主题、locale）。
+- **模块级 `import { Notification } from '@vaebe/ccui'`**：脚手架 / utils / 命令式弹一条，简单直接，但容器走独立 `createApp`，**拿不到调用方 app 的 inject**（自定义 ConfigProvider、主题、locale）。
 - **Hook `useNotification()`**：当通知需要继承组件树上下文时用。**必须**在模板中挂 `<component :is="holder" />`。
 
 :::
@@ -266,7 +266,7 @@ function show() {
 
 <template>
   <component :is="holder" />
-  <cc-button type="primary" @click="show">弹出（继承上下文）</cc-button>
+  <c-button type="primary" @click="show">弹出（继承上下文）</c-button>
 </template>
 ```
 
@@ -283,15 +283,15 @@ function show() {
 
 ### notification 命名空间
 
-| 方法                           | 说明                                                          |
-| ------------------------------ | ------------------------------------------------------------- |
-| `CcNotification.open(options)` | 通用入口，传 `NotificationOptions`，返回 `NotificationHandle` |
-| `CcNotification.info(options)` | info 类型                                                     |
-| `CcNotification.success(...)`  | success 类型                                                  |
-| `CcNotification.warning(...)`  | warning 类型                                                  |
-| `CcNotification.error(...)`    | error 类型                                                    |
-| `CcNotification.config(cfg)`   | 全局默认值配置                                                |
-| `CcNotification.destroy()`     | 关闭并卸载所有通知容器                                        |
+| 方法                         | 说明                                                          |
+| ---------------------------- | ------------------------------------------------------------- |
+| `Notification.open(options)` | 通用入口，传 `NotificationOptions`，返回 `NotificationHandle` |
+| `Notification.info(options)` | info 类型                                                     |
+| `Notification.success(...)`  | success 类型                                                  |
+| `Notification.warning(...)`  | warning 类型                                                  |
+| `Notification.error(...)`    | error 类型                                                    |
+| `Notification.config(cfg)`   | 全局默认值配置                                                |
+| `Notification.destroy()`     | 关闭并卸载所有通知容器                                        |
 
 ### NotificationOptions
 
@@ -311,7 +311,7 @@ function show() {
 
 ### NotificationGlobalConfig
 
-通过 `CcNotification.config({...})` 设置；优先级低于单次 `open()` 选项。
+通过 `Notification.config({...})` 设置；优先级低于单次 `open()` 选项。
 
 | 字段         | 类型                    | 默认         | 说明                                      |
 | ------------ | ----------------------- | ------------ | ----------------------------------------- |
@@ -340,16 +340,16 @@ function show() {
 
 ```vue
 <script setup>
-import { CcNotification } from '@vaebe/ccui'
+import { Notification } from '@vaebe/ccui'
 
 function save() {
-  const handle = CcNotification.info({ title: '保存中', duration: 0 })
+  const handle = Notification.info({ title: '保存中', duration: 0 })
   setTimeout(() => handle.update({ type: 'success', title: '保存成功', duration: 2 }), 800)
 }
 </script>
 
 <template>
-  <cc-button @click="save">保存</cc-button>
+  <c-button @click="save">保存</c-button>
 </template>
 ```
 

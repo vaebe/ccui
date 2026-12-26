@@ -6,7 +6,7 @@ Anchor.install = function (app: App): void {
   register(app, Anchor)
 }
 
-export { Anchor as CcAnchor }
+export { Anchor }
 export type { AnchorLink, AnchorProps } from './src/anchor-types'
 
 export default {

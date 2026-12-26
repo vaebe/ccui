@@ -11,18 +11,18 @@
 
 ## 基本使用
 
-最常见的写法：用一组 `<cc-breadcrumb-item>` 组合，最末一级是当前页（不带链接）。
+最常见的写法：用一组 `<c-breadcrumb-item>` 组合，最末一级是当前页（不带链接）。
 
 :::demo
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">应用中心</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">应用列表</cc-breadcrumb-item>
-    <cc-breadcrumb-item>某个应用</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">应用中心</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">应用列表</c-breadcrumb-item>
+    <c-breadcrumb-item>某个应用</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
@@ -44,7 +44,7 @@ const routes = [
 </script>
 
 <template>
-  <cc-breadcrumb :routes="routes" />
+  <c-breadcrumb :routes="routes" />
 </template>
 ```
 
@@ -64,17 +64,17 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb separator=">">
-    <cc-breadcrumb-item href="#">Home</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">Docs</cc-breadcrumb-item>
-    <cc-breadcrumb-item>Breadcrumb</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb separator=">">
+    <c-breadcrumb-item href="#">Home</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">Docs</c-breadcrumb-item>
+    <c-breadcrumb-item>Breadcrumb</c-breadcrumb-item>
+  </c-breadcrumb>
 
-  <cc-breadcrumb separator="·" style="margin-top: 8px">
-    <cc-breadcrumb-item href="#">A</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">B</cc-breadcrumb-item>
-    <cc-breadcrumb-item>C</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb separator="·" style="margin-top: 8px">
+    <c-breadcrumb-item href="#">A</c-breadcrumb-item>
+    <c-breadcrumb-item href="#">B</c-breadcrumb-item>
+    <c-breadcrumb-item>C</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
@@ -88,11 +88,11 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#" separator="→">商品</cc-breadcrumb-item>
-    <cc-breadcrumb-item>详情</cc-breadcrumb-item>
-  </cc-breadcrumb>
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+    <c-breadcrumb-item href="#" separator="→">商品</c-breadcrumb-item>
+    <c-breadcrumb-item>详情</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
@@ -106,21 +106,21 @@ const routes = [
 
 ```vue
 <template>
-  <cc-breadcrumb>
-    <cc-breadcrumb-item href="#">
+  <c-breadcrumb>
+    <c-breadcrumb-item href="#">
       首页
       <template #separator>
         <span style="color: var(--ccui-color-primary); margin: 0 8px">»</span>
       </template>
-    </cc-breadcrumb-item>
-    <cc-breadcrumb-item href="#">
+    </c-breadcrumb-item>
+    <c-breadcrumb-item href="#">
       工单
       <template #separator>
         <span style="color: var(--ccui-color-primary); margin: 0 8px">»</span>
       </template>
-    </cc-breadcrumb-item>
-    <cc-breadcrumb-item>详情</cc-breadcrumb-item>
-  </cc-breadcrumb>
+    </c-breadcrumb-item>
+    <c-breadcrumb-item>详情</c-breadcrumb-item>
+  </c-breadcrumb>
 </template>
 ```
 
@@ -137,12 +137,12 @@ const routes = [
   <div
     style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--ccui-area); border-radius: 6px"
   >
-    <cc-breadcrumb>
-      <cc-breadcrumb-item href="#">首页</cc-breadcrumb-item>
-      <cc-breadcrumb-item href="#">订单</cc-breadcrumb-item>
-      <cc-breadcrumb-item>#202504</cc-breadcrumb-item>
-    </cc-breadcrumb>
-    <cc-button type="primary">新建订单</cc-button>
+    <c-breadcrumb>
+      <c-breadcrumb-item href="#">首页</c-breadcrumb-item>
+      <c-breadcrumb-item href="#">订单</c-breadcrumb-item>
+      <c-breadcrumb-item>#202504</c-breadcrumb-item>
+    </c-breadcrumb>
+    <c-button type="primary">新建订单</c-button>
   </div>
 </template>
 ```
@@ -185,5 +185,5 @@ const routes = [
 
 根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
 
-- `CcBreadcrumb` 支持 `ui.list`、`ui.item`、`ui.link`、`ui.separator`。
-- `CcBreadcrumbItem` 支持 `ui.link`、`ui.separator`。
+- `CBreadcrumb` 支持 `ui.list`、`ui.item`、`ui.link`、`ui.separator`。
+- `CBreadcrumbItem` 支持 `ui.link`、`ui.separator`。

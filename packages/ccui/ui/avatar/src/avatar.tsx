@@ -9,7 +9,7 @@ import useGetDisplayName from './composables/use-get-display-name'
 import './avatar.scss'
 
 export default defineComponent({
-  name: 'CcAvatar',
+  name: 'CAvatar',
   inheritAttrs: false,
   props: avatarProps,
   emits: [],

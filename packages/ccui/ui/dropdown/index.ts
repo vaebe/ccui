@@ -6,7 +6,7 @@ Dropdown.install = function (app: App): void {
   register(app, Dropdown)
 }
 
-export { Dropdown as CcDropdown }
+export { Dropdown }
 
 export default {
   title: 'Dropdown 下拉菜单',

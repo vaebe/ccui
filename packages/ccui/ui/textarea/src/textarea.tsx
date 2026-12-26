@@ -43,7 +43,7 @@ function measureRowsHeight(el: HTMLTextAreaElement, rows: number): number {
 }
 
 export default defineComponent({
-  name: 'CcTextarea',
+  name: 'CTextarea',
   props: textareaProps,
   emits: ['update:modelValue', 'input', 'change', 'focus', 'blur', 'clear', 'press-enter', 'resize'],
   setup(props: TextareaProps, { emit, slots }) {

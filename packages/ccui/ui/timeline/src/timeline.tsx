@@ -5,7 +5,7 @@ import { timelineProps } from './timeline-types'
 import './timeline.scss'
 
 export default defineComponent({
-  name: 'CcTimeline',
+  name: 'CTimeline',
   inheritAttrs: false,
   props: timelineProps,
   emits: [],

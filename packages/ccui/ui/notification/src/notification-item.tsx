@@ -6,7 +6,7 @@ import { useNamespace } from '../../shared/hooks/use-namespace'
 import { notificationItemProps } from './notification-types'
 
 export default defineComponent({
-  name: 'CcNotificationItem',
+  name: 'CNotificationItem',
   props: notificationItemProps,
   emits: ['close', 'destroy'],
   setup(props: NotificationItemProps, { emit, slots }) {

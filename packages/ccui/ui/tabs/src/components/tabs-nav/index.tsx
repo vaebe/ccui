@@ -6,7 +6,7 @@ import { tabsInjectionKey, tabsProps } from '../../tabs-types'
 import './tabs-nav.scss'
 
 export default defineComponent({
-  name: 'CcTabsNav',
+  name: 'CTabs-nav',
   props: tabsProps,
   emits: ['active-tab-change'],
   setup(props: TabsProps, { emit }) {

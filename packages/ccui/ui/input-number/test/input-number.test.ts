@@ -2,11 +2,11 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { nextTick, ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { CcInputNumber } from '../index'
+import { InputNumber } from '../index'
 
 // 测试辅助函数
 function createWrapper(props = {}) {
-  return mount(CcInputNumber, {
+  return mount(InputNumber, {
     props,
   })
 }
@@ -301,7 +301,7 @@ describe('inputNumber', () => {
 
     it('inherits validateStatus from injected FormItem context', () => {
       const validateStatus = ref<'' | 'error'>('error')
-      const wrapper = mount(CcInputNumber, {
+      const wrapper = mount(InputNumber, {
         global: {
           provide: {
             [formItemInjectionKey as symbol]: {
@@ -317,7 +317,7 @@ describe('inputNumber', () => {
 
     it('triggers FormItem.validate on change and on blur', async () => {
       const onValidate = vi.fn(async () => true)
-      const wrapper = mount(CcInputNumber, {
+      const wrapper = mount(InputNumber, {
         props: { modelValue: 0 },
         global: {
           provide: {
@@ -395,7 +395,7 @@ describe('inputNumber', () => {
     })
 
     it('forwards native form and accessibility attributes to the input', () => {
-      const wrapper = mount(CcInputNumber, {
+      const wrapper = mount(InputNumber, {
         attrs: {
           id: 'quantity',
           name: 'quantity',
@@ -415,7 +415,7 @@ describe('inputNumber', () => {
     })
 
     it('merges external and FormItem aria-describedby ids', () => {
-      const wrapper = mount(CcInputNumber, {
+      const wrapper = mount(InputNumber, {
         attrs: { 'aria-describedby': 'hint shared' },
         global: {
           provide: {
@@ -446,7 +446,7 @@ describe('inputNumber', () => {
     })
 
     it('clears focused state when disabled dynamically', async () => {
-      const wrapper = mount(CcInputNumber, { attachTo: document.body })
+      const wrapper = mount(InputNumber, { attachTo: document.body })
       const input = wrapper.find('input')
       ;(input.element as HTMLInputElement).focus()
       await nextTick()
@@ -513,7 +513,7 @@ describe('inputNumber', () => {
 
     it('commits a complete IME sequence exactly once', async () => {
       const onValidate = vi.fn(async () => true)
-      const wrapper = mount(CcInputNumber, {
+      const wrapper = mount(InputNumber, {
         props: { modelValue: 1 },
         global: {
           provide: {
@@ -563,7 +563,7 @@ describe('inputNumber', () => {
 })
 
 it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
-  const wrapper = mount(CcInputNumber, {
+  const wrapper = mount(InputNumber, {
     attrs: { class: 'custom' },
     props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
   })
@@ -573,6 +573,6 @@ it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
 })
 
 it('没有提供值且不允许空值时，初始值同样遵守最小值', () => {
-  const wrapper = mount(CcInputNumber, { props: { min: 2 } })
+  const wrapper = mount(InputNumber, { props: { min: 2 } })
   expect(wrapper.get('input').element.value).toBe('2')
 })

@@ -21,7 +21,7 @@ const DEFAULT_IMG = (
 )
 
 export default defineComponent({
-  name: 'CcEmpty',
+  name: 'CEmpty',
   inheritAttrs: false,
   props: emptyProps,
   setup(props: EmptyProps, { slots }) {

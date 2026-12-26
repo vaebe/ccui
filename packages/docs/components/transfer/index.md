@@ -22,7 +22,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -52,7 +52,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     :ui="{ column: 'custom-transfer' }"
     v-model:target-keys="target"
     v-model:selected-keys="selected"
@@ -84,14 +84,14 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
+  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
     <template #render="{ item }">
       <span
         ><strong>{{ item.title }}</strong> ·
         <small style="color:var(--ccui-color-text-tertiary)">{{ item.description }}</small></span
       >
     </template>
-  </cc-transfer>
+  </c-transfer>
 </template>
 ```
 
@@ -117,7 +117,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
+  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
 </template>
 ```
 
@@ -143,7 +143,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -180,7 +180,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <cc-transfer
+  <c-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -190,7 +190,7 @@ const selected = ref<string[]>([])
       <span v-if="direction === 'right'"><Star /> {{ selectedCount }}/{{ totalCount }}</span>
       <span v-else><Check /> {{ selectedCount }}/{{ totalCount }}</span>
     </template>
-  </cc-transfer>
+  </c-transfer>
 </template>
 ```
 

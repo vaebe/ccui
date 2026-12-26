@@ -58,7 +58,7 @@ function from12h(display: number, isPM: boolean): number {
 }
 
 export default defineComponent({
-  name: 'CcTimePicker',
+  name: 'CTimePicker',
   props: timePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur'],
   setup(props: TimePickerProps, { emit, slots }) {

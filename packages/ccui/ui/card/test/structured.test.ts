@@ -1,30 +1,30 @@
 import { mount } from '@vue/test-utils'
 import { expect, it } from 'vite-plus/test'
 import { h, nextTick, ref } from 'vue'
-import { CcBadge } from '../../badge'
-import { CcBadgeRibbon } from '../../badge-ribbon'
-import { CcCardMeta } from '../../card-meta'
-import { CcDescriptions, CcDescriptionsItem } from '../../descriptions'
-import { CcTag } from '../../tag'
-import { CcTimeline, CcTimelineItem } from '../../timeline'
-import { CcCard } from '../index'
+import { Badge } from '../../badge'
+import { BadgeRibbon } from '../../badge-ribbon'
+import { CardMeta } from '../../card-meta'
+import { Descriptions, DescriptionsItem } from '../../descriptions'
+import { Tag } from '../../tag'
+import { Timeline, TimelineItem } from '../../timeline'
+import { Card } from '../index'
 
 it('updates slotted status and history inside a customized release card', async () => {
   const done = ref(false)
-  const wrapper = mount(CcBadgeRibbon, {
+  const wrapper = mount(BadgeRibbon, {
     props: { text: 'Release', ui: { ribbon: 'release' } },
     slots: {
       default: () =>
-        h(CcCard, { unstyled: true, ui: { body: 'details' } }, () => [
-          h(CcCardMeta, { ui: { title: 'version' } }, { title: () => '3.0' }),
-          h(CcDescriptions, { bordered: true, ui: { label: 'label' } }, () =>
+        h(Card, { unstyled: true, ui: { body: 'details' } }, () => [
+          h(CardMeta, { ui: { title: 'version' } }, { title: () => '3.0' }),
+          h(Descriptions, { bordered: true, ui: { label: 'label' } }, () =>
             h(
-              CcDescriptionsItem,
+              DescriptionsItem,
               { ui: { content: 'value' } },
               {
                 label: () => 'Status',
                 default: () =>
-                  h(CcBadge, {
+                  h(Badge, {
                     status: done.value ? 'success' : 'processing',
                     text: done.value ? 'Done' : 'Working',
                     ui: { text: 'status' },
@@ -32,9 +32,9 @@ it('updates slotted status and history inside a customized release card', async 
               },
             ),
           ),
-          h(CcTimeline, { ui: { root: 'history' } }, () =>
-            h(CcTimelineItem, { ui: { content: 'step' } }, () =>
-              h(CcTag, { ui: { content: 'task' } }, () => (done.value ? 'Published' : 'Review')),
+          h(Timeline, { ui: { root: 'history' } }, () =>
+            h(TimelineItem, { ui: { content: 'step' } }, () =>
+              h(Tag, { ui: { content: 'task' } }, () => (done.value ? 'Published' : 'Review')),
             ),
           ),
         ]),

@@ -75,7 +75,7 @@ export const createIndexTemplate = ({
   directiveName,
   serviceName,
 }) => {
-  const Comp = publicName(bigCamelCase(componentName))
+  const Comp = bigCamelCase(componentName)
   const Dir = bigCamelCase(directiveName)
   const Svc = bigCamelCase(serviceName)
 
@@ -142,7 +142,7 @@ import { shallowMount } from '@vue/test-utils';
 import { expect, test } from 'vitest';
 
 import { ${[
-  hasComponent ? publicName(bigCamelCase(componentName)) : null,
+  hasComponent ? bigCamelCase(componentName) : null,
   hasDirective ? bigCamelCase(directiveName) : null,
   hasService ? bigCamelCase(serviceName) : null,
 ]
@@ -150,7 +150,7 @@ import { ${[
   .join(', ')} } from '../index';
 
 test('${componentName} test', () => {
-  const wrapper = shallowMount(${publicName(bigCamelCase(componentName))}, {
+  const wrapper = shallowMount(${bigCamelCase(componentName)}, {
     props: {}
   });
 
@@ -160,7 +160,7 @@ test('${componentName} test', () => {
 
 // 创建文档模板
 export const createDocumentTemplate = ({ componentName, title }) => `\
-# ${publicName(bigCamelCase(componentName))} ${title}
+# ${bigCamelCase(componentName)} ${title}
 
 // todo 组件描述
 

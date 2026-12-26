@@ -6,7 +6,7 @@ ImagePreview.install = function (app: App): void {
   register(app, ImagePreview)
 }
 
-export { ImagePreview as CcImagePreview }
+export { ImagePreview }
 
 export type { ImagePreviewControl, ImagePreviewProps, ImagePreviewItem } from './src/image-preview-types'
 

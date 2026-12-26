@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcSlider } from '../index'
+import { Slider } from '../index'
 
 const ns = useNamespace('slider', true)
 
@@ -25,7 +25,7 @@ describe('slider', () => {
   // ─── 渲染 ─────────────────────────────────────────────
 
   it('renders track, bar, and button', () => {
-    const wrapper = mount(CcSlider)
+    const wrapper = mount(Slider)
     expect(wrapper.find(ns.b()).exists()).toBe(true)
     expect(wrapper.find(ns.e('wrapper')).exists()).toBe(true)
     expect(wrapper.find(ns.e('track')).exists()).toBe(true)
@@ -34,20 +34,20 @@ describe('slider', () => {
   })
 
   it('positions bar width from modelValue', () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 40 } })
+    const wrapper = mount(Slider, { props: { modelValue: 40 } })
     const bar = wrapper.find(ns.e('bar'))
     expect((bar.element as HTMLElement).style.width).toBe('40%')
     wrapper.unmount()
   })
 
   it('renders two buttons in range mode', () => {
-    const wrapper = mount(CcSlider, { props: { range: true, modelValue: [20, 80] } })
+    const wrapper = mount(Slider, { props: { range: true, modelValue: [20, 80] } })
     expect(wrapper.findAll(ns.e('button-wrapper')).length).toBe(2)
     wrapper.unmount()
   })
 
   it('applies disabled modifier and prevents interaction', async () => {
-    const wrapper = mount(CcSlider, { props: { disabled: true, modelValue: 50 } })
+    const wrapper = mount(Slider, { props: { disabled: true, modelValue: 50 } })
     expect(wrapper.find(ns.m('disabled')).exists()).toBe(true)
 
     stubSliderRect(wrapper)
@@ -57,13 +57,13 @@ describe('slider', () => {
   })
 
   it('applies vertical modifier', () => {
-    const wrapper = mount(CcSlider, { props: { vertical: true } })
+    const wrapper = mount(Slider, { props: { vertical: true } })
     expect(wrapper.find(ns.m('vertical')).exists()).toBe(true)
     wrapper.unmount()
   })
 
   it('applies size modifier', () => {
-    const wrapper = mount(CcSlider, { props: { size: 'large' } })
+    const wrapper = mount(Slider, { props: { size: 'large' } })
     expect(wrapper.find(ns.m('large')).exists()).toBe(true)
     wrapper.unmount()
   })
@@ -71,7 +71,7 @@ describe('slider', () => {
   // ─── ARIA ──────────────────────────────────────────────
 
   it('sets aria attributes on button', () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 30, min: 0, max: 100 } })
+    const wrapper = mount(Slider, { props: { modelValue: 30, min: 0, max: 100 } })
     const btn = wrapper.find(ns.e('button'))
     expect(btn.attributes('role')).toBe('slider')
     expect(btn.attributes('aria-valuemin')).toBe('0')
@@ -81,17 +81,17 @@ describe('slider', () => {
   })
 
   it('applies ariaLabel and label props', () => {
-    const w1 = mount(CcSlider, { props: { ariaLabel: 'Volume' } })
+    const w1 = mount(Slider, { props: { ariaLabel: 'Volume' } })
     expect(w1.find(ns.e('button')).attributes('aria-label')).toBe('Volume')
     w1.unmount()
 
-    const w2 = mount(CcSlider, { props: { label: 'Brightness' } })
+    const w2 = mount(Slider, { props: { label: 'Brightness' } })
     expect(w2.find(ns.e('button')).attributes('aria-label')).toBe('Brightness')
     w2.unmount()
   })
 
   it('exposes only the interactive thumb as a slider', () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 30, ariaLabel: 'Volume' } })
+    const wrapper = mount(Slider, { props: { modelValue: 30, ariaLabel: 'Volume' } })
     expect(wrapper.find(ns.e('wrapper')).attributes('role')).toBeUndefined()
     expect(wrapper.findAll('[role="slider"]')).toHaveLength(1)
     expect(wrapper.find('[role="slider"]').attributes('aria-label')).toBe('Volume')
@@ -99,7 +99,7 @@ describe('slider', () => {
   })
 
   it('range mode shows custom aria labels for start and end', () => {
-    const wrapper = mount(CcSlider, {
+    const wrapper = mount(Slider, {
       props: { range: true, modelValue: [20, 80], rangeStartLabel: 'Start', rangeEndLabel: 'End' },
     })
     const buttons = wrapper.findAll(ns.e('button'))
@@ -109,7 +109,7 @@ describe('slider', () => {
   })
 
   it('formatValueText customizes aria-valuetext', () => {
-    const wrapper = mount(CcSlider, {
+    const wrapper = mount(Slider, {
       props: { modelValue: 50, formatValueText: (v: number) => `${v} degrees` },
     })
     expect(wrapper.find(ns.e('button')).attributes('aria-valuetext')).toBe('50 degrees')
@@ -119,7 +119,7 @@ describe('slider', () => {
   // ─── 点击交互 ─────────────────────────────────────────
 
   it('click on slider emits precise value aligned to step', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 0, step: 10, min: 0, max: 100 } })
+    const wrapper = mount(Slider, { props: { modelValue: 0, step: 10, min: 0, max: 100 } })
     stubSliderRect(wrapper, 200)
 
     // clientX=50 → 25% of 200px → 25 → rounded to step 10 → 30
@@ -141,7 +141,7 @@ describe('slider', () => {
   // ─── 键盘交互 ─────────────────────────────────────────
 
   it('ArrowRight increments by step', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 50, step: 5 } })
+    const wrapper = mount(Slider, { props: { modelValue: 50, step: 5 } })
     await wrapper.find(ns.e('button')).trigger('keydown', { key: 'ArrowRight' })
 
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(55)
@@ -153,7 +153,7 @@ describe('slider', () => {
   })
 
   it('ArrowLeft decrements by step', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 50, step: 5 } })
+    const wrapper = mount(Slider, { props: { modelValue: 50, step: 5 } })
     await wrapper.find(ns.e('button')).trigger('keydown', { key: 'ArrowLeft' })
 
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(45)
@@ -162,7 +162,7 @@ describe('slider', () => {
   })
 
   it('Home goes to min, End goes to max', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 50, min: 10, max: 90 } })
+    const wrapper = mount(Slider, { props: { modelValue: 50, min: 10, max: 90 } })
     const btn = wrapper.find(ns.e('button'))
 
     await btn.trigger('keydown', { key: 'Home' })
@@ -174,14 +174,14 @@ describe('slider', () => {
   })
 
   it('keyboard does not emit when disabled', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 50, disabled: true } })
+    const wrapper = mount(Slider, { props: { modelValue: 50, disabled: true } })
     await wrapper.find(ns.e('button')).trigger('keydown', { key: 'ArrowRight' })
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
     wrapper.unmount()
   })
 
   it('ArrowRight clamps at max boundary', async () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 99, step: 5, max: 100 } })
+    const wrapper = mount(Slider, { props: { modelValue: 99, step: 5, max: 100 } })
     await wrapper.find(ns.e('button')).trigger('keydown', { key: 'ArrowRight' })
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(100)
     wrapper.unmount()
@@ -191,7 +191,7 @@ describe('slider', () => {
 
   it('mousedown starts drag and registers document listeners', async () => {
     const addSpy = vi.spyOn(document, 'addEventListener')
-    const wrapper = mount(CcSlider, { props: { modelValue: 50 } })
+    const wrapper = mount(Slider, { props: { modelValue: 50 } })
 
     stubSliderRect(wrapper)
     await wrapper.find(ns.e('button')).trigger('mousedown', { clientX: 50, preventDefault: () => {} })
@@ -204,7 +204,7 @@ describe('slider', () => {
 
   it('touchcancel ends a drag and removes touch listeners', async () => {
     const removeSpy = vi.spyOn(document, 'removeEventListener')
-    const wrapper = mount(CcSlider, { props: { modelValue: 50 } })
+    const wrapper = mount(Slider, { props: { modelValue: 50 } })
 
     stubSliderRect(wrapper)
     const touchStart = new Event('touchstart', { bubbles: true, cancelable: true })
@@ -221,10 +221,10 @@ describe('slider', () => {
   // ─── Tooltip ──────────────────────────────────────────
 
   it('shows tooltip on hover with value text', async () => {
-    const wrapper = mount(CcSlider, { props: { showTooltip: true, modelValue: 50 } })
+    const wrapper = mount(Slider, { props: { showTooltip: true, modelValue: 50 } })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
 
-    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
@@ -232,55 +232,55 @@ describe('slider', () => {
   })
 
   it('hides tooltip when showTooltip is false', () => {
-    const wrapper = mount(CcSlider, { props: { showTooltip: false } })
-    expect(wrapper.findComponent({ name: 'CcTooltip' }).exists()).toBe(false)
+    const wrapper = mount(Slider, { props: { showTooltip: false } })
+    expect(wrapper.findComponent({ name: 'CTooltip' }).exists()).toBe(false)
     wrapper.unmount()
   })
 
   it('tipsRenderer customizes tooltip text', async () => {
-    const wrapper = mount(CcSlider, {
+    const wrapper = mount(Slider, {
       props: { modelValue: 5, tipsRenderer: (v: number) => `${v} apples`, showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('content')).toBe('5 apples')
+    expect(wrapper.findComponent({ name: 'CTooltip' }).props('content')).toBe('5 apples')
     wrapper.unmount()
   })
 
   it('tipsRenderer=null clears tooltip content', () => {
-    const wrapper = mount(CcSlider, { props: { modelValue: 50, tipsRenderer: null } })
-    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
+    const wrapper = mount(Slider, { props: { modelValue: 50, tipsRenderer: null } })
+    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('content')).toBe('')
     wrapper.unmount()
   })
 
   it('placement prop is forwarded to tooltip', async () => {
-    const wrapper = mount(CcSlider, {
+    const wrapper = mount(Slider, {
       props: { modelValue: 50, placement: 'bottom', showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('placement')).toBe('bottom')
+    expect(wrapper.findComponent({ name: 'CTooltip' }).props('placement')).toBe('bottom')
     wrapper.unmount()
   })
 
   // ─── Input 联动 ────────────────────────────────────────
 
   it('shows input number when showInput is true', () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, modelValue: 50 } })
+    const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50 } })
     expect(wrapper.find(ns.e('input')).exists()).toBe(true)
-    expect(wrapper.findComponent({ name: 'CcInputNumber' }).exists()).toBe(true)
+    expect(wrapper.findComponent({ name: 'CInputNumber' }).exists()).toBe(true)
     wrapper.unmount()
   })
 
   it('hides input in range mode even if showInput is true', () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, range: true, modelValue: [20, 80] } })
+    const wrapper = mount(Slider, { props: { showInput: true, range: true, modelValue: [20, 80] } })
     expect(wrapper.find(ns.e('input')).exists()).toBe(false)
     wrapper.unmount()
   })
 
   it('input change emits clamped value', async () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    const input = wrapper.findComponent({ name: 'CcInputNumber' })
+    const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
+    const input = wrapper.findComponent({ name: 'CInputNumber' })
 
     await input.vm.$emit('update:modelValue', 75)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(75)
@@ -289,28 +289,28 @@ describe('slider', () => {
   })
 
   it('input value exceeding max is clamped to max', async () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', 150)
+    const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
+    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', 150)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(100)
     wrapper.unmount()
   })
 
   it('input value below min is clamped to min', async () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', -10)
+    const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
+    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', -10)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(0)
     wrapper.unmount()
   })
 
   it('inputSize prop is forwarded to InputNumber', () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, inputSize: 'large', modelValue: 50 } })
-    expect(wrapper.findComponent({ name: 'CcInputNumber' }).props('size')).toBe('large')
+    const wrapper = mount(Slider, { props: { showInput: true, inputSize: 'large', modelValue: 50 } })
+    expect(wrapper.findComponent({ name: 'CInputNumber' }).props('size')).toBe('large')
     wrapper.unmount()
   })
 
   it('showInputControls=false hides controls', () => {
-    const wrapper = mount(CcSlider, { props: { showInput: true, showInputControls: false, modelValue: 50 } })
-    const input = wrapper.findComponent({ name: 'CcInputNumber' })
+    const wrapper = mount(Slider, { props: { showInput: true, showInputControls: false, modelValue: 50 } })
+    const input = wrapper.findComponent({ name: 'CInputNumber' })
     expect(input.props('controls')).toBe(false)
     wrapper.unmount()
   })
@@ -319,7 +319,7 @@ describe('slider', () => {
 
   it('renders marks at correct positions', () => {
     const marks = { 0: '0°C', 25: '25°C', 50: '50°C', 75: '75°C', 100: '100°C' }
-    const wrapper = mount(CcSlider, { props: { marks } })
+    const wrapper = mount(Slider, { props: { marks } })
 
     const markEls = wrapper.findAll(ns.e('mark'))
     expect(markEls.length).toBe(5)
@@ -331,7 +331,7 @@ describe('slider', () => {
   })
 
   it('renders stops based on step', () => {
-    const wrapper = mount(CcSlider, { props: { showStops: true, step: 10 } })
+    const wrapper = mount(Slider, { props: { showStops: true, step: 10 } })
     expect(wrapper.find(ns.e('stops')).exists()).toBe(true)
     expect(wrapper.findAll(ns.e('stop')).length).toBe(11)
     wrapper.unmount()
@@ -340,11 +340,11 @@ describe('slider', () => {
   // ─── showDefaultTooltip / persistent ───────────────────
 
   it('showDefaultTooltip overrides tipsRenderer=null', async () => {
-    const wrapper = mount(CcSlider, {
+    const wrapper = mount(Slider, {
       props: { modelValue: 50, tipsRenderer: null, showTooltip: true, showDefaultTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
     wrapper.unmount()
@@ -352,7 +352,7 @@ describe('slider', () => {
 
   describe('XL-4 ARIA', () => {
     it('button 加 role="slider" + aria-valuenow / valuemin / valuemax / orientation', () => {
-      const wrapper = mount(CcSlider, { props: { modelValue: 30, min: 0, max: 100 } })
+      const wrapper = mount(Slider, { props: { modelValue: 30, min: 0, max: 100 } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.attributes('role')).toBe('slider')
       expect(btn.attributes('aria-valuenow')).toBe('30')
@@ -363,14 +363,14 @@ describe('slider', () => {
     })
 
     it('disabled 时 button 加 aria-disabled', () => {
-      const wrapper = mount(CcSlider, { props: { modelValue: 30, disabled: true } })
+      const wrapper = mount(Slider, { props: { modelValue: 30, disabled: true } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.attributes('aria-disabled')).toBe('true')
       wrapper.unmount()
     })
 
     it('vertical 时 aria-orientation=vertical', () => {
-      const wrapper = mount(CcSlider, { props: { modelValue: 30, vertical: true } })
+      const wrapper = mount(Slider, { props: { modelValue: 30, vertical: true } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.attributes('aria-orientation')).toBe('vertical')
       wrapper.unmount()
@@ -379,7 +379,7 @@ describe('slider', () => {
 })
 
 it('End reaches the maximum even when the last step is shorter', async () => {
-  const wrapper = mount(CcSlider, { props: { modelValue: 6, step: 3, max: 10 } })
+  const wrapper = mount(Slider, { props: { modelValue: 6, step: 3, max: 10 } })
   await wrapper.get('[role="slider"]').trigger('keydown', { key: 'End' })
   expect(wrapper.emitted('change')).toEqual([[10]])
   wrapper.unmount()

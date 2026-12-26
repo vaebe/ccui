@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { defineComponent, Fragment, h, nextTick, ref } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
-import { CcTable } from '../../table'
+import { Table } from '../../table'
 import { tableColumnsCollectorKey } from '../../table/src/table-types'
-import { CcTableColumn } from '../../table-column'
-import { CcTableColumnGroup } from '../index'
+import { TableColumn } from '../../table-column'
+import { TableColumnGroup } from '../index'
 
 const dataSource = [
   { key: '1', firstName: '张', lastName: '三', age: 28 },
@@ -18,16 +18,16 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () =>
                 groups.value.map((field) =>
                   h(
-                    CcTableColumnGroup,
+                    TableColumnGroup,
                     { key: field, title: field === 'firstName' ? '姓氏组' : '名字组' },
                     {
-                      default: () => [h(CcTableColumn, { title: field, dataIndex: field, columnKey: field })],
+                      default: () => [h(TableColumn, { title: field, dataIndex: field, columnKey: field })],
                     },
                   ),
                 ),
@@ -62,15 +62,15 @@ describe('table-column-group', () => {
       setup() {
         return () => {
           const group = h(
-            CcTableColumnGroup,
+            TableColumnGroup,
             { key: 'name-group', title: '姓名组' },
             {
-              default: () => [h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
+              default: () => [h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
             },
           )
-          const age = h(CcTableColumn, { key: 'age', title: '年龄', dataIndex: 'age', columnKey: 'age' })
+          const age = h(TableColumn, { key: 'age', title: '年龄', dataIndex: 'age', columnKey: 'age' })
           return h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             { default: () => (groupFirst.value ? [group, age] : [age, group]) },
           )
@@ -103,21 +103,21 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名' },
                   {
                     default: () => [
-                      h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' }),
-                      h(CcTableColumn, { title: '名', dataIndex: 'lastName', columnKey: 'lastName' }),
+                      h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' }),
+                      h(TableColumn, { title: '名', dataIndex: 'lastName', columnKey: 'lastName' }),
                     ],
                   },
                 ),
-                h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
+                h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
               ],
             },
           )
@@ -147,21 +147,21 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名' },
                   {
                     default: () => [
-                      h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' }),
-                      h(CcTableColumn, { title: '名', dataIndex: 'lastName', columnKey: 'lastName' }),
+                      h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' }),
+                      h(TableColumn, { title: '名', dataIndex: 'lastName', columnKey: 'lastName' }),
                     ],
                   },
                 ),
-                h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
+                h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
               ],
             },
           )
@@ -182,19 +182,19 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名' },
                   {
                     default: () => [
                       h(Fragment, null, [
                         h('span', { class: 'ignored-group-slot-node' }, '不参与列收集'),
                         ...fields.value.map((field) =>
-                          h(CcTableColumn, {
+                          h(TableColumn, {
                             key: field,
                             title: field === 'firstName' ? '姓' : '名',
                             dataIndex: field,
@@ -243,17 +243,17 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名' },
                   {
                     default: () =>
                       showChild.value
-                        ? [h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })]
+                        ? [h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })]
                         : [],
                   },
                 ),
@@ -286,12 +286,12 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   {
                     title: emphasized.value ? '更新姓名' : '姓名',
                     align: emphasized.value ? 'right' : 'left',
@@ -305,7 +305,7 @@ describe('table-column-group', () => {
                       : undefined,
                   },
                   {
-                    default: () => [h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
+                    default: () => [h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
                   },
                 ),
               ],
@@ -352,15 +352,15 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名', onHeaderCell: useSecond.value ? fnB : fnA },
                   {
-                    default: () => [h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
+                    default: () => [h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
                   },
                 ),
               ],
@@ -390,10 +390,10 @@ describe('table-column-group', () => {
       refresh: vi.fn(),
       updateOrder: vi.fn(),
     }
-    const wrapper = mount(CcTableColumnGroup, {
+    const wrapper = mount(TableColumnGroup, {
       props: { title: '姓名' },
       slots: {
-        default: () => [h(CcTableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
+        default: () => [h(TableColumn, { title: '姓', dataIndex: 'firstName', columnKey: 'firstName' })],
       },
       global: {
         provide: {
@@ -416,10 +416,10 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
-              default: () => [h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' })],
+              default: () => [h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' })],
             },
           )
       },
@@ -434,15 +434,15 @@ describe('table-column-group', () => {
       setup() {
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '组' },
                   {
-                    default: () => [h(CcTableColumn, { title: 'A', dataIndex: 'firstName', columnKey: 'a' })],
+                    default: () => [h(TableColumn, { title: 'A', dataIndex: 'firstName', columnKey: 'a' })],
                   },
                 ),
               ],
@@ -464,17 +464,17 @@ describe('table-column-group', () => {
         const propRender = ({ text }: any) => `prop-${text}`
         return () =>
           h(
-            CcTable,
+            Table,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  CcTableColumnGroup,
+                  TableColumnGroup,
                   { title: '姓名' },
                   {
                     default: () => [
                       h(
-                        CcTableColumn,
+                        TableColumn,
                         { title: '姓', dataIndex: 'firstName', columnKey: 'firstName', customRender: propRender },
                         showSlot.value ? { customRender: ({ text }: any) => `slot-${text}` } : undefined,
                       ),
@@ -507,8 +507,8 @@ describe('table-column-group', () => {
     }
   })
 
-  it('脱离 CcTable 父级时不抛错（warn 不验证）', () => {
-    const wrapper = mount(CcTableColumnGroup, {
+  it('脱离 Table 父级时不抛错（warn 不验证）', () => {
+    const wrapper = mount(TableColumnGroup, {
       props: { title: 'standalone' },
       slots: { default: () => [] },
     })

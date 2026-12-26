@@ -4,7 +4,7 @@
 
 ## 浮层主题与样式
 
-浮层默认挂到 `body`，跟随触发器所在的 `CcConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
+浮层默认挂到 `body`，跟随触发器所在的 `CConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
 根节点可传 `class`。通过 `:ui="{ popper: 'record-layer' }"` 单独设置浮层类名，支持 root、trigger、popper、arrow、content。使用 `unstyled` 可保留定位和交互，自行定义外观。
 
 ## 何时使用
@@ -21,9 +21,9 @@
 
 ```vue
 <template>
-  <cc-tooltip content="这是一段提示文字">
-    <cc-button type="primary" plain>鼠标悬停显示</cc-button>
-  </cc-tooltip>
+  <c-tooltip content="这是一段提示文字">
+    <c-button type="primary" plain>鼠标悬停显示</c-button>
+  </c-tooltip>
 </template>
 ```
 
@@ -46,26 +46,26 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 <template>
   <div class="demo-tooltip-placement">
     <div class="row">
-      <cc-tooltip v-for="p in tops" :key="p" :content="`tooltip ${p}`" :placement="p">
-        <cc-button type="primary" plain>{{ p }}</cc-button>
-      </cc-tooltip>
+      <c-tooltip v-for="p in tops" :key="p" :content="`tooltip ${p}`" :placement="p">
+        <c-button type="primary" plain>{{ p }}</c-button>
+      </c-tooltip>
     </div>
     <div class="center">
       <div class="col">
-        <cc-tooltip v-for="p in lefts" :key="p" :content="`tooltip ${p}`" :placement="p">
-          <cc-button type="primary" plain>{{ p }}</cc-button>
-        </cc-tooltip>
+        <c-tooltip v-for="p in lefts" :key="p" :content="`tooltip ${p}`" :placement="p">
+          <c-button type="primary" plain>{{ p }}</c-button>
+        </c-tooltip>
       </div>
       <div class="col">
-        <cc-tooltip v-for="p in rights" :key="p" :content="`tooltip ${p}`" :placement="p">
-          <cc-button type="primary" plain>{{ p }}</cc-button>
-        </cc-tooltip>
+        <c-tooltip v-for="p in rights" :key="p" :content="`tooltip ${p}`" :placement="p">
+          <c-button type="primary" plain>{{ p }}</c-button>
+        </c-tooltip>
       </div>
     </div>
     <div class="row">
-      <cc-tooltip v-for="p in bottoms" :key="p" :content="`tooltip ${p}`" :placement="p">
-        <cc-button type="primary" plain>{{ p }}</cc-button>
-      </cc-tooltip>
+      <c-tooltip v-for="p in bottoms" :key="p" :content="`tooltip ${p}`" :placement="p">
+        <c-button type="primary" plain>{{ p }}</c-button>
+      </c-tooltip>
     </div>
   </div>
 </template>
@@ -107,12 +107,12 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="Dark 主题" effect="dark">
-      <cc-button type="primary" plain>Dark</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="Light 主题" effect="light">
-      <cc-button type="primary" plain>Light</cc-button>
-    </cc-tooltip>
+    <c-tooltip content="Dark 主题" effect="dark">
+      <c-button type="primary" plain>Dark</c-button>
+    </c-tooltip>
+    <c-tooltip content="Light 主题" effect="light">
+      <c-button type="primary" plain>Light</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -128,18 +128,18 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="品牌蓝" color="#1677ff">
-      <cc-button type="primary" plain>蓝</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="成功绿" color="#52c41a">
-      <cc-button type="primary" plain>绿</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="警告红" color="#f5222d">
-      <cc-button type="primary" plain>红</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="紫色渐变" color="linear-gradient(135deg, #722ed1, #eb2f96)">
-      <cc-button type="primary" plain>渐变</cc-button>
-    </cc-tooltip>
+    <c-tooltip content="品牌蓝" color="#1677ff">
+      <c-button type="primary" plain>蓝</c-button>
+    </c-tooltip>
+    <c-tooltip content="成功绿" color="#52c41a">
+      <c-button type="primary" plain>绿</c-button>
+    </c-tooltip>
+    <c-tooltip content="警告红" color="#f5222d">
+      <c-button type="primary" plain>红</c-button>
+    </c-tooltip>
+    <c-tooltip content="紫色渐变" color="linear-gradient(135deg, #722ed1, #eb2f96)">
+      <c-button type="primary" plain>渐变</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -155,12 +155,12 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="默认带箭头" placement="top">
-      <cc-button type="primary" plain>带箭头</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="无箭头" placement="top" :show-arrow="false">
-      <cc-button type="primary" plain>无箭头</cc-button>
-    </cc-tooltip>
+    <c-tooltip content="默认带箭头" placement="top">
+      <c-button type="primary" plain>带箭头</c-button>
+    </c-tooltip>
+    <c-tooltip content="无箭头" placement="top" :show-arrow="false">
+      <c-button type="primary" plain>无箭头</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -176,16 +176,16 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip placement="top">
+    <c-tooltip placement="top">
       <template #content>
         <div>多行信息</div>
         <div>第二行信息</div>
       </template>
-      <cc-button type="primary" plain>多行</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="<div style='color: #fff700'>HTML 内容</div>" :raw-content="true">
-      <cc-button type="primary" plain>HTML</cc-button>
-    </cc-tooltip>
+      <c-button type="primary" plain>多行</c-button>
+    </c-tooltip>
+    <c-tooltip content="<div style='color: #fff700'>HTML 内容</div>" :raw-content="true">
+      <c-button type="primary" plain>HTML</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -201,15 +201,15 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="鼠标悬停触发" trigger="hover">
-      <cc-button type="primary" plain>Hover</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="点击触发" trigger="click">
-      <cc-button type="primary" plain>Click</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="聚焦触发" trigger="focus">
-      <cc-button type="primary" plain>Focus</cc-button>
-    </cc-tooltip>
+    <c-tooltip content="鼠标悬停触发" trigger="hover">
+      <c-button type="primary" plain>Hover</c-button>
+    </c-tooltip>
+    <c-tooltip content="点击触发" trigger="click">
+      <c-button type="primary" plain>Click</c-button>
+    </c-tooltip>
+    <c-tooltip content="聚焦触发" trigger="focus">
+      <c-button type="primary" plain>Focus</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -225,12 +225,12 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="延迟 1 秒显示" :show-after="1000">
-      <cc-button type="primary" plain>延迟显示</cc-button>
-    </cc-tooltip>
-    <cc-tooltip content="延迟 1 秒隐藏" :hide-after="1000">
-      <cc-button type="primary" plain>延迟隐藏</cc-button>
-    </cc-tooltip>
+    <c-tooltip content="延迟 1 秒显示" :show-after="1000">
+      <c-button type="primary" plain>延迟显示</c-button>
+    </c-tooltip>
+    <c-tooltip content="延迟 1 秒隐藏" :hide-after="1000">
+      <c-button type="primary" plain>延迟隐藏</c-button>
+    </c-tooltip>
   </div>
 </template>
 ```
@@ -251,10 +251,10 @@ const disabled = ref(false)
 
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-tooltip content="禁用状态" :disabled="disabled">
-      <cc-button type="primary" plain>{{ disabled ? '禁用' : '启用' }}</cc-button>
-    </cc-tooltip>
-    <cc-button type="primary" plain @click="disabled = !disabled">切换状态</cc-button>
+    <c-tooltip content="禁用状态" :disabled="disabled">
+      <c-button type="primary" plain>{{ disabled ? '禁用' : '启用' }}</c-button>
+    </c-tooltip>
+    <c-button type="primary" plain @click="disabled = !disabled">切换状态</c-button>
   </div>
 </template>
 ```
@@ -275,12 +275,12 @@ const visible = ref(false)
 
 <template>
   <div style="display: flex; gap: 12px; align-items: center">
-    <cc-tooltip v-model:visible="visible" content="手动控制显示" trigger="manual">
-      <cc-button type="primary" plain>受控触发器</cc-button>
-    </cc-tooltip>
-    <cc-button type="primary" plain @click="visible = !visible">
+    <c-tooltip v-model:visible="visible" content="手动控制显示" trigger="manual">
+      <c-button type="primary" plain>受控触发器</c-button>
+    </c-tooltip>
+    <c-button type="primary" plain @click="visible = !visible">
       {{ visible ? '隐藏' : '显示' }}
-    </cc-button>
+    </c-button>
     <span style="color: var(--ccui-color-text-secondary)">visible = {{ visible }}</span>
   </div>
 </template>
@@ -306,15 +306,15 @@ function log(type) {
 
 <template>
   <div style="display: flex; gap: 16px; align-items: flex-start">
-    <cc-tooltip
+    <c-tooltip
       content="hover 我观察事件"
       @before-show="log('before-show')"
       @show="log('show')"
       @before-hide="log('before-hide')"
       @hide="log('hide')"
     >
-      <cc-button type="primary" plain>触发器</cc-button>
-    </cc-tooltip>
+      <c-button type="primary" plain>触发器</c-button>
+    </c-tooltip>
     <ul style="margin: 0; padding-left: 18px; color: var(--ccui-color-text-secondary); font-size: 12px">
       <li v-if="!logs.length">尚无事件</li>
       <li v-for="(log, i) in logs" :key="i">{{ log }}</li>
@@ -336,23 +336,23 @@ function log(type) {
   <div style="display: flex; flex-direction: column; gap: 12px">
     <div style="display: flex; align-items: center; gap: 6px">
       <span>邮箱地址</span>
-      <cc-tooltip content="用于接收账号通知与重置密码邮件" placement="right">
+      <c-tooltip content="用于接收账号通知与重置密码邮件" placement="right">
         <span
           style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: var(--ccui-area); color: var(--ccui-color-text-secondary); align-items: center; justify-content: center; font-size: 11px; cursor: help"
         >
           ?
         </span>
-      </cc-tooltip>
+      </c-tooltip>
     </div>
     <div style="display: flex; align-items: center; gap: 6px">
       <span>API 密钥</span>
-      <cc-tooltip content="密钥泄露后请立即重置；不要提交到代码仓库" color="#f5222d" placement="right">
+      <c-tooltip content="密钥泄露后请立即重置；不要提交到代码仓库" color="#f5222d" placement="right">
         <span
           style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: #fff1f0; color: #cf1322; align-items: center; justify-content: center; font-size: 11px; cursor: help"
         >
           !
         </span>
-      </cc-tooltip>
+      </c-tooltip>
     </div>
   </div>
 </template>
@@ -362,7 +362,7 @@ function log(type) {
 
 ## API
 
-### CcTooltip Props
+### Tooltip Props
 
 | 参数                      | 说明                                               | 类型                                         | 默认值 |
 | ------------------------- | -------------------------------------------------- | -------------------------------------------- | ------ |
@@ -387,7 +387,7 @@ function log(type) {
 | getPopupContainer         | 自定义弹层容器（返回 `null` 不 Teleport）          | `(trigger) => HTMLElement \| null`           | —      |
 | aria-label                | 屏幕阅读器标签                                     | string                                       | —      |
 
-### CcTooltip Events
+### Tooltip Events
 
 | 事件名         | 说明                 | 回调参数 |
 | -------------- | -------------------- | -------- |
@@ -397,7 +397,7 @@ function log(type) {
 | hide           | 隐藏时触发           | —        |
 | update:visible | v-model:visible 同步 | visible  |
 
-### CcTooltip Slots
+### Tooltip Slots
 
 | 插槽名  | 说明                                    |
 | ------- | --------------------------------------- |

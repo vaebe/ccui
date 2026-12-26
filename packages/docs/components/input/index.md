@@ -28,7 +28,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value" placeholder="请输入内容" />
+    <c-input v-model="value" placeholder="请输入内容" />
   </div>
 </template>
 
@@ -61,9 +61,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value1" size="large" placeholder="大号输入框" class="mb-10" />
-    <cc-input v-model="value2" placeholder="默认输入框" class="mb-10" />
-    <cc-input v-model="value3" size="small" placeholder="小号输入框" />
+    <c-input v-model="value1" size="large" placeholder="大号输入框" class="mb-10" />
+    <c-input v-model="value2" placeholder="默认输入框" class="mb-10" />
+    <c-input v-model="value3" size="small" placeholder="小号输入框" />
   </div>
 </template>
 
@@ -89,7 +89,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input placeholder="禁用状态" disabled />
+    <c-input placeholder="禁用状态" disabled />
   </div>
 </template>
 
@@ -118,7 +118,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value" readonly placeholder="只读状态" />
+    <c-input v-model="value" readonly placeholder="只读状态" />
   </div>
 </template>
 
@@ -147,7 +147,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value" clearable placeholder="可清空的输入框" />
+    <c-input v-model="value" clearable placeholder="可清空的输入框" />
   </div>
 </template>
 
@@ -176,8 +176,8 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value" type="password" placeholder="密码输入框" class="mb-10" />
-    <cc-input v-model="value" type="password" show-password placeholder="可切换密码可见性" />
+    <c-input v-model="value" type="password" placeholder="密码输入框" class="mb-10" />
+    <c-input v-model="value" type="password" show-password placeholder="可切换密码可见性" />
   </div>
 </template>
 
@@ -206,9 +206,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-input v-model="value" prepend="http://" placeholder="请输入网址" class="mb-10" />
-    <cc-input v-model="value" append=".com" placeholder="请输入域名" class="mb-10" />
-    <cc-input v-model="value" prepend="https://" append=".org" placeholder="请输入网址" />
+    <c-input v-model="value" prepend="http://" placeholder="请输入网址" class="mb-10" />
+    <c-input v-model="value" append=".com" placeholder="请输入域名" class="mb-10" />
+    <c-input v-model="value" prepend="https://" append=".org" placeholder="请输入网址" />
   </div>
 </template>
 
@@ -226,9 +226,9 @@ export default defineComponent({
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-input v-model="value" :variant="variant" placeholder="切换 variant 观察样式" style="width: 260px" />
+  <c-input v-model="value" :variant="variant" placeholder="切换 variant 观察样式" style="width: 260px" />
 </template>
 
 <script setup>
@@ -242,16 +242,16 @@ const value = ref('')
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<cc-form-item>` 里且校验失败时，CcInput 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
+`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<c-form-item>` 里且校验失败时，Input 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-input v-model="v1" status="error" placeholder="error" style="width: 220px" />
-    <cc-input v-model="v2" status="warning" placeholder="warning" style="width: 220px" />
-    <cc-input v-model="v3" placeholder="normal" style="width: 220px" />
+    <c-input v-model="v1" status="error" placeholder="error" style="width: 220px" />
+    <c-input v-model="v2" status="warning" placeholder="warning" style="width: 220px" />
+    <c-input v-model="v3" placeholder="normal" style="width: 220px" />
   </div>
 </template>
 
@@ -327,7 +327,7 @@ export type InputSize = 'large' | 'default' | 'small'
 
 ```vue
 <template>
-  <cc-input size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+  <c-input size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
 </template>
 ```
 

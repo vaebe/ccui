@@ -6,7 +6,7 @@ AutoComplete.install = function (app: App): void {
   register(app, AutoComplete)
 }
 
-export { AutoComplete as CcAutoComplete }
+export { AutoComplete }
 
 export default {
   title: 'AutoComplete 自动完成',

@@ -23,13 +23,13 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-button>默认按钮</cc-button>
-    <cc-button type="primary"> 主要按钮 </cc-button>
-    <cc-button type="success"> 成功按钮 </cc-button>
-    <cc-button type="warning"> 警告按钮 </cc-button>
-    <cc-button type="danger"> 危险按钮 </cc-button>
-    <cc-button type="info"> 信息按钮 </cc-button>
-    <cc-button type="text"> 文字按钮 </cc-button>
+    <c-button>默认按钮</c-button>
+    <c-button type="primary"> 主要按钮 </c-button>
+    <c-button type="success"> 成功按钮 </c-button>
+    <c-button type="warning"> 警告按钮 </c-button>
+    <c-button type="danger"> 危险按钮 </c-button>
+    <c-button type="info"> 信息按钮 </c-button>
+    <c-button type="text"> 文字按钮 </c-button>
   </div>
 </template>
 
@@ -52,7 +52,7 @@ export default defineComponent({
 ```vue
 <template>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <cc-button v-for="size in ['xs', 'sm', 'md', 'lg', 'xl']" :key="size" :size="size">{{ size }}</cc-button>
+    <c-button v-for="size in ['xs', 'sm', 'md', 'lg', 'xl']" :key="size" :size="size">{{ size }}</c-button>
   </div>
 </template>
 ```
@@ -75,11 +75,11 @@ const count = ref(0)
 </script>
 
 <template>
-  <cc-button type="primary" style="--ccui-button-radius: 12px" @click="count++">默认外观</cc-button>
-  <cc-button unstyled class="custom-action" :ui="{ content: 'action-caption' }" @click="count++">
+  <c-button type="primary" style="--ccui-button-radius: 12px" @click="count++">默认外观</c-button>
+  <c-button unstyled class="custom-action" :ui="{ content: 'action-caption' }" @click="count++">
     <template #icon><Search /></template>
     搜索记录
-  </cc-button>
+  </c-button>
   已触发 {{ count }} 次
 </template>
 
@@ -114,13 +114,13 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-button disabled> 默认按钮 </cc-button>
-    <cc-button type="primary" disabled> 主要按钮 </cc-button>
-    <cc-button type="success" disabled> 成功按钮 </cc-button>
-    <cc-button type="warning" disabled> 警告按钮 </cc-button>
-    <cc-button type="danger" disabled> 危险按钮 </cc-button>
-    <cc-button type="info" disabled> 信息按钮 </cc-button>
-    <cc-button type="text" disabled> 文字按钮 </cc-button>
+    <c-button disabled> 默认按钮 </c-button>
+    <c-button type="primary" disabled> 主要按钮 </c-button>
+    <c-button type="success" disabled> 成功按钮 </c-button>
+    <c-button type="warning" disabled> 警告按钮 </c-button>
+    <c-button type="danger" disabled> 危险按钮 </c-button>
+    <c-button type="info" disabled> 信息按钮 </c-button>
+    <c-button type="text" disabled> 文字按钮 </c-button>
   </div>
 </template>
 
@@ -151,9 +151,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-button type="primary" round> 圆角按钮 </cc-button>
-    <cc-button type="success" round> 圆角按钮 </cc-button>
-    <cc-button type="warning" size="small" round> 小型圆角 </cc-button>
+    <c-button type="primary" round> 圆角按钮 </c-button>
+    <c-button type="success" round> 圆角按钮 </c-button>
+    <c-button type="warning" size="small" round> 小型圆角 </c-button>
   </div>
 </template>
 
@@ -177,35 +177,35 @@ import { ArrowUp, Check, Copy } from '@vaebe/ccui-icons'
 
 <template>
   <div>
-    <cc-button type="primary" circle> A </cc-button>
-    <cc-button type="success" circle> B </cc-button>
-    <cc-button type="warning" circle> C </cc-button>
+    <c-button type="primary" circle> A </c-button>
+    <c-button type="success" circle> B </c-button>
+    <c-button type="warning" circle> C </c-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <cc-button type="primary" size="large" circle> D </cc-button>
-    <cc-button type="primary" circle> E </cc-button>
-    <cc-button type="primary" size="small" circle> F </cc-button>
+    <c-button type="primary" size="large" circle> D </c-button>
+    <c-button type="primary" circle> E </c-button>
+    <c-button type="primary" size="small" circle> F </c-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <cc-button type="primary" circle aria-label="发送">
+    <c-button type="primary" circle aria-label="发送">
       <template #icon>
         <ArrowUp />
       </template>
-    </cc-button>
+    </c-button>
 
-    <cc-button type="success" circle aria-label="确认">
+    <c-button type="success" circle aria-label="确认">
       <template #icon>
         <Check />
       </template>
-    </cc-button>
+    </c-button>
 
-    <cc-button type="warning" size="small" circle aria-label="复制">
+    <c-button type="warning" size="small" circle aria-label="复制">
       <template #icon>
         <Copy />
       </template>
-    </cc-button>
+    </c-button>
   </div>
 </template>
 
@@ -235,11 +235,11 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-button type="primary" plain> 朴素按钮 </cc-button>
-    <cc-button type="success" plain> 朴素按钮 </cc-button>
-    <cc-button type="warning" plain> 朴素按钮 </cc-button>
-    <cc-button type="danger" plain> 朴素按钮 </cc-button>
-    <cc-button type="info" plain> 朴素按钮 </cc-button>
+    <c-button type="primary" plain> 朴素按钮 </c-button>
+    <c-button type="success" plain> 朴素按钮 </c-button>
+    <c-button type="warning" plain> 朴素按钮 </c-button>
+    <c-button type="danger" plain> 朴素按钮 </c-button>
+    <c-button type="info" plain> 朴素按钮 </c-button>
   </div>
 </template>
 
@@ -282,9 +282,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-button type="primary" loading> 加载中 </cc-button>
-    <cc-button type="success" loading> 提交中 </cc-button>
-    <cc-button type="primary" :loading="loading" @click="handleClick"> 点击加载 </cc-button>
+    <c-button type="primary" loading> 加载中 </c-button>
+    <c-button type="success" loading> 提交中 </c-button>
+    <c-button type="primary" :loading="loading" @click="handleClick"> 点击加载 </c-button>
   </div>
 </template>
 
@@ -299,7 +299,7 @@ export default defineComponent({
 
 ## 图标按钮
 
-纯图标按钮没有可见文字时，请通过 `aria-label` 提供明确操作名称，例如 `<cc-button icon="mdi:magnify" aria-label="搜索" />`。
+纯图标按钮没有可见文字时，请通过 `aria-label` 提供明确操作名称，例如 `<c-button icon="mdi:magnify" aria-label="搜索" />`。
 
 :::demo
 
@@ -310,19 +310,19 @@ import { Search } from '@vaebe/ccui-icons'
 
 <template>
   <div>
-    <cc-button type="primary" icon="mdi:magnify"> 搜索 </cc-button>
-    <cc-button type="success" icon="mdi:pencil"> 编辑 </cc-button>
-    <cc-button type="warning" icon="mdi:delete"> 删除 </cc-button>
-    <cc-button type="danger" icon="mdi:plus"> 添加 </cc-button>
+    <c-button type="primary" icon="mdi:magnify"> 搜索 </c-button>
+    <c-button type="success" icon="mdi:pencil"> 编辑 </c-button>
+    <c-button type="warning" icon="mdi:delete"> 删除 </c-button>
+    <c-button type="danger" icon="mdi:plus"> 添加 </c-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <cc-button type="primary">
+    <c-button type="primary">
       <template #icon>
         <Search />
       </template>
       带图标的按钮
-    </cc-button>
+    </c-button>
   </div>
 </template>
 
@@ -345,19 +345,19 @@ import { Search } from '@vaebe/ccui-icons'
 ```vue
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
-    <cc-button type="primary" color="#722ed1">实心紫</cc-button>
-    <cc-button type="success" color="#13c2c2">青色 success</cc-button>
-    <cc-button color="#fa541c">描边橙</cc-button>
-    <cc-button type="dashed" color="#eb2f96">描边粉</cc-button>
-    <cc-button type="text" color="#1677ff">文字蓝</cc-button>
-    <cc-button type="link" color="#52c41a">链接绿</cc-button>
+    <c-button type="primary" color="#722ed1">实心紫</c-button>
+    <c-button type="success" color="#13c2c2">青色 success</c-button>
+    <c-button color="#fa541c">描边橙</c-button>
+    <c-button type="dashed" color="#eb2f96">描边粉</c-button>
+    <c-button type="text" color="#1677ff">文字蓝</c-button>
+    <c-button type="link" color="#52c41a">链接绿</c-button>
   </div>
 </template>
 ```
 
 :::
 
-## CcButton参数
+## CButton参数
 
 | 参数            | 类型                                                  | 默认   | 说明                                                                                                                    |
 | --------------- | ----------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
@@ -380,18 +380,18 @@ import { Search } from '@vaebe/ccui-icons'
 | loading         | boolean \| { delay?: number; icon?: VNode \| string } | false  | 加载状态；对象形 `delay` 仅推迟图标显示，点击与表单提交会立即禁用；支持自定义 `icon`                                    |
 | color           | string                                                | --     | 自定义按钮颜色（任意 CSS color 字符串）；实心型 type 注入 bg + border；描边型注入 color + border；text/link 仅 color    |
 
-## CcButtonGroup 参数
+## ButtonGroup 参数
 
 组支持 `class`、`ui.root` 和 `--ccui-button-group-gap`。设置 `unstyled` 可同时关闭组内普通和 3D 按钮的默认外观。
 
-`CcButtonGroup`（`<cc-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
+`ButtonGroup`（`<c-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
 
 | 参数     | 类型                              | 默认    | 说明                                       |
 | -------- | --------------------------------- | ------- | ------------------------------------------ |
 | size     | [ButtonSizeType](#buttonsizetype) | default | 注入给所有子按钮（子按钮显式 prop 仍优先） |
 | disabled | boolean                           | false   | 注入给所有子按钮                           |
 
-## CcButton类型定义
+## CButton类型定义
 
 ### ButtonType
 
@@ -422,14 +422,14 @@ export type ButtonSizeType = '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'large' | '
 export type ButtonNativeType = 'button' | 'submit' | 'reset'
 ```
 
-## CcButton插槽
+## CButton插槽
 
 | 插槽名  | 说明           |
 | ------- | -------------- |
 | default | 按钮内容       |
 | icon    | 自定义图标组件 |
 
-## CcButton事件
+## CButton事件
 
 | 事件名 | 回调参数              | 说明                                             |
 | ------ | --------------------- | ------------------------------------------------ |

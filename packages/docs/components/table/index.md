@@ -8,13 +8,13 @@
 
 ```vue
 <template>
-  <cc-table
+  <c-table
     :ui="{ header: 'report-heading', row: 'report-row' }"
     :columns="columns"
     :data-source="dataSource"
     row-key="id"
     bordered
-  ></cc-table>
+  ></c-table>
 </template>
 
 <script setup>
@@ -36,21 +36,21 @@ const dataSource = [
 
 ## 模板式列声明
 
-通过 `<cc-table-column>` 子组件声明列，替代 `columns` 数组写法；用 `<cc-table-column-group>` 把多列合并到一个表头分组（thead 双行）；用 `<cc-table-summary>` 在 `<tfoot>` 渲染汇总行。三者都是平铺顶层组件，与 `:columns` 数组互斥（数组非空时优先）。
+通过 `<c-table-column>` 子组件声明列，替代 `columns` 数组写法；用 `<c-table-column-group>` 把多列合并到一个表头分组（thead 双行）；用 `<c-table-summary>` 在 `<tfoot>` 渲染汇总行。三者都是平铺顶层组件，与 `:columns` 数组互斥（数组非空时优先）。
 
 :::demo
 
 ```vue
 <template>
-  <cc-table :data-source="dataSource" row-key="id" bordered>
-    <cc-table-column title="姓名" data-index="name" column-key="name" :width="120" />
-    <cc-table-column-group title="成绩">
-      <cc-table-column title="语文" data-index="chinese" column-key="chinese" align="right" />
-      <cc-table-column title="数学" data-index="math" column-key="math" align="right" />
-      <cc-table-column title="英语" data-index="english" column-key="english" align="right" />
-    </cc-table-column-group>
-    <cc-table-column title="班级" data-index="grade" column-key="grade" />
-    <cc-table-summary>
+  <c-table :data-source="dataSource" row-key="id" bordered>
+    <c-table-column title="姓名" data-index="name" column-key="name" :width="120" />
+    <c-table-column-group title="成绩">
+      <c-table-column title="语文" data-index="chinese" column-key="chinese" align="right" />
+      <c-table-column title="数学" data-index="math" column-key="math" align="right" />
+      <c-table-column title="英语" data-index="english" column-key="english" align="right" />
+    </c-table-column-group>
+    <c-table-column title="班级" data-index="grade" column-key="grade" />
+    <c-table-summary>
       <tr>
         <td>合计</td>
         <td style="text-align:right">{{ sum('chinese') }}</td>
@@ -58,8 +58,8 @@ const dataSource = [
         <td style="text-align:right">{{ sum('english') }}</td>
         <td>—</td>
       </tr>
-    </cc-table-summary>
-  </cc-table>
+    </c-table-summary>
+  </c-table>
 </template>
 
 <script setup>
@@ -85,7 +85,7 @@ function sum(field) {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered>
     <template #body-cell="{ column, record }">
       <template v-if="column.key === 'status'">
         <span :style="{ color: record.status === 'active' ? '#52c41a' : '#999', fontWeight: 600 }">
@@ -100,7 +100,7 @@ function sum(field) {
     <template #header-cell="{ column }">
       <template v-if="column.key === 'salary'">💰 {{ column.title }}</template>
     </template>
-  </cc-table>
+  </c-table>
   <p style="color:var(--ccui-color-text-secondary);margin-top:8px">{{ log || '点击编辑 / 删除查看回调' }}</p>
 </template>
 
@@ -147,7 +147,7 @@ function onDelete(r) {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered :indent-size="24"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered :indent-size="24"></c-table>
 </template>
 
 <script setup>
@@ -190,7 +190,7 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id"></c-table>
 </template>
 
 <script setup>
@@ -227,7 +227,7 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :scroll="{ x: 1200 }"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :scroll="{ x: 1200 }"></c-table>
 </template>
 
 <script setup>
@@ -256,7 +256,7 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :expandable="expandable"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :expandable="expandable"></c-table>
 </template>
 
 <script setup>
@@ -286,7 +286,7 @@ const expandable = {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" bordered></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" bordered></c-table>
 </template>
 
 <script setup>
@@ -316,7 +316,7 @@ const dataSource = [
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></c-table>
 </template>
 
 <script setup>
@@ -356,7 +356,7 @@ const rowSelection = computed(() => ({
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" :row-selection="rowSelection"></c-table>
   <p style="color:var(--ccui-color-text-secondary);margin-top:8px">
     当前已选：<b>{{ selected ? selected.name : '（未选）' }}</b> ，价格：<b
       >¥{{ selected ? selected.price.toLocaleString() : 0 }}</b
@@ -411,13 +411,13 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
 ```vue
 <template>
   <div style="display:flex;gap:8px;margin-bottom:12px;align-items:center">
-    <cc-segmented v-model="size" :options="['small', 'middle', 'default']" />
-    <cc-button @click="reload">刷新（模拟 loading）</cc-button>
+    <c-segmented v-model="size" :options="['small', 'middle', 'default']" />
+    <c-button @click="reload">刷新（模拟 loading）</c-button>
     <label style="margin-inline-start:8px;color:var(--ccui-color-text-secondary)">
       <input v-model="showHeader" type="checkbox" /> 显示表头
     </label>
   </div>
-  <cc-table
+  <c-table
     :columns="columns"
     :data-source="dataSource"
     row-key="id"
@@ -425,7 +425,7 @@ const selected = computed(() => dataSource.find((r) => r.id === selectedKey.valu
     :size="size"
     :loading="loading"
     :show-header="showHeader"
-  ></cc-table>
+  ></c-table>
 </template>
 
 <script setup>
@@ -465,7 +465,7 @@ function reload() {
 ```vue
 <template>
   <div style="margin-bottom:8px">
-    <cc-segmented
+    <c-segmented
       v-model="mode"
       :options="[
         { label: '空数据', value: 'empty' },
@@ -473,15 +473,15 @@ function reload() {
       ]"
     />
   </div>
-  <cc-table :columns="columns" :data-source="mode === 'empty' ? [] : dataSource" row-key="id" bordered>
+  <c-table :columns="columns" :data-source="mode === 'empty' ? [] : dataSource" row-key="id" bordered>
     <template #empty>
       <div style="padding:24px 0;text-align:center;color:var(--ccui-color-text-tertiary)">
         <div style="font-size:32px">📭</div>
         <div style="margin-top:6px">还没有任何记录</div>
-        <cc-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</cc-button>
+        <c-button type="primary" size="small" style="margin-top:12px" @click="onCreate">创建第一条</c-button>
       </div>
     </template>
-  </cc-table>
+  </c-table>
   <p v-if="log" style="color:var(--ccui-color-text-secondary);margin-top:8px">{{ log }}</p>
 </template>
 
@@ -514,7 +514,7 @@ function onCreate() {
 
 ```vue
 <template>
-  <cc-table :columns="columns" :data-source="dataSource" row-key="id" @change="onChange"></cc-table>
+  <c-table :columns="columns" :data-source="dataSource" row-key="id" @change="onChange"></c-table>
   <pre style="margin-top:8px;padding:8px;background:var(--ccui-area);font-size:12px;max-height:200px;overflow:auto">{{
     log
   }}</pre>
@@ -565,31 +565,31 @@ function onChange(filters, sorter, currentData) {
 
 ## 参数
 
-### CcTable
+### Table
 
-| 参数               | 类型                                                              | 默认值     | 说明                                                  |
-| ------------------ | ----------------------------------------------------------------- | ---------- | ----------------------------------------------------- |
-| columns            | TableColumn[]                                                     | []         | 列配置（与子组件 `<cc-table-column>` 互斥；数组优先） |
-| dataSource         | any[]                                                             | []         | 行数据                                                |
-| rowKey             | string / (record, index) => string                                | 'key'      | 行唯一标识                                            |
-| bordered           | boolean                                                           | false      | 是否带边框                                            |
-| loading            | boolean                                                           | false      | 是否显示加载遮罩                                      |
-| showHeader         | boolean                                                           | true       | 是否显示表头                                          |
-| size               | 'xs' / 'sm' / 'md' / 'lg' / 'xl' / 'small' / 'middle' / 'default' | 'default'  | 紧凑度                                                |
-| rowSelection       | TableRowSelection                                                 | --         | 行选择配置                                            |
-| expandable         | TableExpandable                                                   | --         | 展开行配置                                            |
-| scroll             | { x?, y? }                                                        | --         | 横/纵向滚动；横向滚动通常配合 fixed 使用              |
-| childrenColumnName | string                                                            | 'children' | 树形数据子节点字段名                                  |
-| indentSize         | number                                                            | 15         | 树形数据每层缩进 px                                   |
+| 参数               | 类型                                                              | 默认值     | 说明                                                 |
+| ------------------ | ----------------------------------------------------------------- | ---------- | ---------------------------------------------------- |
+| columns            | TableColumn[]                                                     | []         | 列配置（与子组件 `<c-table-column>` 互斥；数组优先） |
+| dataSource         | any[]                                                             | []         | 行数据                                               |
+| rowKey             | string / (record, index) => string                                | 'key'      | 行唯一标识                                           |
+| bordered           | boolean                                                           | false      | 是否带边框                                           |
+| loading            | boolean                                                           | false      | 是否显示加载遮罩                                     |
+| showHeader         | boolean                                                           | true       | 是否显示表头                                         |
+| size               | 'xs' / 'sm' / 'md' / 'lg' / 'xl' / 'small' / 'middle' / 'default' | 'default'  | 紧凑度                                               |
+| rowSelection       | TableRowSelection                                                 | --         | 行选择配置                                           |
+| expandable         | TableExpandable                                                   | --         | 展开行配置                                           |
+| scroll             | { x?, y? }                                                        | --         | 横/纵向滚动；横向滚动通常配合 fixed 使用             |
+| childrenColumnName | string                                                            | 'children' | 树形数据子节点字段名                                 |
+| indentSize         | number                                                            | 15         | 树形数据每层缩进 px                                  |
 
 ### Slots
 
-| 名称        | 作用域                            | 说明                                              |
-| ----------- | --------------------------------- | ------------------------------------------------- |
-| default     | --                                | 模板式列声明容器，放 `<cc-table-column>` 等子组件 |
-| body-cell   | `{ text, record, index, column }` | 单元格统一自定义渲染，按 `column.key` 区分列      |
-| header-cell | `{ column, index }`               | 表头单元格统一自定义渲染                          |
-| empty       | --                                | 空数据占位                                        |
+| 名称        | 作用域                            | 说明                                             |
+| ----------- | --------------------------------- | ------------------------------------------------ |
+| default     | --                                | 模板式列声明容器，放 `<c-table-column>` 等子组件 |
+| body-cell   | `{ text, record, index, column }` | 单元格统一自定义渲染，按 `column.key` 区分列     |
+| header-cell | `{ column, index }`               | 表头单元格统一自定义渲染                         |
+| empty       | --                                | 空数据占位                                       |
 
 ### TableColumn
 
@@ -641,15 +641,15 @@ function onChange(filters, sorter, currentData) {
 | onExpand               | (expanded, record) => void    | 单行展开/收起回调        |
 | onChange               | (expandedRowKeys) => void     | 展开 key 集合变化回调    |
 
-### TableColumn（子组件 `<cc-table-column>`）
+### TableColumn（子组件 `<c-table-column>`）
 
-与上表 `TableColumn` 字段一一对应，作为子组件 props 时命名调整：`key` → `column-key`（避开 Vue 保留属性）；`children` 由嵌入的 `<cc-table-column>` 子组件自动收集，不需手写。
+与上表 `TableColumn` 字段一一对应，作为子组件 props 时命名调整：`key` → `column-key`（避开 Vue 保留属性）；`children` 由嵌入的 `<c-table-column>` 子组件自动收集，不需手写。
 
 | Slots        | 作用域                            | 说明                                                  |
 | ------------ | --------------------------------- | ----------------------------------------------------- |
 | customRender | `{ text, record, index, column }` | 列内单元格自定义渲染（slot 优先于 customRender prop） |
 
-### CcTableColumnGroup（子组件 `<cc-table-column-group>`）
+### TableColumnGroup（子组件 `<c-table-column-group>`）
 
 | 参数         | 类型                             | 说明               |
 | ------------ | -------------------------------- | ------------------ |
@@ -658,15 +658,15 @@ function onChange(filters, sorter, currentData) {
 | fixed        | 'left' / 'right'                 | 整组固定列方向     |
 | onHeaderCell | (column) => TableCellRenderProps | 表头单元格属性扩展 |
 
-默认 slot 放 `<cc-table-column>` 子列；子列在 tbody 中被展平渲染，在 thead 表现为「分组标题 + 子列标题」双行结构。
+默认 slot 放 `<c-table-column>` 子列；子列在 tbody 中被展平渲染，在 thead 表现为「分组标题 + 子列标题」双行结构。
 
-### CcTableSummary（子组件 `<cc-table-summary>`）
+### TableSummary（子组件 `<c-table-summary>`）
 
 | 参数  | 类型                       | 默认值 | 说明                                       |
 | ----- | -------------------------- | ------ | ------------------------------------------ |
 | fixed | boolean / 'top' / 'bottom' | false  | 汇总行是否贴底/贴顶（依赖容器 `scroll.y`） |
 
-默认 slot 直接写 `<tr><td>...</td></tr>`，CcTable 渲染到 `<tfoot>`。
+默认 slot 直接写 `<tr><td>...</td></tr>`，Table 渲染到 `<tfoot>`。
 
 ## 事件
 
@@ -685,4 +685,4 @@ function onChange(filters, sorter, currentData) {
 
 ## 样式定制
 
-`ui` 可为 root、container、table、header、headerCell、body、row、cell、summary、empty、loading 指定类名。分组标题也使用 headerCell。单列可通过 onHeaderCell 和 onCell 指定类名，汇总区可直接给 `cc-table-summary` 传 class。设置 `unstyled` 可去除默认装饰，保留滚动、固定定位与键盘焦点。
+`ui` 可为 root、container、table、header、headerCell、body、row、cell、summary、empty、loading 指定类名。分组标题也使用 headerCell。单列可通过 onHeaderCell 和 onCell 指定类名，汇总区可直接给 `c-table-summary` 传 class。设置 `unstyled` 可去除默认装饰，保留滚动、固定定位与键盘焦点。

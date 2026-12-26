@@ -35,7 +35,7 @@ const PLACEMENT_TO_FLOATING: Record<AutoCompletePlacement, Placement> = {
 }
 
 export default defineComponent({
-  name: 'CcAutoComplete',
+  name: 'CAutoComplete',
   props: autoCompleteProps,
   emits: ['update:modelValue', 'change', 'select', 'search', 'focus', 'blur', 'open-change'],
   setup(props: AutoCompleteProps, { emit, slots }) {

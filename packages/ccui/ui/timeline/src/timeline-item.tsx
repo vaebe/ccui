@@ -4,7 +4,7 @@ import { useNamespace } from '../../shared/hooks/use-namespace'
 import { timelineItemProps } from './timeline-types'
 
 export default defineComponent({
-  name: 'CcTimelineItem',
+  name: 'CTimelineItem',
   inheritAttrs: false,
   props: timelineItemProps,
   emits: [],

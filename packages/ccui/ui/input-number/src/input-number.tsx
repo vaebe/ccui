@@ -22,7 +22,7 @@ function addStep(value: number, step: number, direction: 1 | -1): number {
 }
 
 export default defineComponent({
-  name: 'CcInputNumber',
+  name: 'CInputNumber',
   inheritAttrs: false,
   props: inputNumberProps,
   emits: ['update:modelValue', 'change', 'blur', 'focus', 'input'],

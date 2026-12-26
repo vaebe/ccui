@@ -42,7 +42,7 @@ function highlightTitle(title: unknown, keyword: string, highlightClass: string)
 }
 
 export default defineComponent({
-  name: 'CcTree',
+  name: 'CTree',
   props: treeProps,
   emits: [
     'update:selectedKeys',

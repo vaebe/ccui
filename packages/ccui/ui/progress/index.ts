@@ -7,7 +7,7 @@ Progress.install = function (app: App): void {
   register(app, Progress)
 }
 
-export { Progress as CcProgress }
+export { Progress }
 
 export default {
   title: 'Progress 进度条',

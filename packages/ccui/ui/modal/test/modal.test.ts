@@ -2,8 +2,8 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcModal } from '../index'
-import { CcDrawer } from '../../drawer'
+import { Modal } from '../index'
+import { Drawer } from '../../drawer'
 
 const ns = useNamespace('modal', true)
 
@@ -15,7 +15,7 @@ afterEach(() => {
 
 describe('modal', () => {
   it('renders content when visible', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, title: 'Hello', appendToBody: true },
       slots: { default: '<p>Body content</p>' },
     })
@@ -26,7 +26,7 @@ describe('modal', () => {
   })
 
   it('does not render content when hidden', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: false, title: 'Hello', appendToBody: true },
     })
     await nextTick()
@@ -35,7 +35,7 @@ describe('modal', () => {
   })
 
   it('emits ok and cancel events', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true },
     })
     await nextTick()
@@ -51,7 +51,7 @@ describe('modal', () => {
   })
 
   it('closes on close button click', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true },
     })
     await nextTick()
@@ -62,7 +62,7 @@ describe('modal', () => {
   })
 
   it('closes on mask click when maskClosable', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true, maskClosable: true },
     })
     await nextTick()
@@ -73,7 +73,7 @@ describe('modal', () => {
   })
 
   it('does not close on mask click when maskClosable is false', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true, maskClosable: false },
     })
     await nextTick()
@@ -84,7 +84,7 @@ describe('modal', () => {
   })
 
   it('closes on escape when enabled and ignores escape when disabled', async () => {
-    const enabled = mount(CcModal, {
+    const enabled = mount(Modal, {
       props: { visible: true, appendToBody: true },
     })
     await nextTick()
@@ -93,7 +93,7 @@ describe('modal', () => {
     expect(enabled.emitted('close')).toBeTruthy()
     enabled.unmount()
 
-    const disabled = mount(CcModal, {
+    const disabled = mount(Modal, {
       props: { visible: true, appendToBody: true, closeOnEsc: false },
     })
     await nextTick()
@@ -103,7 +103,7 @@ describe('modal', () => {
   })
 
   it('renders custom title and footer slot actions', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true },
       slots: {
         title: '<span class="modal-title-slot">Slot title</span>',
@@ -125,7 +125,7 @@ describe('modal', () => {
   })
 
   it('applies centered width zIndex and ok loading state', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: {
         visible: true,
         appendToBody: true,
@@ -151,7 +151,7 @@ describe('modal', () => {
   })
 
   it('can hide footer and close button', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: true, footer: null, closable: false },
     })
     await nextTick()
@@ -162,7 +162,7 @@ describe('modal', () => {
   })
 
   it('closes on wrap click when mask is hidden and maskClosable is true', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, appendToBody: false, mask: false, maskClosable: true },
     })
     await nextTick()
@@ -173,8 +173,8 @@ describe('modal', () => {
   })
 
   it('locks body scroll for multiple visible modals and restores on close', async () => {
-    const first = mount(CcModal, { props: { visible: true, appendToBody: true } })
-    const second = mount(CcModal, { props: { visible: true, appendToBody: true } })
+    const first = mount(Modal, { props: { visible: true, appendToBody: true } })
+    const second = mount(Modal, { props: { visible: true, appendToBody: true } })
     await nextTick()
 
     expect(document.body.dataset.ccuiOverlayCount).toBe('2')
@@ -192,9 +192,9 @@ describe('modal', () => {
     second.unmount()
   })
 
-  it('shares the body scroll lock with CcDrawer', async () => {
-    const modal = mount(CcModal, { props: { visible: true } })
-    const drawer = mount(CcDrawer, { props: { visible: true } })
+  it('shares the body scroll lock with Drawer', async () => {
+    const modal = mount(Modal, { props: { visible: true } })
+    const drawer = mount(Drawer, { props: { visible: true } })
     await nextTick()
 
     expect(document.body.dataset.ccuiOverlayCount).toBe('2')
@@ -210,7 +210,7 @@ describe('modal', () => {
   })
 
   it('moves focus inside and traps Tab navigation', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: true, closable: false, footer: null },
       slots: {
         default: () => [h('button', { class: 'first-action' }, 'First'), h('button', { class: 'last-action' }, 'Last')],
@@ -233,7 +233,7 @@ describe('modal', () => {
   })
 
   it('renders destroyOnClose modal only after it becomes visible', async () => {
-    const wrapper = mount(CcModal, {
+    const wrapper = mount(Modal, {
       props: { visible: false, destroyOnClose: true, appendToBody: true },
     })
     expect(document.body.querySelector(ns.b())).toBeNull()
@@ -247,7 +247,7 @@ describe('modal', () => {
 
   describe('closable 复合对象', () => {
     it('closable={ disabled: true } 关闭按钮渲染但点击无效', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, closable: { disabled: true } },
       })
       await nextTick()
@@ -260,7 +260,7 @@ describe('modal', () => {
     })
 
     it('closable.disabled only disables the close button, not mask or Escape dismissal', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, closable: { disabled: true }, maskClosable: true },
       })
       await nextTick()
@@ -273,7 +273,7 @@ describe('modal', () => {
     })
 
     it('closable={ ariaLabel: "关闭弹窗" } 自定义 aria-label', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, closable: { ariaLabel: '关闭弹窗' } },
       })
       await nextTick()
@@ -283,7 +283,7 @@ describe('modal', () => {
     })
 
     it('close-icon slot 优先于 closable.closeIcon', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, closable: { closeIcon: 'mdi:close' } },
         slots: { 'close-icon': '<i class="custom-x">X</i>' },
       })
@@ -295,21 +295,21 @@ describe('modal', () => {
 
   describe('footer prop + slot', () => {
     it('footer=null 隐藏 footer（等价 hideFooter=true）', async () => {
-      const wrapper = mount(CcModal, { props: { visible: true, footer: null } })
+      const wrapper = mount(Modal, { props: { visible: true, footer: null } })
       await nextTick()
       expect(document.body.querySelector(ns.e('footer'))).toBeNull()
       wrapper.unmount()
     })
 
     it('footer 接 string 渲染纯文本', async () => {
-      const wrapper = mount(CcModal, { props: { visible: true, footer: '自定义页脚文字' } })
+      const wrapper = mount(Modal, { props: { visible: true, footer: '自定义页脚文字' } })
       await nextTick()
       expect(document.body.querySelector(ns.e('footer'))?.textContent).toBe('自定义页脚文字')
       wrapper.unmount()
     })
 
     it('footer slot 优先于 prop', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, footer: 'fallback' },
         slots: { footer: '<div class="custom-footer">slot wins</div>' },
       })
@@ -322,7 +322,7 @@ describe('modal', () => {
 
   describe('after-open-change 事件', () => {
     it('打开 / 关闭都触发 after-open-change，payload 是新状态', async () => {
-      const wrapper = mount(CcModal, { props: { visible: false } })
+      const wrapper = mount(Modal, { props: { visible: false } })
       await wrapper.setProps({ visible: true })
       await nextTick()
       const events = wrapper.emitted('after-open-change')!
@@ -340,7 +340,7 @@ describe('modal', () => {
 
   describe('keep-alive', () => {
     it('keep-alive=true 关闭后保留内部 DOM', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: false, keepAlive: true, title: 'KA' },
         slots: { default: '<p class="ka-body">body</p>' },
       })
@@ -351,7 +351,7 @@ describe('modal', () => {
     })
 
     it('keep-alive=true 时 destroyOnClose 不生效', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, keepAlive: true, destroyOnClose: true },
       })
       await nextTick()
@@ -365,7 +365,7 @@ describe('modal', () => {
 
   describe('wrap-class-name', () => {
     it('wrap-class-name 加到根节点', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, wrapClassName: 'my-modal-wrap' },
       })
       await nextTick()
@@ -376,7 +376,7 @@ describe('modal', () => {
 
   describe('confirmLoading', () => {
     it('confirmLoading=true 禁用确认按钮并显示 spinner', async () => {
-      const wrapper = mount(CcModal, { props: { visible: true, confirmLoading: true } })
+      const wrapper = mount(Modal, { props: { visible: true, confirmLoading: true } })
       await nextTick()
       const okBtn = document.body.querySelector(ns.em('btn', 'primary')) as HTMLButtonElement
       expect(okBtn?.disabled).toBe(true)
@@ -385,7 +385,7 @@ describe('modal', () => {
     })
 
     it('confirmLoading=false 时确认按钮可点击', async () => {
-      const wrapper = mount(CcModal, { props: { visible: true, confirmLoading: false } })
+      const wrapper = mount(Modal, { props: { visible: true, confirmLoading: false } })
       await nextTick()
       const okBtn = document.body.querySelector(ns.em('btn', 'primary')) as HTMLButtonElement
       expect(okBtn?.disabled).toBe(false)
@@ -395,7 +395,7 @@ describe('modal', () => {
 
   describe('transitionName / maskTransitionName', () => {
     it('自定义 transitionName 透传到内部 Transition（运行时 DOM 不可直接验证，断言不报错即可）', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, transitionName: 'my-zoom', maskTransitionName: 'my-fade' },
       })
       await nextTick()
@@ -406,8 +406,8 @@ describe('modal', () => {
 
   describe('可访问性 ARIA', () => {
     it('关闭但保留挂载时从可访问性树中隐藏 dialog 语义', async () => {
-      const wrapper = mount(CcModal, {
-        props: { visible: false, title: 'CcModal Title', appendToBody: true },
+      const wrapper = mount(Modal, {
+        props: { visible: false, title: 'Modal Title', appendToBody: true },
       })
       await nextTick()
       const root = document.body.querySelector(ns.b()) as HTMLElement
@@ -420,8 +420,8 @@ describe('modal', () => {
     })
 
     it('root 为 role=dialog aria-modal=true，并 aria-labelledby/aria-describedby 指向 title/body', async () => {
-      const wrapper = mount(CcModal, {
-        props: { visible: true, title: 'CcModal Title', appendToBody: true },
+      const wrapper = mount(Modal, {
+        props: { visible: true, title: 'Modal Title', appendToBody: true },
         slots: { default: '<p>Body content</p>' },
       })
       await nextTick()
@@ -439,7 +439,7 @@ describe('modal', () => {
     })
 
     it('无 title 时不设置 aria-labelledby', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, appendToBody: true },
         slots: { default: '<p>x</p>' },
       })
@@ -452,7 +452,7 @@ describe('modal', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, appendToBody: true, classNames: { root: 'my-root' } },
       })
       await nextTick()
@@ -462,7 +462,7 @@ describe('modal', () => {
     })
 
     it('styles.root 注入到根节点 style', async () => {
-      const wrapper = mount(CcModal, {
+      const wrapper = mount(Modal, {
         props: { visible: true, appendToBody: true, styles: { root: { color: 'red' } } },
       })
       await nextTick()

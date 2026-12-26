@@ -125,7 +125,7 @@ export function settleCascaderLoadData(
 }
 
 export default defineComponent({
-  name: 'CcCascader',
+  name: 'CCascader',
   props: cascaderProps,
   emits: ['update:modelValue', 'change', 'popup-visible-change', 'focus', 'blur'],
   setup(props: CascaderProps, { emit, slots }) {

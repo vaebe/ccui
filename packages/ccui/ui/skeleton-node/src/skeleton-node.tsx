@@ -10,7 +10,7 @@ function toCss(value: string | number): string {
 }
 
 export default defineComponent({
-  name: 'CcSkeletonNode',
+  name: 'CSkeletonNode',
   inheritAttrs: false,
   props: skeletonNodeProps,
   setup(props: SkeletonNodeProps, { slots }) {

@@ -15,11 +15,11 @@ const open = ref(false)
 </script>
 
 <template>
-  <cc-button type="primary" @click="open = true">打开 CcModal</cc-button>
-  <cc-modal v-model:visible="open" :ui="{ body: 'detail-body' }" title="基本对话框">
+  <c-button type="primary" @click="open = true">打开 Modal</c-button>
+  <c-modal v-model:visible="open" :ui="{ body: 'detail-body' }" title="基本对话框">
     <p>这是一个对话框的内容。</p>
     <p>支持任意 vue 内容。</p>
-  </cc-modal>
+  </c-modal>
 </template>
 ```
 
@@ -38,10 +38,10 @@ const open = ref(false)
 </script>
 
 <template>
-  <cc-button @click="open = true">删除...</cc-button>
-  <cc-modal v-model:visible="open" title="确认删除" ok-text="删除" cancel-text="再想想" ok-type="danger">
+  <c-button @click="open = true">删除...</c-button>
+  <c-modal v-model:visible="open" title="确认删除" ok-text="删除" cancel-text="再想想" ok-type="danger">
     删除后无法恢复，确认要删除吗？
-  </cc-modal>
+  </c-modal>
 </template>
 ```
 
@@ -70,10 +70,10 @@ function handleOk() {
 </script>
 
 <template>
-  <cc-button type="primary" @click="open = true">打开</cc-button>
-  <cc-modal v-model:visible="open" title="异步提交" :confirm-loading="loading" @ok="handleOk">
+  <c-button type="primary" @click="open = true">打开</c-button>
+  <c-modal v-model:visible="open" title="异步提交" :confirm-loading="loading" @ok="handleOk">
     点击「确定」后会模拟 1.5s 的请求再关闭弹窗。
-  </cc-modal>
+  </c-modal>
 </template>
 ```
 
@@ -81,7 +81,7 @@ function handleOk() {
 
 ## 居中显示
 
-`centered` 让 CcModal 在视口垂直居中（默认距顶部 100px）。
+`centered` 让 Modal 在视口垂直居中（默认距顶部 100px）。
 
 :::demo
 
@@ -92,8 +92,8 @@ const open = ref(false)
 </script>
 
 <template>
-  <cc-button @click="open = true">居中打开</cc-button>
-  <cc-modal v-model:visible="open" centered title="垂直居中"> 我在视口中央。 </cc-modal>
+  <c-button @click="open = true">居中打开</c-button>
+  <c-modal v-model:visible="open" centered title="垂直居中"> 我在视口中央。 </c-modal>
 </template>
 ```
 
@@ -113,11 +113,11 @@ const v2 = ref(false)
 </script>
 
 <template>
-  <cc-button @click="v1 = true">小弹窗</cc-button>
+  <c-button @click="v1 = true">小弹窗</c-button>
   &nbsp;
-  <cc-button @click="v2 = true">大弹窗</cc-button>
-  <cc-modal v-model:visible="v1" :width="360" title="360px"> 紧凑型。 </cc-modal>
-  <cc-modal v-model:visible="v2" width="80%" title="80% 宽"> 适合表格、表单类内容。 </cc-modal>
+  <c-button @click="v2 = true">大弹窗</c-button>
+  <c-modal v-model:visible="v1" :width="360" title="360px"> 紧凑型。 </c-modal>
+  <c-modal v-model:visible="v2" width="80%" title="80% 宽"> 适合表格、表单类内容。 </c-modal>
 </template>
 ```
 
@@ -136,27 +136,27 @@ const open = ref(false)
 </script>
 
 <template>
-  <cc-button @click="open = true">自定义 footer</cc-button>
-  <cc-modal v-model:visible="open" title="提示">
-    <p>此 CcModal 自定义了 footer 区域，提供三个动作。</p>
+  <c-button @click="open = true">自定义 footer</c-button>
+  <c-modal v-model:visible="open" title="提示">
+    <p>此 Modal 自定义了 footer 区域，提供三个动作。</p>
     <template #footer="{ cancel }">
-      <cc-button @click="cancel">关闭</cc-button>
-      <cc-button type="primary" @click="cancel">保存草稿</cc-button>
-      <cc-button type="primary" @click="cancel">提交</cc-button>
+      <c-button @click="cancel">关闭</c-button>
+      <c-button type="primary" @click="cancel">保存草稿</c-button>
+      <c-button type="primary" @click="cancel">提交</c-button>
     </template>
-  </cc-modal>
+  </c-modal>
 </template>
 ```
 
 :::
 
-## 命令式 CcModal.confirm
+## 命令式 Modal.confirm
 
-`CcModal.confirm({...})` / `.info` / `.success` / `.error` / `.warning` 命令式弹窗，**纯函数调用**，不需要在模板中预写组件。返回 `{ destroy, update }` 句柄。
+`Modal.confirm({...})` / `.info` / `.success` / `.error` / `.warning` 命令式弹窗，**纯函数调用**，不需要在模板中预写组件。返回 `{ destroy, update }` 句柄。
 
 ::: tip 命名空间约定
 
-ccui Vue 风格：**不挂静态属性子组件**（如 `CcModal.Header` / `CcModal.Footer` 这类我们一律拆为顶层平铺组件）。但 `CcModal.confirm` / `.info` 等是**命令式函数调用**，是命名空间下挂函数（而非组件），符合 JS 模块惯例，保留。
+ccui Vue 风格：**不挂静态属性子组件**（如 `Modal.Header` / `Modal.Footer` 这类我们一律拆为顶层平铺组件）。但 `Modal.confirm` / `.info` 等是**命令式函数调用**，是命名空间下挂函数（而非组件），符合 JS 模块惯例，保留。
 
 :::
 
@@ -164,10 +164,10 @@ ccui Vue 风格：**不挂静态属性子组件**（如 `CcModal.Header` / `CcMo
 
 ```vue
 <script setup>
-import { CcModal } from '@vaebe/ccui'
+import { Modal } from '@vaebe/ccui'
 
 function ask() {
-  CcModal.confirm({
+  Modal.confirm({
     title: '确认删除',
     content: '此操作不可恢复，确认继续？',
     okText: '删除',
@@ -178,28 +178,28 @@ function ask() {
 }
 
 function showInfo() {
-  CcModal.info({ title: '系统提示', content: '已生成新报表，请到列表查看。' })
+  Modal.info({ title: '系统提示', content: '已生成新报表，请到列表查看。' })
 }
 
 function showSuccess() {
-  CcModal.success({ title: '部署成功', content: '版本 v2.0.0 已上线。' })
+  Modal.success({ title: '部署成功', content: '版本 v2.0.0 已上线。' })
 }
 
 function showError() {
-  CcModal.error({ title: '请求失败', content: '网络异常，请稍后重试。' })
+  Modal.error({ title: '请求失败', content: '网络异常，请稍后重试。' })
 }
 
 function showWarning() {
-  CcModal.warning({ title: '警告', content: '磁盘空间不足 10%。' })
+  Modal.warning({ title: '警告', content: '磁盘空间不足 10%。' })
 }
 </script>
 
 <template>
-  <cc-button type="danger" @click="ask">弹 confirm</cc-button>
-  <cc-button @click="showInfo">info</cc-button>
-  <cc-button type="primary" @click="showSuccess">success</cc-button>
-  <cc-button @click="showError">error</cc-button>
-  <cc-button @click="showWarning">warning</cc-button>
+  <c-button type="danger" @click="ask">弹 confirm</c-button>
+  <c-button @click="showInfo">info</c-button>
+  <c-button type="primary" @click="showSuccess">success</c-button>
+  <c-button @click="showError">error</c-button>
+  <c-button @click="showWarning">warning</c-button>
 </template>
 ```
 
@@ -213,10 +213,10 @@ function showWarning() {
 
 ```vue
 <script setup>
-import { CcModal } from '@vaebe/ccui'
+import { Modal } from '@vaebe/ccui'
 
 function asyncConfirm() {
-  CcModal.confirm({
+  Modal.confirm({
     title: '提交订单',
     content: '请稍候 1.5 秒...',
     onOk: () => new Promise((resolve) => setTimeout(resolve, 1500)),
@@ -225,7 +225,7 @@ function asyncConfirm() {
 </script>
 
 <template>
-  <cc-button type="primary" @click="asyncConfirm">异步 confirm</cc-button>
+  <c-button type="primary" @click="asyncConfirm">异步 confirm</c-button>
 </template>
 ```
 
@@ -239,11 +239,11 @@ function asyncConfirm() {
 
 ```vue
 <script setup>
-import { CcModal } from '@vaebe/ccui'
+import { Modal } from '@vaebe/ccui'
 
 function progressDemo() {
   let i = 1
-  const handle = CcModal.info({ title: '进度', content: `当前 ${i} / 3` })
+  const handle = Modal.info({ title: '进度', content: `当前 ${i} / 3` })
   const timer = setInterval(() => {
     i += 1
     if (i > 3) {
@@ -257,25 +257,25 @@ function progressDemo() {
 </script>
 
 <template>
-  <cc-button @click="progressDemo">进度条 demo</cc-button>
+  <c-button @click="progressDemo">进度条 demo</c-button>
 </template>
 ```
 
 :::
 
-### CcModal.destroyAll
+### Modal.destroyAll
 
 ```ts
-CcModal.destroyAll() // 关闭所有当前活跃命令式 modal（不影响 <cc-modal> 模板实例）
+Modal.destroyAll() // 关闭所有当前活跃命令式 modal（不影响 <c-modal> 模板实例）
 ```
 
 ## useModal composable
 
-`useModal()` 返回 `{ modal, holder }` **对象**（**不是** React `[modal, contextHolder]` 元组）。命令式调用会继承调用组件的 provide / ConfigProvider / 主题 / locale 链——**与全局 `CcModal.confirm` 的最大差异**：全局版走独立 `createApp`，拿不到调用方 app 的 inject。
+`useModal()` 返回 `{ modal, holder }` **对象**（**不是** React `[modal, contextHolder]` 元组）。命令式调用会继承调用组件的 provide / ConfigProvider / 主题 / locale 链——**与全局 `Modal.confirm` 的最大差异**：全局版走独立 `createApp`，拿不到调用方 app 的 inject。
 
 ::: tip 何时用模块级 vs Hook 版？
 
-- **`CcModal.confirm({...})`**：脚手架 / utils / 命令式弹一条，简单直接，但**拿不到调用方 app 的 inject**。
+- **`Modal.confirm({...})`**：脚手架 / utils / 命令式弹一条，简单直接，但**拿不到调用方 app 的 inject**。
 - **`useModal()`**：当 confirm 弹窗需要继承父链 inject（自定义 ConfigProvider、主题、locale、formContext）时用。**必须**在模板中挂 `<component :is="holder" />` 保持 API 一致；hook 在 setup 阶段捕获 instance 并在 `modal.confirm()` 调用时**懒读** `inst.provides` 拿到最终 provides 链。
 
 :::
@@ -299,7 +299,7 @@ function ask() {
 
 <template>
   <component :is="holder" />
-  <cc-button type="primary" @click="ask">弹出（继承上下文）</cc-button>
+  <c-button type="primary" @click="ask">弹出（继承上下文）</c-button>
 </template>
 ```
 
@@ -320,7 +320,7 @@ function ask() {
 | content       | `string \| VNode`                    | —            | 正文                                                             |
 | type          | `ModalFuncType`                      | `'confirm'`  | `confirm` / `info` / `success` / `error` / `warning`             |
 | icon          | `string \| VNode`                    | —            | 自定义图标（不传则按 type 渲染默认图标；传空字符串隐藏图标）     |
-| width         | `number \| string`                   | `416`        | 弹窗宽度（命令式默认 416 比常规 CcModal 的 520 更窄）            |
+| width         | `number \| string`                   | `416`        | 弹窗宽度（命令式默认 416 比常规 Modal 的 520 更窄）              |
 | centered      | boolean                              | `false`      | 垂直居中                                                         |
 | mask          | boolean                              | `true`       | 遮罩                                                             |
 | maskClosable  | boolean                              | `false`      | 点击遮罩关闭（confirm 系列默认 false）                           |
@@ -332,8 +332,8 @@ function ask() {
 | onOk          | `() => void \| Promise<unknown>`     | —            | OK 回调；返回 Promise 时按钮 loading 直到 resolve；reject 不关闭 |
 | onCancel      | `() => void \| Promise<unknown>`     | —            | Cancel 回调                                                      |
 | afterClose    | `() => void`                         | —            | 弹窗完全关闭并卸载 DOM 后触发（含离场动画完成）                  |
-| zIndex        | number                               | —            | 透传 CcModal `zIndex`                                            |
-| wrapClassName | string                               | —            | 透传 CcModal `wrapClassName`                                     |
+| zIndex        | number                               | —            | 透传 Modal `zIndex`                                              |
+| wrapClassName | string                               | —            | 透传 Modal `wrapClassName`                                       |
 
 ### ModalFuncReturn
 
@@ -396,7 +396,7 @@ function ask() {
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`mask`、`wrap`、`header`、`body`、`footer`。
 
-默认挂载到 `body`，保留所在 `CcConfigProvider` 的主题、语言和方向。根节点可直接传 `class` 和 CSS 变量。按 Esc 关闭后，焦点回到打开前的元素。
+默认挂载到 `body`，保留所在 `CConfigProvider` 的主题、语言和方向。根节点可直接传 `class` 和 CSS 变量。按 Esc 关闭后，焦点回到打开前的元素。
 
 `ui` 可为 `root`、`mask`、`wrap`、`header`、`body`、`footer`、`close` 和 `content` 指定类名。`unstyled` 移除默认配色、边框、阴影和动画，保留布局和键盘焦点。
 

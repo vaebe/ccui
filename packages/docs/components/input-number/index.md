@@ -20,7 +20,7 @@ const value = ref(0)
 </script>
 
 <template>
-  <cc-input-number v-model="value" placeholder="请输入数字" />
+  <c-input-number v-model="value" placeholder="请输入数字" />
   <p>当前值：{{ value }}</p>
 </template>
 ```
@@ -41,7 +41,7 @@ const value = ref(10)
 </script>
 
 <template>
-  <cc-input-number v-model="value" disabled />
+  <c-input-number v-model="value" disabled />
 </template>
 ```
 
@@ -61,7 +61,7 @@ const value = ref(99.5)
 </script>
 
 <template>
-  <cc-input-number v-model="value" readonly />
+  <c-input-number v-model="value" readonly />
   <p style="color: var(--ccui-color-text-secondary)">值由后端计算得出，仅供展示</p>
 </template>
 ```
@@ -82,7 +82,7 @@ const value = ref(1)
 </script>
 
 <template>
-  <cc-input-number v-model="value" :min="1" :max="10" />
+  <c-input-number v-model="value" :min="1" :max="10" />
   <p>范围：1 - 10</p>
 </template>
 ```
@@ -103,7 +103,7 @@ const value = ref(0)
 </script>
 
 <template>
-  <cc-input-number v-model="value" :step="2" />
+  <c-input-number v-model="value" :step="2" />
   <p>步长：2</p>
 </template>
 ```
@@ -124,7 +124,7 @@ const value = ref(1.0)
 </script>
 
 <template>
-  <cc-input-number v-model="value" :precision="2" :step="0.1" />
+  <c-input-number v-model="value" :precision="2" :step="0.1" />
   <p>精度：2 位小数</p>
 </template>
 ```
@@ -133,7 +133,7 @@ const value = ref(1.0)
 
 ## 尺寸
 
-支持 `large` / `default` / `small` 三档，与库内其他录入组件（CcInput / Select 等）统一。
+支持 `large` / `default` / `small` 三档，与库内其他录入组件（Input / Select 等）统一。
 
 :::demo
 
@@ -146,9 +146,9 @@ const value = ref(0)
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px">
-    <cc-input-number v-model="value" size="large" placeholder="large（大）" />
-    <cc-input-number v-model="value" placeholder="default（默认）" />
-    <cc-input-number v-model="value" size="small" placeholder="small（小）" />
+    <c-input-number v-model="value" size="large" placeholder="large（大）" />
+    <c-input-number v-model="value" placeholder="default（默认）" />
+    <c-input-number v-model="value" size="small" placeholder="small（小）" />
   </div>
 </template>
 ```
@@ -171,17 +171,17 @@ const value = ref(0)
 <template>
   <div>
     <p style="margin-top: 0">两侧控制</p>
-    <cc-input-number v-model="value" controls-position="both" placeholder="两侧控制" />
+    <c-input-number v-model="value" controls-position="both" placeholder="两侧控制" />
 
     <p>右侧控制</p>
     <div style="display: flex; gap: 12px">
-      <cc-input-number v-model="value" size="large" controls-position="right" placeholder="右侧控制" />
-      <cc-input-number v-model="value" controls-position="right" placeholder="右侧控制" />
-      <cc-input-number v-model="value" size="small" controls-position="right" placeholder="右侧控制" />
+      <c-input-number v-model="value" size="large" controls-position="right" placeholder="右侧控制" />
+      <c-input-number v-model="value" controls-position="right" placeholder="右侧控制" />
+      <c-input-number v-model="value" size="small" controls-position="right" placeholder="右侧控制" />
     </div>
 
     <p>无控制按钮</p>
-    <cc-input-number v-model="value" :controls="false" placeholder="无控制按钮" />
+    <c-input-number v-model="value" :controls="false" placeholder="无控制按钮" />
   </div>
 </template>
 ```
@@ -202,7 +202,7 @@ const value = ref(undefined)
 </script>
 
 <template>
-  <cc-input-number v-model="value" allow-empty placeholder="允许空值" />
+  <c-input-number v-model="value" allow-empty placeholder="允许空值" />
   <p>当前值：{{ value === undefined ? '（空）' : value }}</p>
 </template>
 ```
@@ -229,7 +229,7 @@ function onChange(curr, prev) {
 </script>
 
 <template>
-  <cc-input-number v-model="value" @change="onChange" />
+  <c-input-number v-model="value" @change="onChange" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">最近 5 次变更：</p>
   <ul style="margin: 4px 0; padding-left: 20px; color: var(--ccui-color-text-secondary)">
     <li v-for="(log, i) in logs" :key="i">[{{ log.at }}] {{ log.prev }} → {{ log.curr }}</li>
@@ -267,12 +267,12 @@ function reset() {
 </script>
 
 <template>
-  <cc-input-number ref="inputRef" v-model="value" :step="1" :min="0" :max="10" />
+  <c-input-number ref="inputRef" v-model="value" :step="1" :min="0" :max="10" />
   <div style="display: flex; gap: 8px; margin-top: 8px">
-    <cc-button @click="inc">+1</cc-button>
-    <cc-button @click="dec">-1</cc-button>
-    <cc-button @click="focus">聚焦</cc-button>
-    <cc-button type="primary" @click="reset">重置</cc-button>
+    <c-button @click="inc">+1</c-button>
+    <c-button @click="dec">-1</c-button>
+    <c-button @click="focus">聚焦</c-button>
+    <c-button type="primary" @click="reset">重置</c-button>
   </div>
 </template>
 ```
@@ -293,14 +293,7 @@ const price = ref(0)
 </script>
 
 <template>
-  <cc-input-number
-    v-model="price"
-    :precision="2"
-    :step="0.01"
-    :min="0"
-    placeholder="¥ 0.00"
-    controls-position="right"
-  />
+  <c-input-number v-model="price" :precision="2" :step="0.01" :min="0" placeholder="¥ 0.00" controls-position="right" />
   <p style="margin-top: 8px">应付金额：¥ {{ price.toFixed(2) }}</p>
 </template>
 ```
@@ -325,11 +318,11 @@ const positiveOnly = ref(0)
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 280px">
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">仅正整数（reg = /^\d+$/）</p>
-      <cc-input-number v-model="intOnly" :reg="/^\d+$/" :min="0" placeholder="只能输入整数" />
+      <c-input-number v-model="intOnly" :reg="/^\d+$/" :min="0" placeholder="只能输入整数" />
     </div>
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">非负小数（reg = /^\d+(\.\d{0,2})?$/）</p>
-      <cc-input-number v-model="positiveOnly" :reg="/^\d+(\.\d{0,2})?$/" :min="0" :precision="2" placeholder="0.00" />
+      <c-input-number v-model="positiveOnly" :reg="/^\d+(\.\d{0,2})?$/" :min="0" :precision="2" placeholder="0.00" />
     </div>
   </div>
 </template>
@@ -355,11 +348,11 @@ const b = ref(10)
   <div style="display: flex; gap: 16px">
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">默认（发光）</p>
-      <cc-input-number v-model="a" />
+      <c-input-number v-model="a" />
     </div>
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">关闭发光</p>
-      <cc-input-number v-model="b" :show-glow-style="false" />
+      <c-input-number v-model="b" :show-glow-style="false" />
     </div>
   </div>
 </template>
@@ -376,9 +369,9 @@ const b = ref(10)
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-input-number v-model="value" :variant="variant" />
+  <c-input-number v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -392,16 +385,16 @@ const value = ref(10)
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色。Form 联动会自动透传 —— 放进 `<cc-form-item>` 内校验失败时自动加 `--status-error` 类。change / blur 都会触发 FormItem 校验。
+`status='error' | 'warning'` 控制边框 / focus 阴影色。Form 联动会自动透传 —— 放进 `<c-form-item>` 内校验失败时自动加 `--status-error` 类。change / blur 都会触发 FormItem 校验。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-input-number v-model="v1" status="error" />
-    <cc-input-number v-model="v2" status="warning" />
-    <cc-input-number v-model="v3" />
+    <c-input-number v-model="v1" status="error" />
+    <c-input-number v-model="v2" status="warning" />
+    <c-input-number v-model="v3" />
   </div>
 </template>
 
@@ -438,12 +431,12 @@ const v3 = ref(0)
 
 ## InputNumber事件
 
-| 事件名 | 回调参数                                                         | 说明                      |
-| ------ | ---------------------------------------------------------------- | ------------------------- |
-| change | `(currentVal: number \| undefined, oldVal: number \| undefined)` | 绑定值被改变时触发        |
-| blur   | `(event: FocusEvent)`                                            | 在 CcInput 失去焦点时触发 |
-| focus  | `(event: FocusEvent)`                                            | 在 CcInput 获得焦点时触发 |
-| input  | `(currentValue: number \| undefined)`                            | 在数值改变时触发          |
+| 事件名 | 回调参数                                                         | 说明                    |
+| ------ | ---------------------------------------------------------------- | ----------------------- |
+| change | `(currentVal: number \| undefined, oldVal: number \| undefined)` | 绑定值被改变时触发      |
+| blur   | `(event: FocusEvent)`                                            | 在 Input 失去焦点时触发 |
+| focus  | `(event: FocusEvent)`                                            | 在 Input 获得焦点时触发 |
+| input  | `(currentValue: number \| undefined)`                            | 在数值改变时触发        |
 
 ## InputNumber方法
 
@@ -478,7 +471,7 @@ const v3 = ref(0)
 
 ```vue
 <template>
-  <cc-input-number size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+  <c-input-number size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
 </template>
 ```
 

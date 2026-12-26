@@ -13,13 +13,13 @@
 
 ```vue
 <template>
-  <cc-alert type="success" message="Success Tips" />
+  <c-alert type="success" message="Success Tips" />
   <br />
-  <cc-alert type="info" message="Informational Notes" />
+  <c-alert type="info" message="Informational Notes" />
   <br />
-  <cc-alert type="warning" message="Warning" />
+  <c-alert type="warning" message="Warning" />
   <br />
-  <cc-alert type="error" message="Error" />
+  <c-alert type="error" message="Error" />
 </template>
 ```
 
@@ -31,13 +31,13 @@
 
 ```vue
 <template>
-  <cc-alert
+  <c-alert
     type="success"
     message="Success Tips"
     description="Detailed description and advice about successful copywriting."
   />
   <br />
-  <cc-alert
+  <c-alert
     type="info"
     message="Informational Notes"
     description="Additional description and information about copywriting."
@@ -53,13 +53,13 @@
 
 ```vue
 <template>
-  <cc-alert show-icon type="success" message="Success Tips" />
+  <c-alert show-icon type="success" message="Success Tips" />
   <br />
-  <cc-alert show-icon type="info" message="Informational Notes" />
+  <c-alert show-icon type="info" message="Informational Notes" />
   <br />
-  <cc-alert show-icon type="warning" message="Warning" />
+  <c-alert show-icon type="warning" message="Warning" />
   <br />
-  <cc-alert show-icon type="error" message="Error" />
+  <c-alert show-icon type="error" message="Error" />
 </template>
 ```
 
@@ -81,7 +81,7 @@ export default {
 </script>
 
 <template>
-  <cc-alert closable type="warning" message="Warning Text" @close="onClose" />
+  <c-alert closable type="warning" message="Warning Text" @close="onClose" />
 </template>
 ```
 
@@ -95,11 +95,11 @@ export default {
 
 ```vue
 <template>
-  <cc-alert banner type="info" message="系统将于本周日 02:00 - 04:00 进行升级维护，请合理安排时间。" />
+  <c-alert banner type="info" message="系统将于本周日 02:00 - 04:00 进行升级维护，请合理安排时间。" />
   <br />
-  <cc-alert banner show-icon type="warning" message="您的浏览器版本过低，可能影响部分功能体验。建议升级到最新版。" />
+  <c-alert banner show-icon type="warning" message="您的浏览器版本过低，可能影响部分功能体验。建议升级到最新版。" />
   <br />
-  <cc-alert banner show-icon type="error" message="账号余额不足，请尽快充值以避免服务中断。" closable />
+  <c-alert banner show-icon type="error" message="账号余额不足，请尽快充值以避免服务中断。" closable />
 </template>
 ```
 
@@ -113,7 +113,7 @@ export default {
 
 ```vue
 <template>
-  <cc-alert
+  <c-alert
     type="info"
     message="新功能上线：支持批量导出 Excel"
     description="您可以在「订单中心 → 批量操作」中找到该功能。"
@@ -122,7 +122,7 @@ export default {
     close-text="知道了"
   />
   <br />
-  <cc-alert type="warning" message="您正在测试环境" closable close-text="切换到生产" />
+  <c-alert type="warning" message="您正在测试环境" closable close-text="切换到生产" />
 </template>
 ```
 
@@ -136,7 +136,7 @@ export default {
 
 ```vue
 <template>
-  <cc-alert
+  <c-alert
     show-icon
     closable
     type="success"
@@ -144,7 +144,7 @@ export default {
     description="共同步 245 条数据，耗时 3.2 秒。详情可查看「同步记录」页。"
   />
   <br />
-  <cc-alert
+  <c-alert
     show-icon
     closable
     type="error"
@@ -165,7 +165,7 @@ export default {
 ```vue
 <template>
   <div style="max-width: 480px">
-    <cc-alert
+    <c-alert
       show-icon
       type="info"
       message="本月统计周期变更通知"
@@ -195,8 +195,8 @@ function reset() {
 </script>
 
 <template>
-  <cc-button @click="reset" style="margin-bottom: 12px">重置 alert</cc-button>
-  <cc-alert
+  <c-button @click="reset" style="margin-bottom: 12px">重置 alert</c-button>
+  <c-alert
     v-if="!dismissed && errors.length > 0"
     show-icon
     closable
@@ -209,7 +209,7 @@ function reset() {
         <li v-for="e in errors" :key="e" style="color: var(--ccui-color-error)">{{ e }}</li>
       </ul>
     </template>
-  </cc-alert>
+  </c-alert>
 </template>
 ```
 
@@ -227,7 +227,7 @@ Alert 嵌在卡片或表单内部，作为局部提示。
     style="border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px; padding: 16px; max-width: 480px"
   >
     <h3 style="margin: 0 0 12px">API 接入配置</h3>
-    <cc-alert show-icon type="warning" message="生产环境密钥泄露将导致严重后果，请妥善保管。" />
+    <c-alert show-icon type="warning" message="生产环境密钥泄露将导致严重后果，请妥善保管。" />
     <div style="margin-top: 12px; color: var(--ccui-color-text-secondary); font-size: 13px">
       App Key：sk-prod-XXXXXXXXXXXX
     </div>
@@ -237,7 +237,7 @@ Alert 嵌在卡片或表单内部，作为局部提示。
 
 :::
 
-## CcAlert 参数
+## Alert 参数
 
 | 参数        | 类型                                     | 默认值 | 说明               |
 | ----------- | ---------------------------------------- | ------ | ------------------ |
@@ -251,7 +251,7 @@ Alert 嵌在卡片或表单内部，作为局部提示。
 
 除 `message` 和 `description` 外，默认插槽可放置错误明细等补充内容。关闭后组件会在内部移除；如需由外部重新展示，请配合 `v-if` 或 `@close` 管理状态。关闭按钮可通过 Tab 聚焦，并可用 Enter 或 Space 触发。
 
-## CcAlert 事件
+## Alert 事件
 
 | 事件名 | 参数       | 说明           |
 | ------ | ---------- | -------------- |

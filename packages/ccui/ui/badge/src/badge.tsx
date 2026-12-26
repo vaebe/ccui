@@ -6,7 +6,7 @@ import { badgeProps } from './badge-types'
 import './badge.scss'
 
 export default defineComponent({
-  name: 'CcBadge',
+  name: 'CBadge',
   props: badgeProps,
   setup(props: BadgeProps, { slots }) {
     const ns = useNamespace('badge')

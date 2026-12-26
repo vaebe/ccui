@@ -67,7 +67,7 @@ function getElementOffsetTop(el: HTMLElement, container: HTMLElement | Window): 
 }
 
 export default defineComponent({
-  name: 'CcAnchor',
+  name: 'CAnchor',
   props: anchorProps,
   emits: ['change', 'click'],
   setup(props: AnchorProps, { emit, slots }) {

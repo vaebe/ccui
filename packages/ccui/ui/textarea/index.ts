@@ -6,7 +6,7 @@ Textarea.install = function (app: App): void {
   register(app, Textarea)
 }
 
-export { Textarea as CcTextarea }
+export { Textarea }
 
 export type {
   TextareaAllowClear,

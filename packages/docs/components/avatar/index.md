@@ -15,13 +15,13 @@
 
 ```vue
 <template>
-  <cc-avatar name="张三" />
+  <c-avatar name="张三" />
   &nbsp;
-  <cc-avatar name="李四" />
+  <c-avatar name="李四" />
   &nbsp;
-  <cc-avatar name="lihua" />
+  <c-avatar name="lihua" />
   &nbsp;
-  <cc-avatar name="hua li" />
+  <c-avatar name="hua li" />
 </template>
 ```
 
@@ -35,13 +35,13 @@
 
 ```vue
 <template>
-  <cc-avatar :width="24" :height="24" name="张三" />
+  <c-avatar :width="24" :height="24" name="张三" />
   &nbsp;
-  <cc-avatar :width="32" :height="32" name="张三" />
+  <c-avatar :width="32" :height="32" name="张三" />
   &nbsp;
-  <cc-avatar :width="40" :height="40" name="张三" />
+  <c-avatar :width="40" :height="40" name="张三" />
   &nbsp;
-  <cc-avatar :width="56" :height="56" name="张三" />
+  <c-avatar :width="56" :height="56" name="张三" />
 </template>
 ```
 
@@ -55,9 +55,9 @@
 
 ```vue
 <template>
-  <cc-avatar name="张三" :is-round="false" />
+  <c-avatar name="张三" :is-round="false" />
   &nbsp;
-  <cc-avatar :width="40" :height="40" name="hua li" :is-round="false" />
+  <c-avatar :width="40" :height="40" name="hua li" :is-round="false" />
 </template>
 ```
 
@@ -71,15 +71,15 @@
 
 ```vue
 <template>
-  <cc-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
+  <c-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
   &nbsp;
-  <cc-avatar
+  <c-avatar
     name="刘武"
     fit="contain"
     img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
   />
   &nbsp;
-  <cc-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
+  <c-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
 </template>
 ```
 
@@ -93,9 +93,9 @@
 
 ```vue
 <template>
-  <cc-avatar name="李六" custom-text="王二" />
+  <c-avatar name="李六" custom-text="王二" />
   &nbsp;
-  <cc-avatar name="anything" custom-text="VIP" />
+  <c-avatar name="anything" custom-text="VIP" />
 </template>
 ```
 
@@ -109,11 +109,11 @@
 
 ```vue
 <template>
-  <cc-avatar name="女用户" gender="female" />
+  <c-avatar name="女用户" gender="female" />
   &nbsp;
-  <cc-avatar name="男用户" gender="male" />
+  <c-avatar name="男用户" gender="male" />
   &nbsp;
-  <cc-avatar name="未知" />
+  <c-avatar name="未知" />
 </template>
 ```
 
@@ -127,15 +127,15 @@
 
 ```vue
 <template>
-  <cc-avatar custom-text="👤" gender="male" />
+  <c-avatar custom-text="👤" gender="male" />
   &nbsp;
-  <cc-avatar custom-text="🤖" />
+  <c-avatar custom-text="🤖" />
   &nbsp;
-  <cc-avatar custom-text="VIP" gender="female" />
+  <c-avatar custom-text="VIP" gender="female" />
   &nbsp;
-  <cc-avatar custom-text="管" gender="male" />
+  <c-avatar custom-text="管" gender="male" />
   &nbsp;
-  <cc-avatar custom-text="🎉" :width="48" :height="48" />
+  <c-avatar custom-text="🎉" :width="48" :height="48" />
 </template>
 ```
 
@@ -149,11 +149,11 @@
 
 ```vue
 <template>
-  <cc-avatar name="张三" img-src="https://invalid-url.example/x.png" />
+  <c-avatar name="张三" img-src="https://invalid-url.example/x.png" />
   &nbsp;
-  <cc-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
+  <c-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
   &nbsp;
-  <cc-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
+  <c-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
 </template>
 ```
 
@@ -177,7 +177,7 @@
       :key="u.name"
       style="display: flex; align-items: center; gap: 12px"
     >
-      <cc-avatar :name="u.name" :gender="u.gender" />
+      <c-avatar :name="u.name" :gender="u.gender" />
       <div>
         <div style="font-weight: 600">{{ u.name }}</div>
         <div style="font-size: 12px; color: var(--ccui-color-text-tertiary)">{{ u.desc }}</div>
@@ -200,7 +200,7 @@
   <div
     style="display: flex; gap: 12px; padding: 12px; border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px"
   >
-    <cc-avatar name="李四" gender="male" :width="40" :height="40" />
+    <c-avatar name="李四" gender="male" :width="40" :height="40" />
     <div style="flex: 1">
       <div style="font-weight: 600">
         李四

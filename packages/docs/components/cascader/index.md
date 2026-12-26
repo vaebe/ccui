@@ -43,7 +43,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" />
+  <c-cascader size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" />
 </template>
 ```
 
@@ -73,7 +73,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" change-on-select />
+  <c-cascader v-model="value" :options="options" change-on-select />
 </template>
 ```
 
@@ -107,7 +107,7 @@ const fieldNames = { label: 'l', value: 'v', children: 'kids' }
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :field-names="fieldNames" />
+  <c-cascader v-model="value" :options="options" :field-names="fieldNames" />
 </template>
 ```
 
@@ -137,7 +137,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" />
+  <c-cascader v-model="value" :options="options" />
 </template>
 ```
 
@@ -159,7 +159,7 @@ const displayRender = (labels: string[]) => labels.map((l) => `「${l}」`).join
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :display-render="displayRender" />
+  <c-cascader v-model="value" :options="options" :display-render="displayRender" />
 </template>
 ```
 
@@ -178,9 +178,9 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" size="small" />
-  <cc-cascader v-model="value" :options="options" />
-  <cc-cascader v-model="value" :options="options" size="large" />
+  <c-cascader v-model="value" :options="options" size="small" />
+  <c-cascader v-model="value" :options="options" />
+  <c-cascader v-model="value" :options="options" size="large" />
 </template>
 ```
 
@@ -188,7 +188,7 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -203,14 +203,14 @@ const options = [{ value: 'zhejiang', label: '浙江', children: [{ value: 'hang
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="region" label="地区" prop="region">
-      <cc-cascader v-model="form.region" :options="options" />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="region" label="地区" prop="region">
+      <c-cascader v-model="form.region" :options="options" />
+    </c-form-item>
+    <c-form-item :wrapper-col="{ span: 24 }">
+      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -231,7 +231,7 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" popup-append-to-body />
+  <c-cascader v-model="value" :options="options" popup-append-to-body />
 </template>
 ```
 
@@ -261,7 +261,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" expand-trigger="hover" />
+  <c-cascader v-model="value" :options="options" expand-trigger="hover" />
 </template>
 ```
 
@@ -296,7 +296,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" show-search />
+  <c-cascader v-model="value" :options="options" show-search />
 </template>
 ```
 
@@ -333,7 +333,7 @@ const showSearch = {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :show-search="showSearch" placeholder="搜地名（最多 8 条）" />
+  <c-cascader v-model="value" :options="options" :show-search="showSearch" placeholder="搜地名（最多 8 条）" />
 </template>
 ```
 
@@ -371,7 +371,7 @@ function loadData(path) {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :load-data="loadData" />
+  <c-cascader v-model="value" :options="options" :load-data="loadData" />
 </template>
 ```
 
@@ -391,7 +391,7 @@ const value = ref([])
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="[]" not-found-content="🙈 当前角色无任何可分配的部门" />
+  <c-cascader v-model="value" :options="[]" not-found-content="🙈 当前角色无任何可分配的部门" />
 </template>
 ```
 
@@ -399,7 +399,7 @@ const value = ref([])
 
 ## 校验状态 status
 
-`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<cc-form-item>` 时会自动继承。
+`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<c-form-item>` 时会自动继承。
 
 :::demo
 
@@ -415,9 +415,9 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 300px">
-    <cc-cascader v-model="v1" :options="options" status="error" placeholder="error" />
-    <cc-cascader v-model="v2" :options="options" status="warning" placeholder="warning" />
-    <cc-cascader v-model="v3" :options="options" status="success" placeholder="success" />
+    <c-cascader v-model="v1" :options="options" status="error" placeholder="error" />
+    <c-cascader v-model="v2" :options="options" status="warning" placeholder="warning" />
+    <c-cascader v-model="v3" :options="options" status="success" placeholder="success" />
   </div>
 </template>
 ```
@@ -445,7 +445,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" :clearable="false" />
+  <c-cascader v-model="value" :options="options" :clearable="false" />
 </template>
 ```
 
@@ -470,10 +470,10 @@ const options = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1'
 
 <template>
   <div style="display: flex; gap: 12px; flex-wrap: wrap">
-    <cc-cascader v-model="v1" :options="options" placement="bottomLeft" placeholder="bottomLeft（默认）" />
-    <cc-cascader v-model="v2" :options="options" placement="bottomRight" placeholder="bottomRight" />
-    <cc-cascader v-model="v3" :options="options" placement="topLeft" placeholder="topLeft" />
-    <cc-cascader v-model="v4" :options="options" placement="topRight" placeholder="topRight" />
+    <c-cascader v-model="v1" :options="options" placement="bottomLeft" placeholder="bottomLeft（默认）" />
+    <c-cascader v-model="v2" :options="options" placement="bottomRight" placeholder="bottomRight" />
+    <c-cascader v-model="v3" :options="options" placement="topLeft" placeholder="topLeft" />
+    <c-cascader v-model="v4" :options="options" placement="topRight" placeholder="topRight" />
   </div>
 </template>
 ```
@@ -500,8 +500,8 @@ const options = [
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 300px">
-    <cc-cascader v-model="v1" :options="options" expand-icon="→" placeholder="自定义箭头 →" />
-    <cc-cascader v-model="v2" :options="options" auto-focus placeholder="autoFocus 自动聚焦" />
+    <c-cascader v-model="v1" :options="options" expand-icon="→" placeholder="自定义箭头 →" />
+    <c-cascader v-model="v2" :options="options" auto-focus placeholder="autoFocus 自动聚焦" />
   </div>
 </template>
 ```
@@ -539,7 +539,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" multiple placeholder="多选城市" />
+  <c-cascader v-model="value" :options="options" multiple placeholder="多选城市" />
   <p style="margin-top: 8px">v-model: {{ value }}</p>
 </template>
 ```
@@ -587,9 +587,9 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="cities" :options="options" multiple :max-tag-count="2" placeholder="批量推送地区">
+  <c-cascader v-model="cities" :options="options" multiple :max-tag-count="2" placeholder="批量推送地区">
     <template #max-tag-placeholder="{ omittedValues }"> 还有 {{ omittedValues.length }} 个地区 </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
@@ -622,7 +622,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" multiple :max-tag-text-length="6" placeholder="选择团队" />
+  <c-cascader v-model="value" :options="options" multiple :max-tag-text-length="6" placeholder="选择团队" />
 </template>
 ```
 
@@ -669,7 +669,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" placeholder="试试 Enter / 方向键 / Esc" />
+  <c-cascader v-model="value" :options="options" placeholder="试试 Enter / 方向键 / Esc" />
 </template>
 ```
 
@@ -713,7 +713,7 @@ const options: Dept[] = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" placeholder="选择部门">
+  <c-cascader v-model="value" :options="options" placeholder="选择部门">
     <template #option="{ option }">
       <span style="display: inline-flex; align-items: center; gap: 8px">
         <span>{{ option.label }}</span>
@@ -722,7 +722,7 @@ const options: Dept[] = [
         >
       </span>
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
@@ -753,7 +753,7 @@ const options = [
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" placeholder="选择派送区域">
+  <c-cascader v-model="value" :options="options" placeholder="选择派送区域">
     <template #popup="{ default: defaultPopup }">
       <div
         style="padding: 8px 12px; border-bottom: 1px solid var(--ccui-color-border-secondary); font-size: 12px; color: var(--ccui-color-text-tertiary)"
@@ -762,7 +762,7 @@ const options = [
       </div>
       <component :is="defaultPopup" />
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
@@ -813,7 +813,7 @@ function splitForHighlight(label: string, q: string) {
 </script>
 
 <template>
-  <cc-cascader v-model="value" :options="options" show-search placeholder="输入「江」试试高亮">
+  <c-cascader v-model="value" :options="options" show-search placeholder="输入「江」试试高亮">
     <template #search-option="{ path, query }">
       <span>
         <template v-for="(node, i) in path" :key="i">
@@ -825,7 +825,7 @@ function splitForHighlight(label: string, q: string) {
         </template>
       </span>
     </template>
-  </cc-cascader>
+  </c-cascader>
 </template>
 ```
 
@@ -840,9 +840,9 @@ function splitForHighlight(label: string, q: string) {
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-cascader v-model="value" :variant="variant" :options="opts" placeholder="请选择" />
+  <c-cascader v-model="value" :variant="variant" :options="opts" placeholder="请选择" />
 </template>
 
 <script setup>

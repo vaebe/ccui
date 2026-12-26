@@ -14,7 +14,7 @@ export interface BorderBeamPreset {
  *
  * ```ts
  * import { borderBeamPresets } from '@vaebe/ccui'
- * <cc-border-beam :color="borderBeamPresets.ocean.color" />
+ * <c-border-beam :color="borderBeamPresets.ocean.color" />
  * ```
  */
 export const borderBeamPresets = {

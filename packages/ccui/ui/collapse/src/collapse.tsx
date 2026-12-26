@@ -16,7 +16,7 @@ function normalize(val: CollapseProps['modelValue'], accordion: boolean): (strin
 }
 
 export default defineComponent({
-  name: 'CcCollapse',
+  name: 'CCollapse',
   props: collapseProps,
   emits: ['update:modelValue', 'change'],
   setup(props: CollapseProps, { attrs, emit, slots }) {

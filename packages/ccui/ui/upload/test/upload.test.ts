@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { uploadProps } from '../src/upload-types'
-import { CcUpload } from '../index'
+import { Upload } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('upload', true)
@@ -47,7 +47,7 @@ function dispatchDrop(target: HTMLElement, files: File[]): DragEvent {
 }
 
 function mountU(props: Record<string, unknown> = {}, slots?: Record<string, unknown>) {
-  const wrapper = mount(CcUpload, {
+  const wrapper = mount(Upload, {
     props,
     slots: slots as never,
     attachTo: document.body,
@@ -309,7 +309,7 @@ describe('upload v-model:fileList', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: list.value,
             'onUpdate:fileList': (next: typeof list.value) => (list.value = next),
           })
@@ -340,7 +340,7 @@ describe('upload v-model:fileList', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: list.value,
             customRequest: (options: any) => {
               options.onProgress(40)
@@ -377,7 +377,7 @@ describe('upload v-model:fileList', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: list.value,
             customRequest: () => ({ abort }),
             'onUpdate:fileList': (next: typeof list.value) => (list.value = next),
@@ -403,7 +403,7 @@ describe('upload v-model:fileList', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: controlled.value ? list.value : undefined,
             customRequest: () => ({ abort }),
             'onUpdate:fileList': (next: typeof list.value) => (list.value = next),
@@ -434,7 +434,7 @@ describe('upload v-model:fileList', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: list.value,
             customRequest: () => new Promise<{ abort: () => void }>((resolve) => (resolveHandle = resolve)),
             'onUpdate:fileList': (next: typeof list.value) => (list.value = next),
@@ -650,7 +650,7 @@ describe('upload async beforeUpload', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcUpload as never, {
+          h(Upload as never, {
             fileList: list.value,
             maxCount: 1,
             beforeUpload: () => new Promise<boolean>((resolve) => (release = () => resolve(true))),
@@ -671,14 +671,14 @@ describe('upload async beforeUpload', () => {
 
     expect(list.value.map((file) => file.name)).toEqual(['external.txt'])
     expect(wrapper.find(ns.e('item')).text()).toContain('external.txt')
-    expect(wrapper.findComponent(CcUpload).emitted('reject')!.slice(-1)[0][1]).toBe('maxCount')
+    expect(wrapper.findComponent(Upload).emitted('reject')!.slice(-1)[0][1]).toBe('maxCount')
   })
 })
 
 describe('upload form and accessibility integration', () => {
   it('validates on structural changes and when focus leaves the component', async () => {
     const validate = vi.fn(() => Promise.resolve(true))
-    const wrapper = mount(CcUpload, {
+    const wrapper = mount(Upload, {
       attachTo: document.body,
       global: {
         provide: {

@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcInput } from '../index'
+import { Input } from '../index'
 
 const ns = useNamespace('input', true)
 const baseClass = ns.b()
@@ -15,11 +15,11 @@ function getSizeClass(type: InputSize) {
 
 // 测试辅助函数
 function createWrapper(props = {}) {
-  return mount(CcInput, { props })
+  return mount(Input, { props })
 }
 
 function createShallowWrapper(props = {}) {
-  return shallowMount(CcInput, { props })
+  return shallowMount(Input, { props })
 }
 
 describe('input', () => {
@@ -52,7 +52,7 @@ describe('input', () => {
   })
 
   it('forwards native attributes to the input while keeping class and style on the root', () => {
-    const wrapper = mount(CcInput, {
+    const wrapper = mount(Input, {
       attrs: {
         id: 'account-input',
         name: 'account',
@@ -94,7 +94,7 @@ describe('input', () => {
   })
 
   it('prevents clear-button mousedown from stealing input focus', () => {
-    const wrapper = mount(CcInput, { props: { clearable: true, modelValue: 'test' }, attachTo: document.body })
+    const wrapper = mount(Input, { props: { clearable: true, modelValue: 'test' }, attachTo: document.body })
     const input = wrapper.find('input').element as HTMLInputElement
     const clear = wrapper.find(ns.e('clear')).element
     input.focus()
@@ -187,7 +187,7 @@ describe('input', () => {
 
   describe('prepend / append slot', () => {
     it('prepend slot 覆盖 prop', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: { prepend: 'fallback' },
         slots: { prepend: '<i class="custom-icon">@</i>' },
       })
@@ -198,7 +198,7 @@ describe('input', () => {
     })
 
     it('append slot 覆盖 prop', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         slots: { append: '<i class="suffix-icon">$</i>' },
       })
       expect(wrapper.find(ns.e('append')).find('.suffix-icon').exists()).toBe(true)
@@ -208,7 +208,7 @@ describe('input', () => {
 
   describe('prefix / suffix slot', () => {
     it('prefix slot 渲染', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         slots: { prefix: '<i class="user-icon"></i>' },
       })
       expect(wrapper.find(ns.e('prefix')).find('.user-icon').exists()).toBe(true)
@@ -216,7 +216,7 @@ describe('input', () => {
     })
 
     it('suffix slot 渲染', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         slots: { suffix: '<i class="eye-icon"></i>' },
       })
       expect(wrapper.find(ns.e('suffix')).find('.eye-icon').exists()).toBe(true)
@@ -226,13 +226,13 @@ describe('input', () => {
 
   describe('showCount / maxLength', () => {
     it('showCount=true 显示字符计数', () => {
-      const wrapper = mount(CcInput, { props: { showCount: true, modelValue: 'hello' } })
+      const wrapper = mount(Input, { props: { showCount: true, modelValue: 'hello' } })
       expect(wrapper.find(ns.e('count')).text()).toBe('5')
       wrapper.unmount()
     })
 
     it('showCount=true 配合 maxLength 显示 x / max', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: { showCount: true, maxLength: 10, modelValue: 'hi' },
       })
       expect(wrapper.find(ns.e('count')).text()).toBe('2 / 10')
@@ -240,7 +240,7 @@ describe('input', () => {
     })
 
     it('showCount={ formatter } 自定义格式', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: {
           showCount: { formatter: ({ count, maxLength }) => `${count}字 / 上限 ${maxLength}` },
           maxLength: 50,
@@ -252,7 +252,7 @@ describe('input', () => {
     })
 
     it('maxLength 透传到原生 maxlength', () => {
-      const wrapper = mount(CcInput, { props: { maxLength: 8 } })
+      const wrapper = mount(Input, { props: { maxLength: 8 } })
       expect(wrapper.find('input').attributes('maxlength')).toBe('8')
       wrapper.unmount()
     })
@@ -260,20 +260,20 @@ describe('input', () => {
 
   describe('status', () => {
     it('status="error" 加 --status-error 类', () => {
-      const wrapper = mount(CcInput, { props: { status: 'error' } })
+      const wrapper = mount(Input, { props: { status: 'error' } })
       expect(wrapper.find(ns.m('status-error')).exists()).toBe(true)
       wrapper.unmount()
     })
 
     it('status="warning" 加 --status-warning 类', () => {
-      const wrapper = mount(CcInput, { props: { status: 'warning' } })
+      const wrapper = mount(Input, { props: { status: 'warning' } })
       expect(wrapper.find(ns.m('status-warning')).exists()).toBe(true)
       wrapper.unmount()
     })
 
     it('inherits validateStatus from injected FormItem context', () => {
       const validateStatus = ref<'' | 'error'>('error')
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         global: {
           provide: {
             [formItemInjectionKey as symbol]: {
@@ -290,7 +290,7 @@ describe('input', () => {
 
     it('显式 status prop 优先于 Form 注入的 validateStatus', () => {
       const validateStatus = ref<'' | 'error'>('error')
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: { status: 'warning' },
         global: {
           provide: {
@@ -309,7 +309,7 @@ describe('input', () => {
 
     it('triggers FormItem.validate on input change and on blur', async () => {
       const onValidate = vi.fn(async () => true)
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         global: {
           provide: {
             [formItemInjectionKey as symbol]: {
@@ -330,25 +330,25 @@ describe('input', () => {
 
   describe('variant（v5.13+：outlined / filled / borderless / underlined）', () => {
     it('默认 variant 为 outlined', () => {
-      const wrapper = mount(CcInput)
+      const wrapper = mount(Input)
       expect(wrapper.find(ns.m('variant-outlined')).exists()).toBe(true)
       wrapper.unmount()
     })
 
     it('variant="filled" 加 --variant-filled 类', () => {
-      const wrapper = mount(CcInput, { props: { variant: 'filled' } })
+      const wrapper = mount(Input, { props: { variant: 'filled' } })
       expect(wrapper.find(ns.m('variant-filled')).exists()).toBe(true)
       wrapper.unmount()
     })
 
     it('variant="borderless" 加 --variant-borderless 类', () => {
-      const wrapper = mount(CcInput, { props: { variant: 'borderless' } })
+      const wrapper = mount(Input, { props: { variant: 'borderless' } })
       expect(wrapper.find(ns.m('variant-borderless')).exists()).toBe(true)
       wrapper.unmount()
     })
 
     it('variant="underlined" 加 --variant-underlined 类', () => {
-      const wrapper = mount(CcInput, { props: { variant: 'underlined' } })
+      const wrapper = mount(Input, { props: { variant: 'underlined' } })
       expect(wrapper.find(ns.m('variant-underlined')).exists()).toBe(true)
       wrapper.unmount()
     })
@@ -356,14 +356,14 @@ describe('input', () => {
 
   describe('press-enter 事件', () => {
     it('回车键触发 press-enter', async () => {
-      const wrapper = mount(CcInput)
+      const wrapper = mount(Input)
       await wrapper.find('input').trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('press-enter')).toBeTruthy()
       wrapper.unmount()
     })
 
     it('非回车键不触发 press-enter', async () => {
-      const wrapper = mount(CcInput)
+      const wrapper = mount(Input)
       await wrapper.find('input').trigger('keydown', { key: 'a' })
       expect(wrapper.emitted('press-enter')).toBeUndefined()
       wrapper.unmount()
@@ -372,25 +372,25 @@ describe('input', () => {
 
   describe('defaultValue 非受控', () => {
     it('未传 modelValue 时 defaultValue 作为初值', () => {
-      const wrapper = mount(CcInput, { props: { defaultValue: 'preset' } })
+      const wrapper = mount(Input, { props: { defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('preset')
       wrapper.unmount()
     })
 
     it('显式 modelValue 优先于 defaultValue', () => {
-      const wrapper = mount(CcInput, { props: { modelValue: 'real', defaultValue: 'preset' } })
+      const wrapper = mount(Input, { props: { modelValue: 'real', defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('real')
       wrapper.unmount()
     })
 
     it('显式空 modelValue 也优先于 defaultValue', () => {
-      const wrapper = mount(CcInput, { props: { modelValue: '', defaultValue: 'preset' } })
+      const wrapper = mount(Input, { props: { modelValue: '', defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
       wrapper.unmount()
     })
 
     it('运行时新增显式空 modelValue 会接管 defaultValue', async () => {
-      const wrapper = mount(CcInput, { props: { defaultValue: 'preset' } })
+      const wrapper = mount(Input, { props: { defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('preset')
 
       await wrapper.setProps({ modelValue: '' })
@@ -402,7 +402,7 @@ describe('input', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: { classNames: { root: 'my-root' } },
       })
       expect(wrapper.classes()).toContain('my-root')
@@ -410,7 +410,7 @@ describe('input', () => {
     })
 
     it('styles.root 注入到根节点 style', () => {
-      const wrapper = mount(CcInput, {
+      const wrapper = mount(Input, {
         props: { styles: { root: { color: 'red' } } },
       })
       expect(wrapper.attributes('style') || '').toContain('color: red')
@@ -420,13 +420,13 @@ describe('input', () => {
 
   describe('XL-4 ARIA', () => {
     it('status="error" 时 input 加 aria-invalid', () => {
-      const w = mount(CcInput, { props: { status: 'error' } })
+      const w = mount(Input, { props: { status: 'error' } })
       expect(w.find('input').attributes('aria-invalid')).toBe('true')
       w.unmount()
     })
 
     it('disabled / readonly 时 input 加 aria-disabled / aria-readonly', () => {
-      const w = mount(CcInput, { props: { disabled: true, readonly: true } })
+      const w = mount(Input, { props: { disabled: true, readonly: true } })
       const inp = w.find('input')
       expect(inp.attributes('aria-disabled')).toBe('true')
       expect(inp.attributes('aria-readonly')).toBe('true')
@@ -436,7 +436,7 @@ describe('input', () => {
 })
 
 it('候选词确认前不提交草稿，确认键不触发提交', async () => {
-  const wrapper = mount(CcInput)
+  const wrapper = mount(Input)
   const field = wrapper.get('input')
   await field.trigger('compositionstart')
   field.element.value = 'han'
@@ -451,7 +451,7 @@ it('候选词确认前不提交草稿，确认键不触发提交', async () => {
 })
 
 it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
-  const wrapper = mount(CcInput, {
+  const wrapper = mount(Input, {
     attrs: { class: 'custom' },
     props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
   })

@@ -5,7 +5,7 @@ import { dividerProps } from './divider-types'
 import './divider.scss'
 
 export default defineComponent({
-  name: 'CcDivider',
+  name: 'CDivider',
   inheritAttrs: false,
   props: dividerProps,
   setup(props: DividerProps, { slots }) {

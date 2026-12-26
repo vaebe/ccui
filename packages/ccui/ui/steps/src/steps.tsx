@@ -20,7 +20,7 @@ function resolveStatus(index: number, current: number, baseStatus: StepStatus, i
 }
 
 export default defineComponent({
-  name: 'CcSteps',
+  name: 'CSteps',
   props: stepsProps,
   emits: ['update:current', 'change'],
   setup(props: StepsProps, { emit, slots }) {

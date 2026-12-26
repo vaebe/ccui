@@ -15,14 +15,14 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel default-size="30%" min="20%" max="50%" :ui="{ resizer: 'reading-resizer' }">
+  <c-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel default-size="30%" min="20%" max="50%" :ui="{ resizer: 'reading-resizer' }">
       <div style="padding: 16px">Left</div>
-    </cc-panel>
-    <cc-panel :min="100">
+    </c-splitter-panel>
+    <c-splitter-panel :min="100">
       <div style="padding: 16px">Right</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -36,14 +36,14 @@
 
 ```vue
 <template>
-  <cc-splitter layout="vertical" style="height: 280px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="100" :min="50">
+  <c-splitter layout="vertical" style="height: 280px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="100" :min="50">
       <div style="padding: 16px">Top</div>
-    </cc-panel>
-    <cc-panel>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 16px">Bottom</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -51,25 +51,25 @@
 
 ## 多面板
 
-放多个 `<cc-panel>` 即可形成"三栏布局"，每两栏之间一条分隔条。
+放多个 `<c-splitter-panel>` 即可形成"三栏布局"，每两栏之间一条分隔条。
 
 :::demo
 
 ```vue
 <template>
-  <cc-splitter style="height: 220px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="160" :min="80">
+  <c-splitter style="height: 220px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="160" :min="80">
       <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">侧边栏</div>
-    </cc-panel>
-    <cc-panel>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 16px">主内容</div>
-    </cc-panel>
-    <cc-panel :default-size="200" :min="100">
+    </c-splitter-panel>
+    <c-splitter-panel :default-size="200" :min="100">
       <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
         右侧详情
       </div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -83,14 +83,14 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="200" :min="120" :max="320">
+  <c-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="200" :min="120" :max="320">
       <div style="padding: 12px">min=120, max=320</div>
-    </cc-panel>
-    <cc-panel :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :min="80">
       <div style="padding: 12px">min=80</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -104,16 +104,16 @@
 
 ```vue
 <template>
-  <cc-splitter style="height: 160px; border: 1px solid var(--ccui-color-border-secondary)">
-    <cc-panel :default-size="200" :resizable="false">
+  <c-splitter style="height: 160px; border: 1px solid var(--ccui-color-border-secondary)">
+    <c-splitter-panel :default-size="200" :resizable="false">
       <div style="padding: 12px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
         固定 200px
       </div>
-    </cc-panel>
-    <cc-panel>
+    </c-splitter-panel>
+    <c-splitter-panel>
       <div style="padding: 12px">弹性</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
 </template>
 ```
 
@@ -137,17 +137,17 @@ function onResize(arr) {
 </script>
 
 <template>
-  <cc-splitter style="height: 180px; border: 1px solid var(--ccui-color-border-secondary)" @resize="onResize">
-    <cc-panel :default-size="200" :min="80">
+  <c-splitter style="height: 180px; border: 1px solid var(--ccui-color-border-secondary)" @resize="onResize">
+    <c-splitter-panel :default-size="200" :min="80">
       <div style="padding: 12px">A</div>
-    </cc-panel>
-    <cc-panel :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :min="80">
       <div style="padding: 12px">B</div>
-    </cc-panel>
-    <cc-panel :default-size="160" :min="80">
+    </c-splitter-panel>
+    <c-splitter-panel :default-size="160" :min="80">
       <div style="padding: 12px">C</div>
-    </cc-panel>
-  </cc-splitter>
+    </c-splitter-panel>
+  </c-splitter>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前尺寸：{{ sizes }}</p>
 </template>
 ```
@@ -156,14 +156,14 @@ function onResize(arr) {
 
 ## API
 
-### CcSplitter Props
+### Splitter Props
 
 | 参数        | 类型                         | 默认值         | 说明                                |
 | ----------- | ---------------------------- | -------------- | ----------------------------------- |
 | layout      | `'horizontal' \| 'vertical'` | `'horizontal'` | 布局方向                            |
 | orientation | `'horizontal' \| 'vertical'` | -              | `layout` 的别名；显式 `layout` 优先 |
 
-### CcSplitter Events
+### Splitter Events
 
 | 事件名      | 回调签名            | 触发时机           |
 | ----------- | ------------------- | ------------------ |
@@ -171,7 +171,7 @@ function onResize(arr) {
 | resizeStart | `(sizes: number[])` | 开始拖拽           |
 | resizeEnd   | `(sizes: number[])` | 结束拖拽           |
 
-### CcPanel Props
+### CPanel Props
 
 | 参数                | 类型                                            | 默认值  | 说明                                                         |
 | ------------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------ |
@@ -185,4 +185,4 @@ function onResize(arr) {
 
 ## 样式定制
 
-`CcSplitter`、`CcPanel` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `CcPanel` 还支持 `ui.resizer` 和 `ui.collapse`。
+`CSplitter`、`CPanel` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 `CPanel` 还支持 `ui.resizer` 和 `ui.collapse`。

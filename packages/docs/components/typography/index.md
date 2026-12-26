@@ -9,29 +9,29 @@
 
 ## 基本使用
 
-`<cc-typography>` 是排版的容器，里面可以放 Title / Paragraph / Text / Link。
+`<c-typography>` 是排版的容器，里面可以放 Title / Paragraph / Text / Link。
 
 :::demo
 
 ```vue
 <template>
-  <cc-typography>
-    <cc-title>Introduction</cc-title>
-    <cc-paragraph>
+  <c-typography>
+    <c-typography-title>Introduction</c-typography-title>
+    <c-typography-paragraph>
       In the process of internal desktop applications development, many different design specs and implementations would
       be involved.
-    </cc-paragraph>
-    <cc-paragraph>
+    </c-typography-paragraph>
+    <c-typography-paragraph>
       After massive project practice and summaries, a coherent design language for background applications can take
       shape.
-    </cc-paragraph>
-    <cc-title :level="2">Guidelines and Resources</cc-title>
-    <cc-paragraph>
-      <cc-link href="#">Design system</cc-link>
-      <cc-text> · </cc-text>
-      <cc-text type="secondary">A UI design language</cc-text>
-    </cc-paragraph>
-  </cc-typography>
+    </c-typography-paragraph>
+    <c-typography-title :level="2">Guidelines and Resources</c-typography-title>
+    <c-typography-paragraph>
+      <c-typography-link href="#">Design system</c-typography-link>
+      <c-typography-text> · </c-typography-text>
+      <c-typography-text type="secondary">A UI design language</c-typography-text>
+    </c-typography-paragraph>
+  </c-typography>
 </template>
 ```
 
@@ -45,11 +45,11 @@
 
 ```vue
 <template>
-  <cc-title>h1. Title</cc-title>
-  <cc-title :level="2">h2. Title</cc-title>
-  <cc-title :level="3">h3. Title</cc-title>
-  <cc-title :level="4">h4. Title</cc-title>
-  <cc-title :level="5">h5. Title</cc-title>
+  <c-typography-title>h1. Title</c-typography-title>
+  <c-typography-title :level="2">h2. Title</c-typography-title>
+  <c-typography-title :level="3">h3. Title</c-typography-title>
+  <c-typography-title :level="4">h4. Title</c-typography-title>
+  <c-typography-title :level="5">h5. Title</c-typography-title>
 </template>
 ```
 
@@ -63,17 +63,17 @@
 
 ```vue
 <template>
-  <cc-text>Default</cc-text>
+  <c-typography-text>Default</c-typography-text>
   <br />
-  <cc-text type="secondary">Secondary</cc-text>
+  <c-typography-text type="secondary">Secondary</c-typography-text>
   <br />
-  <cc-text type="success">Success</cc-text>
+  <c-typography-text type="success">Success</c-typography-text>
   <br />
-  <cc-text type="warning">Warning</cc-text>
+  <c-typography-text type="warning">Warning</c-typography-text>
   <br />
-  <cc-text type="danger">Danger</cc-text>
+  <c-typography-text type="danger">Danger</c-typography-text>
   <br />
-  <cc-text disabled>Disabled</cc-text>
+  <c-typography-text disabled>Disabled</c-typography-text>
 </template>
 ```
 
@@ -87,10 +87,11 @@
 
 ```vue
 <template>
-  <cc-text mark>Marked</cc-text>&nbsp; <cc-text code>code()</cc-text>&nbsp; <cc-text keyboard>Cmd+K</cc-text>&nbsp;
-  <cc-text underline>Underline</cc-text>&nbsp; <cc-text delete>Deleted</cc-text>&nbsp;
-  <cc-text strong>Strong</cc-text>&nbsp;
-  <cc-text italic>Italic</cc-text>
+  <c-typography-text mark>Marked</c-typography-text>&nbsp; <c-typography-text code>code()</c-typography-text>&nbsp;
+  <c-typography-text keyboard>Cmd+K</c-typography-text>&nbsp;
+  <c-typography-text underline>Underline</c-typography-text>&nbsp;
+  <c-typography-text delete>Deleted</c-typography-text>&nbsp; <c-typography-text strong>Strong</c-typography-text>&nbsp;
+  <c-typography-text italic>Italic</c-typography-text>
 </template>
 ```
 
@@ -98,17 +99,17 @@
 
 ## 链接
 
-`<cc-link>` 与 `<a>` 用法一致，自动附带主色 / hover 风格。
+`<c-typography-link>` 与 `<a>` 用法一致，自动附带主色 / hover 风格。
 
 :::demo
 
 ```vue
 <template>
-  <cc-link href="https://vuejs.org" target="_blank">Vue.js 官网</cc-link>
+  <c-typography-link href="https://vuejs.org" target="_blank">Vue.js 官网</c-typography-link>
   <br />
-  <cc-link href="#" type="warning">警告链接</cc-link>
+  <c-typography-link href="#" type="warning">警告链接</c-typography-link>
   <br />
-  <cc-link href="#" disabled>禁用链接</cc-link>
+  <c-typography-link href="#" disabled>禁用链接</c-typography-link>
 </template>
 ```
 
@@ -122,19 +123,21 @@
 
 ```vue
 <template>
-  <cc-typography style="max-width: 720px">
-    <cc-title>设计语言与组件库</cc-title>
-    <cc-paragraph type="secondary"> 在企业级中后台体系中，统一的设计语言是规模化协作的基石。 </cc-paragraph>
-    <cc-title :level="3">为什么需要组件库？</cc-title>
-    <cc-paragraph>
-      把<cc-text mark>设计 token</cc-text>沉淀到组件，避免每个页面重新发明轮子； 把<cc-text code>常见交互</cc-text
-      >抽象成统一行为，降低用户认知负担。
-    </cc-paragraph>
-    <cc-paragraph>
+  <c-typography style="max-width: 720px">
+    <c-typography-title>设计语言与组件库</c-typography-title>
+    <c-typography-paragraph type="secondary">
+      在企业级中后台体系中，统一的设计语言是规模化协作的基石。
+    </c-typography-paragraph>
+    <c-typography-title :level="3">为什么需要组件库？</c-typography-title>
+    <c-typography-paragraph>
+      把<c-typography-text mark>设计 token</c-typography-text>沉淀到组件，避免每个页面重新发明轮子；
+      把<c-typography-text code>常见交互</c-typography-text>抽象成统一行为，降低用户认知负担。
+    </c-typography-paragraph>
+    <c-typography-paragraph>
       详细方法可参考
-      <cc-link href="#">设计指南</cc-link>。
-    </cc-paragraph>
-  </cc-typography>
+      <c-typography-link href="#">设计指南</c-typography-link>。
+    </c-typography-paragraph>
+  </c-typography>
 </template>
 ```
 
@@ -158,7 +161,7 @@
 
 ```vue
 <template>
-  <cc-text :copyable="true">复制这段文本</cc-text>
+  <c-typography-text :copyable="true">复制这段文本</c-typography-text>
 </template>
 ```
 
@@ -172,7 +175,9 @@
 
 ```vue
 <template>
-  <cc-text :copyable="{ text: 'sk-fullsecret123456' }"> sk-***456（点 复制图标 复制完整 token） </cc-text>
+  <c-typography-text :copyable="{ text: 'sk-fullsecret123456' }">
+    sk-***456（点 复制图标 复制完整 token）
+  </c-typography-text>
 </template>
 ```
 
@@ -197,7 +202,7 @@ function handleCopy(text) {
 </script>
 
 <template>
-  <cc-text :copyable="{ onCopy: handleCopy }">复制我看看</cc-text>
+  <c-typography-text :copyable="{ onCopy: handleCopy }">复制我看看</c-typography-text>
   <br />
   <span style="color: var(--ccui-color-text-secondary); font-size: 13px">
     已复制 {{ count }} 次<span v-if="lastText">，上次内容：「{{ lastText }}」</span>
@@ -215,9 +220,9 @@ function handleCopy(text) {
 
 ```vue
 <template>
-  <cc-text :copyable="{ tooltips: ['点我复制', '搞定！'] }"> 自定义 hover 文字 </cc-text>
+  <c-typography-text :copyable="{ tooltips: ['点我复制', '搞定！'] }"> 自定义 hover 文字 </c-typography-text>
   <br />
-  <cc-text :copyable="{ tooltips: false }"> 不显示 hover 提示 </cc-text>
+  <c-typography-text :copyable="{ tooltips: false }"> 不显示 hover 提示 </c-typography-text>
 </template>
 ```
 
@@ -231,12 +236,12 @@ slot 接收 `{ copied }` 作用域参数，可根据复制态切换图标。
 
 ```vue
 <template>
-  <cc-text :copyable="true">
+  <c-typography-text :copyable="true">
     带自定义 icon
     <template #copy-icon="{ copied }">
       {{ copied ? '✅ 已复制' : '📋' }}
     </template>
-  </cc-text>
+  </c-typography-text>
 </template>
 ```
 
@@ -250,7 +255,7 @@ slot 接收 `{ copied }` 作用域参数，可根据复制态切换图标。
 
 ```vue
 <template>
-  <cc-text :copyable="{ copyableDelay: 800 }"> 快速恢复（0.8s） </cc-text>
+  <c-typography-text :copyable="{ copyableDelay: 800 }"> 快速恢复（0.8s） </c-typography-text>
 </template>
 ```
 
@@ -264,9 +269,9 @@ slot 接收 `{ copied }` 作用域参数，可根据复制态切换图标。
 
 ```vue
 <template>
-  <cc-title :level="4" :copyable="true"> 可复制的 H4 标题 </cc-title>
-  <cc-paragraph :copyable="true"> 可复制的段落。Lorem ipsum dolor sit amet. </cc-paragraph>
-  <cc-link href="#" :copyable="{ text: 'https://example.com/full' }"> 可复制的链接 </cc-link>
+  <c-typography-title :level="4" :copyable="true"> 可复制的 H4 标题 </c-typography-title>
+  <c-typography-paragraph :copyable="true"> 可复制的段落。Lorem ipsum dolor sit amet. </c-typography-paragraph>
+  <c-typography-link href="#" :copyable="{ text: 'https://example.com/full' }"> 可复制的链接 </c-typography-link>
 </template>
 ```
 
@@ -304,9 +309,9 @@ const text = ref('点 ✎ 编辑我')
 </script>
 
 <template>
-  <cc-text :editable="{ text, onChange: (v) => (text = v) }">
+  <c-typography-text :editable="{ text, onChange: (v) => (text = v) }">
     {{ text }}
-  </cc-text>
+  </c-typography-text>
 </template>
 ```
 
@@ -325,7 +330,7 @@ const text = ref('点这段文字试试')
 </script>
 
 <template>
-  <cc-text
+  <c-typography-text
     :editable="{
       text,
       triggerType: ['text'],
@@ -333,7 +338,7 @@ const text = ref('点这段文字试试')
     }"
   >
     {{ text }}
-  </cc-text>
+  </c-typography-text>
 </template>
 ```
 
@@ -352,7 +357,7 @@ const text = ref('点 icon 或点文字都可以')
 </script>
 
 <template>
-  <cc-text
+  <c-typography-text
     :editable="{
       text,
       triggerType: ['icon', 'text'],
@@ -360,7 +365,7 @@ const text = ref('点 icon 或点文字都可以')
     }"
   >
     {{ text }}
-  </cc-text>
+  </c-typography-text>
 </template>
 ```
 
@@ -379,7 +384,7 @@ const text = ref('最多 10 个字符')
 </script>
 
 <template>
-  <cc-text
+  <c-typography-text
     :editable="{
       text,
       maxLength: 10,
@@ -387,7 +392,7 @@ const text = ref('最多 10 个字符')
     }"
   >
     {{ text }}
-  </cc-text>
+  </c-typography-text>
   <br />
   <span style="color: var(--ccui-color-text-secondary); font-size: 13px">当前 {{ text.length }} / 10 字</span>
 </template>
@@ -414,7 +419,7 @@ function push(msg) {
 </script>
 
 <template>
-  <cc-text
+  <c-typography-text
     :editable="{
       text,
       onStart: () => push('进入编辑'),
@@ -427,7 +432,7 @@ function push(msg) {
     }"
   >
     {{ text }}
-  </cc-text>
+  </c-typography-text>
   <ul style="color: var(--ccui-color-text-secondary); font-size: 12px; margin-top: 8px">
     <li v-for="l in log" :key="l">{{ l }}</li>
   </ul>
@@ -449,10 +454,10 @@ const text = ref('自定义 icon')
 </script>
 
 <template>
-  <cc-text :editable="{ text, onChange: (v) => (text = v), tooltip: '点我编辑' }">
+  <c-typography-text :editable="{ text, onChange: (v) => (text = v), tooltip: '点我编辑' }">
     {{ text }}
     <template #edit-icon>🖊️</template>
-  </cc-text>
+  </c-typography-text>
 </template>
 ```
 
@@ -471,9 +476,9 @@ const text = ref('emit 同步')
 </script>
 
 <template>
-  <cc-text :editable="{ text }" @update:editable-text="text = $event">
+  <c-typography-text :editable="{ text }" @update:editable-text="text = $event">
     {{ text }}
-  </cc-text>
+  </c-typography-text>
   <br />
   <span style="color: var(--ccui-color-text-secondary); font-size: 13px">外部 ref：「{{ text }}」</span>
 </template>
@@ -519,10 +524,10 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="true" style="max-width: 300px">
+  <c-typography-paragraph :ellipsis="true" style="max-width: 300px">
     这是一段很长的文字，单行截断，超出部分会被省略号代替。Lorem ipsum dolor sit amet consectetur adipisicing elit.
     Quisquam, voluptatum.
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -536,21 +541,21 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="{ rows: 2 }" style="max-width: 360px">
+  <c-typography-paragraph :ellipsis="{ rows: 2 }" style="max-width: 360px">
     两行截断。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere?
-  </cc-paragraph>
-  <cc-paragraph :ellipsis="{ rows: 3 }" style="max-width: 360px">
+  </c-typography-paragraph>
+  <c-typography-paragraph :ellipsis="{ rows: 3 }" style="max-width: 360px">
     三行截断。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere? Doloribus
     excepturi nesciunt fuga, dolore minus eligendi tempora?
-  </cc-paragraph>
-  <cc-paragraph :ellipsis="{ rows: 5 }" style="max-width: 360px">
+  </c-typography-paragraph>
+  <c-typography-paragraph :ellipsis="{ rows: 5 }" style="max-width: 360px">
     五行截断。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere? Doloribus
     excepturi nesciunt fuga, dolore minus eligendi tempora? Excepturi animi corrupti, alias modi sapiente ipsam
     reiciendis. Atque rem culpa quam debitis pariatur eum laborum modi.
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -564,10 +569,10 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="{ rows: 2, expandable: true }" style="max-width: 360px">
+  <c-typography-paragraph :ellipsis="{ rows: 2, expandable: true }" style="max-width: 360px">
     单向展开。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere?
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -581,10 +586,10 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="{ rows: 2, expandable: 'collapsible' }" style="max-width: 360px">
+  <c-typography-paragraph :ellipsis="{ rows: 2, expandable: 'collapsible' }" style="max-width: 360px">
     可来回切换。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere?
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -598,12 +603,12 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="{ rows: 2, expandable: 'collapsible' }" style="max-width: 360px">
+  <c-typography-paragraph :ellipsis="{ rows: 2, expandable: 'collapsible' }" style="max-width: 360px">
     自定义按钮文字。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere?
     <template #expand-text>▼ 展开更多</template>
     <template #collapse-text>▲ 收起内容</template>
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -617,12 +622,12 @@ const text = ref('emit 同步')
 
 ```vue
 <template>
-  <cc-paragraph :ellipsis="{ tooltip: true }" style="max-width: 300px">
+  <c-typography-paragraph :ellipsis="{ tooltip: true }" style="max-width: 300px">
     Hover 我看完整内容。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum.
-  </cc-paragraph>
-  <cc-paragraph :ellipsis="{ tooltip: '提示：这是脱敏后的预览' }" style="max-width: 300px">
+  </c-typography-paragraph>
+  <c-typography-paragraph :ellipsis="{ tooltip: '提示：这是脱敏后的预览' }" style="max-width: 300px">
     Hover 看自定义 tooltip 文案。Lorem ipsum dolor sit amet consectetur.
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -641,17 +646,17 @@ const expanded = ref(false)
 </script>
 
 <template>
-  <cc-paragraph :ellipsis="{ rows: 2, expanded, onExpand: (v) => (expanded = v) }" style="max-width: 360px">
+  <c-typography-paragraph :ellipsis="{ rows: 2, expanded, onExpand: (v) => (expanded = v) }" style="max-width: 360px">
     受控展开。Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatum, debitis quasi quaerat
     quibusdam earum sed odio nemo quos repudiandae illo ratione quod sequi animi cumque expedita facere?
-  </cc-paragraph>
-  <cc-button @click="expanded = !expanded"> 外部按钮：{{ expanded ? '收起' : '展开' }} </cc-button>
+  </c-typography-paragraph>
+  <c-button @click="expanded = !expanded"> 外部按钮：{{ expanded ? '收起' : '展开' }} </c-button>
 </template>
 ```
 
 :::
 
-### CcTitle 也支持 ellipsis
+### Title 也支持 ellipsis
 
 `ellipsis` 在 Title 上同样生效（长标题截断常见）。
 
@@ -659,9 +664,9 @@ const expanded = ref(false)
 
 ```vue
 <template>
-  <cc-title :level="3" :ellipsis="{ rows: 1, tooltip: true }" style="max-width: 300px">
+  <c-typography-title :level="3" :ellipsis="{ rows: 1, tooltip: true }" style="max-width: 300px">
     超长标题示例 Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam.
-  </cc-title>
+  </c-typography-title>
 </template>
 ```
 
@@ -682,14 +687,14 @@ const text = ref(
 </script>
 
 <template>
-  <cc-paragraph
+  <c-typography-paragraph
     style="max-width: 360px"
     :copyable="{ text }"
     :editable="{ text, onChange: (v) => (text = v) }"
     :ellipsis="{ rows: 2, expandable: 'collapsible' }"
   >
     {{ text }}
-  </cc-paragraph>
+  </c-typography-paragraph>
 </template>
 ```
 
@@ -715,13 +720,13 @@ const text = ref(
 
 ## API
 
-### CcTitle Props
+### Title Props
 
 | 参数  | 类型                    | 默认值 | 说明     |
 | ----- | ----------------------- | ------ | -------- |
 | level | `1 \| 2 \| 3 \| 4 \| 5` | `1`    | 标题级别 |
 
-### CcLink Props
+### Link Props
 
 | 参数   | 类型   | 默认值 | 说明        |
 | ------ | ------ | ------ | ----------- |
@@ -744,4 +749,4 @@ const text = ref(
 
 ## 样式定制
 
-`CcTypography`、`CcLink`、`CcParagraph`、`CcText`、`CcTitle` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 文本、标题、段落和链接还支持 `ui.copy`、`ui.edit`、`ui.editor`、`ui.expand` 和 `ui.collapse`。正文使用 `--ccui-body-size` 和 `--ccui-body-line-height`。
+`CTypography`、`CLink`、`CParagraph`、`CText`、`CTitle` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。 文本、标题、段落和链接还支持 `ui.copy`、`ui.edit`、`ui.editor`、`ui.expand` 和 `ui.collapse`。正文使用 `--ccui-body-size` 和 `--ccui-body-line-height`。

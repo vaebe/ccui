@@ -16,7 +16,7 @@
 
 ```vue
 <template>
-  <cc-skeleton />
+  <c-skeleton />
 </template>
 ```
 
@@ -30,7 +30,7 @@
 
 ```vue
 <template>
-  <cc-skeleton active />
+  <c-skeleton active />
 </template>
 ```
 
@@ -44,9 +44,9 @@
 
 ```vue
 <template>
-  <cc-skeleton avatar />
+  <c-skeleton avatar />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
+  <c-skeleton :avatar="{ shape: 'square', size: 'large' }" active />
 </template>
 ```
 
@@ -60,9 +60,9 @@
 
 ```vue
 <template>
-  <cc-skeleton :paragraph="{ rows: 4 }" />
+  <c-skeleton :paragraph="{ rows: 4 }" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
+  <c-skeleton :paragraph="{ rows: 3, width: ['80%', '95%', '60%'] }" active />
 </template>
 ```
 
@@ -76,9 +76,9 @@
 
 ```vue
 <template>
-  <cc-skeleton :title="{ width: 240 }" :paragraph="false" />
+  <c-skeleton :title="{ width: 240 }" :paragraph="false" />
   <hr style="margin: 16px 0; border: 0; border-top: 1px dashed var(--ccui-color-border)" />
-  <cc-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
+  <c-skeleton :title="{ width: '50%' }" :paragraph="{ rows: 2 }" active />
 </template>
 ```
 
@@ -92,7 +92,7 @@
 
 ```vue
 <template>
-  <cc-skeleton round active avatar :paragraph="{ rows: 3 }" />
+  <c-skeleton round active avatar :paragraph="{ rows: 3 }" />
 </template>
 ```
 
@@ -120,7 +120,7 @@ refresh()
 </script>
 
 <template>
-  <cc-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
+  <c-skeleton :loading="loading" active avatar :paragraph="{ rows: 3 }">
     <div style="display: flex; gap: 12px">
       <div
         style="width: 48px; height: 48px; border-radius: 50%; background: #1677ff; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600"
@@ -132,8 +132,8 @@ refresh()
         <p style="margin: 4px 0; color: var(--ccui-color-text-secondary)">这里是异步取回的内容…</p>
       </div>
     </div>
-  </cc-skeleton>
-  <cc-button style="margin-top: 12px" @click="refresh">重新加载</cc-button>
+  </c-skeleton>
+  <c-button style="margin-top: 12px" @click="refresh">重新加载</c-button>
 </template>
 ```
 

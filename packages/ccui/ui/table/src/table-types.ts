@@ -39,7 +39,7 @@ export interface TableColumn {
   onCell?: (record: any, index: number) => TableCellRenderProps
   onHeaderCell?: (column: TableColumn) => TableCellRenderProps
   /**
-   * 列分组：仅当本列由 `<cc-table-column-group>` 生成时存在。子列在 tbody 中被展平渲染，
+   * 列分组：仅当本列由 `<c-table-column-group>` 生成时存在。子列在 tbody 中被展平渲染，
    * 在 thead 中表现为「分组标题 + 子列标题」两行结构。
    */
   children?: TableColumn[]
@@ -155,7 +155,7 @@ export const tableProps = {
 export type TableProps = ExtractPropTypes<typeof tableProps>
 
 /**
- * 模板式列收集器：`<cc-table-column>` / `<cc-table-column-group>` 在挂载时把列定义
+ * 模板式列收集器：`<c-table-column>` / `<c-table-column-group>` 在挂载时把列定义
  * 注册到父 Table；卸载时清理。同一 Table 实例下的子列共享一个收集器。
  *
  * 与 `columns` prop 互斥：`columns` 非空时优先用 prop，否则用收集到的列。
@@ -172,7 +172,7 @@ export interface TableColumnsCollector {
 export const tableColumnsCollectorKey = Symbol('TableColumnsCollector') as InjectionKey<TableColumnsCollector>
 
 /**
- * 全局单调递增列序号：`<cc-table-column>` 与 `<cc-table-column-group>` 共享同一计数器，
+ * 全局单调递增列序号：`<c-table-column>` 与 `<c-table-column-group>` 共享同一计数器，
  * 保证顶层列与分组在同一 order 序列内排序，分组内子列同样按全局序号排序。
  * order 只需全局单调，无需重置。
  */
@@ -182,7 +182,7 @@ export function nextColumnOrder(): number {
 }
 
 /**
- * ColumnGroup 子作用域收集器：内部 `<cc-table-column>` 注册到 group，而非 root Table。
+ * ColumnGroup 子作用域收集器：内部 `<c-table-column>` 注册到 group，而非 root Table。
  */
 export interface TableColumnGroupCollector {
   register: (id: symbol, column: TableColumn, order: number) => void

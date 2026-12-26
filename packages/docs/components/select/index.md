@@ -19,7 +19,7 @@ const options = [
 </script>
 
 <template>
-  <cc-select size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" placeholder="请选择成员" />
+  <c-select size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" placeholder="请选择成员" />
 </template>
 ```
 
@@ -44,7 +44,7 @@ const options = [
 </script>
 
 <template>
-  <cc-select v-model="value" mode="multiple" clearable :options="options" placeholder="请选择成员" />
+  <c-select v-model="value" mode="multiple" clearable :options="options" placeholder="请选择成员" />
 </template>
 ```
 
@@ -69,7 +69,7 @@ const options = [
 </script>
 
 <template>
-  <cc-select v-model="value" mode="tags" filterable clearable :options="options" placeholder="按 Enter 添加新 tag" />
+  <c-select v-model="value" mode="tags" filterable clearable :options="options" placeholder="按 Enter 添加新 tag" />
 </template>
 ```
 
@@ -107,7 +107,7 @@ function onSearch(keyword: string) {
 </script>
 
 <template>
-  <cc-select
+  <c-select
     v-model="value"
     filterable
     clearable
@@ -125,7 +125,7 @@ function onSearch(keyword: string) {
 也可以传函数自定义匹配逻辑：
 
 ```vue
-<cc-select
+<c-select
   v-model="value"
   filterable
   :options="options"
@@ -163,7 +163,7 @@ const options = [
 </script>
 
 <template>
-  <cc-select v-model="value" :options="options" placeholder="选择技术栈" />
+  <c-select v-model="value" :options="options" placeholder="选择技术栈" />
 </template>
 ```
 
@@ -193,7 +193,7 @@ const data = [
 </script>
 
 <template>
-  <cc-select
+  <c-select
     v-model="value"
     :options="data"
     :field-names="{ label: 'name', value: 'id', disabled: 'locked', options: 'items' }"
@@ -223,21 +223,21 @@ const options = [
 </script>
 
 <template>
-  <cc-select v-model="value" mode="multiple" clearable :options="options">
+  <c-select v-model="value" mode="multiple" clearable :options="options">
     <template #option="{ option, selected }">
       <span>{{ option.raw.avatar }} {{ option.label }}</span>
-      <cc-icon v-if="selected" name="Check" style="margin-left: 8px;" />
+      <c-icon v-if="selected" name="Check" style="margin-left: 8px;" />
     </template>
     <template #tag="{ option, onClose }">
       <span style="display: inline-flex; gap: 4px; padding: 0 8px; background: #e6f4ff; border-radius: 12px;">
         {{ option.raw.avatar }} {{ option.label }}
-        <cc-icon style="cursor: pointer;" name="Close" @click.stop="onClose" />
+        <c-icon style="cursor: pointer;" name="Close" @click.stop="onClose" />
       </span>
     </template>
     <template #empty>
       <div>没有匹配的人</div>
     </template>
-  </cc-select>
+  </c-select>
 </template>
 ```
 
@@ -248,7 +248,7 @@ const options = [
 `placement` 控制下拉位置（`bottom`/`top`/`auto`，基于 [@floating-ui](https://floating-ui.com/) 自动 flip）。`popupClassName` 给浮层挂自定义类。
 
 ```vue
-<cc-select v-model="value" :options="options" placement="top" popup-class-name="my-select-popup" />
+<c-select v-model="value" :options="options" placement="top" popup-class-name="my-select-popup" />
 ```
 
 ## 虚拟列表（大数据量）
@@ -264,7 +264,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 </script>
 
 <template>
-  <cc-select
+  <c-select
     v-model="value"
     filterable
     :options="options"
@@ -280,7 +280,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 `options` 数组里的 group 节点可以再嵌套 group：
 
 ```vue
-<cc-select
+<c-select
   :options="[
     {
       label: '前端',
@@ -310,7 +310,7 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 `highlightMatch` 让 filterable 模式下命中的子串包在 `<mark class="ccui-select__highlight">` 里：
 
 ```vue
-<cc-select v-model="value" filterable highlight-match :options="options" />
+<c-select v-model="value" filterable highlight-match :options="options" />
 ```
 
 ## Teleport 浮层
@@ -319,10 +319,10 @@ const options = Array.from({ length: 5000 }, (_, i) => ({ label: `Option ${i}`, 
 
 ```vue
 <!-- 挂到 body -->
-<cc-select v-model="value" :options="options" popup-append-to-body />
+<c-select v-model="value" :options="options" popup-append-to-body />
 
 <!-- 挂到自定义容器 -->
-<cc-select v-model="value" :options="options" :get-popup-container="() => myRef" />
+<c-select v-model="value" :options="options" :get-popup-container="() => myRef" />
 ```
 
 ## labelInValue 模式
@@ -340,8 +340,8 @@ const multi = ref([])
 </script>
 
 <template>
-  <cc-select v-model="single" label-in-value :options="options" />
-  <cc-select v-model="multi" mode="multiple" label-in-value :options="options" />
+  <c-select v-model="single" label-in-value :options="options" />
+  <c-select v-model="multi" mode="multiple" label-in-value :options="options" />
 </template>
 ```
 
@@ -350,14 +350,14 @@ const multi = ref([])
 `maxCount` 限制 multiple / tags 模式下最多可选数：
 
 ```vue
-<cc-select v-model="value" mode="multiple" :max-count="3" :options="options" />
+<c-select v-model="value" mode="multiple" :max-count="3" :options="options" />
 ```
 
 到达上限后再点选项或按 Enter 创建 tag 都不会触发 update。
 
 ## ARIA 与键盘导航
 
-放在 `<cc-form-item>` 里时自动注入校验上下文，同时本组件内置：
+放在 `<c-form-item>` 里时自动注入校验上下文，同时本组件内置：
 
 | 按键        | 行为                             |
 | ----------- | -------------------------------- |
@@ -383,7 +383,7 @@ const data = [
 </script>
 
 <template>
-  <cc-select :options="data" option-label-prop="short" />
+  <c-select :options="data" option-label-prop="short" />
 </template>
 ```
 
@@ -394,7 +394,7 @@ const data = [
 `showSearch` 等价于 `filterable`，与其他社区库 API 对齐：
 
 ```vue
-<cc-select :options="options" show-search :filter-option="false" @search="onSearch" />
+<c-select :options="options" show-search :filter-option="false" @search="onSearch" />
 ```
 
 ## 自定义浮层动画
@@ -402,7 +402,7 @@ const data = [
 通过 `transitionName` 设置 Vue Transition 名（默认 `ccui-select-fade`，淡入 + 4px 上滑）。给浮层换一个动画只需提供匹配的 CSS：
 
 ```vue
-<cc-select :options="options" transition-name="my-zoom" />
+<c-select :options="options" transition-name="my-zoom" />
 <style>
 .my-zoom-enter-active,
 .my-zoom-leave-active {
@@ -423,14 +423,14 @@ const data = [
 `tagsDraggable` 启用后，多选 / tags 模式下用户可以拖拽 tag 调整顺序：
 
 ```vue
-<cc-select v-model="value" mode="multiple" tags-draggable :options="options" />
+<c-select v-model="value" mode="multiple" tags-draggable :options="options" />
 ```
 
 被拖中的 tag 会降透明，drop 目标会高亮边框，松开后 `update:modelValue` 直接给出新顺序。
 
 ## FormItem 联动
 
-放在 `<cc-form-item>` 里时自动注入校验上下文：
+放在 `<c-form-item>` 里时自动注入校验上下文：
 
 - `validateStatus` 改变会同步到 Select 的 error / warning 边框颜色
 - `modelValue` 改变后自动 `validate('change')`
@@ -447,9 +447,9 @@ const data = [
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-select v-model="value" :variant="variant" :options="opts" placeholder="切换 variant 观察样式" />
+  <c-select v-model="value" :variant="variant" :options="opts" placeholder="切换 variant 观察样式" />
 </template>
 
 <script setup>

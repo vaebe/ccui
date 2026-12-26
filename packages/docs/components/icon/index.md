@@ -7,11 +7,11 @@
 ```vue
 <template>
   <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap">
-    <cc-icon name="Search" :size="20" title="搜索" />
-    <cc-icon name="Paperclip" :size="20" title="添加附件" />
-    <cc-icon name="Sparkles" :size="20" title="生成摘要" />
-    <cc-icon name="BookmarkFilled" color="var(--ccui-primary)" :size="20" title="已收藏" />
-    <cc-icon name="Loading" :size="20" spin title="加载中" />
+    <c-icon name="Search" :size="20" title="搜索" />
+    <c-icon name="Paperclip" :size="20" title="添加附件" />
+    <c-icon name="Sparkles" :size="20" title="生成摘要" />
+    <c-icon name="BookmarkFilled" color="var(--ccui-primary)" :size="20" title="已收藏" />
+    <c-icon name="Loading" :size="20" spin title="加载中" />
   </div>
 </template>
 ```
@@ -40,7 +40,7 @@ import { ref } from 'vue'
 const saved = ref(false)
 </script>
 <template>
-  <cc-icon
+  <c-icon
     :name="saved ? 'BookmarkFilled' : 'Bookmark'"
     :title="saved ? '移除书签' : '添加书签'"
     :aria-pressed="saved"

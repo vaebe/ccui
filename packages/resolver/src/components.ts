@@ -8,6 +8,7 @@ export interface ComponentEntry {
 }
 
 interface Definition {
+  exportName?: string
   dir: string
   styleDir?: string
   hasStyle?: boolean
@@ -23,6 +24,11 @@ for (const [packageName, definitions] of Object.entries(manifest.packages)) {
     if (definition.imperative || definition.globalOnly) continue
     const { dir, styleDir = dir, hasStyle } = definition
     componentNames.push(name)
-    componentMap[name] = { exportName: name, packageName, styleDir, hasStyle }
+    componentMap[name] = {
+      exportName: definition.exportName ?? name.slice(manifest.prefix.length),
+      packageName,
+      styleDir,
+      hasStyle,
+    }
   }
 }

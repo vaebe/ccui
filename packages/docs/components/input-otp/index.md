@@ -1,6 +1,6 @@
 # InputOtp 一次性密码
 
-分格的一次性密码 / 验证码输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
+分格的一次性密码 / 验证码输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
 
 ## 何时使用
 
@@ -30,7 +30,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-otp v-model="value" @change="onChange" />
+  <c-input-otp v-model="value" @change="onChange" />
 </template>
 ```
 
@@ -55,8 +55,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-otp v-model="v1" :length="4" />
-  <cc-input-otp v-model="v2" :length="8" style="margin-top: 12px" />
+  <c-input-otp v-model="v1" :length="4" />
+  <c-input-otp v-model="v2" :length="8" style="margin-top: 12px" />
 </template>
 ```
 
@@ -81,8 +81,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-otp v-model="value" :length="4" :mask="true" />
-  <cc-input-otp v-model="value" :length="4" mask="#" style="margin-top: 12px" />
+  <c-input-otp v-model="value" :length="4" :mask="true" />
+  <c-input-otp v-model="value" :length="4" mask="#" style="margin-top: 12px" />
 </template>
 ```
 
@@ -110,8 +110,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-otp v-model="v1" type="text" :length="6" :formatter="upper" />
-  <cc-input-otp v-model="v2" :length="6" :formatter="digit" style="margin-top: 12px" />
+  <c-input-otp v-model="v1" type="text" :length="6" :formatter="upper" />
+  <c-input-otp v-model="v2" :length="6" :formatter="digit" style="margin-top: 12px" />
 </template>
 ```
 
@@ -123,8 +123,8 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-input-otp status="error" :length="6" />
-  <cc-input-otp status="warning" :length="6" style="margin-top: 12px" />
+  <c-input-otp status="error" :length="6" />
+  <c-input-otp status="warning" :length="6" style="margin-top: 12px" />
 </template>
 ```
 
@@ -136,15 +136,15 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-input-otp size="large" :length="4" />
-  <cc-input-otp :length="4" style="margin-top: 12px" />
-  <cc-input-otp size="small" :length="4" style="margin-top: 12px" />
+  <c-input-otp size="large" :length="4" />
+  <c-input-otp :length="4" style="margin-top: 12px" />
+  <c-input-otp size="small" :length="4" style="margin-top: 12px" />
 </template>
 ```
 
 :::
 
-## CcInputOtp 参数
+## InputOtp 参数
 
 | 参数         | 类型                         | 默认      | 说明                                                  |
 | ------------ | ---------------------------- | --------- | ----------------------------------------------------- |
@@ -160,7 +160,7 @@ export default defineComponent({
 | size         | `xs`、`sm`、`md`、`lg`、`xl` | `default` | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg |
 | status       | '' \| 'error' \| 'warning'   | ''        | 校验状态                                              |
 
-## CcInputOtp 事件
+## InputOtp 事件
 
 | 事件名            | 参数               | 说明                                       |
 | ----------------- | ------------------ | ------------------------------------------ |
@@ -187,7 +187,7 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-input-otp size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+  <c-input-otp size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
 </template>
 ```
 

@@ -3,17 +3,17 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { CcConfigProvider } from '../../config-provider'
+import { ConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
-import { CcDatePicker } from '../index'
+import { DatePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcForm, CcFormItem } from '../../form'
+import { Form, FormItem } from '../../form'
 
 const ns = useNamespace('date-picker', true)
 const wrappers: VueWrapper[] = []
 
 function mountDP(props: Record<string, unknown> = {}) {
-  const wrapper = mount(CcDatePicker, { props, attachTo: document.body })
+  const wrapper = mount(DatePicker, { props, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -195,8 +195,7 @@ describe('date-picker selection', () => {
     const Wrapper = defineComponent({
       setup() {
         const value = ref('2026-05-09')
-        return () =>
-          h(CcDatePicker, { modelValue: value.value, 'onUpdate:modelValue': (v: string) => (value.value = v) })
+        return () => h(DatePicker, { modelValue: value.value, 'onUpdate:modelValue': (v: string) => (value.value = v) })
       },
     })
     const wrapper = mount(Wrapper, { attachTo: document.body })
@@ -298,7 +297,7 @@ describe('date-picker editable input', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(CcDatePicker, {
+          h(DatePicker, {
             modelValue: model.value,
             format: format.value,
             picker: picker.value,
@@ -430,11 +429,11 @@ describe('date-picker size and status', () => {
   })
 })
 
-describe('date-picker CcForm integration', () => {
-  it('triggers CcFormItem.validate on blur', async () => {
+describe('date-picker Form integration', () => {
+  it('triggers FormItem.validate on blur', async () => {
     const onValidate = vi.fn(async () => true)
     const { formItemInjectionKey } = await import('../../form/src/form-types')
-    const wrapper = mount(CcDatePicker, {
+    const wrapper = mount(DatePicker, {
       attachTo: document.body,
       global: {
         provide: {
@@ -451,22 +450,18 @@ describe('date-picker CcForm integration', () => {
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
 
-  it('inherits validate status from CcFormItem', async () => {
+  it('inherits validate status from FormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ d: string }>({ d: '' })
         const rules = { d: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            CcForm,
+            Form,
             { model: model.value, rules },
             {
               default: () =>
-                h(
-                  CcFormItem,
-                  { name: 'd', prop: 'd' },
-                  { default: () => h(CcDatePicker, { modelValue: model.value.d }) },
-                ),
+                h(FormItem, { name: 'd', prop: 'd' }, { default: () => h(DatePicker, { modelValue: model.value.d }) }),
             },
           )
       },
@@ -475,7 +470,7 @@ describe('date-picker CcForm integration', () => {
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
     // 触发校验
-    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -508,17 +503,17 @@ describe('date-picker popup teleport', () => {
 })
 
 describe('date-picker locale', () => {
-  it('switches placeholder / weekdays / panel label / aria-labels to enUS via CcConfigProvider', async () => {
+  it('switches placeholder / weekdays / panel label / aria-labels to enUS via ConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { CcConfigProvider, CcDatePicker },
+        components: { ConfigProvider, DatePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <CcConfigProvider :locale="enUS">
-            <CcDatePicker model-value="2026-05-09" />
-          </CcConfigProvider>
+          <ConfigProvider :locale="enUS">
+            <DatePicker model-value="2026-05-09" />
+          </ConfigProvider>
         `,
       }),
       { attachTo: document.body },
@@ -1154,7 +1149,7 @@ describe('date-picker presets', () => {
     })
 
     it('suffixIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(CcDatePicker, {
+      const wrapper = mount(DatePicker, {
         props: { suffixIcon: 'my-calendar' },
         slots: { suffixIcon: () => h('span', { class: 'slot-suffix' }) },
         attachTo: document.body,
@@ -1315,7 +1310,7 @@ describe('date-picker M-B1 键盘导航', () => {
 
 describe('date-picker M-B1 cell slot', () => {
   it('cell slot 替换 cell 内容（date 面板）', async () => {
-    const wrapper = mount(CcDatePicker, {
+    const wrapper = mount(DatePicker, {
       props: { modelValue: '2026-05-09' },
       slots: {
         cell: `<template #cell="{ current, type }"><span class="my-cell">{{ type }}:{{ current.date() }}</span></template>`,
@@ -1330,7 +1325,7 @@ describe('date-picker M-B1 cell slot', () => {
   })
 
   it('cell slot 同时传递 type=month（month 面板）', async () => {
-    const wrapper = mount(CcDatePicker, {
+    const wrapper = mount(DatePicker, {
       props: { picker: 'month', modelValue: '2026-05' },
       slots: {
         cell: `<template #cell="{ current, type }"><span class="my-cell">{{ type }}-{{ current.month() + 1 }}</span></template>`,
@@ -1348,7 +1343,7 @@ describe('date-picker M-B1 cell slot', () => {
 
 describe('date-picker M-B1 extra-footer slot', () => {
   it('extra-footer slot 渲染 footer 容器（即使未启用 showTime）', async () => {
-    const wrapper = mount(CcDatePicker, {
+    const wrapper = mount(DatePicker, {
       props: { modelValue: '2026-05-09' },
       slots: {
         'extra-footer': `<span class="my-extra">以下单时间为准</span>`,
@@ -1365,7 +1360,7 @@ describe('date-picker M-B1 extra-footer slot', () => {
   })
 
   it('extra-footer + showTime 同时渲染（extra-footer 上、actions 下）', async () => {
-    const wrapper = mount(CcDatePicker, {
+    const wrapper = mount(DatePicker, {
       props: { modelValue: '2026-05-09 12:00:00', showTime: true },
       slots: {
         'extra-footer': `<span class="my-extra">提示文案</span>`,
@@ -1429,14 +1424,14 @@ it('updates a themed detached panel in place when language changes and preserves
     defineComponent({
       setup: () => () =>
         h(
-          CcConfigProvider,
+          ConfigProvider,
           {
             theme: { palette: 'clay', mode: 'dark' },
             locale: english.value ? enUS : undefined,
           },
           {
             default: () =>
-              h(CcDatePicker, {
+              h(DatePicker, {
                 modelValue: '2026-05-09',
                 popupAppendToBody: true,
                 ui: { input: 'appointment', popup: 'schedule' },

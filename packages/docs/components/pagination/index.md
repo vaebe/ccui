@@ -16,7 +16,7 @@ const current = ref(1)
 </script>
 
 <template>
-  <cc-pagination :ui="{ item: 'page-number' }" v-model:current="current" :total="100" />
+  <c-pagination :ui="{ item: 'page-number' }" v-model:current="current" :total="100" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前第 {{ current }} 页</p>
 </template>
 ```
@@ -31,8 +31,8 @@ const current = ref(1)
 
 ```vue
 <template>
-  <cc-pagination :total="500" :current="1" :page-size="20" show-total />
-  <cc-pagination
+  <c-pagination :total="500" :current="1" :page-size="20" show-total />
+  <c-pagination
     style="margin-top: 12px"
     :total="500"
     :current="2"
@@ -59,7 +59,7 @@ const size = ref(20)
 </script>
 
 <template>
-  <cc-pagination
+  <c-pagination
     v-model:current="current"
     v-model:page-size="size"
     :total="500"
@@ -81,7 +81,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <cc-pagination :total="800" :current="3" :page-size="20" show-quick-jumper show-total />
+  <c-pagination :total="800" :current="3" :page-size="20" show-quick-jumper show-total />
 </template>
 ```
 
@@ -95,7 +95,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <cc-pagination :total="200" :current="1" simple />
+  <c-pagination :total="200" :current="1" simple />
 </template>
 ```
 
@@ -109,7 +109,7 @@ const size = ref(20)
 
 ```vue
 <template>
-  <cc-pagination :total="100" :current="1" size="small" show-total />
+  <c-pagination :total="100" :current="1" size="small" show-total />
 </template>
 ```
 
@@ -123,8 +123,8 @@ const size = ref(20)
 
 ```vue
 <template>
-  <cc-pagination :total="100" :current="1" disabled />
-  <cc-pagination :total="5" :page-size="10" hide-on-single-page />
+  <c-pagination :total="100" :current="1" disabled />
+  <c-pagination :total="5" :page-size="10" hide-on-single-page />
   <p style="color: var(--ccui-color-text-secondary)">↑ 上方 disabled，下方因只有 1 页被隐藏</p>
 </template>
 ```

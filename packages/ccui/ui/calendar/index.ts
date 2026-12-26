@@ -6,7 +6,7 @@ Calendar.install = function (app: App): void {
   register(app, Calendar)
 }
 
-export { Calendar as CcCalendar }
+export { Calendar }
 
 export default {
   title: 'Calendar 日历',

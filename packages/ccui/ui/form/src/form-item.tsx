@@ -46,7 +46,7 @@ import './form.scss'
 let formItemId = 0
 
 export default defineComponent({
-  name: 'CcFormItem',
+  name: 'CFormItem',
   props: formItemProps,
   setup(props: FormItemProps, { expose, slots }) {
     const ns = useNamespace('form-item')

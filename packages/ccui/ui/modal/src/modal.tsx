@@ -20,7 +20,7 @@ function isClosableObject(value: unknown): value is ModalClosableObject {
 let modalIdCounter = 0
 
 export default defineComponent({
-  name: 'CcModal',
+  name: 'CModal',
   inheritAttrs: false,
   props: modalProps,
   emits: ['update:visible', 'ok', 'cancel', 'close', 'open', 'opened', 'closed', 'after-open-change'],

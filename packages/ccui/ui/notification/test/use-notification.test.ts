@@ -151,10 +151,10 @@ describe('useNotification', () => {
 })
 
 it('keeps the local theme during updates and discards notifications on holder teardown', async () => {
-  const { CcConfigProvider } = await import('../../config-provider')
+  const { ConfigProvider } = await import('../../config-provider')
   const { notification, holder } = useNotification()
   const mountHost = () =>
-    mount(CcConfigProvider, {
+    mount(ConfigProvider, {
       props: { theme: { palette: 'clay', mode: 'dark' }, motion: false },
       slots: { default: () => h(holder) },
     })

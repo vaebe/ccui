@@ -9,7 +9,7 @@ const BREADCRUMB_KEY = Symbol('breadcrumb')
 
 /** 判断 VNode 是否为库内 BreadcrumbItem，以保留组件自身输出的 li。 */
 const isBreadcrumbItemVNode = (vnode: VNode) =>
-  typeof vnode.type === 'object' && vnode.type !== null && (vnode.type as { name?: string }).name === 'CcBreadcrumbItem'
+  typeof vnode.type === 'object' && vnode.type !== null && (vnode.type as { name?: string }).name === 'CBreadcrumbItem'
 
 interface BreadcrumbSlotEntry {
   /** 实际声明的可渲染节点；Fragment 与数组已在收集阶段展开。 */
@@ -51,7 +51,7 @@ const collectSlotEntries = (children: VNodeChild): BreadcrumbSlotEntry[] => {
 }
 
 export const Breadcrumb = defineComponent({
-  name: 'CcBreadcrumb',
+  name: 'CBreadcrumb',
   props: breadcrumbProps,
   setup(props: BreadcrumbProps, { slots }) {
     const ns = useNamespace('breadcrumb')
@@ -133,7 +133,7 @@ export const Breadcrumb = defineComponent({
 })
 
 export const BreadcrumbItem = defineComponent({
-  name: 'CcBreadcrumbItem',
+  name: 'CBreadcrumbItem',
   props: {
     ...breadcrumbItemProps,
     // Breadcrumb 内部注入的末项状态；不属于公开 BreadcrumbItemProps，也不会透传到 DOM。

@@ -72,7 +72,7 @@ function ensureContainer(placement: MessagePlacement) {
   containers.set(placement, el)
 
   const Container: Component = {
-    name: `CcMessageContainer-${placement}`,
+    name: `CMessageContainer-${placement}`,
     setup() {
       const onDestroy = (id: string) => {
         const arr = lists[placement]

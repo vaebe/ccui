@@ -7,7 +7,7 @@ import { checkableTagGroupInjectionKey, checkableTagProps } from './checkable-ta
 import './checkable-tag.scss'
 
 export default defineComponent({
-  name: 'CcCheckableTag',
+  name: 'CCheckableTag',
   inheritAttrs: false,
   props: checkableTagProps,
   emits: ['update:checked', 'change'],

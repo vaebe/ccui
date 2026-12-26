@@ -47,7 +47,7 @@ function mapConfigSize(size: 'small' | 'middle' | 'large' | undefined): IconSize
 }
 
 export default defineComponent({
-  name: 'CcIcon',
+  name: 'CIcon',
   inheritAttrs: false,
   props: iconProps,
   emits: ['click'],

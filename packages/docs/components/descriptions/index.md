@@ -15,7 +15,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="用户信息"
     :items="[
       { label: '用户名', value: 'Alice' },
@@ -39,7 +39,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="订阅详情"
     bordered
     :column="2"
@@ -63,7 +63,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     bordered
     :column="3"
     :items="[
@@ -88,7 +88,7 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 6px">small</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     size="small"
     :column="3"
@@ -100,7 +100,7 @@
   />
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 6px">default</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     :column="3"
     :items="[
@@ -111,7 +111,7 @@
   />
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 6px">middle</p>
-  <cc-descriptions
+  <c-descriptions
     bordered
     size="middle"
     :column="3"
@@ -134,7 +134,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     title="商品详情"
     layout="vertical"
     bordered
@@ -158,7 +158,7 @@
 
 ```vue
 <template>
-  <cc-descriptions
+  <c-descriptions
     :colon="false"
     :column="2"
     :items="[
@@ -181,7 +181,7 @@
 
 ## API
 
-### CcDescriptions Props
+### Descriptions Props
 
 | 参数     | 类型                               | 默认值         | 说明               |
 | -------- | ---------------------------------- | -------------- | ------------------ |
@@ -192,9 +192,9 @@
 | size     | `'small' \| 'default' \| 'middle'` | `'default'`    | 尺寸               |
 | layout   | `'horizontal' \| 'vertical'`       | `'horizontal'` | label / value 排布 |
 | colon    | boolean                            | `true`         | 显示冒号           |
-| items    | `CcDescriptionsItem[]`             | —              | 描述项数据         |
+| items    | `CDescriptionsItem[]`              | —              | 描述项数据         |
 
-### CcDescriptionsItem
+### DescriptionsItem
 
 | 字段         | 类型               | 说明             |
 | ------------ | ------------------ | ---------------- |
@@ -210,5 +210,5 @@
 
 通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
 
-- `CcDescriptions` 支持 `root`、`header`、`title`、`extra`、`view`、`row`、`cell`、`label`、`content`。
-- `CcDescriptionsItem` 支持 `root`、`label`、`content`。
+- `CDescriptions` 支持 `root`、`header`、`title`、`extra`、`view`、`row`、`cell`、`label`、`content`。
+- `CDescriptionsItem` 支持 `root`、`label`、`content`。

@@ -33,7 +33,8 @@ export const createAutoImportedComponent = async (dirName) => {
   const writes = []
   for (const [name, entry] of Object.entries(manifest.packages['@vaebe/ccui'])) {
     if (entry.dir !== dirName || entry.imperative || entry.globalOnly) continue
-    const fileStr = `${importStyle}\nexport { ${name} as default } from '../../${dirName}/index.es.js'`
+    const local = entry.exportName ?? name.slice(manifest.prefix.length)
+    const fileStr = `${importStyle}\nexport { ${local} as default } from '../../${dirName}/index.es.js'`
     writes.push(outputFile(path.resolve(outputNuxtDir, `components/${name}.js`), fileStr))
   }
   await Promise.all(writes)

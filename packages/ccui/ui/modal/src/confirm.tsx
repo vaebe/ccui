@@ -9,7 +9,7 @@ import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { InfoCircle } from '@vaebe/ccui-icons/icons/info-circle'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { canUseDom } from '../../shared/utils/overlay'
-import CcModal from './modal'
+import Modal from './modal'
 
 interface ParentContext {
   provides?: Record<string | symbol, unknown>
@@ -72,7 +72,7 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
   activeInstances.add(handle)
 
   const Inner = defineComponent({
-    name: 'CcModalConfirmInner',
+    name: 'CModalConfirmInner',
     setup() {
       const cfg = useConfig()
       const onClosed = () => {
@@ -180,7 +180,7 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
         )
 
         return h(
-          CcModal,
+          Modal,
           {
             visible: open.value,
             'aria-label': typeof state.title === 'string' ? state.title : undefined,

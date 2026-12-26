@@ -2,7 +2,7 @@
 import { onMounted, ref, watchEffect } from 'vue'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import { CcConfigProvider } from '@vaebe/ccui/ui/vue-ccui'
+import { ConfigProvider } from '@vaebe/ccui/ui/vue-ccui'
 import { Palette } from '@vaebe/ccui-icons'
 
 const { isDark } = useData()
@@ -37,7 +37,7 @@ function togglePalette() {
 </script>
 
 <template>
-  <CcConfigProvider :theme="{ palette, mode }">
+  <ConfigProvider :theme="{ palette, mode }">
     <DefaultTheme.Layout>
       <template #nav-bar-content-after>
         <button
@@ -53,7 +53,7 @@ function togglePalette() {
         </button>
       </template>
     </DefaultTheme.Layout>
-  </CcConfigProvider>
+  </ConfigProvider>
 </template>
 
 <style scoped>

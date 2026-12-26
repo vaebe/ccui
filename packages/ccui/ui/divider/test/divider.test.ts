@@ -1,7 +1,7 @@
 import { shallowMount } from '@vue/test-utils'
 import { describe, expect, it } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcDivider } from '../index'
+import { Divider } from '../index'
 
 const ns = useNamespace('divider', true)
 const baseClass = ns.b()
@@ -9,7 +9,7 @@ const verticalClass = ns.m('vertical')
 
 describe('divider', () => {
   it('dom', async () => {
-    const wrapper = shallowMount(CcDivider)
+    const wrapper = shallowMount(Divider)
 
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
 
@@ -17,7 +17,7 @@ describe('divider', () => {
   })
 
   it('props', async () => {
-    const wrapper = shallowMount(CcDivider, {
+    const wrapper = shallowMount(Divider, {
       props: {
         direction: 'vertical',
       },
@@ -29,7 +29,7 @@ describe('divider', () => {
   })
 
   it('slots', async () => {
-    const wrapper = shallowMount(CcDivider, {
+    const wrapper = shallowMount(Divider, {
       slots: {
         default: '上海',
       },
@@ -41,7 +41,7 @@ describe('divider', () => {
   })
 
   it('exposes separator semantics and forwards root attrs', () => {
-    const wrapper = shallowMount(CcDivider, {
+    const wrapper = shallowMount(Divider, {
       attrs: {
         id: 'section-divider',
         'aria-label': '内容分隔线',

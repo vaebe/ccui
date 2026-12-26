@@ -16,10 +16,10 @@
 
 ```vue
 <template>
-  <cc-card header="基础卡片" :ui="{ body: 'summary' }">
+  <c-card header="基础卡片" :ui="{ body: 'summary' }">
     我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，
     直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-  </cc-card>
+  </c-card>
 </template>
 ```
 
@@ -33,9 +33,9 @@
 
 ```vue
 <template>
-  <cc-card header="一直显示阴影" style="margin-bottom: 12px"> shadow="always" </cc-card>
-  <cc-card shadow="hover" header="鼠标悬停时显示阴影" style="margin-bottom: 12px"> shadow="hover" </cc-card>
-  <cc-card shadow="never" header="不显示阴影"> shadow="never" </cc-card>
+  <c-card header="一直显示阴影" style="margin-bottom: 12px"> shadow="always" </c-card>
+  <c-card shadow="hover" header="鼠标悬停时显示阴影" style="margin-bottom: 12px"> shadow="hover" </c-card>
+  <c-card shadow="never" header="不显示阴影"> shadow="never" </c-card>
 </template>
 ```
 
@@ -49,15 +49,15 @@
 
 ```vue
 <template>
-  <cc-card>
+  <c-card>
     <template #header>
       <div style="display: flex; align-items: center; justify-content: space-between">
         <span style="font-weight: 500">最近订单</span>
-        <cc-button type="text">查看全部</cc-button>
+        <c-button type="text">查看全部</c-button>
       </div>
     </template>
     最近 7 天产生订单 32 笔，金额 ¥12,840。
-  </cc-card>
+  </c-card>
 </template>
 ```
 
@@ -71,9 +71,9 @@
 
 ```vue
 <template>
-  <cc-card>
+  <c-card>
     <p style="margin: 0">没有标题的纯内容卡片，常用作信息聚合面板。</p>
-  </cc-card>
+  </c-card>
 </template>
 ```
 
@@ -87,15 +87,15 @@
 
 ```vue
 <template>
-  <cc-card header="紧凑模式" :body-style="{ padding: '8px 12px' }" style="margin-bottom: 12px">
+  <c-card header="紧凑模式" :body-style="{ padding: '8px 12px' }" style="margin-bottom: 12px">
     body padding 改为 8px 12px
-  </cc-card>
-  <cc-card header="去掉内边距" :body-style="{ padding: '0' }">
+  </c-card>
+  <c-card header="去掉内边距" :body-style="{ padding: '0' }">
     <img
       src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
       style="display: block; width: 100%"
     />
-  </cc-card>
+  </c-card>
 </template>
 ```
 
@@ -103,47 +103,47 @@
 
 ## 卡片栅格
 
-配合 `cc-row` / `cc-col` 实现卡片栅格，常见于仪表盘。
+配合 `c-row` / `c-col` 实现卡片栅格，常见于仪表盘。
 
 :::demo
 
 ```vue
 <template>
-  <cc-row :gutter="12">
-    <cc-col :span="8">
-      <cc-card header="今日订单">128</cc-card>
-    </cc-col>
-    <cc-col :span="8">
-      <cc-card header="今日访客">2,408</cc-card>
-    </cc-col>
-    <cc-col :span="8">
-      <cc-card header="今日 GMV">¥38,420</cc-card>
-    </cc-col>
-  </cc-row>
+  <c-row :gutter="12">
+    <c-col :span="8">
+      <c-card header="今日订单">128</c-card>
+    </c-col>
+    <c-col :span="8">
+      <c-card header="今日访客">2,408</c-card>
+    </c-col>
+    <c-col :span="8">
+      <c-card header="今日 GMV">¥38,420</c-card>
+    </c-col>
+  </c-row>
 </template>
 ```
 
 :::
 
-## 卡片元数据（cc-card-meta）
+## 卡片元数据（c-card-meta）
 
-`<cc-card-meta>` 提供「头像 + 标题 + 描述」标准三段元素，常用于商品 / 用户 / 文章卡片。
+`<c-card-meta>` 提供「头像 + 标题 + 描述」标准三段元素，常用于商品 / 用户 / 文章卡片。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 16px; flex-wrap: wrap">
-    <cc-card style="width: 240px" :body-style="{ padding: '16px' }">
+    <c-card style="width: 240px" :body-style="{ padding: '16px' }">
       <div
         style="width: 100%; height: 120px; border-radius: 4px; margin-bottom: 12px; background: linear-gradient(135deg, #1677ff 0%, #69c0ff 100%); display: flex; align-items: center; justify-content: center; color: var(--ccui-color-text-light-solid); font-size: 20px; font-weight: 500"
       >
         Vue 3
       </div>
-      <cc-card-meta title="Vue 3 实战课" description="60 节系统课程，附完整源码" />
-    </cc-card>
-    <cc-card style="width: 240px" :body-style="{ padding: '16px' }">
-      <cc-card-meta title="张三 · 前端工程师" description="3 年 Vue 经验 / 北京">
+      <c-card-meta title="Vue 3 实战课" description="60 节系统课程，附完整源码" />
+    </c-card>
+    <c-card style="width: 240px" :body-style="{ padding: '16px' }">
+      <c-card-meta title="张三 · 前端工程师" description="3 年 Vue 经验 / 北京">
         <template #avatar>
           <div
             style="width: 48px; height: 48px; border-radius: 50%; background: var(--ccui-color-primary); color: var(--ccui-color-text-light-solid); display: flex; align-items: center; justify-content: center; font-size: 20px"
@@ -151,8 +151,8 @@
             张
           </div>
         </template>
-      </cc-card-meta>
-    </cc-card>
+      </c-card-meta>
+    </c-card>
   </div>
 </template>
 ```
@@ -161,20 +161,20 @@
 
 ## 卡片底部操作
 
-用 default slot 内部把内容与操作行分两段；`cc-divider` 隔开，操作按钮在同一行等宽排列。
+用 default slot 内部把内容与操作行分两段；`c-divider` 隔开，操作按钮在同一行等宽排列。
 
 :::demo
 
 ```vue
 <template>
-  <cc-card header="确认删除" style="max-width: 360px">
+  <c-card header="确认删除" style="max-width: 360px">
     <p style="margin: 0">即将删除 3 条记录，删除后无法恢复。</p>
-    <cc-divider style="margin: 16px 0 12px" />
+    <c-divider style="margin: 16px 0 12px" />
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-      <cc-button>取消</cc-button>
-      <cc-button type="primary" danger>确认删除</cc-button>
+      <c-button>取消</c-button>
+      <c-button type="primary" danger>确认删除</c-button>
     </div>
-  </cc-card>
+  </c-card>
 </template>
 ```
 
@@ -188,13 +188,13 @@
 
 ```vue
 <template>
-  <cc-row :gutter="12">
-    <cc-col v-for="i in 4" :key="i" :span="6">
-      <cc-card shadow="hover" :header="`方案 ${i}`" :body-style="{ padding: '12px' }" style="cursor: pointer">
+  <c-row :gutter="12">
+    <c-col v-for="i in 4" :key="i" :span="6">
+      <c-card shadow="hover" :header="`方案 ${i}`" :body-style="{ padding: '12px' }" style="cursor: pointer">
         <p style="margin: 0; color: var(--ccui-color-text-secondary)">点击查看详情 / 移动到上方变高亮</p>
-      </cc-card>
-    </cc-col>
-  </cc-row>
+      </c-card>
+    </c-col>
+  </c-row>
 </template>
 ```
 
@@ -227,4 +227,4 @@
 
 通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
 
-- `CcCard` 支持 `root`、`cover`、`header`、`body`。
+- `CCard` 支持 `root`、`cover`、`header`、`body`。

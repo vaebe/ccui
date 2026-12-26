@@ -40,7 +40,7 @@ function clamp(n: number, min: number, max: number): number {
 }
 
 export default defineComponent({
-  name: 'CcCarousel',
+  name: 'CCarousel',
   props: carouselProps,
   emits: ['update:modelValue', 'change', 'afterChange'],
   setup(props: CarouselProps, { slots, emit, expose, attrs }) {

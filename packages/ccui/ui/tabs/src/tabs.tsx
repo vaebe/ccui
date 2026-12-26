@@ -6,7 +6,7 @@ import { tabsInjectionKey, tabsProps } from './tabs-types'
 import './tabs.scss'
 
 export default defineComponent({
-  name: 'CcTabs',
+  name: 'CTabs',
   props: tabsProps,
   emits: ['change', 'update:modelValue'],
   setup(props: TabsProps, { slots, emit }) {

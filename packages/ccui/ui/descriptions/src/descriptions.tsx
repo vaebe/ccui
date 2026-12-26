@@ -29,7 +29,7 @@ function resolveFromSlots(children: VNode[] | undefined): ResolvedItem[] {
   return flat
     .filter((c) => {
       const type = c.type as { name?: string } | undefined
-      return type?.name === 'CcDescriptionsItem'
+      return type?.name === 'CDescriptionsItem'
     })
     .map((c) => {
       const props = (c.props ?? {}) as Record<string, unknown>
@@ -96,7 +96,7 @@ function chunkRows(items: ResolvedItem[], column: number): ResolvedItem[][] {
 }
 
 export default defineComponent({
-  name: 'CcDescriptions',
+  name: 'CDescriptions',
   props: descriptionsProps,
   setup(props: DescriptionsProps, { slots, attrs }) {
     const ns = useNamespace('descriptions')

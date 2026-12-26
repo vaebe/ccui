@@ -1,10 +1,10 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { CcConfigProvider } from '../../config-provider'
+import { ConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcImage } from '../index'
+import { Image } from '../index'
 
 const ns = useNamespace('image', true)
 
@@ -16,14 +16,14 @@ describe('image', () => {
   })
 
   it('renders placeholder while loading', () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png' },
     })
     expect(wrapper.find(ns.e('placeholder')).exists()).toBe(true)
   })
 
   it('emits load event when image loads', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png' },
     })
     const img = wrapper.find('img')
@@ -32,7 +32,7 @@ describe('image', () => {
   })
 
   it('shows error fallback on error', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/bad.png', fallback: '/fallback.png' },
     })
     await wrapper.find('img').trigger('error')
@@ -43,7 +43,7 @@ describe('image', () => {
   })
 
   it('falls back to the error UI when the fallback resource also fails', async () => {
-    const wrapper = mount(CcImage, { props: { src: '/bad.png', fallback: '/also-bad.png' } })
+    const wrapper = mount(Image, { props: { src: '/bad.png', fallback: '/also-bad.png' } })
     await wrapper.find('img').trigger('error')
     await nextTick()
     await wrapper.find(ns.e('error')).find('img').trigger('error')
@@ -53,7 +53,7 @@ describe('image', () => {
   })
 
   it('resets fallback failure when the source changes', async () => {
-    const wrapper = mount(CcImage, { props: { src: '/bad.png', fallback: '/also-bad.png' } })
+    const wrapper = mount(Image, { props: { src: '/bad.png', fallback: '/also-bad.png' } })
     await wrapper.find('img').trigger('error')
     await nextTick()
     await wrapper.find(ns.e('error')).find('img').trigger('error')
@@ -65,7 +65,7 @@ describe('image', () => {
   })
 
   it('applies width and height styles', () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png', width: 100, height: '50px' },
     })
     const style = wrapper.find(ns.b()).attributes('style') ?? ''
@@ -74,7 +74,7 @@ describe('image', () => {
   })
 
   it('forwards root attrs and exposes keyboard preview semantics', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       attrs: { id: 'photo', 'aria-label': 'Photo' },
       props: { src: '/foo.png', preview: true },
       attachTo: document.body,
@@ -90,7 +90,7 @@ describe('image', () => {
   })
 
   it('emits click on image click', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png' },
     })
     const img = wrapper.find('img')
@@ -100,7 +100,7 @@ describe('image', () => {
   })
 
   it('opens preview after loaded image click and supports toolbar actions', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png', preview: true, alt: 'preview image' },
       attachTo: document.body,
     })
@@ -132,7 +132,7 @@ describe('image', () => {
   })
 
   it('releases the dialog and restores scrolling when preview is disabled while open', async () => {
-    const wrapper = mount(CcImage, { props: { src: 'photo.png', preview: true }, attachTo: document.body })
+    const wrapper = mount(Image, { props: { src: 'photo.png', preview: true }, attachTo: document.body })
     const overflow = document.body.style.overflow
     await wrapper.get('img').trigger('load')
     await wrapper.get('img').trigger('click')
@@ -144,7 +144,7 @@ describe('image', () => {
   })
 
   it('closes preview with Escape and restores focus to the source image', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png', preview: true, alt: 'preview image' },
       attachTo: document.body,
     })
@@ -165,7 +165,7 @@ describe('image', () => {
   })
 
   it('renders custom placeholder and error slots', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/bad.png' },
       slots: {
         placeholder: '<span class="custom-placeholder">loading</span>',
@@ -193,7 +193,7 @@ describe('image', () => {
     }
     vi.stubGlobal('IntersectionObserver', MockIntersectionObserver)
 
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/lazy.png', lazy: true, rootMargin: '20px' },
     })
 
@@ -212,7 +212,7 @@ describe('image', () => {
 
   it('loads lazy image immediately when IntersectionObserver is unavailable', async () => {
     vi.stubGlobal('IntersectionObserver', undefined)
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/fallback-lazy.png', lazy: true },
     })
     await nextTick()
@@ -221,7 +221,7 @@ describe('image', () => {
   })
 
   it('resets loading state and src when src prop changes', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/first.png' },
     })
 
@@ -236,7 +236,7 @@ describe('image', () => {
   })
 
   it('does not open preview before image is loaded', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png', preview: true },
       attachTo: document.body,
     })
@@ -249,7 +249,7 @@ describe('image', () => {
   })
 
   it('renders zhCN loading/error text by default', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png' },
     })
     expect(wrapper.find(ns.e('loading')).text()).toBe('加载中')
@@ -259,16 +259,16 @@ describe('image', () => {
     expect(wrapper.find(ns.e('error')).text()).toBe('加载失败')
   })
 
-  it('switches to enUS loading/error text via CcConfigProvider', async () => {
+  it('switches to enUS loading/error text via ConfigProvider', async () => {
     const wrapper = mount({
-      components: { CcConfigProvider, CcImage },
+      components: { ConfigProvider, Image },
       data() {
         return { enUS }
       },
       template: `
-        <CcConfigProvider :locale="enUS">
-          <cc-image src="/foo.png" />
-        </CcConfigProvider>
+        <ConfigProvider :locale="enUS">
+          <Image src="/foo.png" />
+        </ConfigProvider>
       `,
     })
     expect(wrapper.find(ns.e('loading')).text()).toBe('Loading')
@@ -279,7 +279,7 @@ describe('image', () => {
   })
 
   it('clamps preview zoom out and closes from toolbar button', async () => {
-    const wrapper = mount(CcImage, {
+    const wrapper = mount(Image, {
       props: { src: '/foo.png', preview: true },
       attachTo: document.body,
     })
@@ -305,14 +305,14 @@ describe('image', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', () => {
-      const wrapper = mount(CcImage, {
+      const wrapper = mount(Image, {
         props: { src: '/foo.png', classNames: { root: 'my-root' } },
       })
       expect(wrapper.find('.ccui-image').classes()).toContain('my-root')
     })
 
     it('styles.root 注入到根节点 style', () => {
-      const wrapper = mount(CcImage, {
+      const wrapper = mount(Image, {
         props: { src: '/foo.png', styles: { root: { color: 'red' } } },
       })
       expect(wrapper.find('.ccui-image').attributes('style') || '').toContain('red')

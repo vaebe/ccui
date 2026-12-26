@@ -2,12 +2,12 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcPopconfirm } from '../index'
+import { Popconfirm } from '../index'
 
 const ns = useNamespace('popconfirm', true)
 
 function makeWrapper(props: Record<string, unknown> = {}) {
-  return mount(CcPopconfirm, {
+  return mount(Popconfirm, {
     props: {
       title: 'Are you sure?',
       visible: true,
@@ -79,7 +79,7 @@ describe('popconfirm', () => {
   })
 
   it('renders title via slot over prop', async () => {
-    const wrapper = mount(CcPopconfirm, {
+    const wrapper = mount(Popconfirm, {
       props: { title: 'fallback', visible: true },
       slots: {
         default: '<button>Trigger</button>',
@@ -94,7 +94,7 @@ describe('popconfirm', () => {
   })
 
   it('renders description and actions slots', async () => {
-    const wrapper = mount(CcPopconfirm, {
+    const wrapper = mount(Popconfirm, {
       props: { title: 'fallback', visible: true },
       slots: {
         default: '<button>Trigger</button>',
@@ -149,7 +149,7 @@ describe('popconfirm', () => {
   })
 
   it('打开后将焦点移入弹层，并在操作按钮间循环 Tab', async () => {
-    const wrapper = mount(CcPopconfirm, {
+    const wrapper = mount(Popconfirm, {
       props: { title: '确认删除？' },
       slots: { default: '<button class="real-trigger">删除</button>' },
       attachTo: document.body,
@@ -196,7 +196,7 @@ describe('popconfirm', () => {
   })
 
   it('在弹层内按 Escape 关闭并将焦点恢复到真实 trigger', async () => {
-    const wrapper = mount(CcPopconfirm, {
+    const wrapper = mount(Popconfirm, {
       props: { title: '确认删除？' },
       slots: { default: '<button class="real-trigger">删除</button>' },
       attachTo: document.body,
@@ -218,7 +218,7 @@ describe('popconfirm', () => {
   })
 
   it('opens from internal state in click mode and respects disabled state', async () => {
-    const wrapper = mount(CcPopconfirm, {
+    const wrapper = mount(Popconfirm, {
       props: { title: 'Open me', visible: undefined },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -231,7 +231,7 @@ describe('popconfirm', () => {
     expect(wrapper.emitted('update:visible')?.[0]).toEqual([true])
     wrapper.unmount()
 
-    const disabled = mount(CcPopconfirm, {
+    const disabled = mount(Popconfirm, {
       props: { title: 'Disabled', disabled: true, visible: undefined },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -244,7 +244,7 @@ describe('popconfirm', () => {
 
   describe('visible 控制', () => {
     it('visible=true 显示浮层', async () => {
-      const wrapper = mount(CcPopconfirm, {
+      const wrapper = mount(Popconfirm, {
         props: { visible: true, title: '确认删除？' },
         slots: { default: '<button>删除</button>' },
         attachTo: document.body,
@@ -255,7 +255,7 @@ describe('popconfirm', () => {
     })
 
     it('visible=false 隐藏浮层', async () => {
-      const wrapper = mount(CcPopconfirm, {
+      const wrapper = mount(Popconfirm, {
         props: { visible: false, title: '隐藏' },
         slots: { default: '<button>X</button>' },
         attachTo: document.body,
@@ -266,7 +266,7 @@ describe('popconfirm', () => {
     })
 
     it('update:visible 同步触发', async () => {
-      const wrapper = mount(CcPopconfirm, {
+      const wrapper = mount(Popconfirm, {
         props: { title: 'X' },
         slots: { default: '<button>btn</button>' },
         attachTo: document.body,

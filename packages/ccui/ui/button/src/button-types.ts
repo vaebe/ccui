@@ -177,4 +177,4 @@ export interface ButtonGroupInjection {
   unstyled: Ref<boolean>
 }
 
-export const buttonGroupInjectionKey: InjectionKey<ButtonGroupInjection> = Symbol('CcButtonGroup')
+export const buttonGroupInjectionKey: InjectionKey<ButtonGroupInjection> = Symbol('CButtonGroup')

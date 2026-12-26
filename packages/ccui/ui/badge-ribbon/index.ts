@@ -6,7 +6,7 @@ BadgeRibbon.install = function (app: App): void {
   register(app, BadgeRibbon)
 }
 
-export { BadgeRibbon as CcBadgeRibbon }
+export { BadgeRibbon }
 
 export type { BadgeRibbonPlacement, BadgeRibbonProps } from './src/badge-ribbon-types'
 

@@ -1,9 +1,9 @@
 import type { HTMLAttributes } from 'vue'
 import type { SliderProps } from './slider-types'
 import { defineComponent, onBeforeUnmount, onUnmounted, ref } from 'vue'
-import { CcInputNumber } from '../../input-number'
+import { InputNumber } from '../../input-number'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcTooltip } from '../../tooltip'
+import { Tooltip } from '../../tooltip'
 import {
   useSliderCalculation,
   useSliderInput,
@@ -18,7 +18,7 @@ import { sliderProps } from './slider-types'
 import './slider.scss'
 
 export default defineComponent({
-  name: 'CcSlider',
+  name: 'CSlider',
   props: sliderProps,
   // change-complete：mouseup / touchend / 键盘释放 / click 后触发（拖动结束）
   // 当前 change 与 change-complete 同时触发；如未来需要拆分 every-tick change 与 interaction-end，会另开 batch
@@ -87,7 +87,7 @@ export default defineComponent({
       }
 
       return props.showTooltip ? (
-        <CcTooltip
+        <Tooltip
           content={getTooltipContent(index) ?? undefined}
           unstyled={props.unstyled}
           visible={getTooltipVisible(index)}
@@ -98,7 +98,7 @@ export default defineComponent({
           popperClass={props.tooltipClass}
         >
           <div {...buttonProps} />
-        </CcTooltip>
+        </Tooltip>
       ) : (
         <div {...buttonProps} />
       )
@@ -160,7 +160,7 @@ export default defineComponent({
         {/* 输入框 */}
         {this.showInput && !this.range && (
           <div class={this.ns.e('input')}>
-            <CcInputNumber
+            <InputNumber
               unstyled={this.unstyled}
               modelValue={this.currentValue as number}
               min={this.min}

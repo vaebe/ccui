@@ -21,7 +21,7 @@ import { findActiveMention, mentionsProps, normalizeMention } from './mentions-t
 import './mentions.scss'
 
 export default defineComponent({
-  name: 'CcMentions',
+  name: 'CMentions',
   inheritAttrs: false,
   props: mentionsProps,
   emits: ['update:modelValue', 'change', 'select', 'search', 'focus', 'blur'],

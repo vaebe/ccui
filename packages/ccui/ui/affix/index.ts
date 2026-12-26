@@ -6,7 +6,7 @@ Affix.install = function (app: App): void {
   register(app, Affix)
 }
 
-export { Affix as CcAffix }
+export { Affix }
 
 export default {
   title: 'Affix 固钉',

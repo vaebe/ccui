@@ -2,10 +2,10 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { CcCascader } from '../index'
+import { Cascader } from '../index'
 import { settleCascaderLoadData } from '../src/cascader'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcForm, CcFormItem } from '../../form'
+import { Form, FormItem } from '../../form'
 
 const ns = useNamespace('cascader', true)
 const wrappers: VueWrapper[] = []
@@ -50,7 +50,7 @@ const options = [
 ]
 
 function mountCascader(props: Record<string, unknown> = {}) {
-  const wrapper = mount(CcCascader, { props: { options, ...props }, attachTo: document.body })
+  const wrapper = mount(Cascader, { props: { options, ...props }, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -292,7 +292,7 @@ describe('cascader fieldNames', () => {
   ]
 
   it('uses custom fieldNames mapping', async () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: {
         options: customOptions,
         fieldNames: { label: 'l', value: 'v', children: 'kids' },
@@ -346,21 +346,21 @@ describe('cascader size and status', () => {
 })
 
 describe('cascader integrations', () => {
-  it('inherits validate status from CcFormItem', async () => {
+  it('inherits validate status from FormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ region: string[] | null }>({ region: null })
         const rules = { region: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            CcForm,
+            Form,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  CcFormItem,
+                  FormItem,
                   { name: 'region', prop: 'region' },
-                  { default: () => h(CcCascader, { options, modelValue: model.value.region }) },
+                  { default: () => h(Cascader, { options, modelValue: model.value.region }) },
                 ),
             },
           )
@@ -369,7 +369,7 @@ describe('cascader integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -380,21 +380,21 @@ describe('cascader integrations', () => {
     ).toBe(true)
   })
 
-  it('triggers CcFormItem blur validation when the input loses focus', async () => {
+  it('triggers FormItem blur validation when the input loses focus', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ region: string[] | null }>({ region: null })
         const rules = { region: [{ required: true, trigger: 'blur' as const, message: '请选择地区' }] }
         return () =>
           h(
-            CcForm,
+            Form,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  CcFormItem,
+                  FormItem,
                   { name: 'region', prop: 'region' },
-                  { default: () => h(CcCascader, { options, modelValue: model.value.region }) },
+                  { default: () => h(Cascader, { options, modelValue: model.value.region }) },
                 ),
             },
           )
@@ -429,7 +429,7 @@ describe('cascader integrations', () => {
       setup() {
         const value = ref<string[] | null>(null)
         return () =>
-          h(CcCascader, {
+          h(Cascader, {
             options,
             modelValue: value.value,
             'onUpdate:modelValue': (v: string[] | null) => (value.value = v),
@@ -450,7 +450,7 @@ describe('cascader integrations', () => {
 
 describe('cascader notFoundContent', () => {
   it('renders default notFoundContent when options is empty', async () => {
-    const wrapper = mount(CcCascader, { props: { options: [] }, attachTo: document.body })
+    const wrapper = mount(Cascader, { props: { options: [] }, attachTo: document.body })
     wrappers.push(wrapper)
     await wrapper.find(ns.e('input-wrap')).trigger('click')
     await nextTick()
@@ -458,7 +458,7 @@ describe('cascader notFoundContent', () => {
   })
 
   it('renders custom notFoundContent', async () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: { options: [], notFoundContent: 'No data here' },
       attachTo: document.body,
     })
@@ -772,7 +772,7 @@ describe('cascader multiple', () => {
     })
 
     it('suffixIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(CcCascader, {
+      const wrapper = mount(Cascader, {
         props: { options, suffixIcon: 'my-arrow' },
         slots: { suffixIcon: () => h('span', { class: 'slot-suffix' }) },
         attachTo: document.body,
@@ -787,7 +787,7 @@ describe('cascader multiple', () => {
     })
 
     it('expandIcon slot（嵌套节点展开箭头）优先级高于 prop', async () => {
-      const wrapper = mount(CcCascader, {
+      const wrapper = mount(Cascader, {
         props: { options, expandIcon: '›' },
         slots: { expandIcon: () => h('span', { class: 'slot-expand' }) },
         attachTo: document.body,
@@ -835,7 +835,7 @@ describe('cascader M-B4 maxTagCount / maxTagTextLength', () => {
   })
 
   it('#max-tag-placeholder slot 自定义折叠文案', () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: { options, multiple: true, modelValue: multi, maxTagCount: 1 },
       slots: {
         'max-tag-placeholder': (scope: { omittedValues: unknown[] }) => `还有 ${scope.omittedValues.length} 项`,
@@ -855,7 +855,7 @@ describe('cascader M-B4 maxTagCount / maxTagTextLength', () => {
         children: [{ value: 'g1', label: '非常非常长的城市名' }],
       },
     ]
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: {
         options: longOpts,
         multiple: true,
@@ -998,7 +998,7 @@ describe('cascader M-B4 showSearch.limit / sort', () => {
 
 describe('cascader M-B4 option / popup / searchOption slot', () => {
   it('#option slot 替换 item label 渲染', async () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: { options },
       slots: {
         option: (scope: { option: { label?: string } }) =>
@@ -1014,7 +1014,7 @@ describe('cascader M-B4 option / popup / searchOption slot', () => {
   })
 
   it('#popup slot 包裹整个 popup 内容', async () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: { options },
       slots: {
         popup: (scope: { default: () => unknown }) =>
@@ -1034,7 +1034,7 @@ describe('cascader M-B4 option / popup / searchOption slot', () => {
   })
 
   it('#searchOption slot 替换搜索结果渲染', async () => {
-    const wrapper = mount(CcCascader, {
+    const wrapper = mount(Cascader, {
       props: { options, showSearch: true },
       slots: {
         searchOption: (scope: { option: { label?: string }; query: string }) =>

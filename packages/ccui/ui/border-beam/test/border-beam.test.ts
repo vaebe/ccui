@@ -2,19 +2,19 @@ import { mount } from '@vue/test-utils'
 import { Fragment, h, nextTick } from 'vue'
 import { describe, expect, it, vi } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcCard } from '../../card'
-import { CcBorderBeam, borderBeamPresetKeys, borderBeamPresets } from '../index'
+import { Card } from '../../card'
+import { BorderBeam, borderBeamPresetKeys, borderBeamPresets } from '../index'
 
 const ns = useNamespace('border-beam', true)
 
 describe('border-beam', () => {
   it('mount component', () => {
-    const wrapper = mount(CcBorderBeam)
+    const wrapper = mount(BorderBeam)
     expect(wrapper.classes()).toContain('ccui-border-beam')
   })
 
   it('forwards root attrs without replacing generated CSS variables', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       attrs: { id: 'beam', 'aria-label': 'decorative border' },
     })
     expect(wrapper.attributes('id')).toBe('beam')
@@ -23,7 +23,7 @@ describe('border-beam', () => {
   })
 
   it('renders default slot content', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       slots: {
         default: '<div class="content">Beam Content</div>',
       },
@@ -33,17 +33,17 @@ describe('border-beam', () => {
   })
 
   it('renders the effect layer', () => {
-    const wrapper = mount(CcBorderBeam)
+    const wrapper = mount(BorderBeam)
     expect(wrapper.find(ns.e('effect')).exists()).toBeTruthy()
   })
 
   it('marks the effect layer as decorative (aria-hidden)', () => {
-    const wrapper = mount(CcBorderBeam)
+    const wrapper = mount(BorderBeam)
     expect(wrapper.find(ns.e('effect')).attributes('aria-hidden')).toBe('true')
   })
 
   it('places the slot content before the effect layer in DOM order', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       slots: { default: '<span class="content">inner</span>' },
     })
     const root = wrapper.element
@@ -52,10 +52,10 @@ describe('border-beam', () => {
     expect(root.lastElementChild?.classList.contains('ccui-border-beam__effect')).toBe(true)
   })
 
-  it('wraps a ccui CcCard without swallowing it', () => {
-    const wrapper = mount(CcBorderBeam, {
+  it('wraps a ccui Card without swallowing it', () => {
+    const wrapper = mount(BorderBeam, {
       slots: {
-        default: () => h(CcCard, { header: '智能助手' }, () => '流光卡片'),
+        default: () => h(Card, { header: '智能助手' }, () => '流光卡片'),
       },
     })
     expect(wrapper.find('.ccui-card').exists()).toBeTruthy()
@@ -64,13 +64,13 @@ describe('border-beam', () => {
   })
 
   it('uses the theme default gradient (no inline gradient var) when color is omitted', () => {
-    const wrapper = mount(CcBorderBeam)
+    const wrapper = mount(BorderBeam)
     const style = wrapper.attributes('style') || ''
     expect(style).not.toContain('--ccui-bb-beam-gradient')
   })
 
   it('builds the beam gradient from a single color (mapped into the first 70%)', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: { color: '#ff0000' },
     })
     const style = wrapper.attributes('style') || ''
@@ -78,7 +78,7 @@ describe('border-beam', () => {
   })
 
   it('builds the beam gradient from color stops scaled into the first 70%', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: {
         color: [
           { color: '#1677ff', percent: 0 },
@@ -95,7 +95,7 @@ describe('border-beam', () => {
   })
 
   it('fills the gradient end to 100% (mapped to 70%) when the last stop is below 100', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: {
         color: [
           { color: '#1677ff', percent: 0 },
@@ -111,7 +111,7 @@ describe('border-beam', () => {
   })
 
   it('injects default css variables onto container', () => {
-    const wrapper = mount(CcBorderBeam)
+    const wrapper = mount(BorderBeam)
     const style = wrapper.attributes('style') || ''
     expect(style).toContain('--ccui-bb-outset: 0px')
     expect(style).toContain('--ccui-bb-border-width: 1px')
@@ -123,7 +123,7 @@ describe('border-beam', () => {
   })
 
   it('injects css variables from props onto container', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: {
         borderWidth: 2,
         borderRadius: 12,
@@ -141,7 +141,7 @@ describe('border-beam', () => {
   })
 
   it('accepts string outset as-is', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: { outset: '1rem' },
     })
     const style = wrapper.attributes('style') || ''
@@ -149,7 +149,7 @@ describe('border-beam', () => {
   })
 
   it('accepts string size as-is', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: { size: '3rem' },
     })
     const style = wrapper.attributes('style') || ''
@@ -157,7 +157,7 @@ describe('border-beam', () => {
   })
 
   it('accepts CSS lengths for border width and non-uniform radius', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: { borderWidth: '0.125rem', borderRadius: '20px 20px 0 0' },
     })
     const style = wrapper.attributes('style') || ''
@@ -166,7 +166,7 @@ describe('border-beam', () => {
   })
 
   it('renders multiple beams with evenly distributed negative delays', () => {
-    const wrapper = mount(CcBorderBeam, { props: { count: 3, duration: 6 } })
+    const wrapper = mount(BorderBeam, { props: { count: 3, duration: 6 } })
     const effects = wrapper.findAll(ns.e('effect'))
     expect(effects).toHaveLength(3)
     expect(effects[0].attributes('style')).toContain('--ccui-bb-delay: 0s')
@@ -175,7 +175,7 @@ describe('border-beam', () => {
   })
 
   it('normalizes invalid count, duration and numeric lengths', () => {
-    const wrapper = mount(CcBorderBeam, {
+    const wrapper = mount(BorderBeam, {
       props: {
         count: Number.NaN,
         duration: 0,
@@ -195,7 +195,7 @@ describe('border-beam', () => {
 
   describe('asChild', () => {
     it('mounts effects into the single native child and forwards attrs', async () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         attachTo: document.body,
         attrs: { id: 'beam-host' },
         props: { asChild: true, count: 2 },
@@ -226,7 +226,7 @@ describe('border-beam', () => {
     })
 
     it('uses explicit outset and radius instead of inferred geometry', async () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true, outset: '0.5rem', borderRadius: '12px 12px 0 0' },
         slots: { default: () => h('div', { class: 'host', style: 'position: relative' }) },
       })
@@ -238,7 +238,7 @@ describe('border-beam', () => {
     })
 
     it('falls back from an invalid numeric outset without emitting NaN', async () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true, outset: Number.NaN },
         slots: { default: () => h('div', { class: 'host', style: 'position: relative' }) },
       })
@@ -250,9 +250,9 @@ describe('border-beam', () => {
     })
 
     it('supports a component with a single HTMLElement root', async () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true },
-        slots: { default: () => h(CcCard, { class: 'host', header: '卡片' }, () => '内容') },
+        slots: { default: () => h(Card, { class: 'host', header: '卡片' }, () => '内容') },
       })
       await nextTick()
 
@@ -264,7 +264,7 @@ describe('border-beam', () => {
     })
 
     it('keeps the beam inside hosts that clip overflowing children', async () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true, outset: 6 },
         slots: {
           default: () =>
@@ -313,7 +313,7 @@ describe('border-beam', () => {
           }) as CSSStyleDeclaration,
       )
 
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true },
         slots: {
           default: () =>
@@ -339,7 +339,7 @@ describe('border-beam', () => {
 
     it('preserves raw text when a Fragment contains more than one renderable child', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true },
         slots: {
           default: () => h(Fragment, null, ['前缀文本', h('div', { class: 'content' }, '元素文本')]),
@@ -349,32 +349,32 @@ describe('border-beam', () => {
       expect(wrapper.text()).toContain('前缀文本')
       expect(wrapper.text()).toContain('元素文本')
       expect(wrapper.find(ns.e('effect')).exists()).toBe(false)
-      expect(warn).toHaveBeenCalledWith('[ccui CcBorderBeam] asChild 需要唯一的元素或单根组件插槽。')
+      expect(warn).toHaveBeenCalledWith('[ccui BorderBeam] asChild 需要唯一的元素或单根组件插槽。')
       warn.mockRestore()
     })
 
     it('warns and renders no effect for multiple children', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true },
         slots: { default: () => [h('div', 'one'), h('div', 'two')] },
       })
 
       expect(wrapper.find(ns.e('effect')).exists()).toBe(false)
-      expect(warn).toHaveBeenCalledWith('[ccui CcBorderBeam] asChild 需要唯一的元素或单根组件插槽。')
+      expect(warn).toHaveBeenCalledWith('[ccui BorderBeam] asChild 需要唯一的元素或单根组件插槽。')
       warn.mockRestore()
     })
 
     it('warns and renders no effect when the child root is not an HTMLElement', async () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { asChild: true },
         slots: { default: () => h('svg', { class: 'host', viewBox: '0 0 10 10' }) },
       })
       await nextTick()
 
       expect(wrapper.find(ns.e('effect')).exists()).toBe(false)
-      expect(warn).toHaveBeenCalledWith('[ccui CcBorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
+      expect(warn).toHaveBeenCalledWith('[ccui BorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
       warn.mockRestore()
     })
   })
@@ -395,7 +395,7 @@ describe('border-beam', () => {
     })
 
     it('renders a preset color as a beam gradient', () => {
-      const wrapper = mount(CcBorderBeam, {
+      const wrapper = mount(BorderBeam, {
         props: { color: borderBeamPresets.ocean.color },
       })
       const style = wrapper.attributes('style') || ''

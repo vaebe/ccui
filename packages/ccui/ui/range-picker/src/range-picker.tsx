@@ -70,7 +70,7 @@ function combineDayWithTime(day: Dayjs, time: Dayjs | null): Dayjs {
 }
 
 export default defineComponent({
-  name: 'CcRangePicker',
+  name: 'CRangePicker',
   props: rangePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur'],
   setup(props: RangePickerProps, { emit, slots }) {

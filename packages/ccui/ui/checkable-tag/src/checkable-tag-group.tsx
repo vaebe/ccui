@@ -3,11 +3,11 @@ import { computed, defineComponent, h, inject, provide, ref, useAttrs, watch } f
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import CcCheckableTag from './checkable-tag'
+import CheckableTag from './checkable-tag'
 import { checkableTagGroupInjectionKey, checkableTagGroupProps } from './checkable-tag-types'
 
 export default defineComponent({
-  name: 'CcCheckableTagGroup',
+  name: 'CCheckableTagGroup',
   inheritAttrs: false,
   props: checkableTagGroupProps,
   emits: ['update:modelValue', 'change'],
@@ -71,7 +71,7 @@ export default defineComponent({
       const items = props.options
         ? props.options.map((opt) =>
             h(
-              CcCheckableTag,
+              CheckableTag,
               {
                 key: opt.value,
                 value: opt.value,

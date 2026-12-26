@@ -22,14 +22,14 @@ const cityOptions = [
 </script>
 
 <template>
-  <cc-form :model="model" label-width="88px">
-    <cc-form-item label="Name" name="name" required>
-      <cc-input v-model="model.name" placeholder="Enter name" />
-    </cc-form-item>
-    <cc-form-item label="City" name="city" extra="Choose the city used for delivery.">
-      <cc-select v-model="model.city" :options="cityOptions" placeholder="Select city" />
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" label-width="88px">
+    <c-form-item label="Name" name="name" required>
+      <c-input v-model="model.name" placeholder="Enter name" />
+    </c-form-item>
+    <c-form-item label="City" name="city" extra="Choose the city used for delivery.">
+      <c-select v-model="model.city" :options="cityOptions" placeholder="Select city" />
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -60,14 +60,14 @@ function submit() {
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="model" :rules="rules" label-width="88px" scroll-to-first-error>
-    <cc-form-item label="Email" name="email">
-      <cc-input v-model="model.email" placeholder="name@example.com" />
-    </cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" @click="submit">Submit</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="model" :rules="rules" label-width="88px" scroll-to-first-error>
+    <c-form-item label="Email" name="email">
+      <c-input v-model="model.email" placeholder="name@example.com" />
+    </c-form-item>
+    <c-form-item>
+      <c-button type="primary" @click="submit">Submit</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -97,17 +97,17 @@ const confirmRule = {
 </script>
 
 <template>
-  <cc-form :model="model" :initial-values="initialValues" layout="vertical" required-mark="optional">
-    <cc-form-item label="Email" :name="['user', 'email']" :rules="{ type: 'email' }">
-      <cc-input v-model="model.user.email" />
-    </cc-form-item>
-    <cc-form-item label="Password" name="password" required>
-      <cc-input v-model="model.password" type="password" />
-    </cc-form-item>
-    <cc-form-item label="Confirm" name="confirm" :dependencies="['password']" :rules="confirmRule">
-      <cc-input v-model="model.confirm" type="password" />
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" :initial-values="initialValues" layout="vertical" required-mark="optional">
+    <c-form-item label="Email" :name="['user', 'email']" :rules="{ type: 'email' }">
+      <c-input v-model="model.user.email" />
+    </c-form-item>
+    <c-form-item label="Password" name="password" required>
+      <c-input v-model="model.password" type="password" />
+    </c-form-item>
+    <c-form-item label="Confirm" name="confirm" :dependencies="['password']" :rules="confirmRule">
+      <c-input v-model="model.confirm" type="password" />
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -156,23 +156,23 @@ async function submit() {
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="model" label-width="100px">
-    <cc-form-item label="密码" name="password" required>
-      <cc-input v-model="model.password" type="password" />
-    </cc-form-item>
-    <cc-form-item label="确认密码" name="confirm" :rules="confirmRules" :dependencies="['password']">
-      <cc-input v-model="model.confirm" type="password" />
-    </cc-form-item>
-    <cc-form-item label="邮箱" name="email">
-      <cc-input v-model="model.email" placeholder="可选" />
-    </cc-form-item>
-    <cc-form-item label="手机" name="phone" :rules="phoneRules" :dependencies="['email']">
-      <cc-input v-model="model.phone" placeholder="邮箱为空时必填" />
-    </cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" @click="submit">提交</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="model" label-width="100px">
+    <c-form-item label="密码" name="password" required>
+      <c-input v-model="model.password" type="password" />
+    </c-form-item>
+    <c-form-item label="确认密码" name="confirm" :rules="confirmRules" :dependencies="['password']">
+      <c-input v-model="model.confirm" type="password" />
+    </c-form-item>
+    <c-form-item label="邮箱" name="email">
+      <c-input v-model="model.email" placeholder="可选" />
+    </c-form-item>
+    <c-form-item label="手机" name="phone" :rules="phoneRules" :dependencies="['email']">
+      <c-input v-model="model.phone" placeholder="邮箱为空时必填" />
+    </c-form-item>
+    <c-form-item>
+      <c-button type="primary" @click="submit">提交</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -180,7 +180,7 @@ async function submit() {
 
 ## warningOnly 警告级规则
 
-规则上加 `warningOnly: true`，校验失败时 CcFormItem 状态降级为 `warning`，**不阻塞** form-level submit。适合「弱密码提醒」「价格异常但允许通过」等需要提示却不强制拦截的场景。
+规则上加 `warningOnly: true`，校验失败时 FormItem 状态降级为 `warning`，**不阻塞** form-level submit。适合「弱密码提醒」「价格异常但允许通过」等需要提示却不强制拦截的场景。
 
 :::demo
 
@@ -220,20 +220,20 @@ async function submit() {
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="model" :rules="rules" label-width="80px">
-    <cc-form-item label="密码" name="password">
-      <cc-input v-model="model.password" type="password" placeholder="试输入短于 8 字符" />
-    </cc-form-item>
-    <cc-form-item label="价格" name="price">
-      <cc-input-number v-model="model.price" />
-    </cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" @click="submit">提交</cc-button>
-    </cc-form-item>
+  <c-form ref="formRef" :model="model" :rules="rules" label-width="80px">
+    <c-form-item label="密码" name="password">
+      <c-input v-model="model.password" type="password" placeholder="试输入短于 8 字符" />
+    </c-form-item>
+    <c-form-item label="价格" name="price">
+      <c-input-number v-model="model.price" />
+    </c-form-item>
+    <c-form-item>
+      <c-button type="primary" @click="submit">提交</c-button>
+    </c-form-item>
     <p style="color:var(--ccui-color-text-secondary);margin:0">
       {{ log || '弱密码 / 价格 > 1000 会显示 warning 但不阻塞提交' }}
     </p>
-  </cc-form>
+  </c-form>
 </template>
 ```
 
@@ -241,7 +241,7 @@ async function submit() {
 
 ## hasFeedback 校验状态图标
 
-`hasFeedback=true` 在控件右侧显示对应状态图标（`✓` success / `✕` error / `!` warning / `◌` validating）；可在 CcForm 级开关后所有 CcFormItem 默认显示，单 CcFormItem 可显式覆盖。
+`hasFeedback=true` 在控件右侧显示对应状态图标（`✓` success / `✕` error / `!` warning / `◌` validating）；可在 Form 级开关后所有 FormItem 默认显示，单 FormItem 可显式覆盖。
 
 :::demo
 
@@ -263,20 +263,20 @@ const rules = {
 </script>
 
 <template>
-  <cc-form :model="model" :rules="rules" label-width="100px" has-feedback>
-    <cc-form-item label="姓名" name="name">
-      <cc-input v-model="model.name" placeholder="必填，校验后显示 ✓ / ✕" />
-    </cc-form-item>
-    <cc-form-item label="邮箱" name="email">
-      <cc-input v-model="model.email" placeholder="格式校验，change 触发" />
-    </cc-form-item>
-    <cc-form-item label="年龄（不显示）" name="age" :has-feedback="false">
-      <cc-input v-model="model.age" placeholder="单字段关掉 feedback" />
-    </cc-form-item>
-    <cc-form-item label="状态（强制 warning）" name="status" validate-status="warning" help="单独指定 warning 演示图标">
-      <cc-input v-model="model.status" />
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" :rules="rules" label-width="100px" has-feedback>
+    <c-form-item label="姓名" name="name">
+      <c-input v-model="model.name" placeholder="必填，校验后显示 ✓ / ✕" />
+    </c-form-item>
+    <c-form-item label="邮箱" name="email">
+      <c-input v-model="model.email" placeholder="格式校验，change 触发" />
+    </c-form-item>
+    <c-form-item label="年龄（不显示）" name="age" :has-feedback="false">
+      <c-input v-model="model.age" placeholder="单字段关掉 feedback" />
+    </c-form-item>
+    <c-form-item label="状态（强制 warning）" name="status" validate-status="warning" help="单独指定 warning 演示图标">
+      <c-input v-model="model.status" />
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -299,24 +299,24 @@ const model = reactive({ name: '', desc: '' })
 
 <template>
   <div style="margin-bottom:12px">
-    <cc-segmented v-model="mark" :options="['true', 'false', 'optional']" />
+    <c-segmented v-model="mark" :options="['true', 'false', 'optional']" />
   </div>
-  <cc-form :model="model" :required-mark="value" label-width="80px">
-    <cc-form-item label="姓名" name="name" required>
-      <cc-input v-model="model.name" />
-    </cc-form-item>
-    <cc-form-item label="简介" name="desc">
-      <cc-input v-model="model.desc" placeholder="非必填字段" />
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" :required-mark="value" label-width="80px">
+    <c-form-item label="姓名" name="name" required>
+      <c-input v-model="model.name" />
+    </c-form-item>
+    <c-form-item label="简介" name="desc">
+      <c-input v-model="model.desc" placeholder="非必填字段" />
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
 :::
 
-## 动态字段 CcFormList
+## 动态字段 CFormList
 
-通过 `<cc-form-list>` 管理一组同构字段。默认作用域插槽提供 `(fields, { add, remove, move })`，每个 `field` 包含 `key`（稳定 key，移动后保持）和 `name`（当前下标，参与 name path 拼接）。
+通过 `<c-form-list>` 管理一组同构字段。默认作用域插槽提供 `(fields, { add, remove, move })`，每个 `field` 包含 `key`（稳定 key，移动后保持）和 `name`（当前下标，参与 name path 拼接）。
 
 :::demo
 
@@ -330,23 +330,23 @@ const model = reactive<{ users: Array<{ name: string; email: string }> }>({
 </script>
 
 <template>
-  <cc-form :model="model" layout="vertical">
-    <cc-form-list name="users">
+  <c-form :model="model" layout="vertical">
+    <c-form-list name="users">
       <template #default="fields, { add, remove, move }">
         <div v-for="field in fields" :key="field.key" style="display: flex; gap: 8px;">
-          <cc-form-item :name="[field.name, 'name']" :rules="{ required: true, message: 'Name required' }">
-            <cc-input v-model="model.users[field.name].name" placeholder="name" />
-          </cc-form-item>
-          <cc-form-item :name="[field.name, 'email']" :rules="{ type: 'email' }">
-            <cc-input v-model="model.users[field.name].email" placeholder="email" />
-          </cc-form-item>
-          <cc-button @click="move(field.name, Math.max(0, field.name - 1))">上移</cc-button>
-          <cc-button @click="remove(field.name)">remove</cc-button>
+          <c-form-item :name="[field.name, 'name']" :rules="{ required: true, message: 'Name required' }">
+            <c-input v-model="model.users[field.name].name" placeholder="name" />
+          </c-form-item>
+          <c-form-item :name="[field.name, 'email']" :rules="{ type: 'email' }">
+            <c-input v-model="model.users[field.name].email" placeholder="email" />
+          </c-form-item>
+          <c-button @click="move(field.name, Math.max(0, field.name - 1))">上移</c-button>
+          <c-button @click="remove(field.name)">remove</c-button>
         </div>
-        <cc-button @click="add({ name: '', email: '' })">add user</cc-button>
+        <c-button @click="add({ name: '', email: '' })">add user</c-button>
       </template>
-    </cc-form-list>
-  </cc-form>
+    </c-form-list>
+  </c-form>
 </template>
 ```
 
@@ -369,21 +369,21 @@ const m3 = reactive({ keyword: '', status: '' })
 
 <template>
   <p style="margin: 0 0 6px; color: var(--ccui-color-text-secondary)">layout="horizontal"（默认）</p>
-  <cc-form :model="m1" label-width="80px">
-    <cc-form-item label="姓名" name="name"><cc-input v-model="m1.name" /></cc-form-item>
-  </cc-form>
+  <c-form :model="m1" label-width="80px">
+    <c-form-item label="姓名" name="name"><c-input v-model="m1.name" /></c-form-item>
+  </c-form>
 
   <p style="margin: 16px 0 6px; color: var(--ccui-color-text-secondary)">layout="vertical"</p>
-  <cc-form :model="m2" layout="vertical">
-    <cc-form-item label="姓名" name="name"><cc-input v-model="m2.name" /></cc-form-item>
-    <cc-form-item label="邮箱" name="email"><cc-input v-model="m2.email" /></cc-form-item>
-  </cc-form>
+  <c-form :model="m2" layout="vertical">
+    <c-form-item label="姓名" name="name"><c-input v-model="m2.name" /></c-form-item>
+    <c-form-item label="邮箱" name="email"><c-input v-model="m2.email" /></c-form-item>
+  </c-form>
 
   <p style="margin: 16px 0 6px; color: var(--ccui-color-text-secondary)">layout="inline"</p>
-  <cc-form :model="m3" layout="inline">
-    <cc-form-item label="关键词" name="keyword"><cc-input v-model="m3.keyword" /></cc-form-item>
-    <cc-form-item label="状态" name="status">
-      <cc-select
+  <c-form :model="m3" layout="inline">
+    <c-form-item label="关键词" name="keyword"><c-input v-model="m3.keyword" /></c-form-item>
+    <c-form-item label="状态" name="status">
+      <c-select
         v-model="m3.status"
         :options="[
           { label: '在售', value: 'on' },
@@ -391,9 +391,9 @@ const m3 = reactive({ keyword: '', status: '' })
         ]"
         style="width: 120px"
       />
-    </cc-form-item>
-    <cc-form-item><cc-button type="primary">查询</cc-button></cc-form-item>
-  </cc-form>
+    </c-form-item>
+    <c-form-item><c-button type="primary">查询</c-button></c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -401,7 +401,7 @@ const m3 = reactive({ keyword: '', status: '' })
 
 ## 栅格 labelCol / wrapperCol
 
-`labelCol` / `wrapperCol` 接收 24 栅格对象 `{ span?, offset?, flex? }`，按 `(span/24)*100%` 换算为宽度，比 `labelWidth` 的单一像素方案更适合响应式表单。CcForm 级配置作为默认；CcFormItem 显式同名 prop 优先覆盖。
+`labelCol` / `wrapperCol` 接收 24 栅格对象 `{ span?, offset?, flex? }`，按 `(span/24)*100%` 换算为宽度，比 `labelWidth` 的单一像素方案更适合响应式表单。Form 级配置作为默认；FormItem 显式同名 prop 优先覆盖。
 
 :::demo
 
@@ -413,20 +413,20 @@ const model = reactive({ name: '', email: '', desc: '' })
 </script>
 
 <template>
-  <cc-form :model="model" :label-col="{ span: 6 }" :wrapper-col="{ span: 16 }">
-    <cc-form-item label="姓名" name="name">
-      <cc-input v-model="model.name" />
-    </cc-form-item>
-    <cc-form-item label="邮箱" name="email">
-      <cc-input v-model="model.email" />
-    </cc-form-item>
-    <cc-form-item label="个人简介" name="desc" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-      <cc-input v-model="model.desc" placeholder="本行覆盖 form 级：label 4 / wrapper 20" />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ offset: 6, span: 16 }">
-      <cc-button type="primary">保存</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" :label-col="{ span: 6 }" :wrapper-col="{ span: 16 }">
+    <c-form-item label="姓名" name="name">
+      <c-input v-model="model.name" />
+    </c-form-item>
+    <c-form-item label="邮箱" name="email">
+      <c-input v-model="model.email" />
+    </c-form-item>
+    <c-form-item label="个人简介" name="desc" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+      <c-input v-model="model.desc" placeholder="本行覆盖 form 级：label 4 / wrapper 20" />
+    </c-form-item>
+    <c-form-item :wrapper-col="{ offset: 6, span: 16 }">
+      <c-button type="primary">保存</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -434,7 +434,7 @@ const model = reactive({ name: '', email: '', desc: '' })
 
 ## 全表 disabled / 提交中态切换
 
-`disabled` 在 CcForm 级开启会给整个 form 加上 disabled 样式标记，配合「保存中锁表」「待审核只读」业务非常常见。
+`disabled` 在 Form 级开启会给整个 form 加上 disabled 样式标记，配合「保存中锁表」「待审核只读」业务非常常见。
 
 :::demo
 
@@ -464,13 +464,13 @@ async function submit() {
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="model" :rules="rules" label-width="80px" :disabled="submitting">
-    <cc-form-item label="姓名" name="name"><cc-input v-model="model.name" /></cc-form-item>
-    <cc-form-item label="邮箱" name="email"><cc-input v-model="model.email" /></cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" :loading="submitting" @click="submit">{{ submitting ? '提交中' : '提交' }}</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="model" :rules="rules" label-width="80px" :disabled="submitting">
+    <c-form-item label="姓名" name="name"><c-input v-model="model.name" /></c-form-item>
+    <c-form-item label="邮箱" name="email"><c-input v-model="model.email" /></c-form-item>
+    <c-form-item>
+      <c-button type="primary" :loading="submitting" @click="submit">{{ submitting ? '提交中' : '提交' }}</c-button>
+    </c-form-item>
+  </c-form>
   <p style="color:var(--ccui-color-text-secondary)">{{ log || '提交后整个表单进入 disabled 状态，1.5s 后恢复' }}</p>
 </template>
 ```
@@ -514,24 +514,24 @@ function clear() {
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="model" :rules="rules" label-width="80px">
-    <cc-form-item label="姓名" name="name"><cc-input v-model="model.name" /></cc-form-item>
-    <cc-form-item label="邮箱" name="email"><cc-input v-model="model.email" /></cc-form-item>
-    <cc-form-item>
-      <cc-button type="primary" @click="validate">校验</cc-button>
-      <cc-button style="margin-inline-start: 8px" @click="reset">重置</cc-button>
-      <cc-button style="margin-inline-start: 8px" @click="clear">清空校验</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="model" :rules="rules" label-width="80px">
+    <c-form-item label="姓名" name="name"><c-input v-model="model.name" /></c-form-item>
+    <c-form-item label="邮箱" name="email"><c-input v-model="model.email" /></c-form-item>
+    <c-form-item>
+      <c-button type="primary" @click="validate">校验</c-button>
+      <c-button style="margin-inline-start: 8px" @click="reset">重置</c-button>
+      <c-button style="margin-inline-start: 8px" @click="clear">清空校验</c-button>
+    </c-form-item>
+  </c-form>
   <p style="color: var(--ccui-color-text-secondary)">{{ log }}</p>
 </template>
 ```
 
 :::
 
-## 跨表单联动 CcFormProvider
+## 跨表单联动 CFormProvider
 
-`<cc-form-provider>` 包裹多个具名 `<cc-form>`，在子表单提交成功后通过 `form-finish` 聚合 `forms` 注册表，常用于"同一页面里 A 表单提交后重置 B 表单"的场景。
+`<c-form-provider>` 包裹多个具名 `<c-form>`，在子表单提交成功后通过 `form-finish` 聚合 `forms` 注册表，常用于"同一页面里 A 表单提交后重置 B 表单"的场景。
 
 先填写账单地址，再尝试保存。姓名为空时显示错误并保留地址，填写姓名后保存才会重置地址。字段触发 `form-change` 时可从第二个参数读取 `changedFields` 与 `forms`。
 
@@ -553,17 +553,17 @@ function onFinish(name: string, info: FormFinishInfo) {
 </script>
 
 <template>
-  <cc-form-provider @form-finish="onFinish">
-    <cc-form name="profile" :model="profile">
-      <cc-form-item name="name" label="姓名" :rules="{ required: true, message: '请输入姓名' }"
-        ><cc-input v-model="profile.name"
-      /></cc-form-item>
-      <cc-button native-type="submit">Save</cc-button>
-    </cc-form>
-    <cc-form name="billing" :model="billing">
-      <cc-form-item name="address" label="账单地址"><cc-input v-model="billing.address" /></cc-form-item>
-    </cc-form>
-  </cc-form-provider>
+  <c-form-provider @form-finish="onFinish">
+    <c-form name="profile" :model="profile">
+      <c-form-item name="name" label="姓名" :rules="{ required: true, message: '请输入姓名' }"
+        ><c-input v-model="profile.name"
+      /></c-form-item>
+      <c-button native-type="submit">Save</c-button>
+    </c-form>
+    <c-form name="billing" :model="billing">
+      <c-form-item name="address" label="账单地址"><c-input v-model="billing.address" /></c-form-item>
+    </c-form>
+  </c-form-provider>
 </template>
 ```
 
@@ -571,21 +571,21 @@ function onFinish(name: string, info: FormFinishInfo) {
 
 ## 字段保留策略 preserve
 
-CcForm 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。把 `preserve=false` 配置在表单上则全表单字段卸载即清理，单个 `cc-form-item` 上的 `preserve` 优先于表单级配置：
+Form 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。把 `preserve=false` 配置在表单上则全表单字段卸载即清理，单个 `c-form-item` 上的 `preserve` 优先于表单级配置：
 
 ```vue
 <template>
-  <cc-form :model="model" :preserve="false">
-    <cc-form-item v-if="advanced" name="apiKey" :preserve="true">
-      <cc-input v-model="model.apiKey" />
-    </cc-form-item>
-  </cc-form>
+  <c-form :model="model" :preserve="false">
+    <c-form-item v-if="advanced" name="apiKey" :preserve="true">
+      <c-input v-model="model.apiKey" />
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
 ## 参数
 
-### CcForm
+### Form
 
 通过 `ui.root` 添加根类名。开启 `unstyled` 可关闭表单和表单项的默认外观，保留布局、校验和错误提示。输入框等子控件单独配置。
 
@@ -602,38 +602,38 @@ CcForm 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。�
 | disabled             | boolean                                                       | false      | 禁用态样式标记                                               |
 | colon                | boolean                                                       | true       | 是否显示标签冒号                                             |
 | requiredMark         | boolean / 'optional'                                          | true       | 必填/可选标记显示策略                                        |
-| hasFeedback          | boolean                                                       | false      | 校验状态图标（CcFormItem 显式优先；图标随 currentStatus 切） |
+| hasFeedback          | boolean                                                       | false      | 校验状态图标（CFormItem 显式优先；图标随 currentStatus 切）  |
 | validateMessages     | FormValidateMessages                                          | {}         | 校验消息模板                                                 |
 | validateOnRuleChange | boolean                                                       | true       | 规则变化时清理校验状态                                       |
 | scrollToFirstError   | boolean / ScrollIntoViewOptions                               | false      | 校验失败时滚动到首个错误字段                                 |
-| name                 | string                                                        | --         | 表单名（接入 CcFormProvider）                                |
+| name                 | string                                                        | --         | 表单名（接入 CFormProvider）                                 |
 | preserve             | boolean                                                       | true       | 字段卸载时是否保留 model 值                                  |
 
-### CcFormItem
+### FormItem
 
 `ui` 可设置 `root`、`label`、`optional`、`content`、`control`、`feedback`、`message` 和 `extra` 类名。可单独开启 `unstyled`。
 
-| 参数             | 类型                                                            | 默认值      | 说明                                                                             |
-| ---------------- | --------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------- |
-| name             | string / number / array                                         | --          | 字段路径，支持数组路径                                                           |
-| label            | string                                                          | --          | 标签文本                                                                         |
-| labelCol         | 同 CcForm 同名 prop                                             | --          | 当前项 label 列配置（显式优先于 CcForm 级）                                      |
-| wrapperCol       | 同 CcForm 同名 prop                                             | --          | 当前项控件列配置                                                                 |
-| initialValue     | any                                                             | --          | 字段初始值                                                                       |
-| required         | boolean                                                         | false       | 是否必填                                                                         |
-| rules            | `FormRule \| FormRule[] \| ((model) => FormRule \| FormRule[])` | --          | 字段校验规则（支持函数式动态生成）                                               |
-| help             | string                                                          | --          | 帮助或外部错误文案                                                               |
-| extra            | string                                                          | --          | 额外提示文案                                                                     |
-| validateStatus   | success / error / warning / validating                          | --          | 外部校验状态（含 warning，配合 `warningOnly` rule）                              |
-| hasFeedback      | boolean                                                         | 跟随 CcForm | 校验状态图标（图标 ✓ / ✕ / ! / ◌ 随 currentStatus 切，input padding-right 让位） |
-| dependencies     | FormNamePath[]                                                  | []          | 依赖字段变化后重新校验当前项                                                     |
-| validateDebounce | number                                                          | `0`         | 触发校验的 debounce ms（`0` 表示不防抖）                                         |
-| normalize        | `(value, prevValue, allValues) => any`                          | --          | 在校验/提交前 normalize 值                                                       |
-| htmlFor          | string                                                          | --          | label 的 for 属性                                                                |
-| colon            | boolean                                                         | 跟随 CcForm | 是否显示当前项冒号                                                               |
-| hidden           | boolean                                                         | false       | 隐藏字段但保留注册                                                               |
-| noStyle          | boolean                                                         | false       | 不显示标准表单项样式                                                             |
-| preserve         | boolean                                                         | 跟随 CcForm | 字段卸载是否保留值，覆盖表单级配置                                               |
+| 参数             | 类型                                                            | 默认值    | 说明                                                                             |
+| ---------------- | --------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------- |
+| name             | string / number / array                                         | --        | 字段路径，支持数组路径                                                           |
+| label            | string                                                          | --        | 标签文本                                                                         |
+| labelCol         | 同 CForm 同名 prop                                              | --        | 当前项 label 列配置（显式优先于 CForm 级）                                       |
+| wrapperCol       | 同 CForm 同名 prop                                              | --        | 当前项控件列配置                                                                 |
+| initialValue     | any                                                             | --        | 字段初始值                                                                       |
+| required         | boolean                                                         | false     | 是否必填                                                                         |
+| rules            | `FormRule \| FormRule[] \| ((model) => FormRule \| FormRule[])` | --        | 字段校验规则（支持函数式动态生成）                                               |
+| help             | string                                                          | --        | 帮助或外部错误文案                                                               |
+| extra            | string                                                          | --        | 额外提示文案                                                                     |
+| validateStatus   | success / error / warning / validating                          | --        | 外部校验状态（含 warning，配合 `warningOnly` rule）                              |
+| hasFeedback      | boolean                                                         | 跟随 Form | 校验状态图标（图标 ✓ / ✕ / ! / ◌ 随 currentStatus 切，input padding-right 让位） |
+| dependencies     | FormNamePath[]                                                  | []        | 依赖字段变化后重新校验当前项                                                     |
+| validateDebounce | number                                                          | `0`       | 触发校验的 debounce ms（`0` 表示不防抖）                                         |
+| normalize        | `(value, prevValue, allValues) => any`                          | --        | 在校验/提交前 normalize 值                                                       |
+| htmlFor          | string                                                          | --        | label 的 for 属性                                                                |
+| colon            | boolean                                                         | 跟随 Form | 是否显示当前项冒号                                                               |
+| hidden           | boolean                                                         | false     | 隐藏字段但保留注册                                                               |
+| noStyle          | boolean                                                         | false     | 不显示标准表单项样式                                                             |
+| preserve         | boolean                                                         | 跟随 Form | 字段卸载是否保留值，覆盖表单级配置                                               |
 
 > **未实现的 API**：`valuePropName` / `getValueFromEvent` / `getValueProps` —— Vue 的 `v-model` 已统一协议。Vue 响应式自动处理依赖收集，无需 `shouldUpdate`。
 >
@@ -655,7 +655,7 @@ CcForm 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。�
 | warningOnly | boolean                                                                | 失败时降级为 warning 状态，不阻塞 form-level submit       |
 | validator   | `(rule, value, model) => boolean \| string \| Error \| Promise<...>`   | 自定义同步 / 异步校验函数（返回 false / string 视为失败） |
 
-### CcFormList
+### FormList
 
 | 参数         | 类型                    | 默认值 | 说明                             |
 | ------------ | ----------------------- | ------ | -------------------------------- |
@@ -664,7 +664,7 @@ CcForm 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。�
 
 默认作用域插槽签名：`(fields: { key, name }[], { add, remove, move })`。`add(value?, insertIndex?)` / `remove(index | indices)` / `move(from, to)` 直接修改 `model[name]` 数组并维持稳定 key。
 
-### CcFormProvider
+### FormProvider
 
 无 props。事件：
 
@@ -703,9 +703,9 @@ CcForm 默认在字段卸载时保留 `model` 中的值（`preserve=true`）。�
 - required、type、email、url、enum、whitespace、min、max、len、pattern、自定义同步/异步 validator。
 - blur/change/submit 触发器过滤。
 - horizontal/vertical/inline 布局、label 宽度/位置、冒号、必填/可选标记。
-- CcFormItem 的 help、extra、validateStatus、htmlFor、hidden、noStyle、dependencies。
-- `CcFormList` 动态字段增删/移动、稳定 key、initialValue、与父级 name path 自动拼接。
-- `CcFormProvider` 跨表单注册表与 `form-change` / `form-finish` 聚合。
+- FormItem 的 help、extra、validateStatus、htmlFor、hidden、noStyle、dependencies。
+- `CFormList` 动态字段增删/移动、稳定 key、initialValue、与父级 name path 自动拼接。
+- `CFormProvider` 跨表单注册表与 `form-change` / `form-finish` 聚合。
 - form-level 与 item-level 双层 `preserve` 控制字段卸载值。
 - `warningOnly` 规则降级、`hasFeedback` 状态图标、`labelCol` / `wrapperCol` 24 栅格。
 - 函数式 `rules: (model) => Rule | Rule[]`。

@@ -7,7 +7,7 @@ import { switchProps } from './switch-types'
 import './switch.scss'
 
 export default defineComponent({
-  name: 'CcSwitch',
+  name: 'CSwitch',
   inheritAttrs: false,
   props: switchProps,
   emits: ['update:modelValue', 'change', 'click', 'blur'],

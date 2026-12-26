@@ -1,6 +1,6 @@
 # TimeRangePicker 时间范围选择
 
-时间区间选择控件，`v-model` 是 `[start, end]` 元组。两端各自独立的 CcTimePicker 面板，支持独立 `disabled` / `allowEmpty` / `placeholder`，可配 `order` 自动保序。
+时间区间选择控件，`v-model` 是 `[start, end]` 元组。两端各自独立的 TimePicker 面板，支持独立 `disabled` / `allowEmpty` / `placeholder`，可配 `order` 自动保序。
 
 可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
 
@@ -18,7 +18,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <cc-time-range-picker v-model="value" />
+  <c-time-range-picker v-model="value" />
   <p>v-model：{{ value }}</p>
 </template>
 ```
@@ -39,7 +39,7 @@ const value = ref<[string, string] | null>(['09:00', '18:00'])
 </script>
 
 <template>
-  <cc-time-range-picker v-model="value" format="HH:mm" />
+  <c-time-range-picker v-model="value" format="HH:mm" />
 </template>
 ```
 
@@ -59,7 +59,7 @@ const value = ref<[string, string] | null>(['09:00:00', '18:00:00'])
 </script>
 
 <template>
-  <cc-time-range-picker v-model="value" :disabled="[false, true]" />
+  <c-time-range-picker v-model="value" :disabled="[false, true]" />
 </template>
 ```
 
@@ -79,7 +79,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <cc-time-range-picker v-model="value" :allow-empty="[true, false]" />
+  <c-time-range-picker v-model="value" :allow-empty="[true, false]" />
 </template>
 ```
 
@@ -99,8 +99,8 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <cc-time-range-picker v-model="value" separator="→" />
-  <cc-time-range-picker v-model="value" separator="至" />
+  <c-time-range-picker v-model="value" separator="→" />
+  <c-time-range-picker v-model="value" separator="至" />
 </template>
 ```
 

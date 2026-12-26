@@ -22,7 +22,7 @@ import './popover.scss'
 let popoverIdCounter = 0
 
 export default defineComponent({
-  name: 'CcPopover',
+  name: 'CPopover',
   props: popoverProps,
   emits: [
     'before-show',

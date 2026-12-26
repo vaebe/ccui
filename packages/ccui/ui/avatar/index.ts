@@ -8,7 +8,7 @@ Avatar.install = function (app: App): void {
   register(app, Avatar)
 }
 
-export { Avatar as CcAvatar }
+export { Avatar }
 
 export default {
   title: 'Avatar 头像',

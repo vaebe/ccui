@@ -14,7 +14,7 @@ FormInstall.install = function (app: App): void {
   register(app, FormProvider)
 }
 
-export { Form as CcForm, FormItem as CcFormItem, FormList as CcFormList, FormProvider as CcFormProvider }
+export { Form, FormItem, FormList, FormProvider }
 export type {
   FormChangeInfo,
   FormFinishInfo,

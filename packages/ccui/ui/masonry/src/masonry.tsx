@@ -52,7 +52,7 @@ function flatChildren(nodes: VNode[]): VNode[] {
 }
 
 export default defineComponent({
-  name: 'CcMasonry',
+  name: 'CMasonry',
   props: masonryProps,
   setup(props: MasonryProps, { slots }) {
     const ns = useNamespace('masonry')

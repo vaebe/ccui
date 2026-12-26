@@ -21,7 +21,7 @@ function normalizeItems(raw: ImagePreviewProps['items']): ImagePreviewItem[] {
 }
 
 export default defineComponent({
-  name: 'CcImagePreview',
+  name: 'CImagePreview',
   props: imagePreviewProps,
   emits: ['update:preview', 'change', 'visible-change'],
   setup(props: ImagePreviewProps, { emit, slots }) {

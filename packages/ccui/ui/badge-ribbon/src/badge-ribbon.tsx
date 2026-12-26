@@ -5,7 +5,7 @@ import { badgeRibbonProps, isRibbonPresetColor } from './badge-ribbon-types'
 import './badge-ribbon.scss'
 
 export default defineComponent({
-  name: 'CcBadgeRibbon',
+  name: 'CBadgeRibbon',
   props: badgeRibbonProps,
   setup(props: BadgeRibbonProps, { slots }) {
     const ns = useNamespace('badge-ribbon')

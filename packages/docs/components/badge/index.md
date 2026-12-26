@@ -13,25 +13,25 @@
 
 ```vue
 <template>
-  <cc-badge :count="5" class="head-badge">
+  <c-badge :count="5" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 
-  <cc-badge :count="0" show-zero class="head-badge">
+  <c-badge :count="0" show-zero class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 
-  <cc-badge :count="99" class="head-badge">
+  <c-badge :count="99" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 
-  <cc-badge :count="100" class="head-badge">
+  <c-badge :count="100" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 
-  <cc-badge :count="200" :overflow-count="99" class="head-badge">
+  <c-badge :count="200" :overflow-count="99" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 </template>
 
 <style>
@@ -58,8 +58,8 @@
 
 ```vue
 <template>
-  <cc-badge :count="25" />
-  <cc-badge :count="4" :style="{ backgroundColor: '#52c41a', marginLeft: '12px' }" />
+  <c-badge :count="25" />
+  <c-badge :count="4" :style="{ backgroundColor: '#52c41a', marginLeft: '12px' }" />
 </template>
 ```
 
@@ -71,9 +71,9 @@
 
 ```vue
 <template>
-  <cc-badge dot>
+  <c-badge dot>
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 </template>
 
 <style>
@@ -95,15 +95,15 @@
 
 ```vue
 <template>
-  <cc-badge status="success" text="Success" />
+  <c-badge status="success" text="Success" />
   <br />
-  <cc-badge status="error" text="Error" />
+  <c-badge status="error" text="Error" />
   <br />
-  <cc-badge status="default" text="Default" />
+  <c-badge status="default" text="Default" />
   <br />
-  <cc-badge status="processing" text="Processing" />
+  <c-badge status="processing" text="Processing" />
   <br />
-  <cc-badge status="warning" text="Warning" />
+  <c-badge status="warning" text="Warning" />
 </template>
 ```
 
@@ -117,18 +117,18 @@
 
 ```vue
 <template>
-  <cc-badge :count="5" color="#fa541c" class="head-badge">
+  <c-badge :count="5" color="#fa541c" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
-  <cc-badge :count="5" color="#52c41a" class="head-badge">
+  </c-badge>
+  <c-badge :count="5" color="#52c41a" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
-  <cc-badge :count="5" color="#722ed1" class="head-badge">
+  </c-badge>
+  <c-badge :count="5" color="#722ed1" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
-  <cc-badge :count="5" color="#13c2c2" class="head-badge">
+  </c-badge>
+  <c-badge :count="5" color="#13c2c2" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
 </template>
 
 <style>
@@ -156,17 +156,17 @@
 
 ```vue
 <template>
-  <cc-badge :count="5" class="head-badge">
+  <c-badge :count="5" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
   默认 &nbsp;&nbsp;&nbsp;
-  <cc-badge :count="5" :offset="[-4, 4]" class="head-badge">
+  <c-badge :count="5" :offset="[-4, 4]" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
   offset=[-4, 4] &nbsp;&nbsp;&nbsp;
-  <cc-badge :count="5" :offset="[10, -10]" class="head-badge">
+  <c-badge :count="5" :offset="[10, -10]" class="head-badge">
     <span class="head-example" />
-  </cc-badge>
+  </c-badge>
   offset=[10, -10]
 </template>
 
@@ -195,15 +195,15 @@
 
 ```vue
 <template>
-  <cc-badge count="NEW" class="head-badge">
+  <c-badge count="NEW" class="head-badge">
     <span class="head-example-lg" />
-  </cc-badge>
-  <cc-badge count="HOT" color="#fa541c" class="head-badge">
+  </c-badge>
+  <c-badge count="HOT" color="#fa541c" class="head-badge">
     <span class="head-example-lg" />
-  </cc-badge>
-  <cc-badge count="限时" color="#722ed1" class="head-badge">
+  </c-badge>
+  <c-badge count="限时" color="#722ed1" class="head-badge">
     <span class="head-example-lg" />
-  </cc-badge>
+  </c-badge>
 </template>
 
 <style>
@@ -236,22 +236,22 @@ const count = ref(8)
 </script>
 
 <template>
-  <cc-badge :count="count">
-    <cc-avatar custom-text="🔔" :width="40" :height="40" />
-  </cc-badge>
+  <c-badge :count="count">
+    <c-avatar custom-text="🔔" :width="40" :height="40" />
+  </c-badge>
   &nbsp;&nbsp;
-  <cc-badge dot>
-    <cc-avatar custom-text="📩" :width="40" :height="40" gender="male" />
-  </cc-badge>
+  <c-badge dot>
+    <c-avatar custom-text="📩" :width="40" :height="40" gender="male" />
+  </c-badge>
   <br /><br />
-  <cc-button @click="count += 1">+1</cc-button>
-  <cc-button style="margin-inline-start: 8px" @click="count = 0">清零</cc-button>
+  <c-button @click="count += 1">+1</c-button>
+  <c-button style="margin-inline-start: 8px" @click="count = 0">清零</c-button>
 </template>
 ```
 
 :::
 
-## CcBadge 参数
+## Badge 参数
 
 | 参数          | 类型                                                       | 默认值 | 说明                       |
 | ------------- | ---------------------------------------------------------- | ------ | -------------------------- |
@@ -274,4 +274,4 @@ const count = ref(8)
 
 通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
 
-- `CcBadge` 支持 `root`、`dot`、`count`、`text`。
+- `CBadge` 支持 `root`、`dot`、`count`、`text`。

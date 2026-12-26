@@ -19,7 +19,7 @@ import './layout.scss'
 let siderId = 0
 
 export const Layout = defineComponent({
-  name: 'CcLayout',
+  name: 'CLayout',
   props: layoutProps,
   setup(props, { slots }) {
     const ns = useNamespace('layout')
@@ -53,7 +53,7 @@ export const Layout = defineComponent({
 })
 
 export const Header = defineComponent({
-  name: 'CcHeader',
+  name: 'CLayoutHeader',
   props: headerProps,
   setup(props, { slots }) {
     const ns = useNamespace('layout-header')
@@ -66,7 +66,7 @@ export const Header = defineComponent({
 })
 
 export const Footer = defineComponent({
-  name: 'CcFooter',
+  name: 'CLayoutFooter',
   props: footerProps,
   setup(props, { slots }) {
     const ns = useNamespace('layout-footer')
@@ -79,7 +79,7 @@ export const Footer = defineComponent({
 })
 
 export const Content = defineComponent({
-  name: 'CcContent',
+  name: 'CLayoutContent',
   props: contentProps,
   setup(props, { slots }) {
     const ns = useNamespace('layout-content')
@@ -92,7 +92,7 @@ export const Content = defineComponent({
 })
 
 export const Sider = defineComponent({
-  name: 'CcSider',
+  name: 'CLayoutSider',
   props: siderProps,
   emits: ['update:collapsed', 'collapse', 'breakpoint'],
   setup(props: SiderProps, { slots, emit }) {

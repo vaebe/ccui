@@ -1,6 +1,6 @@
 # InputSearch 搜索框
 
-带搜索按钮的输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
+带搜索按钮的输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
 
 ## 何时使用
 
@@ -30,7 +30,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-search v-model="value" placeholder="输入关键字后按 Enter" @search="onSearch" />
+  <c-input-search v-model="value" placeholder="输入关键字后按 Enter" @search="onSearch" />
 </template>
 ```
 
@@ -57,8 +57,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-search v-model="v1" :enter-button="true" placeholder="enterButton=true" />
-  <cc-input-search v-model="v2" enter-button="搜索" placeholder="enterButton='搜索'" style="margin-top: 12px" />
+  <c-input-search v-model="v1" :enter-button="true" placeholder="enterButton=true" />
+  <c-input-search v-model="v2" enter-button="搜索" placeholder="enterButton='搜索'" style="margin-top: 12px" />
 </template>
 ```
 
@@ -84,8 +84,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-search :loading="true" :enter-button="true" placeholder="loading" />
-  <cc-input-search :loading="true" placeholder="loading 无按钮态" style="margin-top: 12px" />
+  <c-input-search :loading="true" :enter-button="true" placeholder="loading" />
+  <c-input-search :loading="true" placeholder="loading 无按钮态" style="margin-top: 12px" />
 </template>
 ```
 
@@ -109,11 +109,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-search v-model="value" placeholder="自定义按钮内容">
+  <c-input-search v-model="value" placeholder="自定义按钮内容">
     <template #enter-button>
       <span>🔍 立即搜</span>
     </template>
-  </cc-input-search>
+  </c-input-search>
 </template>
 ```
 
@@ -140,13 +140,13 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-input-search v-model="value" clearable enter-button="搜索" />
+  <c-input-search v-model="value" clearable enter-button="搜索" />
 </template>
 ```
 
 :::
 
-## CcInputSearch 参数
+## InputSearch 参数
 
 | 参数         | 类型                         | 默认      | 说明                                                                               |
 | ------------ | ---------------------------- | --------- | ---------------------------------------------------------------------------------- |
@@ -164,9 +164,9 @@ export default defineComponent({
 
 原生输入属性（例如 `name`、`autocomplete`、`aria-label`）会透传到内部 `input`；外部 `class` 和 `style` 仍作用于组件根节点。位于 FormItem 内时，组件会继承校验状态及错误描述，并在值变化和组件失焦时触发对应校验。
 
-> 兼容说明：`showPassword`、`prepend`、`append`、`showCount`、`variant` 曾随 CcInput props 一并暴露，因此当前仍保留类型和运行时识别，避免升级破坏；CcInputSearch 不实现这些效果，现已弃用，请勿在新代码中使用。后续只会在破坏性版本中移除。
+> 兼容说明：`showPassword`、`prepend`、`append`、`showCount`、`variant` 曾随 Input props 一并暴露，因此当前仍保留类型和运行时识别，避免升级破坏；InputSearch 不实现这些效果，现已弃用，请勿在新代码中使用。后续只会在破坏性版本中移除。
 
-## CcInputSearch 事件
+## InputSearch 事件
 
 | 事件名            | 参数            | 说明                                                                                    |
 | ----------------- | --------------- | --------------------------------------------------------------------------------------- |
@@ -179,7 +179,7 @@ export default defineComponent({
 | blur              | event           | 失去焦点                                                                                |
 | clear             | --              | 点击清除按钮                                                                            |
 
-## CcInputSearch 插槽
+## InputSearch 插槽
 
 | 插槽名       | 说明                                       |
 | ------------ | ------------------------------------------ |
@@ -195,7 +195,7 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-input-search size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+  <c-input-search size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
 </template>
 ```
 

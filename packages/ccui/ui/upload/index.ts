@@ -6,7 +6,7 @@ Upload.install = function (app: App): void {
   register(app, Upload)
 }
 
-export { Upload as CcUpload }
+export { Upload }
 
 /** Upload 的公开文件、请求与拒收原因类型。 */
 export type {

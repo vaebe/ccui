@@ -2,18 +2,18 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { CcCollapse, CcCollapseItem } from '../index'
+import { Collapse, CollapseItem } from '../index'
 
 const ns = useNamespace('collapse', true)
 
 function makeWrapper(props: Record<string, unknown> = {}) {
-  return mount(CcCollapse, {
+  return mount(Collapse, {
     props,
     slots: {
       default: () => [
-        h(CcCollapseItem, { name: '1', title: 'Panel 1' }, { default: () => 'Content 1' }),
-        h(CcCollapseItem, { name: '2', title: 'Panel 2' }, { default: () => 'Content 2' }),
-        h(CcCollapseItem, { name: '3', title: 'Panel 3', disabled: true }, { default: () => 'Content 3' }),
+        h(CollapseItem, { name: '1', title: 'Panel 1' }, { default: () => 'Content 1' }),
+        h(CollapseItem, { name: '2', title: 'Panel 2' }, { default: () => 'Content 2' }),
+        h(CollapseItem, { name: '3', title: 'Panel 3', disabled: true }, { default: () => 'Content 3' }),
       ],
     },
   })
@@ -26,10 +26,10 @@ describe('collapse', () => {
   })
 
   it('forwards root attributes', () => {
-    const wrapper = mount(CcCollapse, {
+    const wrapper = mount(Collapse, {
       attrs: { id: 'collapse-root', 'aria-label': 'Sections' },
       slots: {
-        default: () => h(CcCollapseItem, { name: 'attrs', title: 'Attrs' }),
+        default: () => h(CollapseItem, { name: 'attrs', title: 'Attrs' }),
       },
     })
     expect(wrapper.attributes('id')).toBe('collapse-root')
@@ -126,12 +126,12 @@ describe('collapse', () => {
   })
 
   it('renders custom title slot and hides arrow', () => {
-    const wrapper = mount(CcCollapse, {
+    const wrapper = mount(Collapse, {
       props: { modelValue: ['custom'] },
       slots: {
         default: () =>
           h(
-            CcCollapseItem,
+            CollapseItem,
             { name: 'custom', showArrow: false },
             {
               title: () => h('span', { class: 'custom-title' }, 'Custom Title'),

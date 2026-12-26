@@ -6,7 +6,7 @@ ColorPicker.install = function (app: App): void {
   register(app, ColorPicker)
 }
 
-export { ColorPicker as CcColorPicker }
+export { ColorPicker }
 
 export default {
   title: 'ColorPicker 颜色选择器',

@@ -16,7 +16,7 @@ const list = ref<Array<{ uid: string; name: string; status?: string }>>([])
 </script>
 
 <template>
-  <cc-upload v-model:fileList="list" />
+  <c-upload v-model:fileList="list" />
   <pre style="margin-top: 12px; font-size: 12px">{{ list }}</pre>
 </template>
 ```
@@ -36,7 +36,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <cc-upload v-model:fileList="list" drag />
+  <c-upload v-model:fileList="list" drag />
 </template>
 ```
 
@@ -74,10 +74,10 @@ watch(
 </script>
 
 <template>
-  <cc-upload list-type="picture-card" multiple accept="image/*" trigger-text="选择照片" @preview="previewPhoto" />
-  <cc-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]">
+  <c-upload list-type="picture-card" multiple accept="image/*" trigger-text="选择照片" @preview="previewPhoto" />
+  <c-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]">
     <span />
-  </cc-image-preview>
+  </c-image-preview>
 </template>
 ```
 
@@ -96,7 +96,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <cc-upload v-model:fileList="list" multiple accept="image/*" />
+  <c-upload v-model:fileList="list" multiple accept="image/*" />
 </template>
 ```
 
@@ -125,7 +125,7 @@ function checkExt(file: File) {
 </script>
 
 <template>
-  <cc-upload
+  <c-upload
     v-model:fileList="list"
     multiple
     :max-count="3"
@@ -164,7 +164,7 @@ function onChange(file: { uid: string }, next: typeof list.value) {
 </script>
 
 <template>
-  <cc-upload :fileList="list" default-status="uploading" @change="onChange" />
+  <c-upload :fileList="list" default-status="uploading" @change="onChange" />
 </template>
 ```
 
@@ -183,9 +183,9 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <cc-upload v-model:fileList="list">
-    <cc-button type="primary">上传文件</cc-button>
-  </cc-upload>
+  <c-upload v-model:fileList="list">
+    <c-button type="primary">上传文件</c-button>
+  </c-upload>
 </template>
 ```
 
@@ -204,17 +204,17 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 </script>
 
 <template>
-  <cc-upload v-model:fileList="list" multiple>
+  <c-upload v-model:fileList="list" multiple>
     <template #itemRender="{ item, remove }">
       <li
         style="display:flex;align-items:center;gap:8px;padding:6px;background:var(--ccui-color-bg-container);border:1px solid var(--ccui-color-border-secondary);border-radius:4px;margin-top:6px"
       >
         <span>📄</span>
         <span style="flex:1">{{ item.name }}</span>
-        <cc-button size="small" @click="remove">移除</cc-button>
+        <c-button size="small" @click="remove">移除</c-button>
       </li>
     </template>
-  </cc-upload>
+  </c-upload>
 </template>
 ```
 
@@ -233,7 +233,7 @@ const list = ref([{ uid: '1', name: 'preset.txt', status: 'done' }])
 </script>
 
 <template>
-  <cc-upload :fileList="list" disabled />
+  <c-upload :fileList="list" disabled />
 </template>
 ```
 

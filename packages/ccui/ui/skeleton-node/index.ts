@@ -6,7 +6,7 @@ SkeletonNode.install = function (app: App): void {
   register(app, SkeletonNode)
 }
 
-export { SkeletonNode as CcSkeletonNode }
+export { SkeletonNode }
 
 export type { SkeletonNodeProps } from './src/skeleton-node-types'
 

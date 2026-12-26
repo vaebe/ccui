@@ -7,7 +7,7 @@ import { checkBoxGroupInjectionKey, checkBoxProps } from './check-box-types'
 import './check-box.scss'
 
 export default defineComponent({
-  name: 'CcCheckBox',
+  name: 'CCheckBox',
   props: checkBoxProps,
   emits: ['change', 'update:modelValue'],
   setup(props: CheckBoxProps, { emit, slots }) {

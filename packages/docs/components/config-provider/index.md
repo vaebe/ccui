@@ -10,15 +10,15 @@
 
 ## 自定义品牌色
 
-`theme.token` 接收 camelCase 形式的 token（如 `colorPrimary`），CcConfigProvider 会把它映射为对应 CSS 变量并下传到子组件。
+`theme.token` 接收 camelCase 形式的 token（如 `colorPrimary`），ConfigProvider 会把它映射为对应 CSS 变量并下传到子组件。
 
 :::demo
 
 ```vue
 <template>
-  <cc-config-provider :theme="{ token: { colorPrimary: '#52c41a' } }">
-    <cc-button type="primary">绿色主题主按钮</cc-button>
-  </cc-config-provider>
+  <c-config-provider :theme="{ token: { colorPrimary: '#52c41a' } }">
+    <c-button type="primary">绿色主题主按钮</c-button>
+  </c-config-provider>
 </template>
 ```
 
@@ -32,7 +32,7 @@
 
 ```vue
 <template>
-  <cc-config-provider
+  <c-config-provider
     :theme="{
       token: {
         colorPrimary: '#722ed1',
@@ -41,9 +41,9 @@
       },
     }"
   >
-    <cc-button type="primary">紫色 + 大圆角</cc-button>
-    <cc-button type="danger" style="margin-inline-start: 8px">浅红 danger</cc-button>
-  </cc-config-provider>
+    <c-button type="primary">紫色 + 大圆角</c-button>
+    <c-button type="danger" style="margin-inline-start: 8px">浅红 danger</c-button>
+  </c-config-provider>
 </template>
 ```
 
@@ -51,21 +51,21 @@
 
 ## 全局组件尺寸
 
-`component-size` 让作用域内的 `cc-button` / `cc-input` 等组件默认走对应尺寸（仍可被组件自身的 `size` 覆盖）。
+`component-size` 让作用域内的 `c-button` / `c-input` 等组件默认走对应尺寸（仍可被组件自身的 `size` 覆盖）。
 
 :::demo
 
 ```vue
 <template>
-  <cc-config-provider component-size="small">
-    <cc-button>小尺寸默认</cc-button>
-    <cc-button type="primary" style="margin-inline-start: 8px">小尺寸 primary</cc-button>
-  </cc-config-provider>
+  <c-config-provider component-size="small">
+    <c-button>小尺寸默认</c-button>
+    <c-button type="primary" style="margin-inline-start: 8px">小尺寸 primary</c-button>
+  </c-config-provider>
   <div style="margin-top: 12px">
-    <cc-config-provider component-size="large">
-      <cc-button>大尺寸默认</cc-button>
-      <cc-button type="primary" style="margin-inline-start: 8px">大尺寸 primary</cc-button>
-    </cc-config-provider>
+    <c-config-provider component-size="large">
+      <c-button>大尺寸默认</c-button>
+      <c-button type="primary" style="margin-inline-start: 8px">大尺寸 primary</c-button>
+    </c-config-provider>
   </div>
 </template>
 ```
@@ -80,16 +80,16 @@
 
 ```vue
 <template>
-  <cc-config-provider direction="rtl">
-    <cc-button>زر</cc-button>
-    <cc-button type="primary" style="margin-inline-start: 8px">زر رئيسي</cc-button>
-  </cc-config-provider>
+  <c-config-provider direction="rtl">
+    <c-button>زر</c-button>
+    <c-button type="primary" style="margin-inline-start: 8px">زر رئيسي</c-button>
+  </c-config-provider>
 </template>
 ```
 
 :::
 
-## 多个 CcConfigProvider 嵌套
+## 多个 ConfigProvider 嵌套
 
 未指定的配置继承外层值，内层只覆盖传入的字段。主题变量按键合并。参见[预设配色与跟随系统示例](../theme/)。
 
@@ -97,13 +97,13 @@
 
 ```vue
 <template>
-  <cc-config-provider :theme="{ token: { colorPrimary: '#1677ff' } }">
-    <cc-button type="primary">外层蓝</cc-button>
-    <cc-config-provider :theme="{ token: { colorPrimary: '#fa541c' } }">
-      <cc-button type="primary" style="margin-inline-start: 8px">局部橙</cc-button>
-    </cc-config-provider>
-    <cc-button type="primary" style="margin-inline-start: 8px">外层蓝</cc-button>
-  </cc-config-provider>
+  <c-config-provider :theme="{ token: { colorPrimary: '#1677ff' } }">
+    <c-button type="primary">外层蓝</c-button>
+    <c-config-provider :theme="{ token: { colorPrimary: '#fa541c' } }">
+      <c-button type="primary" style="margin-inline-start: 8px">局部橙</c-button>
+    </c-config-provider>
+    <c-button type="primary" style="margin-inline-start: 8px">外层蓝</c-button>
+  </c-config-provider>
 </template>
 ```
 
@@ -113,24 +113,24 @@
 
 传入 `locale` 把内部组件的默认文案换成对应语言。ccui 内置 `zhCN` / `enUS` / `jaJP` / `koKR` 四个语言包，可从 `@vaebe/ccui` 直接导出；未覆盖的 namespace 会自动回退到 `zhCN`。显式指定的文字优先，缺少的字段回退简体中文。切换语言不会改写插槽和输入内容。根配置同步全局 `dayjs.locale()`。
 
-下面用 CcPagination 演示四语言切换：
+下面用 Pagination 演示四语言切换：
 
 :::demo
 
 ```vue
 <template>
-  <cc-config-provider :locale="locale">
-    <cc-pagination :current="2" :total="55" :page-size="10" show-total show-quick-jumper />
-  </cc-config-provider>
+  <c-config-provider :locale="locale">
+    <c-pagination :current="2" :total="55" :page-size="10" show-total show-quick-jumper />
+  </c-config-provider>
   <div style="margin-top: 12px; display: flex; gap: 8px;">
-    <cc-button
+    <c-button
       v-for="opt in locales"
       :key="opt.locale"
       :type="locale.locale === opt.locale ? 'primary' : 'default'"
       @click="locale = opt"
     >
       {{ opt.locale }}
-    </cc-button>
+    </c-button>
   </div>
 </template>
 
@@ -151,10 +151,10 @@ DatePicker / TimePicker / RangePicker / Calendar 的 placeholder、周名、面�
 
 ```vue
 <template>
-  <cc-config-provider :locale="enUS">
-    <cc-date-picker />
-    <cc-time-picker style="margin-inline-start: 8px" />
-  </cc-config-provider>
+  <c-config-provider :locale="enUS">
+    <c-date-picker />
+    <c-time-picker style="margin-inline-start: 8px" />
+  </c-config-provider>
 </template>
 
 <script setup>

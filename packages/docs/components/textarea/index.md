@@ -1,6 +1,6 @@
 # Textarea 多行文本
 
-多行文本输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
+多行文本输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
 
 ## 何时使用
 
@@ -25,7 +25,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-textarea v-model="value" placeholder="请输入" :rows="3" />
+  <c-textarea v-model="value" placeholder="请输入" :rows="3" />
 </template>
 ```
 
@@ -56,8 +56,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-textarea v-model="v1" :auto-size="true" placeholder="autoSize=true 跟随内容" />
-  <cc-textarea
+  <c-textarea v-model="v1" :auto-size="true" placeholder="autoSize=true 跟随内容" />
+  <c-textarea
     v-model="v2"
     :auto-size="{ minRows: 2, maxRows: 6 }"
     placeholder="autoSize={ minRows:2, maxRows:6 }"
@@ -89,8 +89,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-textarea v-model="v1" :show-count="true" :max-length="100" placeholder="默认 N / max" />
-  <cc-textarea
+  <c-textarea v-model="v1" :show-count="true" :max-length="100" placeholder="默认 N / max" />
+  <c-textarea
     v-model="v2"
     :show-count="{ formatter: ({ count, maxLength }) => `${count} 字 / ${maxLength}` }"
     :max-length="50"
@@ -125,8 +125,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-textarea v-model="v1" allow-clear placeholder="默认清除按钮" />
-  <cc-textarea v-model="v2" :allow-clear="{ clearIcon }" placeholder="自定义清除图标" style="margin-top: 12px" />
+  <c-textarea v-model="v1" allow-clear placeholder="默认清除按钮" />
+  <c-textarea v-model="v2" :allow-clear="{ clearIcon }" placeholder="自定义清除图标" style="margin-top: 12px" />
 </template>
 ```
 
@@ -138,8 +138,8 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-textarea status="error" placeholder="error 态" />
-  <cc-textarea status="warning" placeholder="warning 态" style="margin-top: 12px" />
+  <c-textarea status="error" placeholder="error 态" />
+  <c-textarea status="warning" placeholder="warning 态" style="margin-top: 12px" />
 </template>
 ```
 
@@ -154,9 +154,9 @@ export default defineComponent({
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-textarea v-model="value" :variant="variant" :rows="3" placeholder="切换 variant 观察样式" />
+  <c-textarea v-model="value" :variant="variant" :rows="3" placeholder="切换 variant 观察样式" />
 </template>
 
 <script setup>
@@ -168,7 +168,7 @@ const value = ref('')
 
 :::
 
-## CcTextarea 参数
+## Textarea 参数
 
 | 参数         | 类型                                              | 默认      | 说明                                                  |
 | ------------ | ------------------------------------------------- | --------- | ----------------------------------------------------- |
@@ -186,7 +186,7 @@ const value = ref('')
 | status       | '' \| 'error' \| 'warning'                        | ''        | 校验状态，Form 联动会自动透传                         |
 | resize       | 'none' \| 'both' \| 'horizontal' \| 'vertical'    | vertical  | 原生 textarea CSS resize，autoSize=true 时强制 none   |
 
-## CcTextarea 事件
+## Textarea 事件
 
 | 事件名            | 参数       | 说明                              |
 | ----------------- | ---------- | --------------------------------- |
@@ -199,7 +199,7 @@ const value = ref('')
 | press-enter       | event      | Enter（不含 Shift/Ctrl/Alt/Meta） |
 | resize            | { height } | autoSize 引起的高度变化           |
 
-## CcTextarea 插槽
+## Textarea 插槽
 
 | 插槽名 | 说明                 |
 | ------ | -------------------- |
@@ -213,7 +213,7 @@ const value = ref('')
 
 ```vue
 <template>
-  <cc-textarea size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+  <c-textarea size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
 </template>
 ```
 

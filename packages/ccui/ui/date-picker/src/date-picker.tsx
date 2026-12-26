@@ -101,7 +101,7 @@ function pad2(n: number): string {
 }
 
 export default defineComponent({
-  name: 'CcDatePicker',
+  name: 'CDatePicker',
   props: datePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur', 'panel-change'],
   setup(props: DatePickerProps, { emit, slots }) {

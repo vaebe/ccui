@@ -4,7 +4,7 @@
 
 ## 全局与局部切换
 
-在应用根部用 `cc-config-provider` 包住页面。下例的外层使用石墨暗色。内层可以独立切换陶土亮色、暗色或跟随系统。系统设置改变时，跟随系统的区域会自动更新。
+在应用根部用 `c-config-provider` 包住页面。下例的外层使用石墨暗色。内层可以独立切换陶土亮色、暗色或跟随系统。系统设置改变时，跟随系统的区域会自动更新。
 
 :::demo
 
@@ -16,12 +16,12 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 </script>
 
 <template>
-  <cc-config-provider :theme="{ mode: 'dark' }">
+  <c-config-provider :theme="{ mode: 'dark' }">
     <div style="padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
-      <cc-button type="primary">石墨暗色</cc-button>
-      <cc-config-provider :theme="{ palette: 'clay', mode }">
+      <c-button type="primary">石墨暗色</c-button>
+      <c-config-provider :theme="{ palette: 'clay', mode }">
         <div style="margin-top: 12px; padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
-          <cc-select
+          <c-select
             v-model="mode"
             aria-label="陶土明暗模式"
             style="width: 136px; margin-inline-end: 8px"
@@ -31,11 +31,11 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
               { value: 'system', label: '跟随系统' },
             ]"
           />
-          <cc-button type="primary">陶土</cc-button>
+          <c-button type="primary">陶土</c-button>
         </div>
-      </cc-config-provider>
+      </c-config-provider>
     </div>
-  </cc-config-provider>
+  </c-config-provider>
 </template>
 ```
 
@@ -51,7 +51,7 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 | `--ccui-bg`         | #fcfcfc | #18191b | #fcfaf6 | #201e1c |
 | `--ccui-input`      | #ffffff | #212225 | #fffefa | #292623 |
 
-通过 `theme.token` 调整主色时也可指定 `onPrimary`，保证按钮文字清晰。兼容旧的 `colorPrimary`、`algorithm: 'dark'`、`algorithm: 'compact'` 和根元素的 `.dark` 类。推荐在 [CcConfigProvider](../config-provider/) 中设置模式，让传送到页面主体的自定义浮层也能读取生效的配置。
+通过 `theme.token` 调整主色时也可指定 `onPrimary`，保证按钮文字清晰。兼容旧的 `colorPrimary`、`algorithm: 'dark'`、`algorithm: 'compact'` 和根元素的 `.dark` 类。推荐在 [CConfigProvider](../config-provider/) 中设置模式，让传送到页面主体的自定义浮层也能读取生效的配置。
 
 ### 自定义 token 覆盖品牌色
 
@@ -61,27 +61,27 @@ const mode = ref<'light' | 'dark' | 'system'>('system')
 
 ```vue
 <template>
-  <cc-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
-    <cc-space>
-      <cc-button type="primary">主按钮</cc-button>
-      <cc-button type="primary" danger>危险按钮</cc-button>
-      <cc-switch :default-checked="true" />
-    </cc-space>
-  </cc-config-provider>
+  <c-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
+    <c-space>
+      <c-button type="primary">主按钮</c-button>
+      <c-button type="primary" danger>危险按钮</c-button>
+      <c-switch :default-checked="true" />
+    </c-space>
+  </c-config-provider>
 
   <div style="margin-top: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
-    <cc-button
+    <c-button
       v-for="c in colors"
       :key="c"
       :style="{ background: c, color: 'var(--ccui-color-text-light-solid)', border: 'none' }"
       @click="color = c"
     >
       {{ c }}
-    </cc-button>
+    </c-button>
     <label style="display: inline-flex; align-items:center; gap:8px">主色<input type="color" v-model="color" /></label>
     <span style="margin-inline-start: 8px">圆角</span>
-    <cc-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
-    <cc-button @click="resetTheme">重置主题</cc-button>
+    <c-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
+    <c-button @click="resetTheme">重置主题</c-button>
   </div>
 </template>
 

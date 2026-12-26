@@ -158,4 +158,4 @@ export interface DrawerParentContext {
   unregister: () => void
 }
 
-export const drawerParentInjectionKey: InjectionKey<DrawerParentContext> = Symbol('CcDrawerParent')
+export const drawerParentInjectionKey: InjectionKey<DrawerParentContext> = Symbol('CDrawerParent')

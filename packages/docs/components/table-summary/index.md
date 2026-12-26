@@ -1,11 +1,11 @@
 # TableSummary 表格汇总
 
-表格汇总行，在 `<cc-table>` 底部渲染 `<tfoot>` 汇总区（**不通过 CcTable.Summary 静态属性挂载**，平铺独立顶层组件）。
+表格汇总行，在 `<c-table>` 底部渲染 `<tfoot>` 汇总区（**不通过 Table.Summary 静态属性挂载**，平铺独立顶层组件）。
 
 ::: tip 使用前提
-CcTableSummary 必须作为 `<cc-table>` 的子组件使用。default slot 内放 `<tr>` / `<td>` 原生标签（也可放多个 `<tr>` 行），由 CcTable 直接挂到 tfoot。
+TableSummary 必须作为 `<c-table>` 的子组件使用。default slot 内放 `<tr>` / `<td>` 原生标签（也可放多个 `<tr>` 行），由 Table 直接挂到 tfoot。
 
-同一 CcTable 建议只声明一个 CcTableSummary，并在其中放置多行。若同时声明多个，按当前模板顺序渲染第一个非空实例；该实例卸载后自动回退到下一个。
+同一 Table 建议只声明一个 TableSummary，并在其中放置多行。若同时声明多个，按当前模板顺序渲染第一个非空实例；该实例卸载后自动回退到下一个。
 :::
 
 ## 何时使用
@@ -36,18 +36,18 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-table :data-source="data">
-    <cc-table-column title="名称" data-index="name" column-key="name" />
-    <cc-table-column title="数量" data-index="qty" column-key="qty" />
-    <cc-table-column title="单价" data-index="price" column-key="price" />
-    <cc-table-summary>
+  <c-table :data-source="data">
+    <c-table-column title="名称" data-index="name" column-key="name" />
+    <c-table-column title="数量" data-index="qty" column-key="qty" />
+    <c-table-column title="单价" data-index="price" column-key="price" />
+    <c-table-summary>
       <tr>
         <td><b>合计</b></td>
         <td>{{ totalQty }}</td>
         <td>{{ totalAmount }} 元</td>
       </tr>
-    </cc-table-summary>
-  </cc-table>
+    </c-table-summary>
+  </c-table>
 </template>
 ```
 
@@ -76,10 +76,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-table :data-source="data">
-    <cc-table-column title="名称" data-index="name" column-key="name" />
-    <cc-table-column title="数量" data-index="qty" column-key="qty" />
-    <cc-table-summary>
+  <c-table :data-source="data">
+    <c-table-column title="名称" data-index="name" column-key="name" />
+    <c-table-column title="数量" data-index="qty" column-key="qty" />
+    <c-table-summary>
       <tr>
         <td>小计</td>
         <td>30</td>
@@ -88,22 +88,22 @@ export default defineComponent({
         <td>含税</td>
         <td>33</td>
       </tr>
-    </cc-table-summary>
-  </cc-table>
+    </c-table-summary>
+  </c-table>
 </template>
 ```
 
 :::
 
-## CcTableSummary 参数
+## TableSummary 参数
 
 `fixed="top"` 时仍使用原生 `<tfoot>`：DOM 顺序为 `<thead>`、`<tfoot>`、`<tbody>`，保证列标题在汇总单元格之前。初始状态汇总紧随表头；滚动使表头离开后，汇总区再固定到容器顶部。`fixed="bottom"` 与非固定状态仍把 `<tfoot>` 放在 `<tbody>` 之后。
 
-| 参数  | 类型                           | 默认    | 说明                                                                           |
-| ----- | ------------------------------ | ------- | ------------------------------------------------------------------------------ |
-| fixed | `boolean \| 'top' \| 'bottom'` | `false` | 滚动场景汇总行是否粘性；`true` 等同于 `'bottom'`，配合 CcTable `scroll.y` 使用 |
+| 参数  | 类型                           | 默认    | 说明                                                                         |
+| ----- | ------------------------------ | ------- | ---------------------------------------------------------------------------- |
+| fixed | `boolean \| 'top' \| 'bottom'` | `false` | 滚动场景汇总行是否粘性；`true` 等同于 `'bottom'`，配合 Table `scroll.y` 使用 |
 
-## CcTableSummary 插槽
+## TableSummary 插槽
 
 | 插槽名  | 说明                                                  |
 | ------- | ----------------------------------------------------- |

@@ -7,7 +7,7 @@ Carousel.install = function (app: App): void {
   register(app, Carousel)
 }
 
-export { Carousel as CcCarousel }
+export { Carousel }
 
 export default {
   title: 'Carousel 走马灯',

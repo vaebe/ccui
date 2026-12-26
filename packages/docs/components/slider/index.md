@@ -31,7 +31,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" />
+    <c-slider v-model="value" />
     <p>当前值: {{ value }}</p>
   </div>
 </template>
@@ -64,7 +64,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="range" :range="true" />
+    <c-slider v-model="range" :range="true" />
     <p>当前范围: {{ range }}</p>
   </div>
 </template>
@@ -97,7 +97,7 @@ export default defineComponent({
 
 <template>
   <div style="height: 200px;">
-    <cc-slider v-model="value" vertical />
+    <c-slider v-model="value" vertical />
   </div>
 </template>
 
@@ -129,7 +129,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" :step="10" />
+    <c-slider v-model="value" :step="10" />
     <p>当前值: {{ value }}</p>
   </div>
 </template>
@@ -162,7 +162,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" :step="10" show-stops />
+    <c-slider v-model="value" :step="10" show-stops />
   </div>
 </template>
 
@@ -201,7 +201,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" :marks="marks" />
+    <c-slider v-model="value" :marks="marks" />
   </div>
 </template>
 
@@ -235,7 +235,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" show-input />
+    <c-slider v-model="value" show-input />
     <p>当前值: {{ value }}</p>
   </div>
 </template>
@@ -266,7 +266,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="range" :range="true" show-input />
+    <c-slider v-model="range" :range="true" show-input />
     <p>当前范围: {{ range }}</p>
   </div>
 </template>
@@ -307,11 +307,11 @@ export default defineComponent({
 <template>
   <div>
     <h4>自定义 Tooltip 内容</h4>
-    <cc-slider v-model="value1" :tips-renderer="formatTooltip" />
+    <c-slider v-model="value1" :tips-renderer="formatTooltip" />
     <p>当前值: {{ value1 }}</p>
 
     <h4>隐藏 Tooltip</h4>
-    <cc-slider v-model="value2" :show-tooltip="false" />
+    <c-slider v-model="value2" :show-tooltip="false" />
     <p>当前值: {{ value2 }}</p>
   </div>
 </template>
@@ -351,16 +351,16 @@ export default defineComponent({
 <template>
   <div>
     <h4>顶部显示（默认）</h4>
-    <cc-slider v-model="value1" placement="top" />
+    <c-slider v-model="value1" placement="top" />
 
     <h4>底部显示</h4>
-    <cc-slider v-model="value2" placement="bottom" />
+    <c-slider v-model="value2" placement="bottom" />
 
     <h4>右侧显示</h4>
-    <cc-slider v-model="value3" placement="right" />
+    <c-slider v-model="value3" placement="right" />
 
     <h4>左侧显示</h4>
-    <cc-slider v-model="value4" placement="left" />
+    <c-slider v-model="value4" placement="left" />
   </div>
 </template>
 
@@ -371,7 +371,7 @@ export default defineComponent({
 
 ## 尺寸变体
 
-CcSlider 支持五种尺寸，下面以 lg、md 和 sm 为例。
+CSlider 支持五种尺寸，下面以 lg、md 和 sm 为例。
 
 :::demo
 
@@ -397,13 +397,13 @@ export default defineComponent({
 <template>
   <div>
     <h4>大尺寸</h4>
-    <cc-slider v-model="value1" size="lg" />
+    <c-slider v-model="value1" size="lg" />
 
     <h4>默认尺寸</h4>
-    <cc-slider v-model="value2" />
+    <c-slider v-model="value2" />
 
     <h4>小尺寸</h4>
-    <cc-slider v-model="value3" size="sm" />
+    <c-slider v-model="value3" size="sm" />
   </div>
 </template>
 
@@ -435,7 +435,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" disabled />
+    <c-slider v-model="value" disabled />
   </div>
 </template>
 
@@ -446,7 +446,7 @@ export default defineComponent({
 
 ## 无障碍访问
 
-CcSlider 组件支持完整的无障碍访问功能。
+Slider 组件支持完整的无障碍访问功能。
 
 :::demo
 
@@ -472,7 +472,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <cc-slider v-model="value" label="音量控制" :format-value-text="formatValueText" />
+    <c-slider v-model="value" label="音量控制" :format-value-text="formatValueText" />
   </div>
 </template>
 
@@ -483,7 +483,7 @@ export default defineComponent({
 
 ## API
 
-### CcSlider Props
+### Slider Props
 
 | 参数                  | 说明                                                                                 | 类型                   | 可选值                      | 默认值  |
 | --------------------- | ------------------------------------------------------------------------------------ | ---------------------- | --------------------------- | ------- |
@@ -502,8 +502,8 @@ export default defineComponent({
 | placement             | Tooltip 显示位置                                                                     | string                 | top / right / bottom / left | top     |
 | range                 | 是否为范围选择                                                                       | boolean                | —                           | false   |
 | vertical              | 是否竖向模式                                                                         | boolean                | —                           | false   |
-| height                | CcSlider 高度，竖向模式时必填                                                        | string                 | —                           | 200px   |
-| size                  | CcSlider 尺寸                                                                        | string                 | xs / sm / md / lg / xl      | default |
+| height                | CSlider 高度，竖向模式时必填                                                         | string                 | —                           | 200px   |
+| size                  | CSlider 尺寸                                                                         | string                 | xs / sm / md / lg / xl      | default |
 | label                 | 屏幕阅读器标签                                                                       | string                 | —                           | —       |
 | aria-label            | 无障碍标签                                                                           | string                 | —                           | —       |
 | range-start-label     | 范围选择起始标签                                                                     | string                 | —                           | —       |
@@ -516,7 +516,7 @@ export default defineComponent({
 | show-default-tooltip  | 是否显示默认 tooltip（当 tipsRenderer 为 null 时）                                   | boolean                | —                           | false   |
 | precision             | 数值精度                                                                             | number                 | —                           | —       |
 
-### CcSlider Events
+### Slider Events
 
 | 事件名 | 说明                                               | 回调参数   |
 | ------ | -------------------------------------------------- | ---------- |

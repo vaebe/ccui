@@ -1,4 +1,4 @@
-import { CcButton } from '../../button'
+import { Button } from '../../button'
 import type { Ref } from 'vue'
 import type { CalendarProps, dateItem } from './calendar-types'
 import dayjs from 'dayjs'
@@ -12,7 +12,7 @@ import './calendar.scss'
 const DEFAULT_WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
 export default defineComponent({
-  name: 'CcCalendar',
+  name: 'CCalendar',
   props: calendarProps,
   emits: ['change', 'update:modelValue'],
   setup(props: CalendarProps, { emit, slots }) {
@@ -232,7 +232,7 @@ export default defineComponent({
         <div class={[ns.e('header'), props.classNames?.header, props.ui?.header]} style={props.styles?.header}>
           <div>{monthLabel.value}</div>
           <div>
-            <CcButton
+            <Button
               unstyled={props.unstyled}
               type="primary"
               plain={true}
@@ -242,8 +242,8 @@ export default defineComponent({
               }}
             >
               {prevLabel.value}
-            </CcButton>
-            <CcButton
+            </Button>
+            <Button
               unstyled={props.unstyled}
               type="primary"
               plain={true}
@@ -253,8 +253,8 @@ export default defineComponent({
               }}
             >
               {todayLabel.value}
-            </CcButton>
-            <CcButton
+            </Button>
+            <Button
               unstyled={props.unstyled}
               type="primary"
               plain={true}
@@ -264,7 +264,7 @@ export default defineComponent({
               }}
             >
               {nextLabel.value}
-            </CcButton>
+            </Button>
           </div>
         </div>
       )

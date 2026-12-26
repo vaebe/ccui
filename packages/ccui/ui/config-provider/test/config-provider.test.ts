@@ -1,12 +1,12 @@
-import { CcSider } from '../../layout'
-import { CcSelect } from '../../select'
-import { CcTransfer } from '../../transfer'
+import { Sider } from '../../layout'
+import { Select } from '../../select'
+import { Transfer } from '../../transfer'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
-import { CcEmpty } from '../../empty'
+import { Empty } from '../../empty'
 import { enUS, zhCN, jaJP, koKR } from '../../locale'
-import { CcConfigProvider, useConfig } from '../index'
+import { ConfigProvider, useConfig } from '../index'
 
 const ConsumerComp = defineComponent({
   name: 'TestConsumer',
@@ -19,8 +19,8 @@ const ConsumerComp = defineComponent({
 describe('configProvider', () => {
   it('provides default config to descendants', () => {
     const wrapper = mount({
-      components: { CcConfigProvider, ConsumerComp },
-      template: `<CcConfigProvider><ConsumerComp /></CcConfigProvider>`,
+      components: { ConfigProvider, ConsumerComp },
+      template: `<ConfigProvider><ConsumerComp /></ConfigProvider>`,
     })
     const txt = wrapper.find('[data-testid="consumer"]').text()
     expect(txt).toContain('"prefixCls":"ccui"')
@@ -29,14 +29,14 @@ describe('configProvider', () => {
 
   it('overrides componentSize via props', () => {
     const wrapper = mount({
-      components: { CcConfigProvider, ConsumerComp },
-      template: `<CcConfigProvider component-size="small"><ConsumerComp /></CcConfigProvider>`,
+      components: { ConfigProvider, ConsumerComp },
+      template: `<ConfigProvider component-size="small"><ConsumerComp /></ConfigProvider>`,
     })
     expect(wrapper.find('[data-testid="consumer"]').text()).toContain('"componentSize":"small"')
   })
 
   it('propagates reactive prop changes to an existing consumer', async () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { componentSize: 'small' },
       slots: { default: () => h(ConsumerComp) },
     })
@@ -47,7 +47,7 @@ describe('configProvider', () => {
   })
 
   it('preserves child attrs on the provider wrapper', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       attrs: { id: 'settings-root', 'data-audit': 'config' },
       slots: { default: 'x' },
     })
@@ -56,7 +56,7 @@ describe('configProvider', () => {
   })
 
   it('applies theme tokens as CSS variables', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { theme: { token: { colorPrimary: '#ff0000' } } },
       slots: { default: '<span>x</span>' },
     })
@@ -66,7 +66,7 @@ describe('configProvider', () => {
   })
 
   it('sets dir attribute for rtl', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { direction: 'rtl' },
       slots: { default: 'x' },
     })
@@ -74,7 +74,7 @@ describe('configProvider', () => {
   })
 
   it('algorithm="dark" 在 wrapper 上加 .dark 类', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { theme: { algorithm: 'dark' } },
       slots: { default: 'x' },
     })
@@ -82,7 +82,7 @@ describe('configProvider', () => {
   })
 
   it('algorithm="default" 不加 .dark 类', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { theme: { algorithm: 'default' } },
       slots: { default: 'x' },
     })
@@ -90,7 +90,7 @@ describe('configProvider', () => {
   })
 
   it('algorithm="compact" 注入紧凑尺寸 CSS 变量', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: { theme: { algorithm: 'compact' } },
       slots: { default: 'x' },
     })
@@ -100,7 +100,7 @@ describe('configProvider', () => {
   })
 
   it('algorithm="compact" 与 token 同传时，用户 token 优先级更高', () => {
-    const wrapper = mount(CcConfigProvider, {
+    const wrapper = mount(ConfigProvider, {
       props: {
         theme: {
           algorithm: 'compact',
@@ -122,8 +122,8 @@ describe('configProvider', () => {
       },
     })
     const wrapper = mount({
-      components: { CcConfigProvider, Consumer },
-      template: `<CcConfigProvider :locale="{ locale: 'custom', Modal: { okText: '是' } }"><Consumer /></CcConfigProvider>`,
+      components: { ConfigProvider, Consumer },
+      template: `<ConfigProvider :locale="{ locale: 'custom', Modal: { okText: '是' } }"><Consumer /></ConfigProvider>`,
     })
     const txt = wrapper.find('[data-testid="c"]').text()
     // user 覆盖的 okText 生效
@@ -142,8 +142,8 @@ describe('configProvider', () => {
       },
     })
     const wrapper = mount({
-      components: { CcConfigProvider, Consumer },
-      template: `<CcConfigProvider :locale="jaJP"><Consumer /></CcConfigProvider>`,
+      components: { ConfigProvider, Consumer },
+      template: `<ConfigProvider :locale="jaJP"><Consumer /></ConfigProvider>`,
       setup: () => ({ jaJP }),
     })
     const txt = wrapper.find('[data-testid="c"]').text()
@@ -161,8 +161,8 @@ describe('configProvider', () => {
       },
     })
     const wrapper = mount({
-      components: { CcConfigProvider, Consumer },
-      template: `<CcConfigProvider :locale="koKR"><Consumer /></CcConfigProvider>`,
+      components: { ConfigProvider, Consumer },
+      template: `<ConfigProvider :locale="koKR"><Consumer /></ConfigProvider>`,
       setup: () => ({ koKR }),
     })
     const txt = wrapper.find('[data-testid="c"]').text()
@@ -173,12 +173,12 @@ describe('configProvider', () => {
 })
 
 it('inherits language through a theme boundary and preserves explicit text and drafts', async () => {
-  const wrapper = mount(CcConfigProvider, {
+  const wrapper = mount(ConfigProvider, {
     slots: {
       default: () =>
-        h(CcConfigProvider, { theme: { palette: 'clay' } }, () => [
-          h(CcEmpty),
-          h(CcEmpty, { description: 'My text' }),
+        h(ConfigProvider, { theme: { palette: 'clay' } }, () => [
+          h(Empty),
+          h(Empty, { description: 'My text' }),
           h('input'),
           'Original answer',
         ]),
@@ -201,7 +201,7 @@ it('inherits language through a theme boundary and preserves explicit text and d
 })
 
 it('preserves nested root customization and forwards effective settings for portals', () => {
-  const wrapper = mount(CcConfigProvider, {
+  const wrapper = mount(ConfigProvider, {
     props: {
       motion: false,
       theme: { mode: 'dark', token: { colorPrimary: '#123456' } },
@@ -211,7 +211,7 @@ it('preserves nested root customization and forwards effective settings for port
     slots: {
       default: () =>
         h(
-          CcConfigProvider,
+          ConfigProvider,
           { class: 'panel', ui: { root: 'workspace' }, theme: { mode: 'light', token: { primary: '#567890' } } },
           () => h(ConsumerComp),
         ),
@@ -230,13 +230,13 @@ it('preserves nested root customization and forwards effective settings for port
 })
 
 it('updates action labels and transfer text when locale changes, preserving explicit text', async () => {
-  const wrapper = mount(CcConfigProvider, {
+  const wrapper = mount(ConfigProvider, {
     props: { locale: enUS },
     slots: {
       default: () => [
-        h(CcSider, { collapsible: true }),
-        h(CcSelect, { multiple: true, clearable: true, modelValue: ['a'], options: [{ label: 'A', value: 'a' }] }),
-        h(CcTransfer, {
+        h(Sider, { collapsible: true }),
+        h(Select, { multiple: true, clearable: true, modelValue: ['a'], options: [{ label: 'A', value: 'a' }] }),
+        h(Transfer, {
           showSearch: true,
           pagination: 1,
           dataSource: [{ key: 'a' }, { key: 'b' }],

@@ -17,7 +17,7 @@ const users = ['anna', 'alice', 'bob', 'charlie', 'dora']
 </script>
 
 <template>
-  <cc-mentions
+  <c-mentions
     size="md"
     :ui="{ popup: 'suggestions' }"
     v-model="value"
@@ -50,7 +50,7 @@ const team = [
 </script>
 
 <template>
-  <cc-mentions v-model="value" :options="team" :rows="3" />
+  <c-mentions v-model="value" :options="team" :rows="3" />
 </template>
 ```
 
@@ -71,7 +71,7 @@ const allOpts = ['anna', 'todo', 'bug', 'feature']
 </script>
 
 <template>
-  <cc-mentions v-model="value" :options="allOpts" :prefix="['@', '#']" placeholder="@ 提及人 / # 关联标签" :rows="3" />
+  <c-mentions v-model="value" :options="allOpts" :prefix="['@', '#']" placeholder="@ 提及人 / # 关联标签" :rows="3" />
 </template>
 ```
 
@@ -91,7 +91,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-mentions v-model="value" :options="['anna', 'bob']" split=", " :rows="2" />
+  <c-mentions v-model="value" :options="['anna', 'bob']" split=", " :rows="2" />
 </template>
 ```
 
@@ -116,7 +116,7 @@ function startsWith(input: string, opt: { value: string }) {
 </script>
 
 <template>
-  <cc-mentions v-model="value" :options="opts" :filter-option="startsWith" :rows="2" />
+  <c-mentions v-model="value" :options="opts" :filter-option="startsWith" :rows="2" />
 </template>
 ```
 
@@ -139,9 +139,9 @@ const opts = ['Anna', 'ALICE', 'bob']
 
 <template>
   <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">caseSensitive=false（默认，An 也能匹配 Anna）</p>
-  <cc-mentions v-model="v1" :options="opts" :rows="2" />
+  <c-mentions v-model="v1" :options="opts" :rows="2" />
   <p style="margin: 12px 0 4px; color: var(--ccui-color-text-secondary)">caseSensitive=true（必须严格大小写）</p>
-  <cc-mentions v-model="v2" :options="opts" case-sensitive :rows="2" />
+  <c-mentions v-model="v2" :options="opts" case-sensitive :rows="2" />
 </template>
 ```
 
@@ -163,11 +163,11 @@ const v2 = ref('')
 
 <template>
   <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">autoSize=true（无限制）</p>
-  <cc-mentions v-model="v1" :options="['anna', 'bob']" auto-size placeholder="多输几行回车试试" />
+  <c-mentions v-model="v1" :options="['anna', 'bob']" auto-size placeholder="多输几行回车试试" />
   <p style="margin: 12px 0 4px; color: var(--ccui-color-text-secondary)">
     autoSize=&#123; minRows: 2, maxRows: 6 &#125;
   </p>
-  <cc-mentions
+  <c-mentions
     v-model="v2"
     :options="['anna', 'bob']"
     :auto-size="{ minRows: 2, maxRows: 6 }"
@@ -193,7 +193,7 @@ const value = ref('')
 
 <template>
   <div style="height: 80px"></div>
-  <cc-mentions
+  <c-mentions
     v-model="value"
     :options="['anna', 'bob', 'charlie']"
     placement="top"
@@ -219,7 +219,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-mentions
+  <c-mentions
     v-model="value"
     :options="['anna', 'bob']"
     not-found-content="🙈 找不到相关成员，去通讯录搜搜？"
@@ -251,7 +251,7 @@ const team = [
 </script>
 
 <template>
-  <cc-mentions v-model="value" :options="team" :rows="3" placeholder="输入 @ 看自定义选项">
+  <c-mentions v-model="value" :options="team" :rows="3" placeholder="输入 @ 看自定义选项">
     <template #option="{ option }">
       <div style="display: flex; align-items: center; gap: 8px; padding: 2px 0">
         <span
@@ -277,7 +277,7 @@ const team = [
         </span>
       </div>
     </template>
-  </cc-mentions>
+  </c-mentions>
 </template>
 ```
 
@@ -292,9 +292,9 @@ const team = [
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-mentions v-model="value" :variant="variant" :options="opts" placeholder="@ 触发提示" />
+  <c-mentions v-model="value" :variant="variant" :options="opts" placeholder="@ 触发提示" />
 </template>
 
 <script setup>
@@ -309,16 +309,16 @@ const opts = ['alice', 'bob', 'charlie']
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色（视觉边框层在 `__textarea`，与 variant 一致）。Form 联动会自动透传 —— 放进 `<cc-form-item>` 内校验失败时自动加 `--status-error` 类。
+`status='error' | 'warning'` 控制边框 / focus 阴影色（视觉边框层在 `__textarea`，与 variant 一致）。Form 联动会自动透传 —— 放进 `<c-form-item>` 内校验失败时自动加 `--status-error` 类。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px">
-    <cc-mentions v-model="v1" status="error" :options="opts" placeholder="error" />
-    <cc-mentions v-model="v2" status="warning" :options="opts" placeholder="warning" />
-    <cc-mentions v-model="v3" :options="opts" placeholder="normal" />
+    <c-mentions v-model="v1" status="error" :options="opts" placeholder="error" />
+    <c-mentions v-model="v2" status="warning" :options="opts" placeholder="warning" />
+    <c-mentions v-model="v3" :options="opts" placeholder="normal" />
   </div>
 </template>
 

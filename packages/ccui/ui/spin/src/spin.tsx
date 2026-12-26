@@ -5,7 +5,7 @@ import { spinProps } from './spin-types'
 import './spin.scss'
 
 export default defineComponent({
-  name: 'CcSpin',
+  name: 'CSpin',
   inheritAttrs: false,
   props: spinProps,
   setup(props: SpinProps, { slots }) {

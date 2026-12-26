@@ -10,7 +10,7 @@ function toSize(s: string | number): string {
 }
 
 export default defineComponent({
-  name: 'CcSkeleton',
+  name: 'CSkeleton',
   // The ready state renders caller-owned slot roots, so attrs are applied only to the loading wrapper.
   inheritAttrs: false,
   props: skeletonProps,

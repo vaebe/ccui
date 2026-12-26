@@ -15,16 +15,16 @@ pnpm --filter consumer-fixture verify
 
 ## 迁移已有项目
 
-可用 `git show 8ac3cc06^:examples/consumer/src/App.vue` 对照升级前的同一示例。按[升级说明](../../packages/docs/quick-start.md#从-2x-升级)把主入口和子路径中的 Button、Modal 改为 CcButton、CcModal，模板从 `<c-button>` 改为 `<cc-button>`。保留原有 CSS 路径，升级解析器并重新生成 components.d.ts。迁移后拆成以下独立页面，避免一种导入方式掩盖另一种的缺失。
+主入口和子路径继续导出 `Button`、`Modal`。全量注册和自动导入继续使用 `<c-button>`、`<c-modal>`。按[升级说明](../../packages/docs/quick-start.md#从-2x-升级)核对主题和样式。示例拆成以下独立页面，避免一种导入方式掩盖另一种的缺失。
 
 每个入口都用独立的浏览器页面按需加载。只有 Auto.vue 启用解析器，确保全量注册必须依靠 `app.use(CCUI)`。
 
-| 地址            | 示例源码                                    | 样式来源                         |
-| --------------- | ------------------------------------------- | -------------------------------- |
-| `?path=full`    | [全量注册](src/install.ts)                  | `@vaebe/ccui/style.css`          |
-| `?path=named`   | [按名导入 CcButton、CcModal](src/Named.vue) | `@vaebe/ccui/style.css`          |
-| `?path=subpath` | [组件子路径](src/Subpath.vue)               | button 和 modal 各自的 style.css |
-| `?path=auto`    | [模板自动导入](src/Auto.vue)                | Vue3CCUIResolver 注入            |
+| 地址            | 示例源码                                | 样式来源                         |
+| --------------- | --------------------------------------- | -------------------------------- |
+| `?path=full`    | [全量注册](src/install.ts)              | `@vaebe/ccui/style.css`          |
+| `?path=named`   | [按名导入 Button、Modal](src/Named.vue) | `@vaebe/ccui/style.css`          |
+| `?path=subpath` | [组件子路径](src/Subpath.vue)           | button 和 modal 各自的 style.css |
+| `?path=auto`    | [模板自动导入](src/Auto.vue)            | Vue3CCUIResolver 注入            |
 
 基础项目的四个页面都检查按钮高度、点击打开弹窗、按 Escape 关闭。
 

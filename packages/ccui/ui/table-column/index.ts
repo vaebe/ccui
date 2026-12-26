@@ -6,7 +6,7 @@ TableColumn.install = function (app: App): void {
   register(app, TableColumn)
 }
 
-export { TableColumn as CcTableColumn }
+export { TableColumn }
 
 export type { TableColumnProps } from './src/table-column-types'
 

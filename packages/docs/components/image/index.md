@@ -10,7 +10,7 @@
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
+  <c-image src="https://picsum.photos/seed/c-image/600/400" width="200" alt="示例图" />
 </template>
 ```
 
@@ -24,7 +24,7 @@
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
+  <c-image src="https://picsum.photos/seed/c-image-preview/600/400" :width="200" :height="200" fit="cover" preview />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击图片打开预览</p>
 </template>
 ```
@@ -46,7 +46,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 <template>
   <div style="display: flex; gap: 16px; flex-wrap: wrap">
     <div v-for="f in fits" :key="f" style="text-align: center">
-      <cc-image :src="url" :fit="f" :width="120" :height="80" />
+      <c-image :src="url" :fit="f" :width="120" :height="80" />
       <div style="margin-top: 4px; color: var(--ccui-color-text-secondary)">{{ f }}</div>
     </div>
   </div>
@@ -63,14 +63,14 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <cc-image
+  <c-image
     src="https://invalid.example.com/x.png"
     width="160"
     height="120"
     fallback="https://picsum.photos/seed/c-image-fallback/600/400"
   />
   &nbsp;
-  <cc-image src="https://invalid.example.com/y.png" :width="160" :height="120">
+  <c-image src="https://invalid.example.com/y.png" :width="160" :height="120">
     <template #error>
       <div
         style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ccui-color-error)"
@@ -78,7 +78,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
         资源已下线
       </div>
     </template>
-  </cc-image>
+  </c-image>
 </template>
 ```
 
@@ -95,7 +95,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
   <div style="height: 200px; overflow: auto; border: 1px dashed var(--ccui-color-border); padding: 8px">
     <p style="color: var(--ccui-color-text-secondary)">滚动下方查看懒加载图片：</p>
     <div style="height: 240px"></div>
-    <cc-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
+    <c-image src="https://picsum.photos/seed/c-image-lazy/600/400" :width="200" lazy root-margin="50px" />
   </div>
 </template>
 ```
@@ -110,7 +110,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
 
 ```vue
 <template>
-  <cc-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
+  <c-image src="https://picsum.photos/seed/c-image-ph/600/400" :width="200" :height="120">
     <template #placeholder>
       <div
         style="
@@ -128,7 +128,7 @@ const url = 'https://picsum.photos/seed/c-image-fit/600/400'
         loading…
       </div>
     </template>
-  </cc-image>
+  </c-image>
 </template>
 
 <style>
@@ -164,7 +164,7 @@ function trace(type, e) {
 
 <template>
   <div style="display: flex; gap: 12px; align-items: flex-start">
-    <cc-image
+    <c-image
       src="https://picsum.photos/seed/c-image-event/600/400"
       :width="160"
       :height="120"
@@ -182,9 +182,9 @@ function trace(type, e) {
 
 :::
 
-## 多张图片相册（CcImagePreview）
+## 多张图片相册（ImagePreview）
 
-`<cc-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
+`<c-image-preview>` 把多张图聚成一组，点击任一张进入统一预览：左右切换 / 缩放 / 关闭。
 
 :::demo
 
@@ -198,7 +198,7 @@ const photos = [
 </script>
 
 <template>
-  <cc-image-preview :items="photos" />
+  <c-image-preview :items="photos" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">点击任一张图片打开相册预览</p>
 </template>
 ```
@@ -225,10 +225,10 @@ function openAt(idx) {
 
 <template>
   <div style="display: flex; gap: 8px; margin-bottom: 12px">
-    <cc-button @click="openAt(0)">从第 1 张开始</cc-button>
-    <cc-button @click="openAt(1)">从第 2 张开始</cc-button>
+    <c-button @click="openAt(0)">从第 1 张开始</c-button>
+    <c-button @click="openAt(1)">从第 2 张开始</c-button>
   </div>
-  <cc-image-preview v-model:preview="previewState" :items="photos" />
+  <c-image-preview v-model:preview="previewState" :items="photos" />
 </template>
 ```
 
@@ -242,7 +242,7 @@ function openAt(idx) {
 
 ```vue
 <template>
-  <cc-image
+  <c-image
     src="https://invalid.example.com/y.png"
     :width="200"
     :height="120"
@@ -265,7 +265,7 @@ function openAt(idx) {
         <span>主图与备份图均失败</span>
       </div>
     </template>
-  </cc-image>
+  </c-image>
 </template>
 ```
 

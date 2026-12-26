@@ -6,7 +6,7 @@ Divider.install = function (app: App): void {
   register(app, Divider)
 }
 
-export { Divider as CcDivider }
+export { Divider }
 export type { BorderStyleType, ContentPositionType, DirectionType, DividerProps } from './src/divider-types'
 
 export default {

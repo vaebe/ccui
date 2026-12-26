@@ -16,7 +16,7 @@ const color = ref('#1677ff')
 </script>
 
 <template>
-  <cc-color-picker v-model="color" show-text />
+  <c-color-picker v-model="color" show-text />
   <span style="margin-left: 12px">当前：{{ color }}</span>
 </template>
 ```
@@ -31,9 +31,9 @@ const color = ref('#1677ff')
 
 ```vue
 <template>
-  <cc-color-picker default-value="#1677ff" show-text format="hex" />
-  <cc-color-picker default-value="#1677ff" show-text format="rgb" />
-  <cc-color-picker default-value="#1677ff" show-text format="hsb" />
+  <c-color-picker default-value="#1677ff" show-text format="hex" />
+  <c-color-picker default-value="#1677ff" show-text format="rgb" />
+  <c-color-picker default-value="#1677ff" show-text format="hsb" />
 </template>
 ```
 
@@ -47,7 +47,7 @@ const color = ref('#1677ff')
 
 ```vue
 <template>
-  <cc-color-picker default-value="#36ad6a" show-text disabled-alpha />
+  <c-color-picker default-value="#36ad6a" show-text disabled-alpha />
 </template>
 ```
 
@@ -65,7 +65,7 @@ const presets = ['#1677ff', '#36ad6a', '#f7b500', '#ff4d4f', '#722ed1', '#13c2c2
 </script>
 
 <template>
-  <cc-color-picker default-value="#1677ff" :presets="presets" show-text />
+  <c-color-picker default-value="#1677ff" :presets="presets" show-text />
 </template>
 ```
 
@@ -100,7 +100,7 @@ const presets = [
 </script>
 
 <template>
-  <cc-color-picker v-model="color" :presets="presets" show-text />
+  <c-color-picker v-model="color" :presets="presets" show-text />
 </template>
 ```
 
@@ -121,7 +121,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 </script>
 
 <template>
-  <cc-color-picker v-model="color" :presets="presets" show-text>
+  <c-color-picker v-model="color" :presets="presets" show-text>
     <template #panel="{ color: hex, components }">
       <div style="display: flex; gap: 12px; align-items: flex-start">
         <div style="flex: 1; min-width: 220px">
@@ -137,7 +137,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
         当前选中：{{ hex }} —— 上线前请走品牌色规范评审
       </div>
     </template>
-  </cc-color-picker>
+  </c-color-picker>
 </template>
 ```
 
@@ -149,11 +149,11 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ```vue
 <template>
-  <cc-color-picker default-value="#1677ff" size="xs" show-text />
-  <cc-color-picker default-value="#1677ff" size="sm" show-text />
-  <cc-color-picker default-value="#1677ff" show-text />
-  <cc-color-picker default-value="#1677ff" size="lg" show-text />
-  <cc-color-picker default-value="#1677ff" size="xl" show-text />
+  <c-color-picker default-value="#1677ff" size="xs" show-text />
+  <c-color-picker default-value="#1677ff" size="sm" show-text />
+  <c-color-picker default-value="#1677ff" show-text />
+  <c-color-picker default-value="#1677ff" size="lg" show-text />
+  <c-color-picker default-value="#1677ff" size="xl" show-text />
 </template>
 ```
 
@@ -165,7 +165,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ```vue
 <template>
-  <cc-color-picker default-value="#1677ff" disabled show-text />
+  <c-color-picker default-value="#1677ff" disabled show-text />
 </template>
 ```
 
@@ -173,7 +173,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -187,14 +187,14 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="brand" label="品牌色" prop="brand">
-      <cc-color-picker v-model="form.brand" show-text />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()">校验</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="brand" label="品牌色" prop="brand">
+      <c-color-picker v-model="form.brand" show-text />
+    </c-form-item>
+    <c-form-item :wrapper-col="{ span: 24 }">
+      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -208,7 +208,7 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 
 ```vue
 <template>
-  <cc-color-picker default-value="#1677ff" show-text popup-append-to-body />
+  <c-color-picker default-value="#1677ff" show-text popup-append-to-body />
 </template>
 ```
 
@@ -232,9 +232,9 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-color-picker v-model="value" :variant="variant" />
+  <c-color-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>

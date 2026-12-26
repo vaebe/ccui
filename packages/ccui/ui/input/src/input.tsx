@@ -14,7 +14,7 @@ function isShowCountObject(value: unknown): value is InputShowCountObject {
 }
 
 export default defineComponent({
-  name: 'CcInput',
+  name: 'CInput',
   inheritAttrs: false,
   props: inputProps,
   emits: ['update:modelValue', 'input', 'change', 'focus', 'blur', 'clear', 'press-enter'],

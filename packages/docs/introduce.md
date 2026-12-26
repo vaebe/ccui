@@ -9,6 +9,6 @@ CCUI 提供基于 Vue 3 和 TypeScript 的界面组件、内置图标与主题�
 
 ## 试用主题
 
-在顶部导航切换石墨或陶土，再切换明暗模式。应用内通过 [CcConfigProvider](/components/config-provider/) 设置主题，也可以只为一个面板设置不同的配色。
+在顶部导航切换石墨或陶土，再切换明暗模式。应用内通过 [CConfigProvider](/components/config-provider/) 设置主题，也可以只为一个面板设置不同的配色。
 
 从 [快速开始](/quick-start) 安装基础包。需要给代码助手提供文档时，参阅 [AI 接入](/for-ai)。

@@ -28,7 +28,7 @@ function isVNode(value: unknown): value is VNode {
 }
 
 export default defineComponent({
-  name: 'CcInputSearch',
+  name: 'CInputSearch',
   inheritAttrs: false,
   props: inputSearchProps,
   emits: ['update:modelValue', 'input', 'change', 'focus', 'blur', 'clear', 'press-enter', 'search'],

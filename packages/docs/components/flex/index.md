@@ -16,11 +16,11 @@
 
 ```vue
 <template>
-  <cc-flex :gap="12">
-    <cc-button>Button 1</cc-button>
-    <cc-button>Button 2</cc-button>
-    <cc-button>Button 3</cc-button>
-  </cc-flex>
+  <c-flex :gap="12">
+    <c-button>Button 1</c-button>
+    <c-button>Button 2</c-button>
+    <c-button>Button 3</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -35,13 +35,13 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">small</p>
-  <cc-flex gap="small"><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag></cc-flex>
+  <c-flex gap="small"><c-tag>tag</c-tag><c-tag>tag</c-tag><c-tag>tag</c-tag></c-flex>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 12px 0 4px">middle</p>
-  <cc-flex gap="middle"><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag></cc-flex>
+  <c-flex gap="middle"><c-tag>tag</c-tag><c-tag>tag</c-tag><c-tag>tag</c-tag></c-flex>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 12px 0 4px">large</p>
-  <cc-flex gap="large"><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag><cc-tag>tag</cc-tag></cc-flex>
+  <c-flex gap="large"><c-tag>tag</c-tag><c-tag>tag</c-tag><c-tag>tag</c-tag></c-flex>
 </template>
 ```
 
@@ -55,11 +55,11 @@
 
 ```vue
 <template>
-  <cc-flex vertical :gap="8" style="width: 200px">
-    <cc-button>Button 1</cc-button>
-    <cc-button>Button 2</cc-button>
-    <cc-button>Button 3</cc-button>
-  </cc-flex>
+  <c-flex vertical :gap="8" style="width: 200px">
+    <c-button>Button 1</c-button>
+    <c-button>Button 2</c-button>
+    <c-button>Button 3</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -74,32 +74,28 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">justify="space-between"（两端对齐）</p>
-  <cc-flex
-    justify="space-between"
-    align="center"
-    style="background: var(--ccui-area); padding: 8px; border-radius: 6px"
-  >
-    <cc-tag>左</cc-tag>
-    <cc-button>右</cc-button>
-  </cc-flex>
+  <c-flex justify="space-between" align="center" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
+    <c-tag>左</c-tag>
+    <c-button>右</c-button>
+  </c-flex>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 12px 0 4px">justify="space-evenly"（等距）</p>
-  <cc-flex justify="space-evenly" align="center" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
-    <cc-tag>1</cc-tag>
-    <cc-tag>2</cc-tag>
-    <cc-tag>3</cc-tag>
-  </cc-flex>
+  <c-flex justify="space-evenly" align="center" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
+    <c-tag>1</c-tag>
+    <c-tag>2</c-tag>
+    <c-tag>3</c-tag>
+  </c-flex>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 12px 0 4px">justify="center"（居中）</p>
-  <cc-flex
+  <c-flex
     justify="center"
     align="center"
     gap="small"
     style="background: var(--ccui-area); padding: 8px; border-radius: 6px"
   >
-    <cc-tag>居中</cc-tag>
-    <cc-button type="primary">操作</cc-button>
-  </cc-flex>
+    <c-tag>居中</c-tag>
+    <c-button type="primary">操作</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -113,9 +109,9 @@
 
 ```vue
 <template>
-  <cc-flex wrap gap="small" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
-    <cc-tag v-for="i in 12" :key="i">Tag {{ i }}</cc-tag>
-  </cc-flex>
+  <c-flex wrap gap="small" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
+    <c-tag v-for="i in 12" :key="i">Tag {{ i }}</c-tag>
+  </c-flex>
 </template>
 ```
 
@@ -123,24 +119,24 @@
 
 ## 用 `flex` 简写撑满剩余空间
 
-子组件包一层 `<cc-flex>` 并设置 `flex="1"` 可以让它独占剩余空间。
+子组件包一层 `<c-flex>` 并设置 `flex="1"` 可以让它独占剩余空间。
 
 :::demo
 
 ```vue
 <template>
-  <cc-flex gap="middle" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
-    <cc-button>固定</cc-button>
-    <cc-flex
+  <c-flex gap="middle" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
+    <c-button>固定</c-button>
+    <c-flex
       flex="1"
       justify="center"
       align="center"
       style="background: var(--ccui-color-bg-container); border-radius: 4px; padding: 8px"
     >
       撑开剩余空间
-    </cc-flex>
-    <cc-button type="primary">固定</cc-button>
-  </cc-flex>
+    </c-flex>
+    <c-button type="primary">固定</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -154,11 +150,11 @@
 
 ```vue
 <template>
-  <cc-flex component="nav" gap="middle" style="background: var(--ccui-area); padding: 12px; border-radius: 6px">
+  <c-flex component="nav" gap="middle" style="background: var(--ccui-area); padding: 12px; border-radius: 6px">
     <a href="#" style="color: inherit">首页</a>
     <a href="#" style="color: inherit">文档</a>
     <a href="#" style="color: inherit">关于</a>
-  </cc-flex>
+  </c-flex>
 </template>
 ```
 
@@ -176,20 +172,20 @@ const justifies = ['flex-start', 'center', 'flex-end', 'space-between', 'space-a
 </script>
 
 <template>
-  <cc-flex vertical :gap="12">
+  <c-flex vertical :gap="12">
     <div v-for="j in justifies" :key="j">
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">justify="{{ j }}"</p>
-      <cc-flex
+      <c-flex
         :justify="j"
         align="center"
         style="background: var(--ccui-area); padding: 8px; border-radius: 6px; min-height: 40px"
       >
-        <cc-tag>A</cc-tag>
-        <cc-tag>B</cc-tag>
-        <cc-tag>C</cc-tag>
-      </cc-flex>
+        <c-tag>A</c-tag>
+        <c-tag>B</c-tag>
+        <c-tag>C</c-tag>
+      </c-flex>
     </div>
-  </cc-flex>
+  </c-flex>
 </template>
 ```
 
@@ -207,20 +203,20 @@ const aligns = ['flex-start', 'center', 'flex-end', 'baseline', 'stretch']
 </script>
 
 <template>
-  <cc-flex vertical :gap="12">
+  <c-flex vertical :gap="12">
     <div v-for="a in aligns" :key="a">
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">align="{{ a }}"</p>
-      <cc-flex
+      <c-flex
         :align="a"
         gap="small"
         style="background: var(--ccui-area); padding: 8px; border-radius: 6px; height: 80px"
       >
-        <cc-tag style="font-size: 12px">12px</cc-tag>
-        <cc-tag style="font-size: 20px">20px</cc-tag>
-        <cc-tag style="font-size: 14px">14px</cc-tag>
-      </cc-flex>
+        <c-tag style="font-size: 12px">12px</c-tag>
+        <c-tag style="font-size: 20px">20px</c-tag>
+        <c-tag style="font-size: 14px">14px</c-tag>
+      </c-flex>
     </div>
-  </cc-flex>
+  </c-flex>
 </template>
 ```
 
@@ -234,9 +230,9 @@ const aligns = ['flex-start', 'center', 'flex-end', 'baseline', 'stretch']
 
 ```vue
 <template>
-  <cc-flex wrap="wrap-reverse" gap="small" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
-    <cc-tag v-for="i in 10" :key="i">Tag {{ i }}</cc-tag>
-  </cc-flex>
+  <c-flex wrap="wrap-reverse" gap="small" style="background: var(--ccui-area); padding: 8px; border-radius: 6px">
+    <c-tag v-for="i in 10" :key="i">Tag {{ i }}</c-tag>
+  </c-flex>
 </template>
 ```
 
@@ -244,48 +240,48 @@ const aligns = ['flex-start', 'center', 'flex-end', 'baseline', 'stretch']
 
 ## 嵌套布局：页面骨架
 
-`vertical` + 子级 `<cc-flex>` 组合可以快速搭出「页头 / 主体（侧栏 + 内容）/ 页脚」三段式骨架。
+`vertical` + 子级 `<c-flex>` 组合可以快速搭出「页头 / 主体（侧栏 + 内容）/ 页脚」三段式骨架。
 
 :::demo
 
 ```vue
 <template>
-  <cc-flex vertical style="background: var(--ccui-area); border-radius: 6px; height: 240px; overflow: hidden">
-    <cc-flex
+  <c-flex vertical style="background: var(--ccui-area); border-radius: 6px; height: 240px; overflow: hidden">
+    <c-flex
       justify="space-between"
       align="center"
       style="padding: 12px 16px; background: var(--ccui-color-bg-container); border-bottom: 1px solid var(--ccui-color-border-secondary)"
     >
       <strong>页头</strong>
-      <cc-button size="small">登出</cc-button>
-    </cc-flex>
-    <cc-flex flex="1" style="overflow: hidden">
-      <cc-flex
+      <c-button size="small">登出</c-button>
+    </c-flex>
+    <c-flex flex="1" style="overflow: hidden">
+      <c-flex
         vertical
         gap="small"
         style="width: 120px; padding: 12px; background: var(--ccui-area); border-right: 1px solid var(--ccui-color-border-secondary)"
       >
-        <cc-tag>菜单 1</cc-tag>
-        <cc-tag>菜单 2</cc-tag>
-        <cc-tag>菜单 3</cc-tag>
-      </cc-flex>
-      <cc-flex
+        <c-tag>菜单 1</c-tag>
+        <c-tag>菜单 2</c-tag>
+        <c-tag>菜单 3</c-tag>
+      </c-flex>
+      <c-flex
         flex="1"
         justify="center"
         align="center"
         style="padding: 16px; background: var(--ccui-color-bg-container)"
       >
         <span style="color: var(--ccui-color-text-tertiary)">主内容区</span>
-      </cc-flex>
-    </cc-flex>
-    <cc-flex
+      </c-flex>
+    </c-flex>
+    <c-flex
       justify="center"
       align="center"
       style="padding: 8px; background: var(--ccui-color-bg-container); border-top: 1px solid var(--ccui-color-border-secondary); color: var(--ccui-color-text-tertiary); font-size: 12px"
     >
       © 2026 ccui
-    </cc-flex>
-  </cc-flex>
+    </c-flex>
+  </c-flex>
 </template>
 ```
 
@@ -293,24 +289,24 @@ const aligns = ['flex-start', 'center', 'flex-end', 'baseline', 'stretch']
 
 ## 业务工具栏（与 Space 区别）
 
-`<cc-flex justify="space-between">` 适合「左标题 / 右操作」两端分布；`<cc-space>` 更适合一组按钮挨在一起的等距间隔。两者可以套用：外 Flex 分两端，内 Space 排操作组。
+`<c-flex justify="space-between">` 适合「左标题 / 右操作」两端分布；`<c-space>` 更适合一组按钮挨在一起的等距间隔。两者可以套用：外 Flex 分两端，内 Space 排操作组。
 
 :::demo
 
 ```vue
 <template>
-  <cc-flex
+  <c-flex
     justify="space-between"
     align="center"
     style="background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); padding: 12px 16px; border-radius: 6px"
   >
     <strong>订单列表</strong>
-    <cc-space>
-      <cc-button size="small">导出</cc-button>
-      <cc-button size="small">筛选</cc-button>
-      <cc-button size="small" type="primary">新建</cc-button>
-    </cc-space>
-  </cc-flex>
+    <c-space>
+      <c-button size="small">导出</c-button>
+      <c-button size="small">筛选</c-button>
+      <c-button size="small" type="primary">新建</c-button>
+    </c-space>
+  </c-flex>
 </template>
 ```
 
@@ -332,4 +328,4 @@ const aligns = ['flex-start', 'center', 'flex-end', 'baseline', 'stretch']
 
 ## 样式定制
 
-`CcFlex` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。
+`CFlex` 支持通过 `class` 或 `ui.root` 设置根节点类名。`unstyled` 保留布局和交互，关闭本组件的默认装饰。

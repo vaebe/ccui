@@ -392,21 +392,21 @@ function createTypographyComponent<Props extends typeof textProps>(
 }
 
 export const Text = createTypographyComponent(
-  'CcText',
+  'CTypographyText',
   textProps,
   () => 'span',
   () => ({ [ns.m('text')]: true }),
 )
 
 export const Paragraph = createTypographyComponent(
-  'CcParagraph',
+  'CTypographyParagraph',
   paragraphProps,
   () => 'div',
   () => ({ [ns.m('paragraph')]: true }),
 )
 
 export const Title = createTypographyComponent(
-  'CcTitle',
+  'CTypographyTitle',
   titleProps,
   (props) => `h${(props as unknown as TitleProps).level}`,
   (props) => ({
@@ -416,14 +416,14 @@ export const Title = createTypographyComponent(
 )
 
 export const Link = createTypographyComponent(
-  'CcLink',
+  'CTypographyLink',
   linkProps,
   () => 'a',
   () => ({ [ns.m('link')]: true }),
 )
 
 export const Typography = defineComponent({
-  name: 'CcTypography',
+  name: 'CTypography',
   props: uiProps(),
   inheritAttrs: false,
   setup(props, { slots }) {

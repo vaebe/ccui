@@ -47,7 +47,7 @@ function clamp01(n: number): number {
 }
 
 export default defineComponent({
-  name: 'CcColorPicker',
+  name: 'CColorPicker',
   props: colorPickerProps,
   emits: ['update:modelValue', 'change', 'open-change'],
   setup(props: ColorPickerProps, { emit, slots }) {

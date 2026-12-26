@@ -1,12 +1,12 @@
 # TableColumn 表格列
 
-模板式表格列声明，作为 `<cc-table>` 的子组件出现（**不通过 CcTable.Column 静态属性挂载**，平铺独立顶层组件）。
+模板式表格列声明，作为 `<c-table>` 的子组件出现（**不通过 Table.Column 静态属性挂载**，平铺独立顶层组件）。
 
 ::: tip 与 `columns` prop 的关系
-`<cc-table>` 同时支持两种列声明，**二选一**：
+`<c-table>` 同时支持两种列声明，**二选一**：
 
-- **数组式（默认）**：`<cc-table :columns="columns" :data-source="data" />`。简洁，适合列定义可序列化、来自后端的场景。
-- **模板式**：在 `<cc-table>` 默认 slot 内放 `<cc-table-column>`。适合需要把列结构写在模板里、配合 `v-if` / `v-for` 动态增删列、或者用 scoped slot 渲染单元格的场景。
+- **数组式（默认）**：`<c-table :columns="columns" :data-source="data" />`。简洁，适合列定义可序列化、来自后端的场景。
+- **模板式**：在 `<c-table>` 默认 slot 内放 `<c-table-column>`。适合需要把列结构写在模板里、配合 `v-if` / `v-for` 动态增删列、或者用 scoped slot 渲染单元格的场景。
 
 **两者互斥：`columns` prop 非空时优先用 prop，模板式子组件被忽略**。
 :::
@@ -39,11 +39,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-table :data-source="data">
-    <cc-table-column title="姓名" data-index="name" column-key="name" />
-    <cc-table-column title="年龄" data-index="age" column-key="age" :sorter="true" />
-    <cc-table-column title="角色" data-index="role" column-key="role" />
-  </cc-table>
+  <c-table :data-source="data">
+    <c-table-column title="姓名" data-index="name" column-key="name" />
+    <c-table-column title="年龄" data-index="age" column-key="age" :sorter="true" />
+    <c-table-column title="角色" data-index="role" column-key="role" />
+  </c-table>
 </template>
 ```
 
@@ -72,14 +72,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-table :data-source="data">
-    <cc-table-column title="姓名" data-index="name" column-key="name" />
-    <cc-table-column title="年龄" data-index="age" column-key="age">
+  <c-table :data-source="data">
+    <c-table-column title="姓名" data-index="name" column-key="name" />
+    <c-table-column title="年龄" data-index="age" column-key="age">
       <template #customRender="{ text }">
-        <cc-tag :type="text > 30 ? 'warning' : 'info'">{{ text }} 岁</cc-tag>
+        <c-tag :type="text > 30 ? 'warning' : 'info'">{{ text }} 岁</c-tag>
       </template>
-    </cc-table-column>
-  </cc-table>
+    </c-table-column>
+  </c-table>
 </template>
 ```
 
@@ -108,14 +108,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-space direction="vertical">
-    <cc-switch v-model="showRole" /> 显示角色列
-    <cc-table :data-source="data">
-      <cc-table-column title="姓名" data-index="name" column-key="name" />
-      <cc-table-column title="年龄" data-index="age" column-key="age" />
-      <cc-table-column v-if="showRole" title="角色" data-index="role" column-key="role" />
-    </cc-table>
-  </cc-space>
+  <c-space direction="vertical">
+    <c-switch v-model="showRole" /> 显示角色列
+    <c-table :data-source="data">
+      <c-table-column title="姓名" data-index="name" column-key="name" />
+      <c-table-column title="年龄" data-index="age" column-key="age" />
+      <c-table-column v-if="showRole" title="角色" data-index="role" column-key="role" />
+    </c-table>
+  </c-space>
 </template>
 ```
 
@@ -149,17 +149,17 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-table :data-source="data">
-    <cc-table-column title="姓名" data-index="name" column-key="name" />
-    <cc-table-column title="年龄" data-index="age" column-key="age" :sorter="true" />
-    <cc-table-column title="角色" data-index="role" column-key="role" :filters="roleFilters" :filter-multiple="false" />
-  </cc-table>
+  <c-table :data-source="data">
+    <c-table-column title="姓名" data-index="name" column-key="name" />
+    <c-table-column title="年龄" data-index="age" column-key="age" :sorter="true" />
+    <c-table-column title="角色" data-index="role" column-key="role" :filters="roleFilters" :filter-multiple="false" />
+  </c-table>
 </template>
 ```
 
 :::
 
-## CcTableColumn 参数
+## TableColumn 参数
 
 | 参数           | 类型                                      | 默认   | 说明                                                    |
 | -------------- | ----------------------------------------- | ------ | ------------------------------------------------------- |
@@ -178,7 +178,7 @@ export default defineComponent({
 | onCell         | `(record, index) => TableCellRenderProps` | -      | 单元格 props 工厂                                       |
 | onHeaderCell   | `(column) => TableCellRenderProps`        | -      | 表头单元格 props 工厂                                   |
 
-## CcTableColumn 插槽
+## TableColumn 插槽
 
 | 插槽名       | 作用域参数                        | 说明             |
 | ------------ | --------------------------------- | ---------------- |

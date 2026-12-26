@@ -17,13 +17,7 @@ const options = ['张三', '李四', '王五', '赵六']
 </script>
 
 <template>
-  <cc-auto-complete
-    size="md"
-    :ui="{ popup: 'suggestions' }"
-    v-model="value"
-    :options="options"
-    placeholder="输入名字"
-  />
+  <c-auto-complete size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" placeholder="输入名字" />
   <div style="margin-top: 8px; color: var(--ccui-color-text-tertiary)">value: {{ value }}</div>
 </template>
 ```
@@ -50,7 +44,7 @@ const options = [
 </script>
 
 <template>
-  <cc-auto-complete v-model="value" :options="options" placeholder="输入邮箱后缀" allow-clear />
+  <c-auto-complete v-model="value" :options="options" placeholder="输入邮箱后缀" allow-clear />
 </template>
 ```
 
@@ -81,9 +75,9 @@ function startsWith(input: string, option: { value: string }) {
 </script>
 
 <template>
-  <cc-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
-  <cc-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
-  <cc-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
+  <c-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
+  <c-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
+  <c-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
 </template>
 ```
 
@@ -103,12 +97,7 @@ const value = ref('')
 </script>
 
 <template>
-  <cc-auto-complete
-    v-model="value"
-    :options="['Apple', 'apple', 'APPLE']"
-    case-sensitive
-    placeholder="case-sensitive"
-  />
+  <c-auto-complete v-model="value" :options="['Apple', 'apple', 'APPLE']" case-sensitive placeholder="case-sensitive" />
 </template>
 ```
 
@@ -135,9 +124,9 @@ const opts = ['Apple', 'Banana', 'Cherry']
 </script>
 
 <template>
-  <cc-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
-  <cc-auto-complete v-model="v" :options="opts" placeholder="default" />
-  <cc-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
+  <c-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
+  <c-auto-complete v-model="v" :options="opts" placeholder="default" />
+  <c-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
 </template>
 ```
 
@@ -145,7 +134,7 @@ const opts = ['Apple', 'Banana', 'Cherry']
 
 ## 表单联动
 
-放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -159,14 +148,14 @@ const rules = { keyword: [{ required: true, message: '请输入关键词', trigg
 </script>
 
 <template>
-  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <cc-form-item name="keyword" label="关键词" prop="keyword">
-      <cc-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
-    </cc-form-item>
-    <cc-form-item :wrapper-col="{ span: 24 }">
-      <cc-button type="primary" @click="formRef?.validate()">校验</cc-button>
-    </cc-form-item>
-  </cc-form>
+  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <c-form-item name="keyword" label="关键词" prop="keyword">
+      <c-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
+    </c-form-item>
+    <c-form-item :wrapper-col="{ span: 24 }">
+      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
+    </c-form-item>
+  </c-form>
 </template>
 ```
 
@@ -185,7 +174,7 @@ const v = ref('')
 </script>
 
 <template>
-  <cc-auto-complete v-model="v" :options="['Apple', 'Banana', 'Cherry']" popup-append-to-body />
+  <c-auto-complete v-model="v" :options="['Apple', 'Banana', 'Cherry']" popup-append-to-body />
 </template>
 ```
 
@@ -200,9 +189,9 @@ const v = ref('')
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <cc-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
+  <c-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
 </template>
 
 <script setup>

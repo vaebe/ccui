@@ -8,7 +8,7 @@ import { messageItemProps } from './message-types'
 
 const icons = { ...feedbackIcons, loading: Loading }
 export default defineComponent({
-  name: 'CcMessageItem',
+  name: 'CMessageItem',
   props: messageItemProps,
   emits: ['close', 'destroy'],
   setup(props: MessageItemProps, { emit, slots }) {

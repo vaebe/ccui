@@ -1,6 +1,6 @@
 # CheckableTag 可勾选标签
 
-可勾选切换的标签，作为独立顶层组件存在（不挂在 Tag 命名空间下）。配套 `CcCheckableTagGroup` 容器组件支持多选。
+可勾选切换的标签，作为独立顶层组件存在（不挂在 Tag 命名空间下）。配套 `CheckableTagGroup` 容器组件支持多选。
 
 ## 何时使用
 
@@ -26,7 +26,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-checkable-tag v-model:checked="checked">前端</cc-checkable-tag>
+  <c-checkable-tag v-model:checked="checked">前端</c-checkable-tag>
   <span style="margin-left: 16px">当前：{{ checked ? '已选' : '未选' }}</span>
 </template>
 ```
@@ -35,7 +35,7 @@ export default defineComponent({
 
 ## 多选 group（options 模式）
 
-`CcCheckableTagGroup` 配合 `options` 声明式渲染。
+`CheckableTagGroup` 配合 `options` 声明式渲染。
 
 :::demo
 
@@ -58,7 +58,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-checkable-tag-group v-model="selected" :options="options" />
+  <c-checkable-tag-group v-model="selected" :options="options" />
   <div style="margin-top: 8px">已选：{{ selected.join(', ') || '空' }}</div>
 </template>
 ```
@@ -67,7 +67,7 @@ export default defineComponent({
 
 ## 多选 group（默认 slot 模式）
 
-也可以在默认 slot 里直接放 `<cc-checkable-tag :value="...">`，由 group 自动接管勾选状态。
+也可以在默认 slot 里直接放 `<c-checkable-tag :value="...">`，由 group 自动接管勾选状态。
 
 :::demo
 
@@ -84,11 +84,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-checkable-tag-group v-model="selected">
-    <cc-checkable-tag value="cn">中国</cc-checkable-tag>
-    <cc-checkable-tag value="us">美国</cc-checkable-tag>
-    <cc-checkable-tag value="jp">日本</cc-checkable-tag>
-  </cc-checkable-tag-group>
+  <c-checkable-tag-group v-model="selected">
+    <c-checkable-tag value="cn">中国</c-checkable-tag>
+    <c-checkable-tag value="us">美国</c-checkable-tag>
+    <c-checkable-tag value="jp">日本</c-checkable-tag>
+  </c-checkable-tag-group>
 </template>
 ```
 
@@ -119,7 +119,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <cc-checkable-tag-group v-model="selected" :options="options" :max-count="2" />
+  <c-checkable-tag-group v-model="selected" :options="options" :max-count="2" />
   <div style="margin-top: 8px">最多 2 个：{{ selected.join(', ') || '空' }}</div>
 </template>
 ```
@@ -132,7 +132,7 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-checkable-tag-group
+  <c-checkable-tag-group
     :model-value="['a']"
     :options="[
       { label: 'A', value: 'a' },
@@ -151,21 +151,21 @@ export default defineComponent({
 
 ```vue
 <template>
-  <cc-checkable-tag-group
+  <c-checkable-tag-group
     size="lg"
     :options="[
       { label: '大', value: '1' },
       { label: '号', value: '2' },
     ]"
   />
-  <cc-checkable-tag-group
+  <c-checkable-tag-group
     :options="[
       { label: '默', value: '1' },
       { label: '认', value: '2' },
     ]"
     style="margin-top: 8px"
   />
-  <cc-checkable-tag-group
+  <c-checkable-tag-group
     size="sm"
     :options="[
       { label: '小', value: '1' },
@@ -178,7 +178,7 @@ export default defineComponent({
 
 :::
 
-## CcCheckableTag 参数
+## CheckableTag 参数
 
 | 参数     | 类型             | 默认  | 说明                                        |
 | -------- | ---------------- | ----- | ------------------------------------------- |
@@ -186,20 +186,20 @@ export default defineComponent({
 | value    | string \| number | --    | group 模式下匹配 group 的 modelValue        |
 | disabled | boolean          | false | 是否禁用                                    |
 
-## CcCheckableTag 事件
+## CheckableTag 事件
 
 | 事件名         | 参数    | 说明                                |
 | -------------- | ------- | ----------------------------------- |
 | update:checked | boolean | v-model:checked（仅独立使用时触发） |
 | change         | boolean | 状态切换（仅独立使用时触发）        |
 
-## CcCheckableTag 插槽
+## CheckableTag 插槽
 
 | 插槽名  | 说明         |
 | ------- | ------------ |
 | default | 标签文本内容 |
 
-## CcCheckableTagGroup 参数
+## CheckableTagGroup 参数
 
 | 参数       | 类型                                                                    | 默认    | 说明                                        |
 | ---------- | ----------------------------------------------------------------------- | ------- | ------------------------------------------- |
@@ -209,18 +209,18 @@ export default defineComponent({
 | maxCount   | number                                                                  | --      | 最大勾选数量；达上限后未勾选项 click 被忽略 |
 | size       | `xs` \| `sm` \| `md` \| `lg` \| `xl` \| 'large' \| 'default' \| 'small' | default | 子标签尺寸                                  |
 
-## CcCheckableTagGroup 事件
+## CheckableTagGroup 事件
 
 | 事件名            | 参数                 | 说明     |
 | ----------------- | -------------------- | -------- |
 | update:modelValue | (string \| number)[] | v-model  |
 | change            | (string \| number)[] | 选中变化 |
 
-## CcCheckableTagGroup 插槽
+## CheckableTagGroup 插槽
 
-| 插槽名  | 说明                                                         |
-| ------- | ------------------------------------------------------------ |
-| default | 内嵌 `<cc-checkable-tag :value="...">` 子标签，由 group 接管 |
+| 插槽名  | 说明                                                        |
+| ------- | ----------------------------------------------------------- |
+| default | 内嵌 `<c-checkable-tag :value="...">` 子标签，由 group 接管 |
 
 ## 键盘与样式定制
 

@@ -5,9 +5,9 @@
 ## 配置式 API
 
 ::: tip 为什么不暴露子组件命名空间
-ccui 的 `<cc-menu>` 走**配置式 API**：所有菜单项、子菜单、分组、分割线都通过 `items: MenuItem[]` prop 用 `type` 字段表达，**不暴露 `Menu.SubMenu` / `Menu.ItemGroup` / `Menu.Divider` 子组件命名空间**（与 ccui「平铺独立顶层组件，不挂静态属性」原则一致）。
+ccui 的 `<c-menu>` 走**配置式 API**：所有菜单项、子菜单、分组、分割线都通过 `items: MenuItem[]` prop 用 `type` 字段表达，**不暴露 `Menu.SubMenu` / `Menu.ItemGroup` / `Menu.Divider` 子组件命名空间**（与 ccui「平铺独立顶层组件，不挂静态属性」原则一致）。
 
-Menu 数据结构高度规整（树形 + 类型枚举），配置式 API 在动态菜单（如基于后端权限）场景比模板式更简洁；模板式如 `<cc-sub-menu>` 等子组件如有强需求，留作后续演进项。
+Menu 数据结构高度规整（树形 + 类型枚举），配置式 API 在动态菜单（如基于后端权限）场景比模板式更简洁；模板式如 `<c-sub-menu>` 等子组件如有强需求，留作后续演进项。
 :::
 
 各菜单项类型通过 `items.type` 区分：
@@ -40,7 +40,7 @@ const items = [
 </script>
 
 <template>
-  <cc-menu v-model:selected-keys="selectedKeys" mode="horizontal" :items="items" />
+  <c-menu v-model:selected-keys="selectedKeys" mode="horizontal" :items="items" />
 </template>
 ```
 
@@ -80,7 +80,7 @@ const items = [
 </script>
 
 <template>
-  <cc-menu
+  <c-menu
     v-model:selected-keys="selectedKeys"
     v-model:open-keys="openKeys"
     mode="inline"
@@ -100,7 +100,7 @@ const items = [
 
 ```vue
 <template>
-  <cc-menu
+  <c-menu
     mode="inline"
     style="width: 256px"
     :default-selected-keys="['dashboard']"
@@ -139,7 +139,7 @@ const items = [
 </script>
 
 <template>
-  <cc-menu v-model:selected-keys="selectedKeys" multiple :items="items" />
+  <c-menu v-model:selected-keys="selectedKeys" multiple :items="items" />
 </template>
 ```
 
@@ -151,7 +151,7 @@ const items = [
 
 ```vue
 <template>
-  <cc-menu
+  <c-menu
     style="width: 256px"
     :items="[
       {
@@ -198,7 +198,7 @@ const items = [
 
 <template>
   <button type="button" @click="collapsed = !collapsed">切换</button>
-  <cc-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
+  <c-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
 </template>
 ```
 
@@ -274,4 +274,4 @@ Vue 会把模板中的 `@open-change` 与 JSX/渲染函数中的 `onOpenChange` 
 
 根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
 
-- `CcMenu` 支持 `ui.item`、`ui.label`、`ui.icon`。
+- `CMenu` 支持 `ui.item`、`ui.label`、`ui.icon`。

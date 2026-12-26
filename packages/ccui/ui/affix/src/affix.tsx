@@ -66,7 +66,7 @@ function getOffsetRect(el: HTMLElement, container: HTMLElement | Window) {
 }
 
 export default defineComponent({
-  name: 'CcAffix',
+  name: 'CAffix',
   props: affixProps,
   emits: ['change'],
   setup(props: AffixProps, { emit, slots }) {

@@ -6,7 +6,7 @@ InputNumber.install = function (app: App) {
   register(app, InputNumber)
 }
 
-export { InputNumber as CcInputNumber }
+export { InputNumber }
 
 export default {
   title: 'InputNumber 数字输入框',

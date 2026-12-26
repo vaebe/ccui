@@ -6,7 +6,7 @@ InputOtp.install = function (app: App): void {
   register(app, InputOtp)
 }
 
-export { InputOtp as CcInputOtp }
+export { InputOtp }
 
 export type {
   InputOtpFormatter,

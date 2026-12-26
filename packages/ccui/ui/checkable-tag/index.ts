@@ -10,7 +10,7 @@ const install = (app: App): void => {
 
 CheckableTag.install = install
 
-export { CheckableTag as CcCheckableTag, CheckableTagGroup as CcCheckableTagGroup }
+export { CheckableTag, CheckableTagGroup }
 
 export type {
   CheckableTagGroupContext,

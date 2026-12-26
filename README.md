@@ -48,14 +48,14 @@ createApp(App).use(ccui).mount('#app')
 
 ```ts
 import { createApp } from 'vue'
-import { CcButton, CcCard } from '@vaebe/ccui'
+import { Button, Card } from '@vaebe/ccui'
 import App from './App.vue'
 
 import '@vaebe/ccui/style.css'
 
 const app = createApp(App)
-app.use(CcButton)
-app.use(CcCard)
+app.use(Button)
+app.use(Card)
 app.mount('#app')
 ```
 

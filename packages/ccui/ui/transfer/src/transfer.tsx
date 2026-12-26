@@ -37,7 +37,7 @@ function partition(data: TransferItem[], targetKeys: string[]): PartitionResult 
 }
 
 export default defineComponent({
-  name: 'CcTransfer',
+  name: 'CTransfer',
   props: transferProps,
   emits: ['update:targetKeys', 'update:selectedKeys', 'change', 'select-change', 'search'],
   setup(props: TransferProps, { emit, slots }) {

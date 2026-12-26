@@ -4,7 +4,7 @@
 
 ## 浮层主题与样式
 
-浮层默认挂到 `body`，跟随触发器所在的 `CcConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
+浮层默认挂到 `body`，跟随触发器所在的 `CConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
 根节点可传 `class`。通过 `:ui="{ popper: 'record-layer' }"` 单独设置浮层类名，支持 root、trigger、popper、arrow、header、content。使用 `unstyled` 可保留定位和交互，自行定义外观。
 
 ## 何时使用
@@ -21,9 +21,9 @@
 
 ```vue
 <template>
-  <cc-popover title="标题" content="这是一段 Popover 内容">
-    <cc-button type="primary" plain>点击触发</cc-button>
-  </cc-popover>
+  <c-popover title="标题" content="这是一段 Popover 内容">
+    <c-button type="primary" plain>点击触发</c-button>
+  </c-popover>
 </template>
 ```
 
@@ -37,9 +37,9 @@
 
 ```vue
 <template>
-  <cc-popover trigger="hover" content="鼠标悬停显示">
-    <cc-button type="primary" plain>Hover</cc-button>
-  </cc-popover>
+  <c-popover trigger="hover" content="鼠标悬停显示">
+    <c-button type="primary" plain>Hover</c-button>
+  </c-popover>
 </template>
 ```
 
@@ -53,18 +53,18 @@
 
 ```vue
 <template>
-  <cc-popover>
+  <c-popover>
     <template #title>
       <span>自定义标题</span>
     </template>
     <template #content>
       <div style="max-width: 240px">
         <p style="margin: 0 0 8px">支持任意插槽内容</p>
-        <cc-button type="primary" plain size="small">操作</cc-button>
+        <c-button type="primary" plain size="small">操作</c-button>
       </div>
     </template>
-    <cc-button type="primary" plain>自定义内容</cc-button>
-  </cc-popover>
+    <c-button type="primary" plain>自定义内容</c-button>
+  </c-popover>
 </template>
 ```
 
@@ -87,26 +87,26 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 <template>
   <div class="demo-popover-placement">
     <div class="row">
-      <cc-popover v-for="p in tops" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
-        <cc-button type="primary" plain>{{ p }}</cc-button>
-      </cc-popover>
+      <c-popover v-for="p in tops" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
+        <c-button type="primary" plain>{{ p }}</c-button>
+      </c-popover>
     </div>
     <div class="center">
       <div class="col">
-        <cc-popover v-for="p in lefts" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
-          <cc-button type="primary" plain>{{ p }}</cc-button>
-        </cc-popover>
+        <c-popover v-for="p in lefts" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
+          <c-button type="primary" plain>{{ p }}</c-button>
+        </c-popover>
       </div>
       <div class="col">
-        <cc-popover v-for="p in rights" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
-          <cc-button type="primary" plain>{{ p }}</cc-button>
-        </cc-popover>
+        <c-popover v-for="p in rights" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
+          <c-button type="primary" plain>{{ p }}</c-button>
+        </c-popover>
       </div>
     </div>
     <div class="row">
-      <cc-popover v-for="p in bottoms" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
-        <cc-button type="primary" plain>{{ p }}</cc-button>
-      </cc-popover>
+      <c-popover v-for="p in bottoms" :key="p" :placement="p" :content="`title ${p}`" trigger="hover">
+        <c-button type="primary" plain>{{ p }}</c-button>
+      </c-popover>
     </div>
   </div>
 </template>
@@ -149,15 +149,15 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-popover content="品牌蓝" color="#1677ff" trigger="hover">
-      <cc-button type="primary" plain>蓝</cc-button>
-    </cc-popover>
-    <cc-popover content="成功绿" color="#52c41a" trigger="hover">
-      <cc-button type="primary" plain>绿</cc-button>
-    </cc-popover>
-    <cc-popover content="警告红" color="#f5222d" trigger="hover">
-      <cc-button type="primary" plain>红</cc-button>
-    </cc-popover>
+    <c-popover content="品牌蓝" color="#1677ff" trigger="hover">
+      <c-button type="primary" plain>蓝</c-button>
+    </c-popover>
+    <c-popover content="成功绿" color="#52c41a" trigger="hover">
+      <c-button type="primary" plain>绿</c-button>
+    </c-popover>
+    <c-popover content="警告红" color="#f5222d" trigger="hover">
+      <c-button type="primary" plain>红</c-button>
+    </c-popover>
   </div>
 </template>
 ```
@@ -173,12 +173,12 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-popover content="默认带箭头" placement="top" trigger="hover">
-      <cc-button type="primary" plain>带箭头</cc-button>
-    </cc-popover>
-    <cc-popover content="无箭头" placement="top" trigger="hover" :show-arrow="false">
-      <cc-button type="primary" plain>无箭头</cc-button>
-    </cc-popover>
+    <c-popover content="默认带箭头" placement="top" trigger="hover">
+      <c-button type="primary" plain>带箭头</c-button>
+    </c-popover>
+    <c-popover content="无箭头" placement="top" trigger="hover" :show-arrow="false">
+      <c-button type="primary" plain>无箭头</c-button>
+    </c-popover>
   </div>
 </template>
 ```
@@ -194,17 +194,17 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-popover title="说明" content="这段文字较短，无需固定宽度" trigger="hover">
-      <cc-button type="primary" plain>默认</cc-button>
-    </cc-popover>
-    <cc-popover
+    <c-popover title="说明" content="这段文字较短，无需固定宽度" trigger="hover">
+      <c-button type="primary" plain>默认</c-button>
+    </c-popover>
+    <c-popover
       title="说明（固定 280px）"
       content="即便内容很短，弹层依然保持 280px 宽度；适合需要对齐的卡片样式场景"
       :width="280"
       trigger="hover"
     >
-      <cc-button type="primary" plain>width = 280</cc-button>
-    </cc-popover>
+      <c-button type="primary" plain>width = 280</c-button>
+    </c-popover>
   </div>
 </template>
 ```
@@ -220,18 +220,18 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-popover trigger="hover" content="鼠标悬停">
-      <cc-button type="primary" plain>Hover</cc-button>
-    </cc-popover>
-    <cc-popover trigger="click" content="点击触发">
-      <cc-button type="primary" plain>Click</cc-button>
-    </cc-popover>
-    <cc-popover trigger="focus" content="聚焦触发">
-      <cc-button type="primary" plain>Focus</cc-button>
-    </cc-popover>
-    <cc-popover trigger="contextmenu" title="右键菜单" content="右键点击触发">
-      <cc-button type="primary" plain>右键点击</cc-button>
-    </cc-popover>
+    <c-popover trigger="hover" content="鼠标悬停">
+      <c-button type="primary" plain>Hover</c-button>
+    </c-popover>
+    <c-popover trigger="click" content="点击触发">
+      <c-button type="primary" plain>Click</c-button>
+    </c-popover>
+    <c-popover trigger="focus" content="聚焦触发">
+      <c-button type="primary" plain>Focus</c-button>
+    </c-popover>
+    <c-popover trigger="contextmenu" title="右键菜单" content="右键点击触发">
+      <c-button type="primary" plain>右键点击</c-button>
+    </c-popover>
   </div>
 </template>
 ```
@@ -247,12 +247,12 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <cc-popover content="延迟 800ms 显示" :show-after="800" trigger="hover">
-      <cc-button type="primary" plain>延迟显示</cc-button>
-    </cc-popover>
-    <cc-popover content="延迟 800ms 隐藏" :hide-after="800" trigger="hover">
-      <cc-button type="primary" plain>延迟隐藏</cc-button>
-    </cc-popover>
+    <c-popover content="延迟 800ms 显示" :show-after="800" trigger="hover">
+      <c-button type="primary" plain>延迟显示</c-button>
+    </c-popover>
+    <c-popover content="延迟 800ms 隐藏" :hide-after="800" trigger="hover">
+      <c-button type="primary" plain>延迟隐藏</c-button>
+    </c-popover>
   </div>
 </template>
 ```
@@ -273,15 +273,15 @@ const visible = ref(false)
 
 <template>
   <div style="display: flex; gap: 12px; align-items: center">
-    <cc-popover
+    <c-popover
       v-model:visible="visible"
       title="v-model:visible"
       content="通过 v-model:visible 接管显隐状态"
       trigger="manual"
     >
-      <cc-button type="primary" plain>受控触发器</cc-button>
-    </cc-popover>
-    <cc-button type="primary" plain @click="visible = !visible">{{ visible ? '隐藏' : '显示' }}</cc-button>
+      <c-button type="primary" plain>受控触发器</c-button>
+    </c-popover>
+    <c-button type="primary" plain @click="visible = !visible">{{ visible ? '隐藏' : '显示' }}</c-button>
     <span style="color: var(--ccui-color-text-secondary)">visible = {{ visible }}</span>
   </div>
 </template>
@@ -310,19 +310,19 @@ function cancel() {
 </script>
 
 <template>
-  <cc-popover ref="popRef" trigger="click" :width="280">
+  <c-popover ref="popRef" trigger="click" :width="280">
     <template #title>
       <span style="color: #f5222d"><Warning /> 确认删除</span>
     </template>
     <template #content>
       <p style="margin: 0 0 12px; color: var(--ccui-color-text-secondary)">此操作将永久删除该文件，是否继续？</p>
       <div style="display: flex; justify-content: flex-end; gap: 8px">
-        <cc-button size="small" @click="cancel">取消</cc-button>
-        <cc-button type="primary" size="small" danger @click="confirm">确定</cc-button>
+        <c-button size="small" @click="cancel">取消</c-button>
+        <c-button type="primary" size="small" danger @click="confirm">确定</c-button>
       </div>
     </template>
-    <cc-button type="primary" plain danger>删除文件</cc-button>
-  </cc-popover>
+    <c-button type="primary" plain danger>删除文件</c-button>
+  </c-popover>
 </template>
 ```
 
@@ -336,9 +336,9 @@ function cancel() {
 
 ```vue
 <template>
-  <cc-popover trigger="click" :auto-close="3000" title="自动关闭" content="3 秒后自动关闭">
-    <cc-button type="primary" plain>点击我（3 秒后自动关闭）</cc-button>
-  </cc-popover>
+  <c-popover trigger="click" :auto-close="3000" title="自动关闭" content="3 秒后自动关闭">
+    <c-button type="primary" plain>点击我（3 秒后自动关闭）</c-button>
+  </c-popover>
 </template>
 ```
 
@@ -365,7 +365,7 @@ const visible = ref(false)
         虚拟触发区域（hover 我）
       </div>
     </div>
-    <cc-popover
+    <c-popover
       v-model:visible="visible"
       :virtual-triggering="true"
       :virtual-ref="triggerRef"
@@ -414,7 +414,7 @@ const users = [
 
 <template>
   <div style="display: flex; gap: 16px">
-    <cc-popover v-for="u in users" :key="u.value" trigger="hover" :width="240" placement="bottom-start">
+    <c-popover v-for="u in users" :key="u.value" trigger="hover" :width="240" placement="bottom-start">
       <template #content>
         <div style="display: flex; gap: 12px; align-items: flex-start">
           <div
@@ -441,7 +441,7 @@ const users = [
         </div>
       </template>
       <a href="#" style="color: var(--ccui-color-primary)">{{ u.name }}</a>
-    </cc-popover>
+    </c-popover>
   </div>
 </template>
 ```
@@ -450,7 +450,7 @@ const users = [
 
 ## API
 
-### CcPopover Props
+### Popover Props
 
 | 参数                      | 说明                                       | 类型                                                         | 默认值            |
 | ------------------------- | ------------------------------------------ | ------------------------------------------------------------ | ----------------- |
@@ -488,7 +488,7 @@ const users = [
 | role                      | 浮层的 ARIA role                           | string                                                       | dialog            |
 | aria-has-popup            | 触发器的 `aria-haspopup` 值                | string                                                       | dialog            |
 
-### CcPopover Events
+### Popover Events
 
 | 事件名         | 说明                 | 回调参数 |
 | -------------- | -------------------- | -------- |
@@ -502,7 +502,7 @@ const users = [
 | before-leave   | 隐藏动画播放前触发   | —        |
 | after-leave    | 隐藏动画播放后触发   | —        |
 
-### CcPopover Slots
+### Popover Slots
 
 | 插槽名  | 说明                      |
 | ------- | ------------------------- |
@@ -510,7 +510,7 @@ const users = [
 | title   | 自定义标题                |
 | content | 自定义内容                |
 
-### CcPopover Exposes
+### Popover Exposes
 
 | 方法名 | 说明       | 类型       |
 | ------ | ---------- | ---------- |

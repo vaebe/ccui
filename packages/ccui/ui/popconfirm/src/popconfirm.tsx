@@ -2,14 +2,14 @@ import { Warning } from '@vaebe/ccui-icons/icons/warning'
 import type { PopconfirmProps } from './popconfirm-types'
 import { computed, defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
-import CcPopover from '../../popover/src/popover'
+import Popover from '../../popover/src/popover'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { activateOverlay } from '../../shared/utils/overlay'
 import { popconfirmProps } from './popconfirm-types'
 import './popconfirm.scss'
 
 export default defineComponent({
-  name: 'CcPopconfirm',
+  name: 'CPopconfirm',
   props: popconfirmProps,
   emits: ['confirm', 'cancel', 'update:visible'],
   setup(props: PopconfirmProps, { emit, slots }) {
@@ -77,7 +77,7 @@ export default defineComponent({
     }
 
     return () => (
-      <CcPopover
+      <Popover
         ref={popoverRef}
         trigger={props.trigger}
         placement={props.placement}

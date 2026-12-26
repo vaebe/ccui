@@ -5,6 +5,6 @@ const open = ref(false)
 </script>
 
 <template>
-  <cc-button type="primary" @click="open = true">auto</cc-button>
-  <cc-modal v-model:visible="open" title="CCUI">Opened via auto</cc-modal>
+  <c-button type="primary" @click="open = true">auto</c-button>
+  <c-modal v-model:visible="open" title="CCUI">Opened via auto</c-modal>
 </template>

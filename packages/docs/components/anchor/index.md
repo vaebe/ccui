@@ -11,7 +11,7 @@
 ```vue
 <template>
   <div class="anchor-demo">
-    <cc-anchor
+    <c-anchor
       :items="[
         { href: '#part-1', title: '第一节' },
         { href: '#part-2', title: '第二节' },
@@ -53,7 +53,7 @@
 ```vue
 <template>
   <div class="anchor-demo">
-    <cc-anchor :items="items" style="width: 200px; flex: none" scroll-container=".anchor-nested" />
+    <c-anchor :items="items" style="width: 200px; flex: none" scroll-container=".anchor-nested" />
     <div class="anchor-nested" style="flex: 1; max-height: 320px; overflow: auto">
       <h3 id="api">API</h3>
       <p style="height: 100px; background: var(--ccui-area); padding: 12px">概述...</p>
@@ -103,7 +103,7 @@ const items = [
 ```vue
 <template>
   <div class="anchor-demo">
-    <cc-anchor
+    <c-anchor
       :items="[
         { href: '#sec-a', title: 'A 区段' },
         { href: '#sec-b', title: 'B 区段' },
@@ -157,7 +157,7 @@ function onChange(href) {
 ```vue
 <template>
   <div class="anchor-demo">
-    <cc-anchor
+    <c-anchor
       :items="[
         { href: '#stop-1', title: '段落 1' },
         { href: '#stop-2', title: '段落 2' },
@@ -201,7 +201,7 @@ function onChange(href) {
 ```vue
 <template>
   <div class="anchor-demo">
-    <cc-anchor
+    <c-anchor
       :items="[
         { href: '#hook-1', title: '点这里' },
         { href: '#hook-2', title: '或这里' },
@@ -283,4 +283,4 @@ function onClick(_e, link) {
 
 根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
 
-- `CcAnchor` 支持 `ui.link`、`ui.ink`。
+- `CAnchor` 支持 `ui.link`、`ui.ink`。

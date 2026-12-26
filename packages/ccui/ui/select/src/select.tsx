@@ -56,7 +56,7 @@ function labelAsString(value: unknown): string {
 }
 
 export default defineComponent({
-  name: 'CcSelect',
+  name: 'CSelect',
   props: selectProps,
   emits: ['update:modelValue', 'change', 'search', 'visible-change', 'clear', 'focus', 'blur'],
   setup(props: SelectProps, { emit, slots }) {
