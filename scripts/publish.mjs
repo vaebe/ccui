@@ -178,8 +178,15 @@ if (!existsSync(resolve(ROOT, 'pnpm-workspace.yaml'))) {
   fatal(`未找到 pnpm-workspace.yaml，cwd 异常: ${cwd()}`)
 }
 
-const rl = createInterface({ input: stdin, output: stdout })
-const ask = (question) => rl.question(question)
+// 预演不读取 stdin。提前打开 readline 会让 Vite preview 把非交互环境的 EOF 当成退出信号。
+async function ask(question) {
+  const rl = createInterface({ input: stdin, output: stdout })
+  try {
+    return await rl.question(question)
+  } finally {
+    rl.close()
+  }
+}
 
 // pack 产物只存在系统临时目录；包括异常退出在内都做同步清理。
 let packDir = ''
@@ -476,7 +483,6 @@ await verifyArchives(packedPackages, VERSION, {
   changedPaths: changedPaths(),
 })
 if (DRY_RUN) {
-  rl.close()
   warn('dry-run 完成：tarball 已验证；未查询 registry、未发布、未改 dist-tag、未创建 tag 或推送')
   console.log(`\n${green('🎉')} 发布预演完成`)
   exit(0)
@@ -497,8 +503,6 @@ for (const [index, pkg] of packedPackages.entries()) {
   }
   await publishTarball(pkg, index, STAGING_TAG)
 }
-
-rl.close()
 
 promoteDistTags(packedPackages, VERSION, STAGING_TAG)
 pushRelease(VERSION)
