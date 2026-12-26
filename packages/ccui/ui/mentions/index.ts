@@ -6,7 +6,7 @@ Mentions.install = function (app: App): void {
   register(app, Mentions)
 }
 
-export { Mentions, Mentions as CcMentions }
+export { Mentions as CcMentions }
 
 export default {
   title: 'Mentions 提及',

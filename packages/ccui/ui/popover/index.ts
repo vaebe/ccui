@@ -7,7 +7,7 @@ Popover.install = function (app: App): void {
   register(app, Popover)
 }
 
-export { Popover, Popover as CcPopover }
+export { Popover as CcPopover }
 
 export default {
   title: 'Popover 弹出框',

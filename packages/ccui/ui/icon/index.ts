@@ -17,7 +17,7 @@ Icon.install = function (app: App): void {
   register(app, Icon)
 }
 
-export { clearIconRegistry, Icon, Icon as CcIcon, registerIcon, resolveIcon, unregisterIcon }
+export { clearIconRegistry, Icon as CcIcon, registerIcon, resolveIcon, unregisterIcon }
 
 export default {
   title: 'Icon 图标',

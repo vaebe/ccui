@@ -6,7 +6,7 @@ Slider.install = function (app: App): void {
   register(app, Slider)
 }
 
-export { Slider, Slider as CcSlider }
+export { Slider as CcSlider }
 
 export default {
   title: 'Slider 滑块',

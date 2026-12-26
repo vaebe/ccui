@@ -27,7 +27,7 @@ Modal.install = function (app: App): void {
   register(app, ModalComp)
 }
 
-export { Modal, Modal as CcModal, useModal }
+export { Modal as CcModal, useModal }
 export type { ModalFuncOptions, ModalFuncReturn } from './src/confirm-types'
 export type { UseModalReturn } from './src/use-modal'
 

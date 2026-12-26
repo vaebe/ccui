@@ -7,7 +7,7 @@ Empty.install = function (app: App): void {
   register(app, Empty)
 }
 
-export { Empty, Empty as CcEmpty }
+export { Empty as CcEmpty }
 
 export default {
   title: 'Empty 空状态',

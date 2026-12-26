@@ -6,7 +6,7 @@ Tooltip.install = function (app: App): void {
   register(app, Tooltip)
 }
 
-export { Tooltip, Tooltip as CcTooltip }
+export { Tooltip as CcTooltip }
 
 export default {
   title: 'Tooltip 文字提示',

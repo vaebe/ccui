@@ -164,7 +164,7 @@ const rules = { keyword: [{ required: true, message: '请输入关键词', trigg
       <cc-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
     </cc-form-item>
     <cc-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
+      <cc-button type="primary" @click="formRef?.validate()">校验</cc-button>
     </cc-form-item>
   </cc-form>
 </template>

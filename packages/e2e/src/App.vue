@@ -3,7 +3,7 @@ import type { FormInstance, FormRules } from '@ccui/form'
 import type { TableColumn, TableSelectionKey, TableSortOrder, TableSorter } from '@ccui/table'
 import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-types'
 import { computed, nextTick, reactive, ref } from 'vue'
-import { Button } from '@ccui/button'
+import { CcButton } from '@ccui/button'
 import { CcDrawer } from '@ccui/drawer'
 import { CcForm, CcFormItem } from '@ccui/form'
 import { CcInput } from '@ccui/input'
@@ -181,9 +181,11 @@ function controlledUploadState(file?: UploadFile) {
             <cc-form-item label="Workflow name" name="name" html-for="workflow-name-input">
               <cc-input id="workflow-name-input" v-model="workflowFormModel.name" />
             </cc-form-item>
-            <Button native-type="submit">Submit workflow form</Button>
-            <Button native-type="button" @click="workflowFormRef?.resetFields()">Reset workflow form</Button>
-            <Button native-type="button" @click="workflowFormRef?.clearValidate()">Clear workflow validation</Button>
+            <CcButton native-type="submit">Submit workflow form</CcButton>
+            <CcButton native-type="button" @click="workflowFormRef?.resetFields()">Reset workflow form</CcButton>
+            <CcButton native-type="button" @click="workflowFormRef?.clearValidate()"
+              >Clear workflow validation</CcButton
+            >
           </cc-form>
           <output data-testid="workflow-submit-result">{{ workflowSubmitResult }}</output>
           <output data-testid="workflow-failure-count">{{ workflowFailureCount }}</output>
@@ -211,15 +213,15 @@ function controlledUploadState(file?: UploadFile) {
 
       <section v-if="showFixture('core')" class="fixture" data-testid="overlay-fixture">
         <h2>Modal and Drawer</h2>
-        <Button data-testid="open-overlays" native-type="button" @click="openOverlays">Open overlays</Button>
+        <CcButton data-testid="open-overlays" native-type="button" @click="openOverlays">Open overlays</CcButton>
         <cc-modal v-model:visible="modalVisible" title="E2E modal">
-          <Button native-type="button">Modal action</Button>
+          <CcButton native-type="button">Modal action</CcButton>
         </cc-modal>
         <cc-drawer v-model:visible="drawerVisible" title="E2E drawer">
-          <Button data-testid="close-underlying-modal" native-type="button" @click="modalVisible = false">
+          <CcButton data-testid="close-underlying-modal" native-type="button" @click="modalVisible = false">
             Close underlying modal
-          </Button>
-          <Button native-type="button">Drawer last action</Button>
+          </CcButton>
+          <CcButton native-type="button">Drawer last action</CcButton>
         </cc-drawer>
       </section>
 
@@ -255,8 +257,8 @@ function controlledUploadState(file?: UploadFile) {
         </div>
 
         <div data-testid="state-table-fixture">
-          <Button native-type="button" @click="specialTableLoading = false">Stop table loading</Button>
-          <Button native-type="button" @click="specialTableRows = rows">Load table rows</Button>
+          <CcButton native-type="button" @click="specialTableLoading = false">Stop table loading</CcButton>
+          <CcButton native-type="button" @click="specialTableRows = rows">Load table rows</CcButton>
           <CcTable :columns="columns" :data-source="specialTableRows" :loading="specialTableLoading" row-key="id">
             <template #empty>No matching records</template>
           </CcTable>
@@ -281,8 +283,8 @@ function controlledUploadState(file?: UploadFile) {
           <CcTab name="two" label="Two" disabled><p>Disabled panel</p></CcTab>
           <CcTab name="three" label="Three"><p data-testid="tab-three-panel">Third panel</p></CcTab>
         </CcTabs>
-        <Button data-testid="activate-third-tab" native-type="button" @click="activeTab = 'three'"
-          >Activate third</Button
+        <CcButton data-testid="activate-third-tab" native-type="button" @click="activeTab = 'three'"
+          >Activate third</CcButton
         >
       </section>
 

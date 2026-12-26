@@ -6,7 +6,7 @@ Pagination.install = function (app: App): void {
   register(app, Pagination)
 }
 
-export { Pagination, Pagination as CcPagination }
+export { Pagination as CcPagination }
 
 export default {
   title: 'Pagination 分页',

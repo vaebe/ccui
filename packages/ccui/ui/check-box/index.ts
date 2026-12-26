@@ -8,7 +8,7 @@ CheckBox.install = function (app: App): void {
   register(app, CheckBoxGroup)
 }
 
-export { CheckBox, CheckBox as CcCheckBox }
+export { CheckBox as CcCheckBox }
 
 export default {
   title: 'CheckBox 多选框',

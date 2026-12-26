@@ -50,9 +50,9 @@ export interface Vue3CCUIResolverOptions {
    */
   importStyle?: 'css' | 'scss' | false
   /**
-   * Filter exact registered names. 'C' accepts both CcButton and legacy CButton.
+   * Filter exact registered names.
    *
-   * @default 'C'
+   * @default 'Cc'
    */
   prefix?: string
   /**
@@ -76,7 +76,7 @@ export interface Vue3CCUIResolverOptions {
   cssBundlePath?: string
 }
 
-const DEFAULT_PREFIX = 'C'
+const DEFAULT_PREFIX = 'Cc'
 
 function shouldExclude(name: string, exclude: Vue3CCUIResolverOptions['exclude']): boolean {
   if (!exclude) return false

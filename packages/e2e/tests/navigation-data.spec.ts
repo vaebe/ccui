@@ -5,13 +5,13 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'navigation-data', 'navigation-data-fixtures')
 })
 
-test('[Affix] starts in normal flow before its target scrolls', async ({ page }) => {
+test('[CcAffix] starts in normal flow before its target scrolls', async ({ page }) => {
   const inner = page.getByTestId('affix-fixture').locator('.ccui-affix__inner')
   await expect(inner).not.toHaveClass(/fixed/)
   await expect(inner).not.toHaveCSS('position', 'fixed')
 })
 
-test('[Affix] pins to the viewport after crossing the configured offset', async ({ page }) => {
+test('[CcAffix] pins to the viewport after crossing the configured offset', async ({ page }) => {
   const fixture = page.getByTestId('affix-fixture')
   await fixture.locator('#e2e-affix-scroll').evaluate((element) => {
     element.scrollTop = 210
@@ -22,13 +22,13 @@ test('[Affix] pins to the viewport after crossing the configured offset', async 
   await expect(inner).toHaveCSS('position', 'fixed')
 })
 
-test('[Anchor] renders configured destinations as links', async ({ page }) => {
+test('[CcAnchor] renders configured destinations as links', async ({ page }) => {
   const fixture = page.getByTestId('anchor-fixture')
   await expect(fixture.getByRole('link')).toHaveCount(2)
   await expect(fixture.getByRole('link', { name: 'Anchor section A' })).toHaveAttribute('href', '#e2e-anchor-a')
 })
 
-test('[Anchor] activates and scrolls to a clicked local target', async ({ page }) => {
+test('[CcAnchor] activates and scrolls to a clicked local target', async ({ page }) => {
   const fixture = page.getByTestId('anchor-fixture')
   const target = fixture.getByRole('link', { name: 'Anchor section B' })
   await target.click()
@@ -171,23 +171,23 @@ test('[CcCollapse] external model updates replace the expanded set', async ({ pa
   await expect(fixture.getByRole('button', { name: 'Collapse panel two' })).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[FloatButton] renders its description and badge count', async ({ page }) => {
+test('[CcFloatButton] renders its description and badge count', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   await expect(fixture.getByRole('button', { name: 'Fixture action' })).toBeVisible()
   await expect(fixture.locator('.ccui-float-button')).toContainText('2')
 })
 
-test('[FloatButton] emits clicks through its button semantics', async ({ page }) => {
+test('[CcFloatButton] emits clicks through its button semantics', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   await fixture.getByRole('button', { name: 'Fixture action' }).click()
   await expect(fixture.getByTestId('float-button-clicks')).toHaveText('1')
 })
 
-test('[BackTop] remains hidden below its visibility threshold', async ({ page }) => {
+test('[CcBackTop] remains hidden below its visibility threshold', async ({ page }) => {
   await expect(page.getByTestId('float-button-fixture').getByRole('button', { name: 'Back to top' })).toBeHidden()
 })
 
-test('[BackTop] becomes visible and restores its element scroll target', async ({ page }) => {
+test('[CcBackTop] becomes visible and restores its element scroll target', async ({ page }) => {
   const fixture = page.getByTestId('float-button-fixture')
   const scroller = fixture.locator('#e2e-backtop-scroll')
   await scroller.evaluate((element) => {
@@ -302,13 +302,13 @@ test('[CcMasonry] keeps item rectangles non-overlapping within each column', asy
   expect(overlaps).not.toContain(true)
 })
 
-test('[Menu] exposes vertical menu orientation and initially unselected items', async ({ page }) => {
+test('[CcMenu] exposes vertical menu orientation and initially unselected items', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await expect(fixture.getByRole('menu').first()).toHaveAttribute('aria-orientation', 'vertical')
   await expect(fixture.getByRole('menuitemradio', { name: 'Menu Home' })).toHaveAttribute('aria-checked', 'false')
 })
 
-test('[Menu] synchronizes item selection and submenu expansion', async ({ page }) => {
+test('[CcMenu] synchronizes item selection and submenu expansion', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await fixture.getByRole('menuitem', { name: 'Menu Group' }).click()
   await expect(fixture.getByRole('menuitem', { name: 'Menu Group' })).toHaveAttribute('aria-expanded', 'true')
@@ -316,13 +316,13 @@ test('[Menu] synchronizes item selection and submenu expansion', async ({ page }
   await expect(fixture.getByTestId('menu-selection')).toHaveText('sub-one')
 })
 
-test('[Menu] exposes disabled submenu items to assistive technology', async ({ page }) => {
+test('[CcMenu] exposes disabled submenu items to assistive technology', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   await fixture.getByRole('menuitem', { name: 'Menu Group' }).click()
   await expect(fixture.getByRole('menuitemradio', { name: 'Sub Disabled' })).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('[Menu] selects a top-level item and updates its controlled output', async ({ page }) => {
+test('[CcMenu] selects a top-level item and updates its controlled output', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   const home = fixture.getByRole('menuitemradio', { name: 'Menu Home' })
   await home.click()
@@ -330,7 +330,7 @@ test('[Menu] selects a top-level item and updates its controlled output', async 
   await expect(fixture.getByTestId('menu-selection')).toHaveText('home')
 })
 
-test('[Menu] moves keyboard focus between enabled top-level items', async ({ page }) => {
+test('[CcMenu] moves keyboard focus between enabled top-level items', async ({ page }) => {
   const fixture = page.getByTestId('menu-fixture')
   const home = fixture.getByRole('menuitemradio', { name: 'Menu Home' })
   await home.focus()
@@ -338,7 +338,7 @@ test('[Menu] moves keyboard focus between enabled top-level items', async ({ pag
   await expect(fixture.getByRole('menuitem', { name: 'Menu Group' })).toBeFocused()
 })
 
-test('[Menu] expands the focused submenu with ArrowRight', async ({ page }) => {
+test('[CcMenu] expands the focused submenu with ArrowRight', async ({ page }) => {
   const group = page.getByTestId('menu-fixture').getByRole('menuitem', { name: 'Menu Group' })
   await group.focus()
   await page.keyboard.press('ArrowRight')

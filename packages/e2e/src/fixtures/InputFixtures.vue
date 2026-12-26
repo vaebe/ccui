@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { defineComponent, h, reactive, ref } from 'vue'
 import { CcAutoComplete } from '@ccui/auto-complete'
-import { Button } from '@ccui/button'
+import { CcButton } from '@ccui/button'
 import { CcCascader } from '@ccui/cascader'
 import { CcCheckBox } from '@ccui/check-box'
 import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
@@ -204,9 +204,9 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       </cc-config-provider>
       <cc-auto-complete v-model="autoCompleteValue" :options="['Apple', 'Banana', 'Cherry']" placeholder="Find fruit" />
       <cc-auto-complete :options="['Disabled']" placeholder="Disabled fruit" disabled />
-      <Button data-testid="auto-complete-external" native-type="button" @click="autoCompleteValue = 'Cherry'">
+      <CcButton data-testid="auto-complete-external" native-type="button" @click="autoCompleteValue = 'Cherry'">
         Set Cherry
-      </Button>
+      </CcButton>
       <output data-testid="auto-complete-value">{{ autoCompleteValue }}</output>
     </section>
 
@@ -220,13 +220,13 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         disabled
         @change="disabledCascaderChanges++"
       />
-      <Button
+      <CcButton
         data-testid="cascader-external"
         native-type="button"
         @click="cascaderValue = ['asia', 'china', 'shanghai']"
       >
         Reset cascader
-      </Button>
+      </CcButton>
       <output data-testid="cascader-value">{{ JSON.stringify(cascaderValue) }}</output>
       <output data-testid="disabled-cascader-value">{{ JSON.stringify(disabledCascaderValue) }}</output>
       <output data-testid="disabled-cascader-changes">{{ disabledCascaderChanges }}</output>
@@ -241,8 +241,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         disabled
         @change="disabledCheckboxChanges++"
       />
-      <Button data-testid="checkbox-external" native-type="button" @click="checkboxValue = true"
-        >Check externally</Button
+      <CcButton data-testid="checkbox-external" native-type="button" @click="checkboxValue = true"
+        >Check externally</CcButton
       >
       <cc-config-provider :theme="{ palette: 'clay', mode: darkChoices ? 'dark' : 'light' }">
         <cc-check-box-group v-model="checkedItems" aria-label="Tools" :ui="{ item: 'tool' }" @change="checkedChanges++">
@@ -280,7 +280,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <h2>ColorPicker</h2>
       <cc-color-picker v-model="colorValue" show-text allow-clear />
       <cc-color-picker model-value="#000000" disabled />
-      <Button data-testid="color-external" native-type="button" @click="colorValue = '#0000ff'">Set blue</Button>
+      <CcButton data-testid="color-external" native-type="button" @click="colorValue = '#0000ff'">Set blue</CcButton>
       <output data-testid="color-value">{{ colorValue || 'empty' }}</output>
     </section>
 
@@ -290,10 +290,10 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <CcRangePicker v-model="rangeValue" format="YYYY-MM-DD" clearable />
       <CcDatePicker placeholder="Disabled date" disabled />
       <CcRangePicker :placeholder="['Disabled start', 'Disabled end']" disabled />
-      <Button data-testid="date-external" native-type="button" @click="dateValue = '2026-08-01'">Set date</Button>
-      <Button data-testid="range-external" native-type="button" @click="rangeValue = ['2026-08-01', '2026-08-05']">
+      <CcButton data-testid="date-external" native-type="button" @click="dateValue = '2026-08-01'">Set date</CcButton>
+      <CcButton data-testid="range-external" native-type="button" @click="rangeValue = ['2026-08-01', '2026-08-05']">
         Set range
-      </Button>
+      </CcButton>
       <output data-testid="date-value">{{ dateValue || 'empty' }}</output>
       <output data-testid="range-value">{{ JSON.stringify(rangeValue) }}</output>
     </section>
@@ -314,7 +314,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           <cc-form-item name="name" label="Provider name" html-for="provider-name">
             <cc-input id="provider-name" v-model="providerModel.name" />
           </cc-form-item>
-          <Button native-type="submit">Submit provider form</Button>
+          <CcButton native-type="submit">Submit provider form</CcButton>
         </cc-form>
         <cc-form name="draft" :model="draftModel">
           <cc-form-item name="draft" label="Sibling draft" html-for="provider-draft">
@@ -322,8 +322,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           </cc-form-item>
         </cc-form>
       </cc-form-provider>
-      <Button data-testid="provider-clear" native-type="button" @click="providerModel.name = ''"
-        >Clear provider name</Button
+      <CcButton data-testid="provider-clear" native-type="button" @click="providerModel.name = ''"
+        >Clear provider name</CcButton
       >
       <output data-testid="provider-value">{{ providerResult }}</output>
       <output data-testid="provider-change">{{ providerChange }}</output>
@@ -338,8 +338,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <cc-input-number :model-value="1" readonly aria-label="Readonly quantity" />
       <cc-input-otp model-value="" :length="4" disabled />
       <cc-input-search placeholder="Disabled search" disabled />
-      <Button data-testid="number-external" native-type="button" @click="numberValue = 5">Set maximum</Button>
-      <Button data-testid="otp-external" native-type="button" @click="otpValue = '9876'">Set OTP</Button>
+      <CcButton data-testid="number-external" native-type="button" @click="numberValue = 5">Set maximum</CcButton>
+      <CcButton data-testid="otp-external" native-type="button" @click="otpValue = '9876'">Set OTP</CcButton>
       <output data-testid="number-value">{{ numberValue }}</output>
       <output data-testid="otp-value">{{ otpValue }}</output>
       <output data-testid="search-value">{{ searchResult }}</output>
@@ -358,10 +358,12 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <cc-mentions v-model="mentionsValue" :options="['alice', 'bob']" placeholder="Mention a person" />
       <cc-textarea placeholder="Readonly notes" model-value="fixed" readonly />
       <cc-mentions placeholder="Disabled mentions" :options="['nobody']" disabled />
-      <Button data-testid="textarea-external" native-type="button" @click="textareaValue = 'external'"
-        >Set notes</Button
+      <CcButton data-testid="textarea-external" native-type="button" @click="textareaValue = 'external'"
+        >Set notes</CcButton
       >
-      <Button data-testid="mentions-external" native-type="button" @click="mentionsValue = '@bob '">Set mention</Button>
+      <CcButton data-testid="mentions-external" native-type="button" @click="mentionsValue = '@bob '"
+        >Set mention</CcButton
+      >
       <output data-testid="textarea-value">{{ textareaValue }}</output>
       <output data-testid="mentions-value">{{ mentionsValue }}</output>
     </section>
@@ -414,20 +416,20 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           multiple
         />
       </div>
-      <cc-slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
+      <cc-slider show-input v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
       <cc-switch v-model="switchValue" @change="switchChanges++" />
       <output data-testid="switch-changes">{{ switchChanges }}</output>
       <cc-select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
       <cc-slider :model-value="50" disabled aria-label="Disabled slider" />
       <cc-switch disabled />
-      <Button data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</Button>
-      <Button data-testid="segmented-external" native-type="button" @click="segmentedValue = 'weekly'"
-        >Set weekly</Button
+      <CcButton data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</CcButton>
+      <CcButton data-testid="segmented-external" native-type="button" @click="segmentedValue = 'weekly'"
+        >Set weekly</CcButton
       >
-      <Button data-testid="select-external" native-type="button" @click="selectValue = 'small'">Set small</Button>
-      <Button data-testid="slider-min" native-type="button" @click="sliderValue = 0">Set slider minimum</Button>
-      <Button data-testid="slider-max" native-type="button" @click="sliderValue = 100">Set slider maximum</Button>
-      <Button data-testid="switch-external" native-type="button" @click="switchValue = true">Switch on</Button>
+      <CcButton data-testid="select-external" native-type="button" @click="selectValue = 'small'">Set small</CcButton>
+      <CcButton data-testid="slider-min" native-type="button" @click="sliderValue = 0">Set slider minimum</CcButton>
+      <CcButton data-testid="slider-max" native-type="button" @click="sliderValue = 100">Set slider maximum</CcButton>
+      <CcButton data-testid="switch-external" native-type="button" @click="switchValue = true">Switch on</CcButton>
       <output data-testid="standalone-radio-value">{{ standaloneRadio }}</output>
       <output data-testid="radio-value">{{ radioValue }}</output>
       <output data-testid="rate-value">{{ rateValue }}</output>
@@ -445,10 +447,14 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <CcTimeRangePicker v-model="timeRangeValue" clearable />
       <CcTimePicker placeholder="Disabled time" disabled />
       <CcTimeRangePicker placeholder="Disabled time range" disabled />
-      <Button data-testid="time-external" native-type="button" @click="timeValue = '10:45:30'">Set time</Button>
-      <Button data-testid="time-range-external" native-type="button" @click="timeRangeValue = ['08:00:00', '12:00:00']">
+      <CcButton data-testid="time-external" native-type="button" @click="timeValue = '10:45:30'">Set time</CcButton>
+      <CcButton
+        data-testid="time-range-external"
+        native-type="button"
+        @click="timeRangeValue = ['08:00:00', '12:00:00']"
+      >
         Set time range
-      </Button>
+      </CcButton>
       <output data-testid="time-value">{{ timeValue || 'empty' }}</output>
       <output data-testid="time-range-value">{{ JSON.stringify(timeRangeValue) }}</output>
     </section>
@@ -473,12 +479,12 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           @select-change="disabledTransferSelectChanges++"
         />
       </div>
-      <Button data-testid="transfer-external" native-type="button" @click="transferTargetKeys = ['banana']">
+      <CcButton data-testid="transfer-external" native-type="button" @click="transferTargetKeys = ['banana']">
         Choose Banana
-      </Button>
-      <Button data-testid="transfer-prepare-left" native-type="button" @click="prepareTransferLeft">
+      </CcButton>
+      <CcButton data-testid="transfer-prepare-left" native-type="button" @click="prepareTransferLeft">
         Select chosen Banana
-      </Button>
+      </CcButton>
       <output data-testid="transfer-value">{{ JSON.stringify(transferTargetKeys) }}</output>
       <output data-testid="transfer-selected-value">{{ JSON.stringify(transferSelectedKeys) }}</output>
       <output data-testid="disabled-transfer-value">{{ JSON.stringify(disabledTransferTargetKeys) }}</output>
@@ -491,7 +497,7 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <h2>CcTreeSelect</h2>
       <CcTreeSelect v-model="treeValue" :tree-data="treeData" tree-default-expand-all clearable />
       <CcTreeSelect :tree-data="treeData" placeholder="Disabled tree" disabled />
-      <Button data-testid="tree-external" native-type="button" @click="treeValue = 'leaf-b'">Set Leaf B</Button>
+      <CcButton data-testid="tree-external" native-type="button" @click="treeValue = 'leaf-b'">Set Leaf B</CcButton>
       <output data-testid="tree-value">{{ treeValue || 'empty' }}</output>
     </section>
   </div>

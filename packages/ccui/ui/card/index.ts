@@ -9,7 +9,7 @@ Card.install = function (app: App): void {
 }
 
 // 按需
-export { Card, Card as CcCard }
+export { Card as CcCard }
 
 // 公共入口同步导出组件属性类型，确保类型消费者无需依赖内部路径。
 export type { CardProps }

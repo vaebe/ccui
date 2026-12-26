@@ -9,7 +9,7 @@ Badge.install = function (app: App): void {
   register(app, Badge)
 }
 
-export { Badge, Badge as CcBadge }
+export { Badge as CcBadge }
 
 export default {
   title: 'Badge 徽标数',

@@ -7,7 +7,7 @@ import { Panel, Splitter } from './src/splitter'
   register(app, Panel)
 }
 
-export { Panel, Panel as CcPanel, Splitter, Splitter as CcSplitter }
+export { Panel as CcPanel, Splitter as CcSplitter }
 
 export default {
   title: 'Splitter 分隔面板',

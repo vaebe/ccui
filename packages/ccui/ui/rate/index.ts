@@ -7,7 +7,7 @@ Rate.install = function (app: App): void {
   register(app, Rate)
 }
 
-export { Rate, Rate as CcRate }
+export { Rate as CcRate }
 
 export default {
   title: 'Rate 评分',

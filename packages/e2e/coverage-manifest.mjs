@@ -1,13 +1,15 @@
 import { readdirSync } from 'node:fs'
 import manifest from '../ccui/ui/shared/components.json' with { type: 'json' }
 
+// Sender 的组合场景通过输入、粘贴、预览与键盘操作验证两个嵌套组件。
+export const aiCompositions = { CcSender: ['CcAttachments', 'CcSuggestion'] }
 const aiSuites = {}
 for (const file of readdirSync(new URL('./src/fixtures/ai/', import.meta.url))) {
   if (!file.endsWith('.vue')) continue
   const dir = file.slice(0, -4)
   const covers = Object.entries(manifest.packages['@vaebe/ccui-ai'])
     .filter(([, entry]) => entry.dir === dir)
-    .map(([name]) => name)
+    .flatMap(([name]) => [name, ...(aiCompositions[name] ?? [])])
   aiSuites['ai/' + dir] = { spec: 'tests/ai/' + dir + '.spec.ts', fixture: 'src/fixtures/ai/' + file, covers }
 }
 

@@ -6,7 +6,7 @@ Tag.install = function (app: App): void {
   register(app, Tag)
 }
 
-export { Tag, Tag as CcTag }
+export { Tag as CcTag }
 
 export default {
   title: 'Tag 标签',

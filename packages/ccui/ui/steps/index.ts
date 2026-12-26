@@ -9,7 +9,7 @@ Steps.install = function (app: App): void {
   register(app, Steps)
 }
 
-export { Steps, Steps as CcSteps }
+export { Steps as CcSteps }
 
 export default {
   title: 'Steps 步骤条',

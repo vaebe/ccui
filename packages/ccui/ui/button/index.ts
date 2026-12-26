@@ -10,7 +10,7 @@ Button.install = function (app: App): void {
   register(app, ButtonGroup)
 }
 
-export { Button, Button as CcButton, ButtonGroup, ButtonGroup as CcButtonGroup }
+export { Button as CcButton, ButtonGroup as CcButtonGroup }
 
 export type {
   ButtonGroupProps,

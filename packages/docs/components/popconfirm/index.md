@@ -15,13 +15,13 @@
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function onConfirm() {
-  message.success('已删除')
+  CcMessage.success('已删除')
 }
 function onCancel() {
-  message.info('已取消')
+  CcMessage.info('已取消')
 }
 </script>
 
@@ -127,7 +127,7 @@ function onCancel() {
 ```vue
 <script setup>
 import { ref } from 'vue'
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 const visible = ref(false)
 
@@ -138,7 +138,7 @@ async function tryDelete() {
 }
 
 function confirm() {
-  message.success('已删除')
+  CcMessage.success('已删除')
   visible.value = false
 }
 </script>

@@ -19,18 +19,7 @@ const components = [Typography, Text, Paragraph, Title, Link]
   components.forEach((c) => register(app, c))
 }
 
-export {
-  Link,
-  Link as CcLink,
-  Paragraph,
-  Paragraph as CcParagraph,
-  Text,
-  Text as CcText,
-  Title,
-  Title as CcTitle,
-  Typography,
-  Typography as CcTypography,
-}
+export { Link as CcLink, Paragraph as CcParagraph, Text as CcText, Title as CcTitle, Typography as CcTypography }
 
 export default {
   title: 'Typography 排版',

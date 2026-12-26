@@ -208,7 +208,7 @@ const options = [{ value: 'zhejiang', label: '浙江', children: [{ value: 'hang
       <cc-cascader v-model="form.region" :options="options" />
     </cc-form-item>
     <cc-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
+      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
     </cc-form-item>
   </cc-form>
 </template>

@@ -8,7 +8,7 @@ Radio.install = function (app: App): void {
   register(app, RadioGroup)
 }
 
-export { Radio, Radio as CcRadio, RadioGroup, RadioGroup as CcRadioGroup }
+export { Radio as CcRadio, RadioGroup as CcRadioGroup }
 
 export default {
   title: 'Radio 单选框',

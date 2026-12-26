@@ -28,7 +28,6 @@ export const createUiTemplate = (exportModules = []) => {
     if (entry.imperative) continue
     const type = entry.globalOnly ? `typeof import('./${entry.dir}/${entry.globalOnly}').default` : `typeof ${name}`
     globals.push(`${name}: ${type}`)
-    if (entry.legacy) globals.push(`${entry.legacy}: ${type}`)
   }
 
   return `\

@@ -6,7 +6,7 @@ TimePicker.install = function (app: App): void {
   register(app, TimePicker)
 }
 
-export { TimePicker, TimePicker as CcTimePicker }
+export { TimePicker as CcTimePicker }
 
 export default {
   title: 'TimePicker 时间选择框',

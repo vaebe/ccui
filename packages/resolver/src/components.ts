@@ -11,7 +11,6 @@ export interface ComponentEntry {
 interface Definition {
   dir: string
   reserved?: boolean
-  legacy?: string
   styleDir?: string
   hasStyle?: boolean
   imperative?: boolean
@@ -27,11 +26,8 @@ for (const [packageName, definitions] of Object.entries(manifest.packages)) {
     if (packageName === '@vaebe/ccui-ai' && !definition.reserved && !activeAi.some((entry) => entry.name === name))
       continue
     if (definition.imperative || definition.globalOnly) continue
-    const { legacy, dir, styleDir = dir, hasStyle } = definition
+    const { dir, styleDir = dir, hasStyle } = definition
     componentNames.push(name)
     componentMap[name] = { exportName: name, packageName, styleDir, hasStyle }
-    if (legacy) {
-      componentMap[legacy] = { ...componentMap[name], exportName: name.slice(manifest.prefix.length) }
-    }
   }
 }
