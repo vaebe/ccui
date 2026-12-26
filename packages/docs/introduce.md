@@ -1,35 +1,15 @@
 # 简介
 
-`@vaebe/ccui` 是一套基于 **Vue 3 + TypeScript** 的开箱即用组件库，视觉与心智模型对齐 [Ant Design v6](https://ant-design.antgroup.com/)，覆盖通用 / 布局 / 导航 / 数据录入 / 数据展示 / 反馈 / 其他七类、80+ 个组件。
+CCUI 是一套面向个人 AI 助手的 Vue 3 + TypeScript 组件库。你可以用它搭建对话窗口，也可以组合文件、任务和设置面板，做一个完整的个人工作台。
 
-## 设计取向
+## 选择入口
 
-- **对标而非照搬**：能力覆盖到、迁移成本低，但 React-only 的 API 形态（render props / forwardRef / 静态属性挂子组件等）会全部翻译成 Vue 习惯（slot、`v-model:*`、平铺导出）。详见 [对标原则](https://github.com/vaebe/ccui/blob/main/docs-notes/decisions/benchmark-principles.md)。
-- **TypeScript 优先**：完整 `.d.ts` 类型导出，组件 props / events / slots 全量可推导。
-- **主题原生 CSS 变量**：SeedToken / MapToken 双层体系，CSS 变量挂 `:root`，切换 `.dark` 类即启用暗色。
-- **可访问性**：浮层 / 选择 / 列表 / 录入 等关键组件已完成 ARIA + 键盘审计。
-- **国际化**：内置 zhCN / enUS / jaJP / koKR 四个语言包，`ConfigProvider` 切换同步驱动 dayjs locale 按需懒加载。
+- [基础组件](/components/) 提供按钮、表单、导航和反馈等通用界面。只做常规应用时，可以单独使用基础包。
+- [AI 组件](/ai/) 按对话交互、内容渲染、智能体和 AI 辅助划分。模型请求、工具执行和数据存储由应用负责。
+- [图标](/icons/) 演示如何按需导入独立 Vue 图标。
 
-## 主题 Token
+## 试用主题
 
-| Token         | 默认值                        |
-| ------------- | ----------------------------- |
-| colorPrimary  | `#1677ff`                     |
-| colorSuccess  | `#52c41a`                     |
-| colorWarning  | `#faad14`                     |
-| colorError    | `#ff4d4f`                     |
-| colorInfo     | `#1677ff`                     |
-| borderRadius  | `6px`（large 8 / small 4）    |
-| fontSize      | `14px`（行高 1.5714）         |
-| controlHeight | `32px`（large 40 / small 24） |
+在顶部导航切换石墨或陶土，再切换明暗模式。应用内通过 [CcConfigProvider](/components/config-provider/) 设置主题，也可以只为一个面板设置不同的配色。
 
-CSS 变量同时挂载到 `:root` 和 SCSS 变量 fallback，可直接通过 `var(--ccui-color-primary)` 等方式消费；切换到 `.dark` 类即可启用暗色主题。完整 token 列表与定制方式见 [ConfigProvider 全局配置](/components/config-provider/)。
-
-## 浏览器支持
-
-跟随 Vue 3 官方支持范围：现代浏览器、不再支持 IE11。
-
-## 下一步
-
-- 安装与引入方式见 [快速开始](/quick-start)
-- 给 AI / Copilot 接入 ccui 的索引文件见 [AI 接入](/for-ai)
+从 [快速开始](/quick-start) 安装基础包。需要给代码助手提供文档时，参阅 [AI 接入](/for-ai)。

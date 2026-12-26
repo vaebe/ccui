@@ -64,3 +64,28 @@
 .mr-10 {
   margin-right: 10px;
 }
+
+html:root,
+html.dark,
+.ccui-theme[data-palette] {
+  --vp-c-bg: var(--ccui-bg);
+  --vp-c-bg-alt: var(--ccui-surface);
+  --vp-c-bg-soft: var(--ccui-surface);
+  --vp-c-bg-elv: var(--ccui-overlay);
+  --vp-c-divider: var(--ccui-border);
+  --vp-c-text-1: var(--ccui-text);
+  --vp-c-text-2: var(--ccui-text-secondary);
+  --vp-c-text-3: var(--ccui-text-muted);
+  --vp-c-brand-1: var(--ccui-primary);
+  --vp-c-brand-2: var(--ccui-color-primary-hover);
+  --vp-c-brand-3: var(--ccui-primary);
+  --vp-c-brand-soft: var(--ccui-selected);
+  --vp-c-default-2: var(--ccui-hover);
+  --vp-nav-bg-color: var(--ccui-bg);
+  --vp-sidebar-bg-color: var(--ccui-bg);
+}
+
+:where(.home, .catalog, .VPNav) :is(a, button):focus-visible {
+  outline: 2px solid var(--ccui-focus);
+  outline-offset: 3px;
+}
