@@ -1,0 +1,26 @@
+.ccui-tool-call {
+  display: grid;
+  gap: var(--ccui-space-8);
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  > header {
+    display: flex;
+    gap: var(--ccui-space-8);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  &__status {
+    margin-inline-start: auto;
+  }
+  &:where(:not([data-unstyled])) {
+    padding: var(--ccui-space-12);
+    background: var(--ccui-surface);
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    border-radius: var(--ccui-radius-control);
+    .ccui-tool-call__status {
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font-sm);
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.ccui-approval {
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-inline-size: 240px;
+    inline-size: round(down, 100%, 2px);
+    margin-inline-start: auto;
+    > button {
+      min-width: 0;
+      height: auto;
+      min-height: 36px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-inline: 4px;
+    }
+  }
+  &__waiting {
+    text-align: end;
+  }
+  &:where(:not([data-unstyled])) .ccui-approval__waiting {
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font-sm);
+  }
+}
