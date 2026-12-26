@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { CcPrompts } from '@vaebe/ccui-ai'
-const picked = ref(0)
+const picked = ref<string | number>(0)
 const items = [
   { id: 0, label: '会议' },
   { id: 2, label: '每周汇总' },
