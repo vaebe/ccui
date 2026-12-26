@@ -1,0 +1,8 @@
+@use '../../shared/styles/choices';
+.ccui-conversations {
+  @include choices.buttons;
+  flex-direction: column;
+  &__button {
+    text-align: start;
+  }
+}

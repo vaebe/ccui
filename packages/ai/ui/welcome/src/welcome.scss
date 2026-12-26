@@ -1,0 +1,17 @@
+.ccui-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ccui-space-12);
+  overflow-wrap: anywhere;
+  &__title {
+    margin: 0;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    > .ccui-welcome__description {
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font);
+    }
+  }
+}

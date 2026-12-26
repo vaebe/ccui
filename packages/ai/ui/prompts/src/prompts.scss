@@ -1,0 +1,8 @@
+@use '../../shared/styles/choices';
+.ccui-prompts {
+  @include choices.buttons;
+  &:where(:not([data-unstyled])) > &__button {
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-overlay);
+  }
+}
