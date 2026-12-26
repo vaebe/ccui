@@ -264,6 +264,9 @@ importers:
       dayjs:
         specifier: ^1.11.19
         version: 1.11.19
+      vue:
+        specifier: 3.5.33
+        version: 3.5.33(typescript@5.9.3)
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^6.0.6

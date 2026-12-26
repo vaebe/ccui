@@ -7,5 +7,6 @@ export const sections = [
 export default [
   { text: '指南', link: '/quick-start' },
   ...sections.map(({ text, link }) => ({ text, link })),
+  { text: 'Playground', link: '/playground/' },
   { text: '贡献者', link: '/team' },
 ]
