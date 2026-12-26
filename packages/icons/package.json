@@ -76,14 +76,18 @@
     "tag": "beta"
   },
   "scripts": {
-    "build": "tsdown",
-    "dev": "tsdown --watch",
+    "generate": "node scripts/generate.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "build": "node scripts/generate.mjs && tsdown",
+    "dev": "node scripts/generate.mjs && tsdown --watch",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "@iconify-icons/mdi": "^1.2.48",
     "@iconify/vue": "^5.0.1",
     "@types/node": "^22.19.0",
+    "svg-pathdata": "7.2.0",
     "tsdown": "^0.18.0",
     "typescript": "^5.9.3",
     "vue": "^3.5.33"

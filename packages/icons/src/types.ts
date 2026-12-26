@@ -5,6 +5,7 @@ export interface IconBaseProps {
   color?: string
   rotate?: number | string
   spin?: boolean
+  strokeWidth?: number
   class?: string
   style?: CSSProperties | string
 }

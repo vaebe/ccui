@@ -6,6 +6,7 @@ interface CreateIconOptions {
   name: string
   viewBox?: string
   path: string | string[]
+  outlined?: boolean
 }
 
 function resolveSize(size: IconBaseProps['size']): string | undefined {
@@ -14,7 +15,7 @@ function resolveSize(size: IconBaseProps['size']): string | undefined {
 }
 
 export function createIcon(options: CreateIconOptions): CcuiIconComponent {
-  const { name, viewBox = '0 0 1024 1024', path } = options
+  const { name, viewBox = '0 0 1024 1024', path, outlined } = options
   const paths = Array.isArray(path) ? path : [path]
 
   const Icon: CcuiIconComponent = (props) => {
@@ -48,13 +49,25 @@ export function createIcon(options: CreateIconOptions): CcuiIconComponent {
       },
       h(
         'svg',
-        { viewBox, width: '1em', height: '1em', fill: 'currentColor' },
+        {
+          viewBox,
+          width: '1em',
+          height: '1em',
+          fill: outlined ? 'none' : 'currentColor',
+          style: outlined ? { fill: 'none' } : { stroke: 'none' },
+          ...(outlined && {
+            stroke: 'currentColor',
+            'stroke-width': props.strokeWidth ?? 1.8,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          }),
+        },
         paths.map((d) => h('path', { d })),
       ),
     )
   }
 
   Icon.displayName = name
-  Icon.props = ['size', 'color', 'rotate', 'spin', 'class', 'style'] as never
+  Icon.props = ['size', 'color', 'rotate', 'spin', 'strokeWidth', 'class', 'style'] as never
   return Icon
 }
