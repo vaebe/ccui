@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNodeChild } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -76,6 +77,7 @@ export interface TreeFilterPredicate {
 }
 
 export const treeProps = {
+  ...uiProps<'node' | 'switcher' | 'checkbox' | 'label'>(),
   data: {
     type: Array as PropType<TreeNodeData[]>,
     default: () => [],

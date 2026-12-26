@@ -2,7 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { Transfer } from '../index'
+import { CcTransfer } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('transfer', true)
@@ -17,7 +17,7 @@ const SAMPLE = [
 ]
 
 function mountT(props: Record<string, unknown> = {}) {
-  const wrapper = mount(Transfer, {
+  const wrapper = mount(CcTransfer, {
     props: { dataSource: SAMPLE, ...props },
     attachTo: document.body,
   })
@@ -244,7 +244,7 @@ describe('transfer v-model patterns', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(Transfer, {
+          h(CcTransfer, {
             dataSource: SAMPLE,
             targetKeys: target.value,
             selectedKeys: selected.value,
@@ -314,7 +314,7 @@ describe('transfer pagination', () => {
 
 describe('transfer selectAllLabels slot', () => {
   it('renders custom selectAllLabels slot content', () => {
-    const wrapper = mount(Transfer, {
+    const wrapper = mount(CcTransfer, {
       props: { dataSource: SAMPLE },
       slots: {
         selectAllLabels: ({ direction, selectedCount, totalCount }: any) =>
@@ -382,7 +382,7 @@ describe('transfer selectionsIcon', () => {
         const selected = ref<string[]>(['1', '4'])
         return () =>
           h(
-            Transfer,
+            CcTransfer,
             {
               dataSource: SAMPLE,
               targetKeys: target.value,
@@ -434,4 +434,19 @@ describe('transfer selectionsIcon', () => {
     expect(selected.length).toBe(1)
     expect(selected[0].text()).toContain('Banana')
   })
+})
+
+it('筛选后仅移动可见的可用项，并保留隐藏项的勾选', async () => {
+  const wrapper = mountT({
+    showSearch: true,
+    selectedKeys: ['1', '2', '3'],
+    unstyled: true,
+    ui: { search: 'query', operation: 'move' },
+  })
+  await wrapper.get('.query input').setValue('Apple')
+  await wrapper.get('.move').trigger('click')
+  expect(wrapper.emitted('update:targetKeys')).toEqual([[['1']]])
+  expect(wrapper.emitted('update:selectedKeys')).toEqual([[['2', '3']]])
+  await wrapper.get('.query input').setValue('Cherry')
+  expect(wrapper.get('input[type="checkbox"]').attributes('disabled')).toBeDefined()
 })

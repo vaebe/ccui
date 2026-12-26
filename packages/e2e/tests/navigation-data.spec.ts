@@ -429,13 +429,13 @@ test('[TableSummary] remains stable when the body is sorted', async ({ page }) =
   await expect(fixture.getByTestId('table-summary-row')).toContainText('Total age60')
 })
 
-test('[Tree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
+test('[CcTree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await expect(fixture.getByRole('tree')).toBeVisible()
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Tree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
+test('[CcTree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('ArrowRight')
@@ -445,7 +445,7 @@ test('[Tree] expands by keyboard and synchronizes selected child state', async (
   await expect(page.getByTestId('tree-selection')).toHaveText('child-one')
 })
 
-test('[Tree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
+test('[CcTree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await expect(root).toHaveAttribute('aria-level', '1')
@@ -454,21 +454,21 @@ test('[Tree] assigns correct hierarchy levels to roots and children', async ({ p
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toHaveAttribute('aria-level', '2')
 })
 
-test('[Tree] omits expansion state from leaf nodes', async ({ page }) => {
+test('[CcTree] omits expansion state from leaf nodes', async ({ page }) => {
   await expect(page.getByTestId('basic-tree').getByRole('treeitem', { name: 'Tree Leaf' })).not.toHaveAttribute(
     'aria-expanded',
     /.+/,
   )
 })
 
-test('[Tree] moves focus to the last visible node with End', async ({ page }) => {
+test('[CcTree] moves focus to the last visible node with End', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
   await expect(fixture.getByRole('treeitem', { name: 'Tree Leaf' })).toBeFocused()
 })
 
-test('[Tree] returns focus to the first node with Home', async ({ page }) => {
+test('[CcTree] returns focus to the first node with Home', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
@@ -476,7 +476,7 @@ test('[Tree] returns focus to the first node with Home', async ({ page }) => {
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toBeFocused()
 })
 
-test('[Tree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
+test('[CcTree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -485,7 +485,7 @@ test('[Tree] moves into the first child when ArrowRight is pressed twice', async
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toBeFocused()
 })
 
-test('[Tree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
+test('[CcTree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -495,7 +495,7 @@ test('[Tree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
   await expect(root).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Tree] checkable mode updates checked state and controlled keys', async ({ page }) => {
+test('[CcTree] checkable mode updates checked state and controlled keys', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check One' })
   await item.getByRole('checkbox').click()
@@ -503,7 +503,7 @@ test('[Tree] checkable mode updates checked state and controlled keys', async ({
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
 })
 
-test('[Tree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
+test('[CcTree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check Disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
@@ -513,7 +513,7 @@ test('[Tree] disabled nodes ignore selection and checkbox operations', async ({ 
   await expect(item.getByRole('checkbox')).toHaveAttribute('aria-checked', 'false')
 })
 
-test('[Tree] lazy nodes load children on first expansion only', async ({ page }) => {
+test('[CcTree] lazy nodes load children on first expansion only', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const lazy = fixture.getByRole('treeitem', { name: 'Lazy Root' })
   await lazy.locator('.ccui-tree__content').click()
@@ -524,7 +524,7 @@ test('[Tree] lazy nodes load children on first expansion only', async ({ page })
   await expect(page.getByTestId('tree-load-count')).toHaveText('1')
 })
 
-test('[Tree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
+test('[CcTree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-filter').click()
   await expect(fixture.getByRole('treeitem', { name: 'Advanced Root' })).toBeVisible()
@@ -532,7 +532,7 @@ test('[Tree] filter predicate retains matching nodes and their ancestors', async
   await expect(fixture.getByRole('treeitem', { name: 'Check One' })).toHaveCount(0)
 })
 
-test('[Tree] external controlled updates synchronize selection and checks', async ({ page }) => {
+test('[CcTree] external controlled updates synchronize selection and checks', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-external-update').click()
   const selected = fixture.getByRole('treeitem', { name: 'Filter Match' })

@@ -17,7 +17,7 @@ import { Table } from '@ccui/table'
 import { TableColumn } from '@ccui/table-column'
 import { TableColumnGroup } from '@ccui/table-column-group'
 import { TableSummary } from '@ccui/table-summary'
-import { Tree } from '@ccui/tree'
+import { CcTree } from '@ccui/tree'
 
 const anchorItems = [
   { href: '#e2e-anchor-a', title: 'Anchor section A' },
@@ -249,9 +249,9 @@ function updateAdvancedTreeExternally() {
     </section>
 
     <section class="fixture" data-testid="tree-fixture">
-      <h2>Tree</h2>
+      <h2>CcTree</h2>
       <div data-testid="basic-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="treeSelectedKeys"
           v-model:expanded-keys="treeExpandedKeys"
           :data="treeData"
@@ -260,7 +260,7 @@ function updateAdvancedTreeExternally() {
       </div>
       <output data-testid="tree-selection">{{ treeSelectedKeys.join(',') }}</output>
       <div data-testid="advanced-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="advancedSelectedKeys"
           v-model:checked-keys="advancedCheckedKeys"
           v-model:expanded-keys="advancedExpandedKeys"
