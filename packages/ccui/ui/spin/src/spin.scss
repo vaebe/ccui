@@ -4,7 +4,9 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  color: $ccui-color-primary;
+  &:where(:not([data-unstyled])) {
+    color: $ccui-color-primary;
+  }
   text-align: center;
   vertical-align: middle;
 
@@ -13,33 +15,55 @@
     display: inline-block;
     width: 20px;
     height: 20px;
-    font-size: 20px;
+    :where(.ccui-spin:not([data-unstyled])) & {
+      font-size: 20px;
+    }
     transform: rotate(45deg);
-    animation: ccuiSpinRotate 1.2s infinite linear;
+    :where(.ccui-spin:not([data-unstyled])) & {
+      animation: ccuiSpinRotate 1.2s infinite linear;
+    }
 
-    &--small {
+    &--small,
+    &--sm {
       width: 14px;
       height: 14px;
-      font-size: 14px;
+      :where(.ccui-spin:not([data-unstyled])) & {
+        font-size: 14px;
+      }
     }
 
-    &--large {
+    &--large,
+    &--lg {
       width: 32px;
       height: 32px;
-      font-size: 32px;
+      :where(.ccui-spin:not([data-unstyled])) & {
+        font-size: 32px;
+      }
     }
 
+    &--xs {
+      width: 12px;
+      height: 12px;
+    }
+    &--xl {
+      width: 36px;
+      height: 36px;
+    }
     &-item {
       position: absolute;
       display: block;
       width: 9px;
       height: 9px;
-      background-color: $ccui-color-primary;
-      border-radius: 100%;
+      :where(.ccui-spin:not([data-unstyled])) & {
+        background-color: $ccui-color-primary;
+        border-radius: 100%;
+      }
       opacity: 0.3;
       transform: scale(0.75);
       transform-origin: 50% 50%;
-      animation: ccuiSpinAnim 1s infinite linear alternate;
+      :where(.ccui-spin:not([data-unstyled])) & {
+        animation: ccuiSpinAnim 1s infinite linear alternate;
+      }
 
       &--1 {
         top: 0;
@@ -66,20 +90,32 @@
     }
   }
 
-  &--small &__dot-item {
+  &--small &__dot-item,
+  &--sm &__dot-item {
     width: 6px;
     height: 6px;
   }
 
-  &--large &__dot-item {
+  &--large &__dot-item,
+  &--lg &__dot-item {
     width: 14px;
     height: 14px;
   }
 
+  &--xs &__dot-item {
+    width: 5px;
+    height: 5px;
+  }
+  &--xl &__dot-item {
+    width: 16px;
+    height: 16px;
+  }
   &__text {
     margin-top: 8px;
-    font-size: $ccui-font-size;
-    color: $ccui-color-primary;
+    :where(.ccui-spin:not([data-unstyled])) & {
+      font-size: $ccui-font-size;
+      color: $ccui-color-primary;
+    }
   }
 
   &--fullscreen {
@@ -89,8 +125,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.45);
-    color: #ffffff;
+    &:where(:not([data-unstyled])) {
+      background-color: color-mix(in srgb, var(--ccui-bg) 80%, transparent);
+    }
   }
 
   &__nested {

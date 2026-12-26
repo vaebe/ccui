@@ -1,4 +1,4 @@
-# Spin 加载中
+# CcSpin 加载中
 
 加载状态的占位指示器。
 
@@ -16,7 +16,7 @@
 
 ```vue
 <template>
-  <c-spin />
+  <cc-spin />
 </template>
 ```
 
@@ -31,9 +31,9 @@
 ```vue
 <template>
   <div style="display: flex; gap: 24px; align-items: center">
-    <c-spin size="small" />
-    <c-spin />
-    <c-spin size="large" />
+    <cc-spin size="small" />
+    <cc-spin />
+    <cc-spin size="large" />
   </div>
 </template>
 ```
@@ -48,9 +48,9 @@
 
 ```vue
 <template>
-  <c-spin tip="加载中…" />
+  <cc-spin tip="加载中…" />
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <c-spin size="large" tip="正在打包，请稍候" />
+  <cc-spin size="large" tip="正在打包，请稍候" />
 </template>
 ```
 
@@ -70,13 +70,13 @@ const loading = ref(true)
 </script>
 
 <template>
-  <c-spin :spinning="loading">
+  <cc-spin :spinning="loading">
     <div style="padding: 30px; background: var(--ccui-area); border-radius: 4px">
       <h4 style="margin-top: 0">面板标题</h4>
       <p style="margin: 0">这块内容会被遮罩盖住，加载结束后浮现。</p>
     </div>
-  </c-spin>
-  <c-button style="margin-top: 12px" @click="loading = !loading"> {{ loading ? '关闭' : '打开' }} loading </c-button>
+  </cc-spin>
+  <cc-button style="margin-top: 12px" @click="loading = !loading"> {{ loading ? '关闭' : '打开' }} loading </cc-button>
 </template>
 ```
 
@@ -105,14 +105,14 @@ function slow() {
 </script>
 
 <template>
-  <c-spin :spinning="loading" :delay="500">
+  <cc-spin :spinning="loading" :delay="500">
     <div style="padding: 30px; background: var(--ccui-area); border-radius: 4px">
       <p style="margin: 0">delay=500ms：仅当请求 ≥ 500ms 才出现 loading</p>
     </div>
-  </c-spin>
+  </cc-spin>
   <div style="display: flex; gap: 8px; margin-top: 12px">
-    <c-button @click="fast">短任务（200ms，不出 loading）</c-button>
-    <c-button type="primary" @click="slow"> 长任务（1.5s，出 loading） </c-button>
+    <cc-button @click="fast">短任务（200ms，不出 loading）</cc-button>
+    <cc-button type="primary" @click="slow"> 长任务（1.5s，出 loading） </cc-button>
   </div>
 </template>
 ```
@@ -138,8 +138,8 @@ function trigger() {
 </script>
 
 <template>
-  <c-button type="primary" @click="trigger">触发 1.5 秒全屏 loading</c-button>
-  <c-spin v-if="visible" fullscreen tip="处理中…" />
+  <cc-button type="primary" @click="trigger">触发 1.5 秒全屏 loading</cc-button>
+  <cc-spin v-if="visible" fullscreen tip="处理中…" />
 </template>
 ```
 
@@ -154,16 +154,16 @@ function trigger() {
 ```vue
 <template>
   <div style="display: flex; gap: 32px; align-items: center">
-    <c-spin tip="加载中">
+    <cc-spin tip="加载中">
       <template #indicator>
         <span style="font-size: 28px; display: inline-block; animation: spin 1s linear infinite">⏳</span>
       </template>
-    </c-spin>
-    <c-spin tip="拼命计算">
+    </cc-spin>
+    <cc-spin tip="拼命计算">
       <template #indicator>
         <span style="font-size: 24px">🧠💭</span>
       </template>
-    </c-spin>
+    </cc-spin>
   </div>
 </template>
 
@@ -192,17 +192,17 @@ const loading = ref(false)
 </script>
 
 <template>
-  <c-spin :spinning="loading">
+  <cc-spin :spinning="loading">
     <div
       style="padding: 16px; background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); border-radius: 6px"
     >
       <h4 style="margin: 0 0 8px">订单 #20260515-001</h4>
       <p style="margin: 0; color: var(--ccui-color-text-secondary)">已发货 · 顺丰速运 · SF1234567890</p>
     </div>
-  </c-spin>
-  <c-button style="margin-top: 12px" type="primary" @click="loading = !loading">
+  </cc-spin>
+  <cc-button style="margin-top: 12px" type="primary" @click="loading = !loading">
     {{ loading ? '关闭' : '打开' }} loading
-  </c-button>
+  </cc-button>
 </template>
 ```
 
@@ -240,14 +240,14 @@ async function reload() {
 </script>
 
 <template>
-  <c-button type="primary" style="margin-bottom: 12px" @click="reload">重新加载</c-button>
-  <c-spin :spinning="loading" tip="正在拉取最新数据…">
+  <cc-button type="primary" style="margin-bottom: 12px" @click="reload">重新加载</cc-button>
+  <cc-spin :spinning="loading" tip="正在拉取最新数据…">
     <ul
       style="margin: 0; padding: 0 0 0 20px; background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); border-radius: 6px"
     >
       <li v-for="item in list" :key="item.id" style="padding: 6px 0">{{ item.name }}</li>
     </ul>
-  </c-spin>
+  </cc-spin>
 </template>
 ```
 
@@ -272,8 +272,8 @@ const rows = [
 </script>
 
 <template>
-  <c-button style="margin-bottom: 12px" @click="loading = !loading">切换 loading</c-button>
-  <c-spin :spinning="loading">
+  <cc-button style="margin-bottom: 12px" @click="loading = !loading">切换 loading</cc-button>
+  <cc-spin :spinning="loading">
     <table style="width: 100%; border-collapse: collapse; background: var(--ccui-color-bg-container)">
       <thead>
         <tr style="background: var(--ccui-area)">
@@ -290,7 +290,7 @@ const rows = [
         </tr>
       </tbody>
     </table>
-  </c-spin>
+  </cc-spin>
 </template>
 ```
 
@@ -320,7 +320,7 @@ function refresh(card) {
 
 <template>
   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px">
-    <c-spin v-for="card in cards" :key="card.id" :spinning="card.loading">
+    <cc-spin v-for="card in cards" :key="card.id" :spinning="card.loading">
       <div
         style="background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border-secondary); border-radius: 6px; padding: 16px; cursor: pointer"
         @click="refresh(card)"
@@ -329,7 +329,7 @@ function refresh(card) {
         <p style="margin: 6px 0 0; font-size: 20px; font-weight: 600">{{ card.value }}</p>
         <p style="margin: 6px 0 0; color: var(--ccui-color-primary); font-size: 12px">点击刷新</p>
       </div>
-    </c-spin>
+    </cc-spin>
   </div>
 </template>
 ```
@@ -340,13 +340,13 @@ function refresh(card) {
 
 ### Props
 
-| 参数       | 类型                              | 默认值      | 说明                             |
-| ---------- | --------------------------------- | ----------- | -------------------------------- |
-| spinning   | boolean                           | `true`      | 是否显示                         |
-| size       | `'small' \| 'default' \| 'large'` | `'default'` | 尺寸                             |
-| tip        | string                            | —           | 指示器下方的说明                 |
-| delay      | number                            | `0`         | 延迟显示（毫秒），避免快任务闪屏 |
-| fullscreen | boolean                           | `false`     | 全屏覆盖                         |
+| 参数       | 类型                                                                      | 默认值      | 说明                             |
+| ---------- | ------------------------------------------------------------------------- | ----------- | -------------------------------- |
+| spinning   | boolean                                                                   | `true`      | 是否显示                         |
+| size       | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'` | 尺寸                             |
+| tip        | string                                                                    | —           | 指示器下方的说明                 |
+| delay      | number                                                                    | `0`         | 延迟显示（毫秒），避免快任务闪屏 |
+| fullscreen | boolean                                                                   | `false`     | 全屏覆盖                         |
 
 ### Slots
 
@@ -354,3 +354,7 @@ function refresh(card) {
 | --------- | ---------------------------------- |
 | default   | 被包裹的内容（容器内嵌模式）       |
 | indicator | 自定义旋转图形（替代内置四点动画） |
+
+## 外观定制
+
+`ui` 可为`root`、`indicator`、`text`、`container`、`overlay` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

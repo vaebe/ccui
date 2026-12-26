@@ -3,6 +3,7 @@ import message from './src/message'
 import { useMessage } from './src/use-message'
 
 export { message, useMessage }
+export type { MessageHandle, MessageOptions } from './src/message-types'
 export type { UseMessageReturn } from './src/use-message'
 export const Message = message
 

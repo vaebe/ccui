@@ -21,7 +21,7 @@ const DEFAULT_IMG = (
 )
 
 export default defineComponent({
-  name: 'CEmpty',
+  name: 'CcEmpty',
   inheritAttrs: false,
   props: emptyProps,
   setup(props: EmptyProps, { slots }) {
@@ -31,12 +31,14 @@ export default defineComponent({
     const descLocal = computed(() => props.description || cfg.locale?.Empty?.description || '暂无数据')
 
     return () => (
-      <div {...attrs} class={ns.b()}>
-        <div class={ns.e('image')} style={props.imageStyle}>
+      <div {...attrs} class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+        <div class={[ns.e('image'), props.ui?.image]} style={props.imageStyle}>
           {slots.image ? slots.image() : props.image ? <img src={props.image} alt="" /> : DEFAULT_IMG}
         </div>
-        <div class={ns.e('description')}>{slots.description ? slots.description() : descLocal.value}</div>
-        {slots.default && <div class={ns.e('footer')}>{slots.default()}</div>}
+        <div class={[ns.e('description'), props.ui?.description]}>
+          {slots.description ? slots.description() : descLocal.value}
+        </div>
+        {slots.default && <div class={[ns.e('footer'), props.ui?.footer]}>{slots.default()}</div>}
       </div>
     )
   },

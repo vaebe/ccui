@@ -1,8 +1,10 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
-export type SpinSize = 'small' | 'default' | 'large'
+export type SpinSize = ControlSize | 'small' | 'default' | 'large'
 
 export const spinProps = {
+  ...uiProps<'indicator' | 'text' | 'container' | 'overlay'>(),
   spinning: {
     type: Boolean,
     default: true,

@@ -419,7 +419,7 @@ test('[CcPopconfirm] focus trigger cancels through its action', async ({ page })
 })
 
 for (const type of ['info', 'success', 'warning', 'error', 'loading'] as const) {
-  test(`[Message] ${type} shortcut renders its typed item`, async ({ page }) => {
+  test(`[CcMessage] ${type} shortcut renders its typed item`, async ({ page }) => {
     await page.getByRole('button', { name: `Show ${type} message` }).click()
     await expect(page.getByText(`E2E ${type} message`, { exact: true }).locator('..').locator('..')).toHaveClass(
       new RegExp(`ccui-message__item--${type}`),
@@ -427,30 +427,30 @@ for (const type of ['info', 'success', 'warning', 'error', 'loading'] as const) 
   })
 }
 
-test('[Message] defaults to an assertive alert live region', async ({ page }) => {
+test('[CcMessage] defaults to an assertive alert live region', async ({ page }) => {
   await page.getByRole('button', { name: 'Show info message' }).click()
   const item = page.getByRole('alert').filter({ hasText: 'E2E info message' })
   await expect(item).toHaveAttribute('aria-live', 'assertive')
 })
 
-test('[Message] supports a polite status live region', async ({ page }) => {
+test('[CcMessage] supports a polite status live region', async ({ page }) => {
   await page.getByRole('button', { name: 'Show status message' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Polite message' })).toHaveAttribute('aria-live', 'polite')
 })
 
-test('[Message] supports independent top-left and bottom-right placements', async ({ page }) => {
+test('[CcMessage] supports independent top-left and bottom-right placements', async ({ page }) => {
   await page.getByRole('button', { name: 'Show message placements' }).click()
   await expect(page.locator('.ccui-message--topLeft')).toContainText('Message top left')
   await expect(page.locator('.ccui-message--bottomRight')).toContainText('Message bottom right')
 })
 
-test('[Message] maxCount ejects the oldest item', async ({ page }) => {
+test('[CcMessage] maxCount ejects the oldest item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show message max count' }).click()
   await expect(page.getByText('Message oldest', { exact: true })).toHaveCount(0)
   await expect(page.locator('.ccui-message__item')).toHaveCount(2)
 })
 
-test('[Message] close button invokes onClose and removes the item', async ({ page }) => {
+test('[CcMessage] close button invokes onClose and removes the item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show closable message' }).click()
   const item = page.getByRole('alert').filter({ hasText: 'Closable message' })
   await item.getByRole('button', { name: 'Close' }).click()
@@ -458,7 +458,7 @@ test('[Message] close button invokes onClose and removes the item', async ({ pag
   await expect(item).toBeHidden()
 })
 
-test('[Message] returned handle closes only its own item', async ({ page }) => {
+test('[CcMessage] returned handle closes only its own item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show saved message' }).click()
   await page.getByRole('button', { name: 'Show success message' }).click()
   await page.getByRole('button', { name: 'Close saved message' }).click()
@@ -466,14 +466,14 @@ test('[Message] returned handle closes only its own item', async ({ page }) => {
   await expect(page.getByText('E2E success message', { exact: true })).toBeVisible()
 })
 
-test('[Message] destroy removes all placement containers', async ({ page }) => {
+test('[CcMessage] destroy removes all placement containers', async ({ page }) => {
   await page.getByRole('button', { name: 'Show message placements' }).click()
   await page.getByRole('button', { name: 'Destroy messages' }).click()
   await expect(page.locator('.ccui-message')).toHaveCount(0)
 })
 
 for (const type of ['info', 'success', 'warning', 'error'] as const) {
-  test(`[Notification] ${type} shortcut renders title and description`, async ({ page }) => {
+  test(`[CcNotification] ${type} shortcut renders title and description`, async ({ page }) => {
     await page.getByRole('button', { name: `Show ${type} notification` }).click()
     const item = page.getByRole('alert').filter({ hasText: `E2E ${type} notification` })
     await expect(item).toContainText(`${type} notification body`)
@@ -481,14 +481,14 @@ for (const type of ['info', 'success', 'warning', 'error'] as const) {
   })
 }
 
-test('[Notification] defaults to an assertive atomic live region', async ({ page }) => {
+test('[CcNotification] defaults to an assertive atomic live region', async ({ page }) => {
   await page.getByRole('button', { name: 'Show info notification' }).click()
   const item = page.getByRole('alert').filter({ hasText: 'E2E info notification' })
   await expect(item).toHaveAttribute('aria-live', 'assertive')
   await expect(item).toHaveAttribute('aria-atomic', 'true')
 })
 
-test('[Notification] keeps symmetric inline margins on narrow screens', async ({ page }) => {
+test('[CcNotification] keeps symmetric inline margins on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await page.getByRole('button', { name: 'Show info notification' }).click()
@@ -501,7 +501,7 @@ test('[Notification] keeps symmetric inline margins on narrow screens', async ({
   expect(box.right).toBeCloseTo(16, 0)
 })
 
-test('[Notification] supports a polite status live region', async ({ page }) => {
+test('[CcNotification] supports a polite status live region', async ({ page }) => {
   await page.getByRole('button', { name: 'Show status notification' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Polite notification' })).toHaveAttribute(
     'aria-live',
@@ -509,19 +509,19 @@ test('[Notification] supports a polite status live region', async ({ page }) => 
   )
 })
 
-test('[Notification] supports top-left and bottom placements', async ({ page }) => {
+test('[CcNotification] supports top-left and bottom placements', async ({ page }) => {
   await page.getByRole('button', { name: 'Show notification placements' }).click()
   await expect(page.locator('.ccui-notification--topLeft')).toContainText('Notification top left')
   await expect(page.locator('.ccui-notification--bottom')).toContainText('Notification bottom')
 })
 
-test('[Notification] maxCount ejects the oldest item', async ({ page }) => {
+test('[CcNotification] maxCount ejects the oldest item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show notification max count' }).click()
   await expect(page.getByText('Notification oldest', { exact: true })).toHaveCount(0)
   await expect(page.locator('.ccui-notification__item')).toHaveCount(2)
 })
 
-test('[Notification] close button invokes onClose and removes the item', async ({ page }) => {
+test('[CcNotification] close button invokes onClose and removes the item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show closable notification' }).click()
   const item = page.getByRole('alert').filter({ hasText: 'Closable notification' })
   await item.getByRole('button', { name: 'Close' }).click()
@@ -529,7 +529,7 @@ test('[Notification] close button invokes onClose and removes the item', async (
   await expect(item).toBeHidden()
 })
 
-test('[Notification] returned handle closes only its own item', async ({ page }) => {
+test('[CcNotification] returned handle closes only its own item', async ({ page }) => {
   await page.getByRole('button', { name: 'Show saved notification' }).click()
   await page.getByRole('button', { name: 'Show success notification' }).click()
   await page.getByRole('button', { name: 'Close saved notification' }).click()
@@ -537,7 +537,7 @@ test('[Notification] returned handle closes only its own item', async ({ page })
   await expect(page.getByText('E2E success notification', { exact: true })).toBeVisible()
 })
 
-test('[Notification] destroy removes all placement containers', async ({ page }) => {
+test('[CcNotification] destroy removes all placement containers', async ({ page }) => {
   await page.getByRole('button', { name: 'Show notification placements' }).click()
   await page.getByRole('button', { name: 'Destroy notifications' }).click()
   await expect(page.locator('.ccui-notification')).toHaveCount(0)

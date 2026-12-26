@@ -1,9 +1,11 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
 export type AlertType = 'success' | 'info' | 'warning' | 'error'
 
 export const alertProps = {
+  ...uiProps<'message' | 'description' | 'icon' | 'close' | 'content'>(),
   type: {
     type: String as PropType<AlertType>,
     default: 'info',

@@ -1,3 +1,4 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-message {
@@ -56,38 +57,45 @@
 
   // L-3.5 stack 模式：视觉堆叠（非交互展开版）
   &--stack {
-    .#{$cls-prefix}-message__item {
+    .#{$cls-prefix}-message__item:where(:not([data-unstyled])) {
       margin-bottom: 0;
+
       transition: transform $ccui-motion-duration-mid;
     }
 
-    .#{$cls-prefix}-message__item:not(:first-child) {
+    .#{$cls-prefix}-message__item:where(:not([data-unstyled])):not(:first-child) {
       margin-top: -28px;
       transform: scale(0.96);
       opacity: 0.85;
     }
 
-    .#{$cls-prefix}-message__item:nth-child(n + 3) {
+    .#{$cls-prefix}-message__item:where(:not([data-unstyled])):nth-child(n + 3) {
       transform: scale(0.92);
       opacity: 0.7;
     }
   }
 
   &__item {
+    max-width: calc(100vw - 32px);
     margin-bottom: 8px;
     pointer-events: auto;
   }
 
   &__inner {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     padding: 9px 12px;
-    background-color: $ccui-color-bg-elevated;
-    border-radius: $ccui-border-radius;
-    box-shadow: $ccui-box-shadow;
-    font-size: $ccui-font-size;
-    color: $ccui-color-text;
-    line-height: $ccui-line-height-base;
+    :where(.ccui-message__item:not([data-unstyled])) & {
+      background-color: $ccui-color-bg-elevated;
+      border-radius: $ccui-border-radius;
+      box-shadow: $ccui-box-shadow;
+      font-size: $ccui-font-size;
+      color: $ccui-color-text;
+      line-height: $ccui-line-height-base;
+    }
   }
 
   &__icon {
@@ -97,31 +105,42 @@
     width: 18px;
     height: 18px;
     margin-inline-end: 8px;
-    border-radius: 50%;
-    color: #ffffff;
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 1;
+
+    :where(.ccui-message__item:not([data-unstyled])) & {
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1;
+    }
 
     &--info {
-      background: $ccui-color-primary;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-primary;
+      }
     }
 
     &--success {
-      background: $ccui-color-success;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-success;
+      }
     }
 
     &--warning {
-      background: $ccui-color-warning;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-warning;
+      }
     }
 
     &--error {
-      background: $ccui-color-error;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-error;
+      }
     }
 
     &--loading {
-      background: $ccui-color-primary;
-      animation: ccuiMessageSpin 1s linear infinite;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-primary;
+        animation: ccuiMessageSpin 1s linear infinite;
+      }
     }
   }
 
@@ -131,31 +150,43 @@
   }
 
   &__close {
+    @include control.reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
     margin-inline-start: 12px;
     padding: 0;
-    color: $ccui-color-text-secondary;
-    background: transparent;
-    border: 0;
-    font-size: 16px;
-    line-height: 1;
+    :where(.ccui-message__item:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      background: transparent;
+      border: 0;
+      font-size: 16px;
+      line-height: 1;
+    }
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
+    :where(.ccui-message__item:not([data-unstyled])) & {
+      transition: color $ccui-motion-duration-mid;
+    }
 
     &:hover {
-      color: $ccui-color-text;
+      :where(.ccui-message__item:not([data-unstyled])) & {
+        color: $ccui-color-text;
+      }
     }
   }
 }
 
-.#{$cls-prefix}-message-fade-enter-active,
-.#{$cls-prefix}-message-fade-leave-active {
+.#{$cls-prefix}-message-fade-enter-active:where(:not([data-unstyled])),
+.#{$cls-prefix}-message-fade-leave-active:where(:not([data-unstyled])) {
   transition:
     opacity $ccui-motion-duration-mid,
     transform $ccui-motion-duration-mid;
 }
 
-.#{$cls-prefix}-message-fade-enter-from,
-.#{$cls-prefix}-message-fade-leave-to {
+.#{$cls-prefix}-message-fade-enter-from:where(:not([data-unstyled])),
+.#{$cls-prefix}-message-fade-leave-to:where(:not([data-unstyled])) {
   opacity: 0;
   transform: translateY(-100%);
 }

@@ -1,3 +1,4 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-alert {
@@ -5,17 +6,23 @@
   display: flex;
   align-items: center;
   padding: 8px 12px;
-  font-size: $ccui-font-size;
-  line-height: $ccui-line-height-base;
-  border-radius: $ccui-border-radius;
+  &:where(:not([data-unstyled])) {
+    font-size: $ccui-font-size;
+    line-height: $ccui-line-height-base;
+    border-radius: $ccui-border-radius;
+  }
   word-wrap: break-word;
-  color: $ccui-color-text;
+  &:where(:not([data-unstyled])) {
+    color: $ccui-color-text;
+  }
 
   &__icon {
     display: inline-flex;
     margin-inline-end: 8px;
-    font-size: $ccui-font-size-icon;
-    line-height: 0;
+    :where(.ccui-alert:not([data-unstyled])) & {
+      font-size: $ccui-font-size-icon;
+      line-height: 0;
+    }
   }
 
   &__content {
@@ -24,37 +31,47 @@
   }
 
   &__message {
-    color: $ccui-color-text;
+    :where(.ccui-alert:not([data-unstyled])) & {
+      color: $ccui-color-text;
+    }
   }
 
   &__description {
-    display: none;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
+    :where(.ccui-alert:not([data-unstyled])) & {
+      color: $ccui-color-text;
+      font-size: $ccui-font-size;
+      line-height: $ccui-line-height-base;
+    }
   }
 
   &__close {
+    @include control.reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
     margin-inline-start: 8px;
     padding: 0;
-    color: $ccui-color-text-tertiary;
-    background: transparent;
-    border: none;
+    :where(.ccui-alert:not([data-unstyled])) & {
+      color: $ccui-color-text-tertiary;
+      background: transparent;
+      border: none;
+    }
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
-    line-height: 1;
-
-    &:hover {
-      color: $ccui-color-text;
+    :where(.ccui-alert:not([data-unstyled])) & {
+      transition: color $ccui-motion-duration-mid;
+      line-height: 1;
     }
 
-    &:focus-visible {
-      outline: 2px solid $ccui-color-primary;
-      outline-offset: 2px;
+    &:hover {
+      :where(.ccui-alert:not([data-unstyled])) & {
+        color: $ccui-color-text;
+      }
     }
   }
 
-  &--success {
+  &--success:where(:not([data-unstyled])) {
     background: $ccui-color-success-bg;
     border: 1px solid $ccui-color-success-border;
 
@@ -63,7 +80,7 @@
     }
   }
 
-  &--info {
+  &--info:where(:not([data-unstyled])) {
     background: $ccui-color-info-bg;
     border: 1px solid $ccui-color-info-border;
 
@@ -72,7 +89,7 @@
     }
   }
 
-  &--warning {
+  &--warning:where(:not([data-unstyled])) {
     background: $ccui-color-warning-bg;
     border: 1px solid $ccui-color-warning-border;
 
@@ -81,7 +98,7 @@
     }
   }
 
-  &--error {
+  &--error:where(:not([data-unstyled])) {
     background: $ccui-color-error-bg;
     border: 1px solid $ccui-color-error-border;
 
@@ -90,28 +107,27 @@
     }
   }
 
-  &--with-description {
+  &--with-description:where(:not([data-unstyled])) {
     align-items: flex-start;
     padding: 16px;
 
     .#{$cls-prefix}-alert__icon {
       margin-top: 4px;
+
       font-size: $ccui-font-size-heading-3;
     }
 
     .#{$cls-prefix}-alert__message {
       margin-bottom: 4px;
+
       color: $ccui-color-text-heading;
       font-size: $ccui-font-size-lg;
     }
-
-    .#{$cls-prefix}-alert__description {
-      display: block;
-    }
   }
 
-  &--banner {
+  &--banner:where(:not([data-unstyled])) {
     margin-bottom: 0;
+
     border: 0;
     border-radius: 0;
   }

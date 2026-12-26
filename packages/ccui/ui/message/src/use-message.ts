@@ -1,6 +1,8 @@
+import { useConfig } from '../../config-provider/src/config-provider'
+import { feedbackHandle, notifyClose } from '../../shared/utils/feedback'
 import type { Component } from 'vue'
 import type { MessageGlobalConfig, MessageHandle, MessageOptions, MessagePlacement, MessageType } from './message-types'
-import { defineComponent, h, reactive, Teleport } from 'vue'
+import { defineComponent, h, mergeProps, onBeforeUnmount, reactive, Teleport } from 'vue'
 import MessageItem from './message-item'
 import './message.scss'
 
@@ -77,7 +79,7 @@ export function useMessage(): UseMessageReturn {
     const cap = config.maxCount ?? Infinity
     if (!isFinite(cap) || cap <= 0) return
     const arr = lists[placement]
-    while (arr.length > cap) arr.shift()
+    while (arr.length > cap) notifyClose(arr.shift())
   }
 
   function open(options: MessageOptions): MessageHandle {
@@ -85,13 +87,7 @@ export function useMessage(): UseMessageReturn {
     const id = `${tag}-${++counter}`
     lists[placement].push({ id, options })
     enforceMaxCount(placement)
-    return {
-      close: () => {
-        const arr = lists[placement]
-        const idx = arr.findIndex((it) => it.id === id)
-        if (idx !== -1) arr.splice(idx, 1)
-      },
-    }
+    return feedbackHandle(lists[placement], id)
   }
 
   function buildShortcut(type: MessageType) {
@@ -113,14 +109,16 @@ export function useMessage(): UseMessageReturn {
     },
     destroy() {
       PLACEMENTS.forEach((p) => {
-        lists[p].splice(0, lists[p].length)
+        lists[p].splice(0).forEach(notifyClose)
       })
     },
   }
 
   const holder: Component = defineComponent({
-    name: 'CMessageHolder',
+    name: 'CcMessageHolder',
     setup() {
+      const cfg = useConfig()
+      onBeforeUnmount(() => message.destroy())
       const onDestroy = (placement: MessagePlacement, id: string) => {
         const arr = lists[placement]
         const idx = arr.findIndex((it) => it.id === id)
@@ -139,11 +137,11 @@ export function useMessage(): UseMessageReturn {
 
           return h(
             'div',
-            {
+            mergeProps(cfg.scopeAttrs, {
               key: p,
               class: ['ccui-message', `ccui-message--${p}`, config.stack && 'ccui-message--stack'],
               style: containerStyle,
-            },
+            }),
             lists[p].map((it) =>
               h(MessageItem, {
                 key: it.id,
@@ -156,9 +154,11 @@ export function useMessage(): UseMessageReturn {
                 customClass: it.options.customClass ?? '',
                 role: it.options.role ?? config.role ?? 'alert',
                 pauseOnHover: it.options.pauseOnHover ?? config.pauseOnHover ?? true,
+                ui: it.options.ui,
+                unstyled: it.options.unstyled,
                 classNames: it.options.classNames,
                 styles: it.options.styles,
-                onClose: () => it.options.onClose?.(),
+                onClose: () => notifyClose(it),
                 onDestroy: () => onDestroy(p, it.id),
               }),
             ),
