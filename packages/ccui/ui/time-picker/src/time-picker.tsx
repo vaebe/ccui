@@ -1,3 +1,5 @@
+import { Clock } from '@vaebe/ccui-icons/icons/clock'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Placement } from '@floating-ui/vue'
 import type { Dayjs } from 'dayjs'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
@@ -5,6 +7,7 @@ import type { TimePickerPlacement, TimePickerProps } from './time-picker-types'
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
 import dayjs from 'dayjs'
 import {
+  mergeProps,
   computed,
   defineComponent,
   getCurrentInstance,
@@ -21,7 +24,7 @@ import {
 } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconWithFallback } from '../../shared/hooks/use-icon'
+import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { buildTimeColumnValues, emitValue, toDayjs } from '../../shared/utils/date'
 import { timePickerProps } from './time-picker-types'
@@ -55,7 +58,7 @@ function from12h(display: number, isPM: boolean): number {
 }
 
 export default defineComponent({
-  name: 'CTimePicker',
+  name: 'CcTimePicker',
   props: timePickerProps,
   emits: ['update:modelValue', 'change', 'open-change', 'focus', 'blur'],
   setup(props: TimePickerProps, { emit, slots }) {
@@ -556,15 +559,16 @@ export default defineComponent({
 
       return h(
         'div',
-        {
+        mergeProps(cfg.scopeAttrs, {
+          'data-unstyled': props.unstyled || undefined,
           ref: popupRef,
           id: popupId,
-          class: [popupCls, props.classNames?.popup],
+          class: ['ccui-picker-panel', popupCls, props.classNames?.popup, props.ui?.popup],
           style: [floatingStyles.value, props.styles?.popup] as any,
           role: 'dialog',
           'aria-label': placeholderText.value || '选择时间',
           onFocusout: teleported.value ? onComponentFocusout : undefined,
-        },
+        }),
         [
           <div class={ns.e('columns')}>{columns}</div>,
           showFooter ? <div class={ns.e('footer')}>{footerNodes}</div> : null,
@@ -597,14 +601,15 @@ export default defineComponent({
     return () => (
       <div
         ref={rootRef}
-        class={[rootCls.value, props.classNames?.root]}
+        class={[rootCls.value, props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
         style={props.styles?.root}
         onFocusout={onComponentFocusout}
       >
         <div class={ns.e('input-wrap')} onClick={togglePopup}>
           <input
             ref={inputRef}
-            class={[ns.e('input'), props.classNames?.input]}
+            class={[ns.e('input'), props.classNames?.input, props.ui?.input]}
             style={props.styles?.input}
             type="text"
             readonly={props.inputReadOnly}
@@ -623,18 +628,18 @@ export default defineComponent({
           />
           {showClear.value ? (
             <span
-              class={ns.e('clear')}
+              class={[ns.e('clear'), props.ui?.clear]}
               role="button"
               tabindex={0}
               aria-label={locale.value.clearLabel || '清除'}
               onClick={clear}
               onKeydown={onClearKeydown}
             >
-              {renderIconWithFallback(slots.clearIcon, props.clearIcon, 'mdi:close-circle')}
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? <CloseCircle />)}
             </span>
           ) : props.showSuffix ? (
-            <span class={ns.e('suffix')} aria-hidden="true">
-              {renderIconWithFallback(slots.suffixIcon, props.suffixIcon, 'mdi:clock-outline')}
+            <span class={[ns.e('suffix'), props.ui?.suffix]} aria-hidden="true">
+              {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? <Clock />)}
             </span>
           ) : null}
         </div>

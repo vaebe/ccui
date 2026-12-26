@@ -1,3 +1,4 @@
+import { CcButton } from '../../button'
 import type { Ref } from 'vue'
 import type { CalendarProps, dateItem } from './calendar-types'
 import dayjs from 'dayjs'
@@ -11,7 +12,7 @@ import './calendar.scss'
 const DEFAULT_WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
 
 export default defineComponent({
-  name: 'CCalendar',
+  name: 'CcCalendar',
   props: calendarProps,
   emits: ['change', 'update:modelValue'],
   setup(props: CalendarProps, { emit, slots }) {
@@ -198,7 +199,7 @@ export default defineComponent({
                 ;(rootRef.value?.querySelector('[role="gridcell"][tabindex="0"]') as HTMLElement | null)?.focus()
               })
             }}
-            class={[className, props.classNames?.cell]}
+            class={[className, props.classNames?.cell, props.ui?.cell]}
             style={props.styles?.cell}
           >
             {slots.dateCell ? slots.dateCell(dateCellOpts) : dateCellOpts.day}
@@ -228,10 +229,11 @@ export default defineComponent({
 
     const defaultHeader = () => {
       return (
-        <div class={[ns.e('header'), props.classNames?.header]} style={props.styles?.header}>
+        <div class={[ns.e('header'), props.classNames?.header, props.ui?.header]} style={props.styles?.header}>
           <div>{monthLabel.value}</div>
           <div>
-            <c-button
+            <CcButton
+              unstyled={props.unstyled}
               type="primary"
               plain={true}
               disabled={props.readOnly}
@@ -240,8 +242,9 @@ export default defineComponent({
               }}
             >
               {prevLabel.value}
-            </c-button>
-            <c-button
+            </CcButton>
+            <CcButton
+              unstyled={props.unstyled}
               type="primary"
               plain={true}
               disabled={props.readOnly || !!props.disabledDate?.(dayjs())}
@@ -250,8 +253,9 @@ export default defineComponent({
               }}
             >
               {todayLabel.value}
-            </c-button>
-            <c-button
+            </CcButton>
+            <CcButton
+              unstyled={props.unstyled}
               type="primary"
               plain={true}
               disabled={props.readOnly}
@@ -260,7 +264,7 @@ export default defineComponent({
               }}
             >
               {nextLabel.value}
-            </c-button>
+            </CcButton>
           </div>
         </div>
       )
@@ -277,13 +281,18 @@ export default defineComponent({
     }))
 
     return () => (
-      <div ref={rootRef} class={[ns.b(), props.classNames?.root]} style={props.styles?.root}>
+      <div
+        ref={rootRef}
+        class={[ns.b(), props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={props.styles?.root}
+      >
         {slots.header ? slots.header(headerScope.value) : defaultHeader()}
         <div
           role="grid"
           aria-readonly={props.readOnly}
           aria-label={monthLabel.value}
-          class={[ns.e('day-box'), props.classNames?.body]}
+          class={[ns.e('day-box'), props.classNames?.body, props.ui?.body]}
           style={props.styles?.body}
         >
           <div role="row" class={ns.e('week')}>

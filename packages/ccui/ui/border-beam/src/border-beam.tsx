@@ -109,7 +109,7 @@ function getBorderBeamGradient(value?: BorderBeamColor): string | undefined {
 }
 
 export default defineComponent({
-  name: 'CBorderBeam',
+  name: 'CcBorderBeam',
   // Keep caller attrs on the visual container while preserving the generated CSS variables.
   inheritAttrs: false,
   props: borderBeamProps,
@@ -209,7 +209,7 @@ export default defineComponent({
       if (!(element instanceof HTMLElement)) {
         observeChildHost(null)
         if (!warnedInvalidChild) {
-          console.warn('[ccui BorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
+          console.warn('[ccui CcBorderBeam] asChild 的插槽根节点必须渲染为 HTMLElement。')
           warnedInvalidChild = true
         }
         return
@@ -250,7 +250,8 @@ export default defineComponent({
         } as CSSProperties
         return h('div', {
           key: index,
-          class: [ns.e('effect'), asChild && ns.em('effect', 'child')],
+          'data-unstyled': props.unstyled || undefined,
+          class: [ns.e('effect'), props.ui?.effect, asChild && ns.em('effect', 'child')],
           style,
           'aria-hidden': 'true',
         })
@@ -258,16 +259,22 @@ export default defineComponent({
 
     return () => {
       if (!props.asChild) {
-        return h('div', { ...attrs, class: [ns.b(), attrs.class], style: [attrs.style, rootStyle.value] }, [
-          slots.default?.(),
-          ...renderEffects(false),
-        ])
+        return h(
+          'div',
+          {
+            ...attrs,
+            class: [ns.b(), attrs.class, props.ui?.root],
+            'data-unstyled': props.unstyled || undefined,
+            style: [attrs.style, rootStyle.value],
+          },
+          [slots.default?.(), ...renderEffects(false)],
+        )
       }
 
       const children = getRenderableChildren(slots.default?.() ?? [])
       if (children.length !== 1 || children[0].type === Text) {
         if (!warnedInvalidChild) {
-          console.warn('[ccui BorderBeam] asChild 需要唯一的元素或单根组件插槽。')
+          console.warn('[ccui CcBorderBeam] asChild 需要唯一的元素或单根组件插槽。')
           warnedInvalidChild = true
         }
         return children
@@ -278,6 +285,8 @@ export default defineComponent({
         children[0],
         {
           ...attrs,
+          class: [attrs.class, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           onVnodeMounted: syncChildHost,
           onVnodeUpdated: syncChildHost,
           onVnodeBeforeUnmount: () => observeChildHost(null),

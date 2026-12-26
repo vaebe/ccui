@@ -6,24 +6,24 @@ import { CcCascader } from '@ccui/cascader'
 import { CcCheckBox } from '@ccui/check-box'
 import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
 import { CcConfigProvider } from '@ccui/config-provider'
-import { ColorPicker } from '@ccui/color-picker'
-import { DatePicker } from '@ccui/date-picker'
-import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
+import { CcColorPicker } from '@ccui/color-picker'
+import { CcDatePicker } from '@ccui/date-picker'
+import { type FormFinishInfo, CcForm, CcFormItem, CcFormList, CcFormProvider } from '@ccui/form'
 import { CcInput } from '@ccui/input'
 import { CcInputNumber } from '@ccui/input-number'
 import { CcInputOtp } from '@ccui/input-otp'
 import { CcInputSearch } from '@ccui/input-search'
 import { CcMentions } from '@ccui/mentions'
 import { CcRadio, CcRadioGroup } from '@ccui/radio'
-import { RangePicker } from '@ccui/range-picker'
-import { Rate } from '@ccui/rate'
+import { CcRangePicker } from '@ccui/range-picker'
+import { CcRate } from '@ccui/rate'
 import { CcSegmented } from '@ccui/segmented'
 import { CcSelect } from '@ccui/select'
-import { Slider } from '@ccui/slider'
+import { CcSlider } from '@ccui/slider'
 import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
-import { TimePicker } from '@ccui/time-picker'
-import { TimeRangePicker } from '@ccui/time-range-picker'
+import { CcTimePicker } from '@ccui/time-picker'
+import { CcTimeRangePicker } from '@ccui/time-range-picker'
 import { Transfer } from '@ccui/transfer'
 import { TreeSelect } from '@ccui/tree-select'
 
@@ -67,6 +67,7 @@ const disabledTransferSelectedKeys = ref<string[]>([])
 const disabledTransferChanges = ref(0)
 const disabledTransferSelectChanges = ref(0)
 const treeValue = ref<string | null>('leaf-a')
+const draftModel = reactive({ draft: 'Original' })
 const providerModel = reactive({ name: 'Ready' })
 const providerResult = ref('not-submitted')
 const providerChange = ref('not-changed')
@@ -117,9 +118,9 @@ const FormListHarness = defineComponent({
   setup() {
     const model = reactive<{ items: Array<{ value: string }> }>({ items: [{ value: 'first' }] })
     return () =>
-      h(Form, { model }, () =>
+      h(CcForm, { model }, () =>
         h(
-          FormList,
+          CcFormList,
           { name: 'items' },
           {
             default: (
@@ -179,7 +180,8 @@ const FormListHarness = defineComponent({
   },
 })
 
-function onProviderFinish(name: string, info: { values: Record<string, unknown> }) {
+function onProviderFinish(name: string, info: FormFinishInfo) {
+  info.forms.draft.resetFields()
   providerResult.value = `${name}:${JSON.stringify(info.values)}`
 }
 
@@ -276,18 +278,18 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="color-picker-fixture">
       <h2>ColorPicker</h2>
-      <ColorPicker v-model="colorValue" show-text allow-clear />
-      <ColorPicker model-value="#000000" disabled />
+      <cc-color-picker v-model="colorValue" show-text allow-clear />
+      <cc-color-picker model-value="#000000" disabled />
       <Button data-testid="color-external" native-type="button" @click="colorValue = '#0000ff'">Set blue</Button>
       <output data-testid="color-value">{{ colorValue || 'empty' }}</output>
     </section>
 
     <section data-testid="date-fixture">
       <h2>Date pickers</h2>
-      <DatePicker v-model="dateValue" format="YYYY-MM-DD" clearable />
-      <RangePicker v-model="rangeValue" format="YYYY-MM-DD" clearable />
-      <DatePicker placeholder="Disabled date" disabled />
-      <RangePicker :placeholder="['Disabled start', 'Disabled end']" disabled />
+      <CcDatePicker v-model="dateValue" format="YYYY-MM-DD" clearable />
+      <CcRangePicker v-model="rangeValue" format="YYYY-MM-DD" clearable />
+      <CcDatePicker placeholder="Disabled date" disabled />
+      <CcRangePicker :placeholder="['Disabled start', 'Disabled end']" disabled />
       <Button data-testid="date-external" native-type="button" @click="dateValue = '2026-08-01'">Set date</Button>
       <Button data-testid="range-external" native-type="button" @click="rangeValue = ['2026-08-01', '2026-08-05']">
         Set range
@@ -297,24 +299,29 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
     </section>
 
     <section data-testid="form-list-fixture">
-      <h2>FormList</h2>
+      <h2>CcFormList</h2>
       <FormListHarness />
     </section>
 
     <section data-testid="form-provider-fixture">
-      <h2>FormProvider</h2>
-      <FormProvider @form-finish="onProviderFinish" @form-change="onProviderChange">
-        <Form
+      <h2>CcFormProvider</h2>
+      <cc-form-provider @form-finish="onProviderFinish" @form-change="onProviderChange">
+        <cc-form
           name="profile"
           :model="providerModel"
           :rules="{ name: { required: true, message: 'Provider name required' } }"
         >
-          <FormItem name="name" label="Provider name" html-for="provider-name">
+          <cc-form-item name="name" label="Provider name" html-for="provider-name">
             <cc-input id="provider-name" v-model="providerModel.name" />
-          </FormItem>
+          </cc-form-item>
           <Button native-type="submit">Submit provider form</Button>
-        </Form>
-      </FormProvider>
+        </cc-form>
+        <cc-form name="draft" :model="draftModel">
+          <cc-form-item name="draft" label="Sibling draft" html-for="provider-draft">
+            <cc-input id="provider-draft" v-model="draftModel.draft" />
+          </cc-form-item>
+        </cc-form>
+      </cc-form-provider>
       <Button data-testid="provider-clear" native-type="button" @click="providerModel.name = ''"
         >Clear provider name</Button
       >
@@ -367,8 +374,8 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         <cc-radio label="beta">Beta</cc-radio>
         <cc-radio label="gamma" disabled>Gamma</cc-radio>
       </cc-radio-group>
-      <Rate v-model="rateValue" />
-      <Rate :model-value="4" read-only />
+      <cc-rate v-model="rateValue" />
+      <cc-rate :model-value="4" read-only />
       <cc-segmented
         v-model="segmentedValue"
         :options="['daily', 'weekly', { label: 'monthly', value: 'monthly', disabled: true }]"
@@ -407,11 +414,11 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           multiple
         />
       </div>
-      <Slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
+      <cc-slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
       <cc-switch v-model="switchValue" @change="switchChanges++" />
       <output data-testid="switch-changes">{{ switchChanges }}</output>
       <cc-select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
-      <Slider :model-value="50" disabled aria-label="Disabled slider" />
+      <cc-slider :model-value="50" disabled aria-label="Disabled slider" />
       <cc-switch disabled />
       <Button data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</Button>
       <Button data-testid="segmented-external" native-type="button" @click="segmentedValue = 'weekly'"
@@ -434,10 +441,10 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="time-fixture">
       <h2>Time pickers</h2>
-      <TimePicker v-model="timeValue" clearable />
-      <TimeRangePicker v-model="timeRangeValue" clearable />
-      <TimePicker placeholder="Disabled time" disabled />
-      <TimeRangePicker placeholder="Disabled time range" disabled />
+      <CcTimePicker v-model="timeValue" clearable />
+      <CcTimeRangePicker v-model="timeRangeValue" clearable />
+      <CcTimePicker placeholder="Disabled time" disabled />
+      <CcTimeRangePicker placeholder="Disabled time range" disabled />
       <Button data-testid="time-external" native-type="button" @click="timeValue = '10:45:30'">Set time</Button>
       <Button data-testid="time-range-external" native-type="button" @click="timeRangeValue = ['08:00:00', '12:00:00']">
         Set time range

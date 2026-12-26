@@ -357,7 +357,7 @@ const multi = ref([])
 
 ## ARIA 与键盘导航
 
-放在 `<c-form-item>` 里时自动注入校验上下文，同时本组件内置：
+放在 `<cc-form-item>` 里时自动注入校验上下文，同时本组件内置：
 
 | 按键        | 行为                             |
 | ----------- | -------------------------------- |
@@ -430,7 +430,7 @@ const data = [
 
 ## FormItem 联动
 
-放在 `<c-form-item>` 里时自动注入校验上下文：
+放在 `<cc-form-item>` 里时自动注入校验上下文：
 
 - `validateStatus` 改变会同步到 Select 的 error / warning 边框颜色
 - `modelValue` 改变后自动 `validate('change')`

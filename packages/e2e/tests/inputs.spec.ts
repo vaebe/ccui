@@ -152,15 +152,17 @@ test('[CcCheckableTagGroup] rejects a disabled option', async ({ page }) => {
   await expect(fixture.getByTestId('tag-group-value')).toHaveText('["vue"]')
 })
 
-test('[ColorPicker] opens an accessible color dialog', async ({ page }) => {
+test('[CcColorPicker] opens an accessible color dialog', async ({ page }) => {
   const trigger = page.getByTestId('color-picker-fixture').locator('.ccui-color-picker__trigger').first()
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('dialog', { name: '选择颜色' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: '选择颜色' })
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
 
-test('[ColorPicker] changes hue with an arrow key', async ({ page }) => {
+test('[CcColorPicker] changes hue with an arrow key', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.locator('.ccui-color-picker__trigger').first().click()
   const hue = page.getByRole('slider', { name: 'hue' })
@@ -170,28 +172,28 @@ test('[ColorPicker] changes hue with an arrow key', async ({ page }) => {
   await expect(fixture.getByTestId('color-value')).not.toHaveText('#ff0000')
 })
 
-test('[ColorPicker] clears a controlled color', async ({ page }) => {
+test('[CcColorPicker] clears a controlled color', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.getByRole('button', { name: '清空颜色', exact: true }).click()
   await expect(fixture.getByTestId('color-value')).toHaveText('empty')
 })
 
-test('[ColorPicker] follows an external color update', async ({ page }) => {
+test('[CcColorPicker] follows an external color update', async ({ page }) => {
   const fixture = page.getByTestId('color-picker-fixture')
   await fixture.getByTestId('color-external').click()
   await expect(fixture.getByTestId('color-value')).toHaveText('#0000ff')
   await expect(fixture.locator('.ccui-color-picker__value-text')).toHaveText('#0000FF')
 })
 
-test('[ColorPicker] disables its trigger', async ({ page }) => {
+test('[CcColorPicker] disables its trigger', async ({ page }) => {
   await expect(page.getByTestId('color-picker-fixture').locator('.ccui-color-picker__trigger').nth(1)).toBeDisabled()
 })
 
-test('[DatePicker] displays a formatted controlled date', async ({ page }) => {
+test('[CcDatePicker] displays a formatted controlled date', async ({ page }) => {
   await expect(page.getByTestId('date-fixture').locator('.ccui-date-picker__input').first()).toHaveValue('2026-07-21')
 })
 
-test('[DatePicker] opens and closes with Escape', async ({ page }) => {
+test('[CcDatePicker] opens and closes with Escape', async ({ page }) => {
   const input = page.getByTestId('date-fixture').locator('.ccui-date-picker__input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -199,44 +201,44 @@ test('[DatePicker] opens and closes with Escape', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[DatePicker] clears a date', async ({ page }) => {
+test('[CcDatePicker] clears a date', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-date-picker').first().hover()
   await fixture.locator('.ccui-date-picker__clear').first().click()
   await expect(fixture.getByTestId('date-value')).toHaveText('empty')
 })
 
-test('[DatePicker] follows an external date update', async ({ page }) => {
+test('[CcDatePicker] follows an external date update', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.getByTestId('date-external').click()
   await expect(fixture.locator('.ccui-date-picker__input').first()).toHaveValue('2026-08-01')
 })
 
-test('[DatePicker] disables date entry', async ({ page }) => {
+test('[CcDatePicker] disables date entry', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled date')).toBeDisabled()
 })
 
-test('[RangePicker] displays both controlled endpoints', async ({ page }) => {
+test('[CcRangePicker] displays both controlled endpoints', async ({ page }) => {
   const inputs = page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('input')
   await expect(inputs.nth(0)).toHaveValue('2026-07-20')
   await expect(inputs.nth(1)).toHaveValue('2026-07-22')
 })
 
-test('[RangePicker] exposes two date comboboxes', async ({ page }) => {
+test('[CcRangePicker] exposes two date comboboxes', async ({ page }) => {
   const inputs = page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('input')
   await expect(inputs).toHaveCount(2)
   await expect(inputs.nth(0)).toHaveAttribute('aria-haspopup', 'dialog')
   await expect(inputs.nth(1)).toHaveAttribute('aria-haspopup', 'dialog')
 })
 
-test('[RangePicker] clears both endpoints', async ({ page }) => {
+test('[CcRangePicker] clears both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-range-picker').first().hover()
   await fixture.locator('.ccui-range-picker__clear').first().click()
   await expect(fixture.getByTestId('range-value')).toHaveText('null')
 })
 
-test('[RangePicker] follows an external range update', async ({ page }) => {
+test('[CcRangePicker] follows an external range update', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.getByTestId('range-external').click()
   await expect(fixture.getByTestId('range-value')).toHaveText('["2026-08-01","2026-08-05"]')
@@ -245,37 +247,37 @@ test('[RangePicker] follows an external range update', async ({ page }) => {
   await expect(inputs.nth(1)).toHaveValue('2026-08-05')
 })
 
-test('[RangePicker] disables both endpoints', async ({ page }) => {
+test('[CcRangePicker] disables both endpoints', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled start')).toBeDisabled()
   await expect(page.getByPlaceholder('Disabled end')).toBeDisabled()
 })
 
-test('[FormList] initializes a stable first row', async ({ page }) => {
+test('[CcFormList] initializes a stable first row', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await expect(fixture.getByTestId('form-list-row')).toHaveCount(1)
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"first"}]')
 })
 
-test('[FormList] edits a nested list value', async ({ page }) => {
+test('[CcFormList] edits a nested list value', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-row').locator('input').fill('edited')
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"edited"}]')
 })
 
-test('[FormList] appends a row', async ({ page }) => {
+test('[CcFormList] appends a row', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await expect(fixture.getByTestId('form-list-row')).toHaveCount(2)
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"first"},{"value":"new"}]')
 })
 
-test('[FormList] inserts at index zero', async ({ page }) => {
+test('[CcFormList] inserts at index zero', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-insert').click()
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"inserted"},{"value":"first"}]')
 })
 
-test('[FormList] removes and reindexes rows', async ({ page }) => {
+test('[CcFormList] removes and reindexes rows', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await fixture.getByRole('button', { name: 'Remove row 1' }).click()
@@ -283,20 +285,34 @@ test('[FormList] removes and reindexes rows', async ({ page }) => {
   await expect(fixture.getByRole('button', { name: 'Remove row 1' })).toBeVisible()
 })
 
-test('[FormList] moves a row without losing its value', async ({ page }) => {
+test('[CcFormList] moves a row without losing its value', async ({ page }) => {
   const fixture = page.getByTestId('form-list-fixture')
   await fixture.getByTestId('form-list-add').click()
   await fixture.getByTestId('form-list-move').click()
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"new"},{"value":"first"}]')
 })
 
-test('[FormProvider] receives a named form finish', async ({ page }) => {
+test('[CcFormProvider] only resets the sibling form after successful submission', async ({ page }) => {
+  const fixture = page.getByTestId('form-provider-fixture')
+  const draft = fixture.getByLabel('Sibling draft')
+  await draft.fill('Pending')
+  await fixture.getByTestId('provider-clear').click()
+  const submit = fixture.getByRole('button', { name: 'Submit provider form' })
+  await submit.click()
+  await expect(fixture.getByRole('alert')).toHaveText('Provider name required')
+  await expect(draft).toHaveValue('Pending')
+  await fixture.getByLabel('Provider name').fill('Ready')
+  await submit.click()
+  await expect(draft).toHaveValue('Original')
+})
+
+test('[CcFormProvider] receives a named form finish', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()
   await expect(fixture.getByTestId('provider-value')).toHaveText('profile:{"name":"Ready"}')
 })
 
-test('[FormProvider] receives a child value change', async ({ page }) => {
+test('[CcFormProvider] receives a child value change', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByLabel('Provider name').fill('Changed')
   await fixture.getByLabel('Provider name').press('Tab')
@@ -304,7 +320,7 @@ test('[FormProvider] receives a child value change', async ({ page }) => {
   await expect(fixture.getByTestId('provider-change')).toContainText('Changed')
 })
 
-test('[FormProvider] does not finish an invalid child form', async ({ page }) => {
+test('[CcFormProvider] does not finish an invalid child form', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByTestId('provider-clear').click()
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()
@@ -312,7 +328,7 @@ test('[FormProvider] does not finish an invalid child form', async ({ page }) =>
   await expect(fixture.getByRole('alert')).toHaveText('Provider name required')
 })
 
-test('[FormProvider] submits externally updated child values', async ({ page }) => {
+test('[CcFormProvider] submits externally updated child values', async ({ page }) => {
   const fixture = page.getByTestId('form-provider-fixture')
   await fixture.getByLabel('Provider name').fill('Browser')
   await fixture.getByRole('button', { name: 'Submit provider form' }).click()
@@ -520,13 +536,13 @@ test('[CcRadioGroup] rejects a disabled radio', async ({ page }) => {
   await expect(fixture.getByTestId('radio-value')).toHaveText('alpha')
 })
 
-test('[Rate] selects a star rating', async ({ page }) => {
+test('[CcRate] selects a star rating', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('radiogroup', { name: 'rate' }).first().getByRole('radio', { name: '3 stars' }).click()
   await expect(fixture.getByTestId('rate-value')).toHaveText('3')
 })
 
-test('[Rate] follows an external rating update', async ({ page }) => {
+test('[CcRate] follows an external rating update', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('rate-external').click()
   await expect(fixture.getByTestId('rate-value')).toHaveText('5')
@@ -535,7 +551,7 @@ test('[Rate] follows an external rating update', async ({ page }) => {
   ).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[Rate] marks readonly stars as disabled', async ({ page }) => {
+test('[CcRate] marks readonly stars as disabled', async ({ page }) => {
   const readonly = page.getByTestId('choice-fixture').getByRole('radiogroup', { name: 'rate' }).nth(1)
   await expect(readonly).toHaveAttribute('aria-readonly', 'true')
   await expect(readonly.getByRole('radio', { name: '4 stars' })).toHaveAttribute('aria-disabled', 'true')
@@ -647,26 +663,26 @@ test('[CcSelect] keeps multiple user selections in its controlled array', async 
   await expect(select.getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true')
 })
 
-test('[Slider] exposes value and range ARIA', async ({ page }) => {
+test('[CcSlider] exposes value and range ARIA', async ({ page }) => {
   const slider = page.getByTestId('choice-fixture').getByRole('slider', { name: 'Volume' })
   await expect(slider).toHaveAttribute('aria-valuemin', '0')
   await expect(slider).toHaveAttribute('aria-valuemax', '100')
   await expect(slider).toHaveAttribute('aria-valuenow', '20')
 })
 
-test('[Slider] increments by step with ArrowRight', async ({ page }) => {
+test('[CcSlider] increments by step with ArrowRight', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('slider', { name: 'Volume' }).press('ArrowRight')
   await expect(fixture.getByTestId('slider-value')).toHaveText('30')
 })
 
-test('[Slider] decrements by step with ArrowLeft', async ({ page }) => {
+test('[CcSlider] decrements by step with ArrowLeft', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByRole('slider', { name: 'Volume' }).press('ArrowLeft')
   await expect(fixture.getByTestId('slider-value')).toHaveText('10')
 })
 
-test('[Slider] follows external boundary updates', async ({ page }) => {
+test('[CcSlider] follows external boundary updates', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const thumb = fixture.getByRole('slider', { name: 'Volume' })
   const thumbWrapper = fixture.locator('.ccui-slider').first().locator('.ccui-slider__button-wrapper').first()
@@ -686,7 +702,7 @@ test('[Slider] follows external boundary updates', async ({ page }) => {
   expect(thumbLeft).toBeCloseTo(trackWidth, 0)
 })
 
-test('[Slider] exposes disabled semantics', async ({ page }) => {
+test('[CcSlider] exposes disabled semantics', async ({ page }) => {
   const disabled = page.getByTestId('choice-fixture').locator('.ccui-slider').nth(1)
   await expect(disabled).toHaveAttribute('aria-disabled', 'true')
 })
@@ -715,11 +731,11 @@ test('[CcSwitch] disables native activation', async ({ page }) => {
   await expect(page.getByTestId('choice-fixture').getByRole('switch').nth(1)).toBeDisabled()
 })
 
-test('[TimePicker] displays a controlled time', async ({ page }) => {
+test('[CcTimePicker] displays a controlled time', async ({ page }) => {
   await expect(page.getByTestId('time-fixture').locator('.ccui-time-picker__input').first()).toHaveValue('09:30:00')
 })
 
-test('[TimePicker] opens and closes with Escape', async ({ page }) => {
+test('[CcTimePicker] opens and closes with Escape', async ({ page }) => {
   const input = page.getByTestId('time-fixture').locator('.ccui-time-picker__input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -733,30 +749,30 @@ test('[TimePicker] opens and closes with Escape', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[TimePicker] clears a selected time', async ({ page }) => {
+test('[CcTimePicker] clears a selected time', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.locator('.ccui-time-picker').first().hover()
   await fixture.locator('.ccui-time-picker__clear').first().click()
   await expect(fixture.getByTestId('time-value')).toHaveText('empty')
 })
 
-test('[TimePicker] follows an external update', async ({ page }) => {
+test('[CcTimePicker] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.getByTestId('time-external').click()
   await expect(fixture.locator('.ccui-time-picker__input').first()).toHaveValue('10:45:30')
 })
 
-test('[TimePicker] disables time entry', async ({ page }) => {
+test('[CcTimePicker] disables time entry', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled time', { exact: true })).toBeDisabled()
 })
 
-test('[TimeRangePicker] displays both controlled endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] displays both controlled endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture').locator('.ccui-time-range-picker').first()
   await expect(fixture.locator('.ccui-time-range-picker__start input')).toHaveValue('09:00:00')
   await expect(fixture.locator('.ccui-time-range-picker__end input')).toHaveValue('18:00:00')
 })
 
-test('[TimeRangePicker] exposes a separator between endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] exposes a separator between endpoints', async ({ page }) => {
   await expect(
     page
       .getByTestId('time-fixture')
@@ -766,14 +782,14 @@ test('[TimeRangePicker] exposes a separator between endpoints', async ({ page })
   ).toHaveText('~')
 })
 
-test('[TimeRangePicker] clears both endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] clears both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.locator('.ccui-time-range-picker').first().hover()
   await fixture.locator('.ccui-time-range-picker__clear').first().click()
   await expect(fixture.getByTestId('time-range-value')).toHaveText('null')
 })
 
-test('[TimeRangePicker] follows an external update', async ({ page }) => {
+test('[CcTimeRangePicker] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.getByTestId('time-range-external').click()
   await expect(fixture.getByTestId('time-range-value')).toHaveText('["08:00:00","12:00:00"]')
@@ -782,7 +798,7 @@ test('[TimeRangePicker] follows an external update', async ({ page }) => {
   await expect(range.locator('.ccui-time-range-picker__end input')).toHaveValue('12:00:00')
 })
 
-test('[TimeRangePicker] disables both endpoint inputs', async ({ page }) => {
+test('[CcTimeRangePicker] disables both endpoint inputs', async ({ page }) => {
   const disabled = page.getByPlaceholder('Disabled time range')
   await expect(disabled).toHaveCount(2)
   await expect(disabled.nth(0)).toBeDisabled()
@@ -925,7 +941,7 @@ test('[CcCascader] selects a complete leaf path through columns', async ({ page 
   await expect(fixture.getByTestId('cascader-value')).toHaveText('["asia","china","shanghai"]')
 })
 
-test('[DatePicker] marks the controlled day selected in its grid', async ({ page }) => {
+test('[CcDatePicker] marks the controlled day selected in its grid', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-date-picker__input').first().click()
   const selected = fixture.locator('.ccui-date-picker__cell[aria-selected="true"]')
@@ -933,7 +949,7 @@ test('[DatePicker] marks the controlled day selected in its grid', async ({ page
   await expect(selected).toContainText('21')
 })
 
-test('[RangePicker] renders the configured separator', async ({ page }) => {
+test('[CcRangePicker] renders the configured separator', async ({ page }) => {
   await expect(
     page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('.ccui-range-picker__separator'),
   ).toHaveText('~')
@@ -947,7 +963,7 @@ test('[CcSelect] closes its listbox with Escape', async ({ page }) => {
   await expect(select).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[TimePicker] renders hour minute and second listboxes', async ({ page }) => {
+test('[CcTimePicker] renders hour minute and second listboxes', async ({ page }) => {
   const scope = page.getByTestId('time-fixture').locator('.ccui-time-picker').first()
   const input = scope.locator('input')
   await input.click()
@@ -957,14 +973,14 @@ test('[TimePicker] renders hour minute and second listboxes', async ({ page }) =
   await expect(popup.getByRole('listbox', { name: '秒' })).toBeVisible()
 })
 
-test('[TimeRangePicker] gives both endpoints dialog popup semantics', async ({ page }) => {
+test('[CcTimeRangePicker] gives both endpoints dialog popup semantics', async ({ page }) => {
   const range = page.getByTestId('time-fixture').locator('.ccui-time-range-picker').first()
   await expect(range.locator('input')).toHaveCount(2)
   await expect(range.locator('input').nth(0)).toHaveAttribute('aria-haspopup', 'dialog')
   await expect(range.locator('input').nth(1)).toHaveAttribute('aria-haspopup', 'dialog')
 })
 
-test('[RangePicker] keeps its dual calendar panel inside a narrow viewport', async ({ page }) => {
+test('[CcRangePicker] keeps its dual calendar panel inside a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   const range = page.getByTestId('date-fixture').locator('.ccui-range-picker').first()
@@ -1008,7 +1024,7 @@ test('[CcCascader] keeps all three menu levels accessible inside a narrow viewpo
   expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth)
 })
 
-test('[TimeRangePicker] shrinks to the available width in a narrow form column', async ({ page }) => {
+test('[CcTimeRangePicker] shrinks to the available width in a narrow form column', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 })
   await page.reload()
 
@@ -1067,7 +1083,7 @@ test('[Transfer] stacks its columns within the available narrow width', async ({
   }
 })
 
-test('[DatePicker] selects a new day and commits input plus model', async ({ page }) => {
+test('[CcDatePicker] selects a new day and commits input plus model', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   const input = fixture.locator('.ccui-date-picker__input').first()
   await input.click()
@@ -1080,7 +1096,7 @@ test('[DatePicker] selects a new day and commits input plus model', async ({ pag
   await expect(fixture.getByTestId('date-value')).toHaveText('2026-07-22')
 })
 
-test('[RangePicker] selects a new complete range and commits both inputs', async ({ page }) => {
+test('[CcRangePicker] selects a new complete range and commits both inputs', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   const range = fixture.locator('.ccui-range-picker').first()
   await range.locator('input').first().click()
@@ -1098,7 +1114,7 @@ test('[RangePicker] selects a new complete range and commits both inputs', async
   await expect(fixture.getByTestId('range-value')).toHaveText('["2026-07-23","2026-07-25"]')
 })
 
-test('[TimePicker] selects a new time and commits input plus model', async ({ page }) => {
+test('[CcTimePicker] selects a new time and commits input plus model', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   const picker = fixture.locator('.ccui-time-picker').first()
   const input = picker.locator('input')
@@ -1112,7 +1128,7 @@ test('[TimePicker] selects a new time and commits input plus model', async ({ pa
   await expect(fixture.getByTestId('time-value')).toHaveText('10:45:30')
 })
 
-test('[TimeRangePicker] selects a new start time and commits both endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] selects a new start time and commits both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   const range = fixture.locator('.ccui-time-range-picker').first()
   const start = range.locator('.ccui-time-range-picker__start')
@@ -1197,4 +1213,16 @@ test('[CcAutoComplete] body popup inherits the scoped overlay and matches its tr
   expect((await popup.boundingBox())!.width).toBeGreaterThanOrEqual((await input.boundingBox())!.width)
   await input.press('Escape')
   await expect(popup).toBeHidden()
+})
+
+test('[CcDatePicker] supports keyboard clearing from a standard sized field', async ({ page }) => {
+  const fixture = page.getByTestId('date-fixture')
+  const date = fixture.locator('.ccui-date-picker').first()
+  await expect(date).toHaveCSS('height', '36px')
+  const input = date.getByRole('textbox')
+  await input.focus()
+  await input.press('Tab')
+  await expect(date.getByRole('button', { name: '清除' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(fixture.getByTestId('date-value')).toHaveText('empty')
 })

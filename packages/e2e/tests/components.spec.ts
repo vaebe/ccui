@@ -5,19 +5,19 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'core', 'form-fixture')
 })
 
-test('[CcInput,Form] forwards native name and autocomplete attributes', async ({ page }) => {
+test('[CcInput,CcForm] forwards native name and autocomplete attributes', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).toHaveAttribute('name', 'email')
   await expect(input).toHaveAttribute('autocomplete', 'email')
 })
 
-test('[CcInput,Form] associates its visible label with the native control', async ({ page }) => {
+test('[CcInput,CcForm] associates its visible label with the native control', async ({ page }) => {
   const input = page.getByLabel('Email')
   await page.getByText('Email', { exact: true }).click()
   await expect(input).toBeFocused()
 })
 
-test('[CcInput,Form] exposes validation state and error descriptions after blur', async ({ page }) => {
+test('[CcInput,CcForm] exposes validation state and error descriptions after blur', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
@@ -50,13 +50,13 @@ test('[CcInput] keeps typed text through its controlled v-model binding', async 
   await expect(input).not.toHaveAttribute('aria-invalid', 'true')
 })
 
-test('[CcInput,Form,FormItem] starts without an error description before interaction', async ({ page }) => {
+test('[CcInput,CcForm,CcFormItem] starts without an error description before interaction', async ({ page }) => {
   const input = page.getByLabel('Email')
   await expect(input).not.toHaveAttribute('aria-invalid', /.+/)
   await expect(input).not.toHaveAttribute('aria-describedby', /.+/)
 })
 
-test('[CcInput,Form,FormItem] clears required validation after a valid value is entered', async ({ page }) => {
+test('[CcInput,CcForm,CcFormItem] clears required validation after a valid value is entered', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
@@ -67,7 +67,7 @@ test('[CcInput,Form,FormItem] clears required validation after a valid value is 
   await expect(page.getByRole('alert')).toHaveCount(0)
 })
 
-test('[Form,FormItem] revalidates when a previously valid field is cleared', async ({ page }) => {
+test('[CcForm,CcFormItem] revalidates when a previously valid field is cleared', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.fill('valid@example.com')
   await input.blur()
@@ -76,19 +76,19 @@ test('[Form,FormItem] revalidates when a previously valid field is cleared', asy
   await expect(input).toHaveAttribute('aria-invalid', 'true')
 })
 
-test('[Form,FormItem] error message is exposed as an alert after validation', async ({ page }) => {
+test('[CcForm,CcFormItem] error message is exposed as an alert after validation', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.focus()
   await input.blur()
   await expect(page.getByRole('alert')).toHaveText('Email is required')
 })
 
-test('[Form,FormItem] label for points at the concrete input id', async ({ page }) => {
+test('[CcForm,CcFormItem] label for points at the concrete input id', async ({ page }) => {
   await expect(page.getByText('Email', { exact: true })).toHaveAttribute('for', 'email-input')
   await expect(page.getByLabel('Email')).toHaveAttribute('id', 'email-input')
 })
 
-test('[Form,FormItem] failed submit exposes validation DOM and failure events', async ({ page }) => {
+test('[CcForm,CcFormItem] failed submit exposes validation DOM and failure events', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -99,7 +99,7 @@ test('[Form,FormItem] failed submit exposes validation DOM and failure events', 
   await expect(fixture.getByTestId('workflow-failure-count')).toHaveText('1')
 })
 
-test('[Form,FormItem] successful submit emits valid with the current model', async ({ page }) => {
+test('[CcForm,CcFormItem] successful submit emits valid with the current model', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('Released workflow')
@@ -110,7 +110,7 @@ test('[Form,FormItem] successful submit emits valid with the current model', asy
   await expect(fixture.getByTestId('workflow-submit-result')).toHaveText('success:Released workflow')
 })
 
-test('[Form,FormItem] resetFields restores the initial model and clears validation DOM', async ({ page }) => {
+test('[CcForm,CcFormItem] resetFields restores the initial model and clears validation DOM', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -123,7 +123,7 @@ test('[Form,FormItem] resetFields restores the initial model and clears validati
   await expect(fixture.getByRole('alert')).toHaveCount(0)
 })
 
-test('[Form,FormItem] clearValidate removes error DOM without changing the model', async ({ page }) => {
+test('[CcForm,CcFormItem] clearValidate removes error DOM without changing the model', async ({ page }) => {
   const fixture = page.getByTestId('workflow-form-fixture')
   const input = fixture.getByLabel('Workflow name')
   await input.fill('')
@@ -136,7 +136,7 @@ test('[Form,FormItem] clearValidate removes error DOM without changing the model
   await expect(fixture.getByRole('alert')).toHaveCount(0)
 })
 
-test('[Form,FormItem] async rule reports rejection and later success through DOM and events', async ({ page }) => {
+test('[CcForm,CcFormItem] async rule reports rejection and later success through DOM and events', async ({ page }) => {
   const fixture = page.getByTestId('async-form-fixture')
   const input = fixture.getByLabel('Approval code')
   await input.fill('denied')
@@ -151,7 +151,7 @@ test('[Form,FormItem] async rule reports rejection and later success through DOM
   await expect(fixture.getByTestId('async-validation-event')).toHaveText('code:true:none')
 })
 
-test('[Form,FormItem] change and blur triggers select different validation rules', async ({ page }) => {
+test('[CcForm,CcFormItem] change and blur triggers select different validation rules', async ({ page }) => {
   const fixture = page.getByTestId('trigger-form-fixture')
   const input = fixture.getByLabel('Triggered value')
   await input.fill('letters')

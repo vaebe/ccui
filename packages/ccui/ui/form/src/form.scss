@@ -1,179 +1,155 @@
-@use '../../style-var/index.scss' as *;
-
-.#{$cls-prefix}-form {
+.ccui-form {
   display: block;
-  color: $ccui-color-text;
-  font-size: $ccui-font-size;
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+  }
 }
 
-.#{$cls-prefix}-form--vertical .#{$cls-prefix}-form-item {
+.ccui-form--vertical .ccui-form-item {
   display: block;
 }
 
-.#{$cls-prefix}-form--inline {
+.ccui-form--inline {
   display: flex;
   flex-wrap: wrap;
-  gap: $ccui-padding-sm $ccui-padding;
+  gap: var(--ccui-space-8) var(--ccui-space-16);
   align-items: flex-start;
 }
 
-.#{$cls-prefix}-form--inline .#{$cls-prefix}-form-item {
+.ccui-form--inline .ccui-form-item {
   margin-bottom: 0;
 }
 
-.#{$cls-prefix}-form--disabled {
+.ccui-form--disabled {
   cursor: not-allowed;
 }
 
-.#{$cls-prefix}-form-item {
+.ccui-form-item {
   display: flex;
   align-items: flex-start;
-  margin-bottom: $ccui-margin-lg;
+  margin-bottom: var(--ccui-space-24);
 }
 
-.#{$cls-prefix}-form-item--top {
+.ccui-form-item--top {
   display: block;
 }
 
-.#{$cls-prefix}-form-item--hidden {
+.ccui-form-item--hidden {
   display: none;
 }
 
-.#{$cls-prefix}-form-item--no-style {
+.ccui-form-item--no-style {
   display: contents;
   margin-bottom: 0;
 }
 
-.#{$cls-prefix}-form-item__label {
+.ccui-form-item__label {
   box-sizing: border-box;
   flex: 0 0 auto;
-  min-height: $ccui-control-height;
-  padding-right: $ccui-padding-sm;
-  color: $ccui-color-text;
-  line-height: $ccui-control-height;
-  text-align: right;
+  min-height: var(--ccui-height);
+  padding-inline-end: var(--ccui-space-8);
+  line-height: var(--ccui-height);
+  text-align: end;
 }
 
-.#{$cls-prefix}-form-item__label--colon::after {
+.ccui-form-item__label--colon::after {
   margin-inline-start: 2px;
   content: ':';
 }
 
-.#{$cls-prefix}-form--label-left .#{$cls-prefix}-form-item__label {
-  text-align: left;
+.ccui-form--label-left .ccui-form-item__label {
+  text-align: start;
 }
 
-.#{$cls-prefix}-form--label-top .#{$cls-prefix}-form-item__label,
-.#{$cls-prefix}-form-item--top .#{$cls-prefix}-form-item__label {
+.ccui-form--label-top .ccui-form-item__label,
+.ccui-form-item--top .ccui-form-item__label {
   display: block;
   width: auto;
   min-height: 0;
-  margin-bottom: $ccui-margin-xs;
-  padding-right: 0;
-  line-height: $ccui-line-height-base;
-  text-align: left;
+  margin-bottom: var(--ccui-space-8);
+  padding-inline-end: 0;
+  line-height: var(--ccui-body-line-height);
+  text-align: start;
 }
 
-.#{$cls-prefix}-form-item--required .#{$cls-prefix}-form-item__label::before {
-  margin-right: $ccui-margin-xxs;
-  color: $ccui-color-error;
+.ccui-form-item--required .ccui-form-item__label::before {
+  margin-inline-end: var(--ccui-space-4);
   content: '*';
 }
 
-.#{$cls-prefix}-form-item__optional {
-  color: $ccui-color-text-secondary;
+.ccui-form-item__optional {
   font-weight: 400;
 }
 
-.#{$cls-prefix}-form-item__content {
+.ccui-form-item__content {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-.#{$cls-prefix}-form-item__message {
-  margin-top: $ccui-margin-xxs;
-  color: $ccui-color-text-secondary;
-  font-size: $ccui-font-size-sm;
-  line-height: $ccui-line-height-base;
+.ccui-form-item__message,
+.ccui-form-item__extra {
+  margin-top: var(--ccui-space-4);
+  line-height: var(--ccui-body-line-height);
+  overflow-wrap: anywhere;
 }
 
-.#{$cls-prefix}-form-item__extra {
-  margin-top: $ccui-margin-xxs;
-  color: $ccui-color-text-secondary;
-  font-size: $ccui-font-size-sm;
-  line-height: $ccui-line-height-base;
-}
-
-.#{$cls-prefix}-form-item--error .#{$cls-prefix}-form-item__message {
-  color: $ccui-color-error;
-}
-
-.#{$cls-prefix}-form-item--error :where(input, textarea, select) {
-  border-color: $ccui-color-error;
-}
-
-.#{$cls-prefix}-form-item--success .#{$cls-prefix}-form-item__message {
-  color: $ccui-color-success;
-}
-
-// hasFeedback / warning 状态 + 栅格 wrapperCol 容器
-.#{$cls-prefix}-form-item__control {
+.ccui-form-item__control {
   position: relative;
   display: flex;
   align-items: center;
-  gap: $ccui-margin-xs;
+  gap: var(--ccui-space-8);
 }
 
-.#{$cls-prefix}-form-item__control--has-feedback {
-  // 给末尾的图标留位（图标本身 absolute，但 input 右内边距留 24px 让出图标空间）
-  :where(input, textarea, select) {
-    padding-inline-end: 28px;
-  }
-}
-
-.#{$cls-prefix}-form-item__feedback {
-  position: absolute;
-  inset-inline-end: 8px;
-  top: 50%;
-  transform: translateY(-50%);
+.ccui-form-item__feedback {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 16px;
   height: 16px;
-  font-size: $ccui-font-size-sm;
-  line-height: 1;
   pointer-events: none;
+}
 
-  &--success {
-    color: $ccui-color-success;
+.ccui-form-item:where(:not([data-unstyled])) {
+  .ccui-form-item__optional,
+  .ccui-form-item__extra,
+  .ccui-form-item__message {
+    color: var(--ccui-text-secondary);
   }
 
-  &--error {
-    color: $ccui-color-error;
+  .ccui-form-item__extra,
+  .ccui-form-item__message {
+    font-size: var(--ccui-font-sm);
   }
 
-  &--warning {
-    color: $ccui-color-warning;
+  &.ccui-form-item--required > .ccui-form-item__label::before {
+    color: var(--ccui-error);
   }
 
-  &--validating {
-    color: $ccui-color-primary;
-    animation: ccui-form-feedback-spin 1s linear infinite;
+  @each $state in success, error, warning {
+    &.ccui-form-item--#{$state} > .ccui-form-item__content > .ccui-form-item__message,
+    .ccui-form-item__feedback--#{$state} {
+      color: var(--ccui-#{$state});
+    }
+  }
+
+  @each $state in error, warning {
+    &.ccui-form-item--#{$state} .ccui-form-item__control > :where(input, textarea, select) {
+      border-color: var(--ccui-#{$state});
+    }
+  }
+
+  .ccui-form-item__feedback--validating {
+    color: var(--ccui-primary);
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ccui-form-feedback-spin 1s linear infinite;
+    }
   }
 }
 
 @keyframes ccui-form-feedback-spin {
   to {
-    transform: translateY(-50%) rotate(360deg);
+    transform: rotate(360deg);
   }
-}
-
-// warning 状态文字色（与 error 对齐结构）
-.#{$cls-prefix}-form-item--warning .#{$cls-prefix}-form-item__message {
-  color: $ccui-color-warning;
-}
-
-.#{$cls-prefix}-form-item--warning :where(input, textarea, select) {
-  border-color: $ccui-color-warning;
 }

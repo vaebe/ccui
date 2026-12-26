@@ -1,8 +1,10 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type MasonryColumns = number | Partial<Record<'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl', number>>
 
 export const masonryProps = {
+  ...uiProps<'column' | 'item'>(),
   columns: {
     type: [Number, Object] as PropType<MasonryColumns>,
     default: 3,

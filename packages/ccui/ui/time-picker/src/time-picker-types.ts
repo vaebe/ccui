@@ -1,8 +1,9 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 import type { DateValue } from '../../shared/utils/date'
 
-export type TimePickerSize = 'large' | 'default' | 'small'
+export type TimePickerSize = ControlSize | 'large' | 'default' | 'small'
 export type TimePickerStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type TimePickerPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type TimeOutputFormat = 'string' | 'date' | 'number'
@@ -13,6 +14,7 @@ export type DisabledMinutes = (selectedHour: number) => number[]
 export type DisabledSeconds = (selectedHour: number, selectedMinute: number) => number[]
 
 export const timePickerProps = {
+  ...uiProps<'input' | 'popup' | 'clear' | 'suffix'>(),
   modelValue: {
     type: [String, Number, Date, Object] as PropType<DateValue>,
     default: undefined,

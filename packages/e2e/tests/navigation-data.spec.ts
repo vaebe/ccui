@@ -38,13 +38,13 @@ test('[Anchor] activates and scrolls to a clicked local target', async ({ page }
     .toBeGreaterThan(100)
 })
 
-test('[Calendar] exposes the controlled initial month and selected date', async ({ page }) => {
+test('[CcCalendar] exposes the controlled initial month and selected date', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await expect(fixture.getByTestId('calendar-month')).toHaveText('2026-03')
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-03-15')
 })
 
-test('[Calendar] updates month and selected day through its header and grid', async ({ page }) => {
+test('[CcCalendar] updates month and selected day through its header and grid', async ({ page }) => {
   const fixture = page.getByTestId('calendar-fixture')
   await fixture.getByTestId('calendar-next').click()
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-04-01')
@@ -52,7 +52,7 @@ test('[Calendar] updates month and selected day through its header and grid', as
   await expect(fixture.getByTestId('calendar-value')).toHaveText('2026-04-20')
 })
 
-test('[Carousel] exposes region, tabs, and the initial visible panel', async ({ page }) => {
+test('[CcCarousel] exposes region, tabs, and the initial visible panel', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await expect(fixture.getByRole('region', { name: 'Carousel' })).toBeVisible()
   await expect(fixture.locator('[role="tabpanel"]').filter({ hasText: 'Carousel slide one' })).toHaveAttribute(
@@ -61,7 +61,7 @@ test('[Carousel] exposes region, tabs, and the initial visible panel', async ({ 
   )
 })
 
-test('[Carousel] advances and synchronizes its controlled model', async ({ page }) => {
+test('[CcCarousel] advances and synchronizes its controlled model', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await fixture.getByRole('button', { name: 'Next slide' }).click()
   await expect(fixture.locator('[role="tabpanel"]').filter({ hasText: 'Carousel slide two' })).toHaveAttribute(
@@ -71,7 +71,7 @@ test('[Carousel] advances and synchronizes its controlled model', async ({ page 
   await expect(fixture.getByTestId('carousel-value')).toHaveText('1')
 })
 
-test('[Carousel] wraps to the previous slide from the controlled first slide', async ({ page }) => {
+test('[CcCarousel] wraps to the previous slide from the controlled first slide', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   await fixture.getByRole('button', { name: 'Previous slide' }).click()
   await expect(fixture.getByTestId('carousel-value')).toHaveText('2')
@@ -81,7 +81,7 @@ test('[Carousel] wraps to the previous slide from the controlled first slide', a
   )
 })
 
-test('[Carousel] indicator activation selects a specific slide', async ({ page }) => {
+test('[CcCarousel] indicator activation selects a specific slide', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   // 指示器按 WAI-ARIA Tabs 模式暴露为 tab，而不是普通按钮。
   const third = fixture.getByRole('tab', { name: 'Go to slide 3' })
@@ -90,7 +90,7 @@ test('[Carousel] indicator activation selects a specific slide', async ({ page }
   await expect(fixture.getByTestId('carousel-value')).toHaveText('2')
 })
 
-test('[Carousel] supports ArrowRight and Home keyboard navigation', async ({ page }) => {
+test('[CcCarousel] supports ArrowRight and Home keyboard navigation', async ({ page }) => {
   const fixture = page.getByTestId('carousel-fixture')
   const carousel = fixture.getByRole('region', { name: 'Carousel' })
   await carousel.focus()
@@ -248,13 +248,13 @@ test('[ImagePreview] resets zoom after toolbar zoom changes', async ({ page }) =
   await expect(overlay.locator('.ccui-image-preview__img')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)')
 })
 
-test('[Masonry] distributes all items across configured columns', async ({ page }) => {
+test('[CcMasonry] distributes all items across configured columns', async ({ page }) => {
   const fixture = page.getByTestId('masonry-fixture')
   await expect(fixture.locator('.ccui-masonry__column')).toHaveCount(3)
   await expect(fixture.locator('.ccui-masonry__item')).toHaveCount(7)
 })
 
-test('[Masonry] creates three distinct nonzero geometric columns', async ({ page }) => {
+test('[CcMasonry] creates three distinct nonzero geometric columns', async ({ page }) => {
   const geometry = await page
     .getByTestId('masonry-fixture')
     .locator('.ccui-masonry__column')
@@ -265,7 +265,7 @@ test('[Masonry] creates three distinct nonzero geometric columns', async ({ page
   expect(geometry.every(({ width }) => width > 0)).toBe(true)
 })
 
-test('[Masonry] recomputes responsive columns after a narrow viewport resize', async ({ page }) => {
+test('[CcMasonry] recomputes responsive columns after a narrow viewport resize', async ({ page }) => {
   const fixture = page.getByTestId('masonry-fixture')
   await expect(fixture.locator('.ccui-masonry__column')).toHaveCount(3)
   await page.setViewportSize({ width: 500, height: 800 })
@@ -273,7 +273,7 @@ test('[Masonry] recomputes responsive columns after a narrow viewport resize', a
   await expect(fixture.locator('.ccui-masonry__item')).toHaveCount(7)
 })
 
-test('[Masonry] keeps item rectangles non-overlapping within each column', async ({ page }) => {
+test('[CcMasonry] keeps item rectangles non-overlapping within each column', async ({ page }) => {
   const overlaps = await page
     .getByTestId('masonry-fixture')
     .locator('.ccui-masonry__column')

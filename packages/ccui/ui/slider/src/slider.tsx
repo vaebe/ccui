@@ -1,3 +1,4 @@
+import type { HTMLAttributes } from 'vue'
 import type { SliderProps } from './slider-types'
 import { defineComponent, onBeforeUnmount, onUnmounted, ref } from 'vue'
 import { CcInputNumber } from '../../input-number'
@@ -17,7 +18,7 @@ import { sliderProps } from './slider-types'
 import './slider.scss'
 
 export default defineComponent({
-  name: 'CSlider',
+  name: 'CcSlider',
   props: sliderProps,
   // change-complete：mouseup / touchend / 键盘释放 / click 后触发（拖动结束）
   // 当前 change 与 change-complete 同时触发；如未来需要拆分 every-tick change 与 interaction-end，会另开 batch
@@ -65,9 +66,9 @@ export default defineComponent({
     })
 
     // 渲染滑块按钮的函数
-    const renderButton = (index: number, value: number, style: any, ariaLabel: string) => {
-      const buttonProps = {
-        class: [ns.e('button'), { [ns.em('button', 'disabled')]: props.disabled }],
+    const renderButton = (index: number, value: number, ariaLabel: string) => {
+      const buttonProps: HTMLAttributes = {
+        class: [ns.e('button'), props.ui?.button, { [ns.em('button', 'disabled')]: props.disabled }],
         tabindex: props.disabled ? -1 : 0,
         onClick: (e: MouseEvent) => e.stopPropagation(),
         onMousedown: (e: MouseEvent) => handleDragStart(e, index),
@@ -87,7 +88,8 @@ export default defineComponent({
 
       return props.showTooltip ? (
         <CcTooltip
-          content={getTooltipContent(index)}
+          content={getTooltipContent(index) ?? undefined}
+          unstyled={props.unstyled}
           visible={getTooltipVisible(index)}
           placement={getTooltipPlacement()}
           effect="dark"
@@ -142,6 +144,7 @@ export default defineComponent({
       <div
         class={[
           this.ns.b(),
+          this.ui?.root,
           {
             [this.ns.m('disabled')]: this.disabled,
             [this.ns.m('vertical')]: this.vertical,
@@ -149,6 +152,7 @@ export default defineComponent({
             [this.ns.m(this.size)]: this.size !== 'default',
           },
         ]}
+        data-unstyled={this.unstyled || undefined}
         style={this.vertical ? { height: this.height } : {}}
         aria-label={this.label || this.ariaLabel}
         aria-disabled={this.disabled ? true : undefined}
@@ -157,6 +161,7 @@ export default defineComponent({
         {this.showInput && !this.range && (
           <div class={this.ns.e('input')}>
             <CcInputNumber
+              unstyled={this.unstyled}
               modelValue={this.currentValue as number}
               min={this.min}
               max={this.max}
@@ -175,12 +180,12 @@ export default defineComponent({
         {/* 滑块容器 */}
         <div ref="sliderRef" class={this.ns.e('wrapper')} onClick={this.handleSliderClick}>
           {/* 轨道 */}
-          <div class={this.ns.e('track')}>
-            <div class={this.ns.e('bar')} style={this.trackStyle}></div>
+          <div class={[this.ns.e('track'), this.ui?.track]}>
+            <div class={[this.ns.e('bar'), this.ui?.bar]} style={this.trackStyle}></div>
           </div>
 
           {/* 刻度点 */}
-          {this.showStops && (
+          {this.showStops && this.step > 0 && (
             <div class={this.ns.e('stops')}>
               {Array.from({ length: Math.floor((this.max - this.min) / this.step) + 1 }).map((_, index) => {
                 const stopValue = this.min + index * this.step
@@ -219,7 +224,6 @@ export default defineComponent({
             {this.renderButton(
               0,
               firstValue,
-              this.firstButtonStyle,
               this.range ? this.rangeStartLabel || 'start value' : this.ariaLabel || this.label || 'slider',
             )}
           </div>
@@ -230,7 +234,7 @@ export default defineComponent({
               class={[this.ns.e('button-wrapper'), this.ns.em('button-wrapper', 'second')]}
               style={this.secondButtonStyle}
             >
-              {this.renderButton(1, secondValue, this.secondButtonStyle, this.rangeEndLabel || 'end value')}
+              {this.renderButton(1, secondValue, this.rangeEndLabel || 'end value')}
             </div>
           )}
         </div>

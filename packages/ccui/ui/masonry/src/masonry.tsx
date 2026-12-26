@@ -52,7 +52,7 @@ function flatChildren(nodes: VNode[]): VNode[] {
 }
 
 export default defineComponent({
-  name: 'CMasonry',
+  name: 'CcMasonry',
   props: masonryProps,
   setup(props: MasonryProps, { slots }) {
     const ns = useNamespace('masonry')
@@ -105,15 +105,15 @@ export default defineComponent({
     })
 
     return () => (
-      <div class={ns.b()}>
+      <div class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
         {columns.value.map((items, ci) => (
           <div
-            class={ns.e('column')}
+            class={[ns.e('column'), props.ui?.column]}
             style={ci === columns.value.length - 1 ? columnStyleLast.value : columnStyle.value}
             key={ci}
           >
             {items.map((item, ii) => (
-              <div class={ns.e('item')} style={itemStyle.value} key={ii}>
+              <div class={[ns.e('item'), props.ui?.item]} style={itemStyle.value} key={ii}>
                 {item}
               </div>
             ))}

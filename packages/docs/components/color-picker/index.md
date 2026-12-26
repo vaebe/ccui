@@ -1,4 +1,4 @@
-# ColorPicker 颜色选择器
+# CcColorPicker 颜色选择器
 
 可视化挑选颜色，支持 HEX / RGB / HSB 三种格式显示，alpha 透明度，预设色板，和受控/非受控两种模式。基于浏览器 Pointer Events 实现 SV / hue / alpha 三段拖拽，零外部颜色库依赖。
 
@@ -16,7 +16,7 @@ const color = ref('#1677ff')
 </script>
 
 <template>
-  <c-color-picker v-model="color" show-text />
+  <cc-color-picker v-model="color" show-text />
   <span style="margin-left: 12px">当前：{{ color }}</span>
 </template>
 ```
@@ -31,9 +31,9 @@ const color = ref('#1677ff')
 
 ```vue
 <template>
-  <c-color-picker default-value="#1677ff" show-text format="hex" />
-  <c-color-picker default-value="#1677ff" show-text format="rgb" />
-  <c-color-picker default-value="#1677ff" show-text format="hsb" />
+  <cc-color-picker default-value="#1677ff" show-text format="hex" />
+  <cc-color-picker default-value="#1677ff" show-text format="rgb" />
+  <cc-color-picker default-value="#1677ff" show-text format="hsb" />
 </template>
 ```
 
@@ -47,7 +47,7 @@ const color = ref('#1677ff')
 
 ```vue
 <template>
-  <c-color-picker default-value="#36ad6a" show-text disabled-alpha />
+  <cc-color-picker default-value="#36ad6a" show-text disabled-alpha />
 </template>
 ```
 
@@ -65,7 +65,7 @@ const presets = ['#1677ff', '#36ad6a', '#f7b500', '#ff4d4f', '#722ed1', '#13c2c2
 </script>
 
 <template>
-  <c-color-picker default-value="#1677ff" :presets="presets" show-text />
+  <cc-color-picker default-value="#1677ff" :presets="presets" show-text />
 </template>
 ```
 
@@ -100,7 +100,7 @@ const presets = [
 </script>
 
 <template>
-  <c-color-picker v-model="color" :presets="presets" show-text />
+  <cc-color-picker v-model="color" :presets="presets" show-text />
 </template>
 ```
 
@@ -121,7 +121,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 </script>
 
 <template>
-  <c-color-picker v-model="color" :presets="presets" show-text>
+  <cc-color-picker v-model="color" :presets="presets" show-text>
     <template #panel="{ color: hex, components }">
       <div style="display: flex; gap: 12px; align-items: flex-start">
         <div style="flex: 1; min-width: 220px">
@@ -137,21 +137,23 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
         当前选中：{{ hex }} —— 上线前请走品牌色规范评审
       </div>
     </template>
-  </c-color-picker>
+  </cc-color-picker>
 </template>
 ```
 
 :::
 
-## 三种尺寸
+## 五种尺寸
 
 :::demo
 
 ```vue
 <template>
-  <c-color-picker default-value="#1677ff" size="small" show-text />
-  <c-color-picker default-value="#1677ff" show-text />
-  <c-color-picker default-value="#1677ff" size="large" show-text />
+  <cc-color-picker default-value="#1677ff" size="xs" show-text />
+  <cc-color-picker default-value="#1677ff" size="sm" show-text />
+  <cc-color-picker default-value="#1677ff" show-text />
+  <cc-color-picker default-value="#1677ff" size="lg" show-text />
+  <cc-color-picker default-value="#1677ff" size="xl" show-text />
 </template>
 ```
 
@@ -163,7 +165,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ```vue
 <template>
-  <c-color-picker default-value="#1677ff" disabled show-text />
+  <cc-color-picker default-value="#1677ff" disabled show-text />
 </template>
 ```
 
@@ -171,7 +173,7 @@ const presets = [{ label: '主题色快选', colors: ['#1677ff', '#36ad6a', '#f7
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -185,14 +187,14 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="brand" label="品牌色" prop="brand">
-      <c-color-picker v-model="form.brand" show-text />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()">校验</c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="brand" label="品牌色" prop="brand">
+      <cc-color-picker v-model="form.brand" show-text />
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
+      <cc-button type="primary" @click="formRef?.validate()">校验</cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -206,7 +208,7 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 
 ```vue
 <template>
-  <c-color-picker default-value="#1677ff" show-text popup-append-to-body />
+  <cc-color-picker default-value="#1677ff" show-text popup-append-to-body />
 </template>
 ```
 
@@ -232,7 +234,7 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-color-picker v-model="value" :variant="variant" />
+  <cc-color-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -254,7 +256,7 @@ const value = ref('#1677ff')
 | defaultValue      | string                                                     | `#1677ff`                | 非受控初始 hex 值                                                           |
 | format            | `'hex' \| 'rgb' \| 'hsb'`                                  | `'hex'`                  | swatch 文本显示格式（不影响 v-model 输出）                                  |
 | disabled          | boolean                                                    | `false`                  | 是否禁用                                                                    |
-| size              | `'small' \| 'default' \| 'large'`                          | `'default'`              | trigger 尺寸                                                                |
+| size              | `xs / sm / md / lg / xl`                                   | `'default'`              | trigger 尺寸                                                                |
 | status            | `'' \| 'error' \| 'warning' \| 'success' \| 'validating'`  | `''`                     | 校验状态；置于 `FormItem` 时自动继承                                        |
 | showText          | boolean                                                    | `false`                  | 是否在 swatch 旁显示色值文本                                                |
 | disabledAlpha     | boolean                                                    | `false`                  | 关闭 alpha 滑块，强制 alpha=1，输出 6 位 hex                                |
@@ -297,3 +299,9 @@ const value = ref('#1677ff')
 | SV    | Arrow Up/Down            | 明度 ±1（Shift ±10）       |
 | Hue   | Arrow Right/Left/Up/Down | 色相 ±1（Shift ±10）       |
 | Alpha | Arrow Right/Left/Up/Down | 透明度 ±0.01（Shift ±0.1） |
+
+## 外观定制
+
+通过 `ui` 为 `root`、`trigger`、`popup` 添加类名。使用 `unstyled` 关闭默认装饰并保留结构。弹层挂到 body 时保留局部主题。
+
+尺寸支持 `xs`、`sm`、`md`、`lg`、`xl`，兼容 `small`、`default`、`large`。

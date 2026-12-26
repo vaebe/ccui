@@ -54,14 +54,14 @@ export default defineConfig({
 
 ```vue
 <template>
-  <c-form :model="form">
-    <c-form-item label="用户名">
+  <cc-form :model="form">
+    <cc-form-item label="用户名">
       <c-input v-model="form.username" />
-    </c-form-item>
-    <c-form-item>
+    </cc-form-item>
+    <cc-form-item>
       <c-button type="primary" @click="submit">提交</c-button>
-    </c-form-item>
-  </c-form>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 

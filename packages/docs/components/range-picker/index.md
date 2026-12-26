@@ -1,6 +1,8 @@
-# RangePicker 日期范围
+# CcRangePicker 日期范围
 
-选择一段连续的日期区间。双面板显示当前月与下一月，起 / 止两次点击完成选择，hover 期间高亮预览区间。复用 DatePicker 同款 dayjs 工具层与 `valueFormat` 三档。
+选择一段连续的日期区间。双面板显示当前月与下一月，起 / 止两次点击完成选择，hover 期间高亮预览区间。复用 CcDatePicker 同款 dayjs 工具层与 `valueFormat` 三档。
+
+可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
 
 ## 基本使用
 
@@ -16,7 +18,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" />
+  <cc-range-picker v-model="value" />
 </template>
 ```
 
@@ -36,7 +38,7 @@ const value = ref<[string, string] | null>(['2026-05-01', '2026-05-15'])
 </script>
 
 <template>
-  <c-range-picker v-model="value" />
+  <cc-range-picker v-model="value" />
 </template>
 ```
 
@@ -58,9 +60,9 @@ const c = ref<[number, number] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="a" format="YYYY/MM/DD" />
-  <c-range-picker v-model="b" value-format="date" />
-  <c-range-picker v-model="c" value-format="number" />
+  <cc-range-picker v-model="a" format="YYYY/MM/DD" />
+  <cc-range-picker v-model="b" value-format="date" />
+  <cc-range-picker v-model="c" value-format="number" />
 </template>
 ```
 
@@ -80,7 +82,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" />
+  <cc-range-picker v-model="value" />
 </template>
 ```
 
@@ -88,7 +90,7 @@ const value = ref<[string, string] | null>(null)
 
 ## 禁用日期
 
-`disabled-date(current: Dayjs) => boolean` 与 DatePicker 一致，对 start / end 都生效。
+`disabled-date(current: Dayjs) => boolean` 与 CcDatePicker 一致，对 start / end 都生效。
 
 :::demo
 
@@ -105,7 +107,7 @@ function disabledDate(current: Dayjs) {
 </script>
 
 <template>
-  <c-range-picker v-model="value" :disabled-date="disabledDate" />
+  <cc-range-picker v-model="value" :disabled-date="disabledDate" />
 </template>
 ```
 
@@ -135,7 +137,7 @@ function disabledEndDate(current: Dayjs) {
 </script>
 
 <template>
-  <c-range-picker v-model="value" :disabled-start-date="disabledStartDate" :disabled-end-date="disabledEndDate" />
+  <cc-range-picker v-model="value" :disabled-start-date="disabledStartDate" :disabled-end-date="disabledEndDate" />
 </template>
 ```
 
@@ -155,7 +157,7 @@ const value = ref<[string, string] | null>(['2026-05-09', '2026-05-15'])
 </script>
 
 <template>
-  <c-range-picker v-model="value" :disabled="[true, false]" />
+  <cc-range-picker v-model="value" :disabled="[true, false]" />
 </template>
 ```
 
@@ -175,7 +177,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" :allow-empty="[true, false]" />
+  <cc-range-picker v-model="value" :allow-empty="[true, false]" />
 </template>
 ```
 
@@ -193,7 +195,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" :placeholder="['Check-in', 'Check-out']" separator="→" />
+  <cc-range-picker v-model="value" :placeholder="['Check-in', 'Check-out']" separator="→" />
 </template>
 ```
 
@@ -211,9 +213,9 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" size="small" />
-  <c-range-picker v-model="value" />
-  <c-range-picker v-model="value" size="large" />
+  <cc-range-picker v-model="value" size="sm" />
+  <cc-range-picker v-model="value" />
+  <cc-range-picker v-model="value" size="lg" />
 </template>
 ```
 
@@ -221,7 +223,7 @@ const value = ref<[string, string] | null>(null)
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `CcFormItem` 的校验状态。
 
 :::demo
 
@@ -235,14 +237,14 @@ const rules = { vacation: [{ required: true, message: '请选择假期' }] }
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="vacation" label="假期" prop="vacation">
-      <c-range-picker v-model="form.vacation" />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="vacation" label="假期" prop="vacation">
+      <cc-range-picker v-model="form.vacation" />
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
+      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -262,7 +264,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" popup-append-to-body />
+  <cc-range-picker v-model="value" popup-append-to-body />
 </template>
 ```
 
@@ -282,7 +284,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-range-picker v-model="value" show-time />
+  <cc-range-picker v-model="value" show-time />
   <p>当前值：{{ value }}</p>
 </template>
 ```
@@ -306,7 +308,7 @@ const showTime = {
 </script>
 
 <template>
-  <c-range-picker v-model="value" :show-time="showTime" />
+  <cc-range-picker v-model="value" :show-time="showTime" />
 </template>
 ```
 
@@ -339,7 +341,7 @@ const presets = [
 </script>
 
 <template>
-  <c-range-picker v-model="value" :presets="presets" />
+  <cc-range-picker v-model="value" :presets="presets" />
 </template>
 ```
 
@@ -358,7 +360,7 @@ const presets = [{ label: '上次会议', value: ['2026-05-08 14:00:00', '2026-0
 </script>
 
 <template>
-  <c-range-picker v-model="value" show-time :presets="presets" />
+  <cc-range-picker v-model="value" show-time :presets="presets" />
 </template>
 ```
 
@@ -375,7 +377,7 @@ const presets = [{ label: '上次会议', value: ['2026-05-08 14:00:00', '2026-0
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-range-picker v-model="value" :variant="variant" />
+  <cc-range-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -401,8 +403,8 @@ const value = ref([])
 | disabled          | `boolean \| [boolean, boolean]`                            | `false`                   | 是否禁用；元组形态分别锁两端 input。两端都锁定时 clear 自动隐藏                                                                                                                                      |
 | allowEmpty        | `boolean \| [boolean, boolean]`                            | `false`                   | 是否允许该端为空；元组分别配置两端。两端都不允许时必须选完整范围才能 ok 提交                                                                                                                         |
 | clearable         | boolean                                                    | `true`                    | 是否显示清除按钮                                                                                                                                                                                     |
-| size              | `'small' \| 'default' \| 'large'`                          | `'default'`               | 输入框尺寸                                                                                                                                                                                           |
-| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                      | 校验状态；置于 `FormItem` 时自动继承                                                                                                                                                                 |
+| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'`                          | `'default'`               | 输入框尺寸                                                                                                                                                                                           |
+| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                      | 校验状态；置于 `CcFormItem` 时自动继承                                                                                                                                                                 |
 | disabledDate      | `(current: Dayjs) => boolean`                              | --                        | 不可选日期回调，对 start / end 都生效                                                                                                                                                                |
 | disabledStartDate | `(current: Dayjs) => boolean`                              | --                        | 仅作用于起始侧（phase=start），优先级高于 `disabledDate`                                                                                                                                             |
 | disabledEndDate   | `(current: Dayjs) => boolean`                              | --                        | 仅作用于结束侧（phase=end），优先级高于 `disabledDate`                                                                                                                                               |
@@ -430,7 +432,7 @@ const value = ref([])
 ## 已知限制（未交付）
 
 - **日期网格键盘导航**：输入框已支持 Enter / ArrowDown 打开、Escape 关闭与焦点恢复；日期格之间的方向键移动和 Enter 选中尚未实现。
-- **响应式单面板**：移动端 PC 双面板会溢出，自动切单面板留给后续。
+- **响应式单面板**：窄屏下双面板可横向滚动，暂不自动切换为单面板。
 
 ## 语义化 DOM
 

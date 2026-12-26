@@ -1,3 +1,5 @@
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
+import { useConfig } from '../../config-provider/src/config-provider'
 import type { Placement } from '@floating-ui/vue'
 import type { CSSProperties, VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
@@ -24,7 +26,7 @@ import {
   watch,
 } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconWithFallback } from '../../shared/hooks/use-icon'
+import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { DEFAULT_COLOR_HEX, hexToRgb, hsvToRgb, rgbToHex, rgbToHsv, rgbToString } from '../../shared/utils/color'
 import { colorPickerProps } from './color-picker-types'
@@ -45,10 +47,11 @@ function clamp01(n: number): number {
 }
 
 export default defineComponent({
-  name: 'CColorPicker',
+  name: 'CcColorPicker',
   props: colorPickerProps,
   emits: ['update:modelValue', 'change', 'open-change'],
   setup(props: ColorPickerProps, { emit, slots }) {
+    const cfg = useConfig()
     const ns = useNamespace('color-picker')
     const uid = getCurrentInstance()?.uid ?? 0
     const popupId = `ccui-color-picker-popup-${uid}`
@@ -403,7 +406,7 @@ export default defineComponent({
         return (
           <div
             ref={(el: any) => (rootRef.value = el as HTMLElement)}
-            class={[ns.e('trigger-custom'), props.classNames?.trigger]}
+            class={[ns.e('trigger-custom'), props.ui?.trigger, props.classNames?.trigger]}
             style={props.styles?.trigger}
             onClick={togglePopup}
             onKeydown={onCustomTriggerKeydown}
@@ -433,7 +436,7 @@ export default defineComponent({
           <button
             ref={(el: any) => (rootRef.value = el as HTMLElement)}
             type="button"
-            class={[triggerCls, props.classNames?.trigger]}
+            class={[triggerCls, props.ui?.trigger, props.classNames?.trigger]}
             style={props.styles?.trigger}
             disabled={props.disabled}
             aria-label={`选择颜色，当前 ${displayText.value}`}
@@ -449,7 +452,7 @@ export default defineComponent({
           </button>
           {props.allowClear && !props.disabled && (
             <button type="button" class={ns.e('clear')} onClick={handleClear} aria-label="清空颜色">
-              {renderIconWithFallback(slots.clearIcon, props.clearIcon, 'mdi:close-circle')}
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? <CloseCircle />)}
             </button>
           )}
         </div>
@@ -680,8 +683,10 @@ export default defineComponent({
           <Transition name={props.transitionName} appear>
             <div
               ref={popupRef}
+              {...cfg.scopeAttrs}
+              data-unstyled={props.unstyled || undefined}
               id={popupId}
-              class={[popupCls, props.classNames?.popup]}
+              class={[popupCls, props.ui?.popup, props.classNames?.popup]}
               style={[floatingStyles.value, props.styles?.popup] as any}
               role="dialog"
               aria-label="选择颜色"
@@ -698,10 +703,13 @@ export default defineComponent({
     return () => (
       <div
         ref={interactionRef}
+        data-unstyled={props.unstyled || undefined}
         class={[
           ns.b(),
+          props.ui?.root,
+          ns.m(props.size),
           props.disabled ? ns.is('disabled') : '',
-          props.variant ? ns.m(`variant-${props.variant}`) : '',
+          !props.unstyled && props.variant ? ns.m(`variant-${props.variant}`) : '',
           props.classNames?.root,
         ]}
         style={props.styles?.root}

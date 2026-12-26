@@ -4,7 +4,7 @@ import { CcAlert } from '@ccui/alert'
 import { Avatar } from '@ccui/avatar'
 import { Badge } from '@ccui/badge'
 import { BadgeRibbon } from '@ccui/badge-ribbon'
-import { BorderBeam } from '@ccui/border-beam'
+import { CcBorderBeam } from '@ccui/border-beam'
 import { CcBreadcrumb, CcBreadcrumbItem } from '@ccui/breadcrumb'
 import { CcButton, CcButtonGroup } from '@ccui/button'
 import { CcButton3d } from '@ccui/button-3d'
@@ -29,7 +29,7 @@ import { CcSteps } from '@ccui/steps'
 import { Tag } from '@ccui/tag'
 import { Timeline, TimelineItem } from '@ccui/timeline'
 import { CcLink, CcParagraph, CcText, CcTitle, CcTypography } from '@ccui/typography'
-import { Watermark } from '@ccui/watermark'
+import { CcWatermark } from '@ccui/watermark'
 
 const buttonClicks = ref(0)
 const alertCloses = ref(0)
@@ -65,20 +65,20 @@ function widenBorderBeamHost(): void {
       <Avatar name="Ada Lovelace" :width="48" :height="48" />
       <Badge :count="120"><span>Inbox</span></Badge>
       <BadgeRibbon text="Featured" placement="end"><div>Ribbon content</div></BadgeRibbon>
-      <BorderBeam color="#1677ff"><div>Beam content</div></BorderBeam>
-      <BorderBeam as-child :count="3" border-width="2px">
+      <cc-border-beam color="#1677ff"><div>Beam content</div></cc-border-beam>
+      <cc-border-beam as-child :count="3" border-width="2px">
         <div
           data-testid="border-beam-child-host"
           style="position: relative; overflow: hidden; border: 2px solid transparent; border-radius: 12px 12px 0 0"
         >
           Clipped beam content
         </div>
-      </BorderBeam>
+      </cc-border-beam>
       <div class="border-beam-dynamic-wrap" data-testid="border-beam-dynamic-wrap">
         <button type="button" @click="widenBorderBeamHost">Widen beam border</button>
-        <BorderBeam as-child>
+        <cc-border-beam as-child>
           <div class="border-beam-dynamic-host" data-testid="border-beam-dynamic-host">Dynamic beam content</div>
-        </BorderBeam>
+        </cc-border-beam>
       </div>
       <Tag v-if="!tagClosed" color="success" closable @close="tagClosed = true">Stable</Tag>
     </section>
@@ -176,7 +176,7 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section id="display-target" data-testid="display-watermark">
-      <Watermark content="CCUI E2E"><div>Protected document</div></Watermark>
+      <cc-watermark content="CCUI E2E"><div>Protected document</div></cc-watermark>
     </section>
   </section>
 </template>

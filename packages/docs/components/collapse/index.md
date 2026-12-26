@@ -318,24 +318,24 @@ const form = reactive({
 <template>
   <c-collapse v-model="v">
     <c-collapse-item name="basic" title="基础信息">
-      <c-form :model="form" label-width="80px">
-        <c-form-item label="名称" prop="name">
+      <cc-form :model="form" label-width="80px">
+        <cc-form-item label="名称" prop="name">
           <c-input v-model="form.name" placeholder="请输入" />
-        </c-form-item>
-        <c-form-item label="邮箱" prop="email">
+        </cc-form-item>
+        <cc-form-item label="邮箱" prop="email">
           <c-input v-model="form.email" placeholder="example@x.com" />
-        </c-form-item>
-      </c-form>
+        </cc-form-item>
+      </cc-form>
     </c-collapse-item>
     <c-collapse-item name="advanced" title="高级配置（默认收起）">
-      <c-form :model="form" label-width="80px">
-        <c-form-item label="Webhook" prop="webhook">
+      <cc-form :model="form" label-width="80px">
+        <cc-form-item label="Webhook" prop="webhook">
           <c-input v-model="form.webhook" placeholder="https://..." />
-        </c-form-item>
-        <c-form-item label="重试次数" prop="retryLimit">
+        </cc-form-item>
+        <cc-form-item label="重试次数" prop="retryLimit">
           <c-input-number v-model="form.retryLimit" :min="0" :max="10" />
-        </c-form-item>
-      </c-form>
+        </cc-form-item>
+      </cc-form>
     </c-collapse-item>
   </c-collapse>
 </template>

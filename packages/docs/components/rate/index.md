@@ -1,4 +1,4 @@
-# Rate 评分
+# CcRate 评分
 
 等级评估。
 
@@ -20,7 +20,7 @@ const value = ref(3)
 </script>
 
 <template>
-  <c-rate v-model="value" />
+  <cc-rate v-model="value" />
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">当前：{{ value }} 星</span>
 </template>
 ```
@@ -40,7 +40,7 @@ const value = ref(3.5)
 </script>
 
 <template>
-  <c-rate v-model="value" :read-only="true" :allow-half="true" />
+  <cc-rate v-model="value" :read-only="true" :allow-half="true" />
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">{{ value }} 分</span>
 </template>
 ```
@@ -60,7 +60,7 @@ const value = ref(2.5)
 </script>
 
 <template>
-  <c-rate v-model="value" :allow-half="true" />
+  <cc-rate v-model="value" :allow-half="true" />
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">{{ value }}</span>
 </template>
 ```
@@ -83,15 +83,15 @@ const v10 = ref(8)
 
 <template>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="v5" :count="5" />
+    <cc-rate v-model="v5" :count="5" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">5 分制：{{ v5 }}</span>
   </div>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="v7" :count="7" />
+    <cc-rate v-model="v7" :count="7" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">7 分制：{{ v7 }}</span>
   </div>
   <div>
-    <c-rate v-model="v10" :count="10" />
+    <cc-rate v-model="v10" :count="10" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">10 分制：{{ v10 }}</span>
   </div>
 </template>
@@ -116,19 +116,19 @@ const v4 = ref(2)
 
 <template>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="v1" color="#fadb14" />
+    <cc-rate v-model="v1" color="#fadb14" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">金色（默认风）</span>
   </div>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="v2" color="#fa541c" />
+    <cc-rate v-model="v2" color="#fa541c" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">橙红</span>
   </div>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="v3" color="#52c41a" />
+    <cc-rate v-model="v3" color="#52c41a" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">绿（好评向）</span>
   </div>
   <div>
-    <c-rate v-model="v4" color="#722ed1" />
+    <cc-rate v-model="v4" color="#722ed1" />
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">紫（品牌向）</span>
   </div>
 </template>
@@ -151,11 +151,11 @@ const letter = ref(2)
 
 <template>
   <div style="margin-bottom: 12px">
-    <c-rate v-model="heart" color="#eb2f96">❤</c-rate>
+    <cc-rate v-model="heart" color="#eb2f96">❤</cc-rate>
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">心形评分</span>
   </div>
   <div>
-    <c-rate v-model="letter" color="#1677ff" :count="5">A</c-rate>
+    <cc-rate v-model="letter" color="#1677ff" :count="5">A</cc-rate>
     <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">字母分级</span>
   </div>
 </template>
@@ -178,11 +178,11 @@ const text = computed(() => (value.value > 0 ? desc[value.value - 1] : '请评�
 </script>
 
 <template>
-  <c-rate v-model="value">
+  <cc-rate v-model="value">
     <template #info="info">
       <span style="margin-inline-start: 12px; color: var(--ccui-color-text-tertiary)">{{ info }} / 5</span>
     </template>
-  </c-rate>
+  </cc-rate>
   <div style="margin-top: 8px; font-size: 13px; color: var(--ccui-color-text-secondary)">{{ text }}</div>
 </template>
 ```
@@ -208,7 +208,7 @@ function onChange(v) {
 </script>
 
 <template>
-  <c-rate v-model="value" @change="onChange" />
+  <cc-rate v-model="value" @change="onChange" />
   <ul style="margin-top: 8px; color: var(--ccui-color-text-secondary); font-size: 12px">
     <li v-for="l in log" :key="l">{{ l }}</li>
   </ul>
@@ -230,9 +230,9 @@ const value = ref(4)
 </script>
 
 <template>
-  <c-rate v-model="value" :allow-half="true" />
-  <c-button style="margin-inline-start: 12px" @click="value = 0">清零</c-button>
-  <c-button style="margin-inline-start: 8px" type="primary" @click="value = 5">满分</c-button>
+  <cc-rate v-model="value" :allow-half="true" />
+  <cc-button style="margin-inline-start: 12px" @click="value = 0">清零</cc-button>
+  <cc-button style="margin-inline-start: 8px" type="primary" @click="value = 5">满分</cc-button>
 </template>
 ```
 
@@ -240,7 +240,7 @@ const value = ref(4)
 
 ## 在表单中使用
 
-评分通常作为表单字段；与 `<c-form>` 协议无差异。
+评分通常作为表单字段；与 `<cc-form>` 协议无差异。
 
 :::demo
 
@@ -255,17 +255,17 @@ function submit() {
 </script>
 
 <template>
-  <c-form :model="form" label-width="80px" style="max-width: 480px">
-    <c-form-item label="评分" name="score">
-      <c-rate v-model="form.score" :allow-half="true" />
-    </c-form-item>
-    <c-form-item label="评论" name="comment">
-      <c-input v-model="form.comment" placeholder="说点什么吧（可选）" />
-    </c-form-item>
-    <c-form-item>
-      <c-button type="primary" :disabled="form.score === 0" @click="submit">提交</c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form :model="form" label-width="80px" style="max-width: 480px">
+    <cc-form-item label="评分" name="score">
+      <cc-rate v-model="form.score" :allow-half="true" />
+    </cc-form-item>
+    <cc-form-item label="评论" name="comment">
+      <cc-input v-model="form.comment" placeholder="说点什么吧（可选）" />
+    </cc-form-item>
+    <cc-form-item>
+      <cc-button type="primary" :disabled="form.score === 0" @click="submit">提交</cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -290,22 +290,22 @@ const service = ref(4.5)
   <div style="display: grid; gap: 8px; max-width: 360px">
     <div style="display: flex; align-items: center">
       <span style="width: 80px; color: var(--ccui-color-text-secondary)">综合：</span>
-      <c-rate v-model="overall" :read-only="true" :allow-half="true" />
+      <cc-rate v-model="overall" :read-only="true" :allow-half="true" />
       <span style="margin-inline-start: 12px; color: #faad14; font-weight: 600">{{ overall }}</span>
     </div>
     <div style="display: flex; align-items: center">
       <span style="width: 80px; color: var(--ccui-color-text-secondary)">描述：</span>
-      <c-rate v-model="desc" :read-only="true" />
+      <cc-rate v-model="desc" :read-only="true" />
       <span style="margin-inline-start: 12px; color: #faad14">{{ desc }}</span>
     </div>
     <div style="display: flex; align-items: center">
       <span style="width: 80px; color: var(--ccui-color-text-secondary)">物流：</span>
-      <c-rate v-model="speed" :read-only="true" />
+      <cc-rate v-model="speed" :read-only="true" />
       <span style="margin-inline-start: 12px; color: #faad14">{{ speed }}</span>
     </div>
     <div style="display: flex; align-items: center">
       <span style="width: 80px; color: var(--ccui-color-text-secondary)">服务：</span>
-      <c-rate v-model="service" :read-only="true" :allow-half="true" />
+      <cc-rate v-model="service" :read-only="true" :allow-half="true" />
       <span style="margin-inline-start: 12px; color: #faad14">{{ service }}</span>
     </div>
   </div>
@@ -338,3 +338,7 @@ const service = ref(4.5)
 | ------- | ------- | ------------------------------------------------ |
 | default | —       | 替代默认星形 icon（接受字符串 / SVG / 单字符等） |
 | info    | `value` | 评分右侧自定义描述区域，作用域为当前选中值       |
+
+## 外观定制
+
+通过 `ui` 为 `root`、`icon`、`info` 添加类名。使用 `unstyled` 关闭默认装饰并保留结构。设置 `disabled` 后鼠标和键盘均无法改分，评分项退出 Tab 顺序。

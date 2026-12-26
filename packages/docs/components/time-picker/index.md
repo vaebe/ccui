@@ -1,6 +1,8 @@
-# TimePicker 时间选择框
+# CcTimePicker 时间选择框
 
 输入或选择时间的控件。三列（时 / 分 / 秒）滚动选择，可控制各列显示与步长，支持 `disabledHours` / `disabledMinutes` / `disabledSeconds` 屏蔽，支持 `showNow` 与 `showOk` 控制 footer 行为。
+
+可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
 
 ## 基本使用
 
@@ -16,7 +18,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" />
+  <cc-time-picker v-model="value" />
 </template>
 ```
 
@@ -36,7 +38,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" :show-ok="false" :show-now="false" />
+  <cc-time-picker v-model="value" :show-ok="false" :show-now="false" />
 </template>
 ```
 
@@ -62,9 +64,9 @@ const c = ref<number | null>(null)
 </script>
 
 <template>
-  <c-time-picker v-model="a" format="HH:mm" :show-second="false" />
-  <c-time-picker v-model="b" value-format="date" />
-  <c-time-picker v-model="c" value-format="number" />
+  <cc-time-picker v-model="a" format="HH:mm" :show-second="false" />
+  <cc-time-picker v-model="b" value-format="date" />
+  <cc-time-picker v-model="c" value-format="number" />
 </template>
 ```
 
@@ -86,7 +88,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" :minute-step="5" :second-step="15" />
+  <cc-time-picker v-model="value" :minute-step="5" :second-step="15" />
 </template>
 ```
 
@@ -115,7 +117,7 @@ function disabledMinutes(h: number) {
 </script>
 
 <template>
-  <c-time-picker v-model="value" :disabled-hours="disabledHours" :disabled-minutes="disabledMinutes" />
+  <cc-time-picker v-model="value" :disabled-hours="disabledHours" :disabled-minutes="disabledMinutes" />
 </template>
 ```
 
@@ -136,8 +138,8 @@ const onlyHour = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="onlyHourMinute" format="HH:mm" :show-second="false" />
-  <c-time-picker v-model="onlyHour" format="HH" :show-minute="false" :show-second="false" />
+  <cc-time-picker v-model="onlyHourMinute" format="HH:mm" :show-second="false" />
+  <cc-time-picker v-model="onlyHour" format="HH" :show-minute="false" :show-second="false" />
 </template>
 ```
 
@@ -155,9 +157,9 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" size="small" placeholder="small" />
-  <c-time-picker v-model="value" placeholder="default" />
-  <c-time-picker v-model="value" size="large" placeholder="large" />
+  <cc-time-picker v-model="value" size="sm" placeholder="small" />
+  <cc-time-picker v-model="value" placeholder="default" />
+  <cc-time-picker v-model="value" size="lg" placeholder="large" />
 </template>
 ```
 
@@ -165,7 +167,7 @@ const value = ref('')
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `CcFormItem` 的校验状态。
 
 :::demo
 
@@ -179,14 +181,14 @@ const rules = { meeting: [{ required: true, message: '请选择会议时间' }] 
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="meeting" label="会议时间" prop="meeting">
-      <c-time-picker v-model="form.meeting" />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="meeting" label="会议时间" prop="meeting">
+      <cc-time-picker v-model="form.meeting" />
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
+      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -206,7 +208,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" popup-append-to-body />
+  <cc-time-picker v-model="value" popup-append-to-body />
 </template>
 ```
 
@@ -226,7 +228,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" use-12-hours />
+  <cc-time-picker v-model="value" use-12-hours />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
@@ -252,7 +254,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-time-picker v-model="value" />
+  <cc-time-picker v-model="value" />
 </template>
 ```
 
@@ -272,7 +274,7 @@ const value = ref('14:30:45')
 </script>
 
 <template>
-  <c-time-picker v-model="value" />
+  <cc-time-picker v-model="value" />
 </template>
 ```
 
@@ -289,7 +291,7 @@ const value = ref('14:30:45')
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-time-picker v-model="value" :variant="variant" />
+  <cc-time-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -318,13 +320,13 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 </script>
 
 <template>
-  <c-time-picker v-model="value">
+  <cc-time-picker v-model="value">
     <template #cell="{ value: v, type, label }">
       <span :class="['my-time-cell', type === 'hour' && BIZ_HOURS.has(v) ? 'my-time-cell--biz' : '']">
         {{ label }}
       </span>
     </template>
-  </c-time-picker>
+  </cc-time-picker>
 </template>
 
 <style scoped>
@@ -350,8 +352,8 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 | placeholder       | string                                                     | `请选择时间`            | 占位文案                                                                                                   |
 | disabled          | boolean                                                    | `false`                 | 是否禁用                                                                                                   |
 | clearable         | boolean                                                    | `true`                  | 是否显示清除按钮                                                                                           |
-| size              | `'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                                                 |
-| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `FormItem` 时自动继承                                                                       |
+| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                                                 |
+| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                       |
 | placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`          | 浮层方位                                                                                                   |
 | popupClassName    | string                                                     | --                      | 浮层根元素自定义 class                                                                                     |
 | popupAppendToBody | boolean                                                    | `false`                 | 是否把浮层 Teleport 到 `document.body`                                                                     |
@@ -391,13 +393,12 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 | clearIcon  | --                                                                                                                         | 自定义清除图标                                             |
 | suffixIcon | --                                                                                                                         | 自定义时钟图标                                             |
 
-## 范围选择 TimeRangePicker
+## 范围选择 CcTimeRangePicker
 
-时间区间选择请使用独立的 [`TimeRangePicker`](/components/time-range-picker/) 组件，`v-model` 是 `[start, end]` 元组，两端各自独立的 `disabled` / `allowEmpty` / `placeholder`。
+时间区间选择请使用独立的 [`CcTimeRangePicker`](/components/time-range-picker/) 组件，`v-model` 是 `[start, end]` 元组，两端各自独立的 `disabled` / `allowEmpty` / `placeholder`。
 
 ## 已知限制（未交付）
 
-- **showTime 嵌入 DatePicker**：DatePicker 推到 90% 时一并接通。
 - **滚轮 snap**：打开时已可自动滚动到选中项（见上文 "自动滚动到选中"），但鼠标滚轮 / 触控板的 snap-to-cell 吸附交互暂未实现，留给后续。
 
 ## 语义化 DOM

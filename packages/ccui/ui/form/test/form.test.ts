@@ -1,17 +1,19 @@
+import type { FormListOperation, FormListField } from '../index'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
-import { Icon as IconifyIcon } from '@iconify/vue'
+import { CheckCircle } from '@vaebe/ccui-icons/icons/check-circle'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { defineComponent, h, nextTick, reactive, ref } from 'vue'
-import { Form, FormItem, FormList, FormProvider } from '../index'
-import { Input } from '../../input'
+import { CcForm, CcFormItem, CcFormList, CcFormProvider } from '../index'
+import { CcInput } from '../../input'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const formNs = useNamespace('form', true)
 const itemNs = useNamespace('form-item', true)
 
 function getFormVm(wrapper: VueWrapper) {
-  return wrapper.findComponent(Form).vm.$.exposed as {
+  return wrapper.findComponent(CcForm).vm.$.exposed as {
     validate: () => Promise<boolean>
     validateField: (prop: string | string[]) => Promise<boolean>
     resetFields: (prop?: string | string[]) => void
@@ -21,25 +23,45 @@ function getFormVm(wrapper: VueWrapper) {
 }
 
 describe('form', () => {
+  it('styles individual field parts and keeps validation active without default visuals', async () => {
+    const wrapper = mount(CcForm, {
+      props: { model: { name: '' }, ui: { root: 'custom-form' }, unstyled: true },
+      slots: {
+        default: () =>
+          h(CcFormItem, {
+            name: 'name',
+            label: 'Name',
+            required: true,
+            ui: { root: 'custom-item', label: 'custom-label', message: 'custom-error' },
+          }),
+      },
+    })
+    expect(await getFormVm(wrapper).validate()).toBe(false)
+    expect(wrapper.get('form.custom-form').attributes('data-unstyled')).toBeDefined()
+    expect(wrapper.get('.custom-item').attributes('data-unstyled')).toBeDefined()
+    expect(wrapper.get('.custom-label').text()).toBe('Name')
+    expect(wrapper.get('.custom-error').attributes('role')).toBe('alert')
+  })
+
   it('renders labels, required mark, and layout classes', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         labelWidth: 96,
         labelPosition: 'left',
       },
       slots: {
-        default: () => h(FormItem, { label: 'Name', name: 'name', required: true }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Name', name: 'name', required: true }, () => h('input')),
       },
     })
 
     expect(wrapper.classes()).toContain(formNs.m('label-left').slice(1))
     expect(wrapper.find(itemNs.e('label')).attributes('style')).toContain('width: 96px')
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('required').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('required').slice(1))
   })
 
   it('validates required, pattern, and size rules', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '', code: 'ab' },
         rules: {
@@ -49,8 +71,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { label: 'Name', name: 'name' }, () => h('input')),
-          h(FormItem, { label: 'Code', name: 'code' }, () => h('input')),
+          h(CcFormItem, { label: 'Name', name: 'name' }, () => h('input')),
+          h(CcFormItem, { label: 'Code', name: 'code' }, () => h('input')),
         ],
       },
     })
@@ -67,7 +89,7 @@ describe('form', () => {
   it('supports async custom validators', async () => {
     const validator = vi.fn(async (_rule, value: string) => value === 'ok' || 'Value must be ok')
     const model = reactive({ status: 'bad' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         rules: {
@@ -75,7 +97,7 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'status' }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'status' }, () => h('input')),
       },
     })
 
@@ -89,7 +111,7 @@ describe('form', () => {
   })
 
   it('validates a single field and clears selected validation state', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '', age: '' },
         rules: {
@@ -99,8 +121,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'name' }, () => h('input')),
-          h(FormItem, { name: 'age' }, () => h('input')),
+          h(CcFormItem, { name: 'name' }, () => h('input')),
+          h(CcFormItem, { name: 'age' }, () => h('input')),
         ],
       },
     })
@@ -116,10 +138,10 @@ describe('form', () => {
 
   it('resets fields back to their initial values', async () => {
     const model = reactive({ user: { name: 'Initial' } })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model },
       slots: {
-        default: () => h(FormItem, { name: 'user.name' }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'user.name' }, () => h('input')),
       },
     })
 
@@ -132,7 +154,7 @@ describe('form', () => {
 
   it('filters validation rules by trigger from captured native events', async () => {
     const model = reactive({ email: '' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         rules: {
@@ -143,7 +165,7 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'email' }, () => h('input', { value: model.email })),
+        default: () => h(CcFormItem, { name: 'email' }, () => h('input', { value: model.email })),
       },
     })
 
@@ -157,7 +179,7 @@ describe('form', () => {
   })
 
   it('emits submit with validation result', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         rules: {
@@ -165,7 +187,7 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'name' }, () => h('button', { type: 'submit' }, 'Submit')),
+        default: () => h(CcFormItem, { name: 'name' }, () => h('button', { type: 'submit' }, 'Submit')),
       },
     })
 
@@ -178,7 +200,7 @@ describe('form', () => {
 
   it('supports name path arrays, initial values, and custom validate messages', async () => {
     const model = reactive<{ users?: Array<{ email?: string }> }>({})
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         initialValues: { users: [{ email: 'initial@example.com' }] },
@@ -190,7 +212,7 @@ describe('form', () => {
       },
       slots: {
         default: () =>
-          h(FormItem, { label: 'Email', name: ['users', 0, 'email'], rules: { type: 'email' } }, () => h('input')),
+          h(CcFormItem, { label: 'Email', name: ['users', 0, 'email'], rules: { type: 'email' } }, () => h('input')),
       },
     })
 
@@ -207,13 +229,13 @@ describe('form', () => {
 
   it('revalidates fields when dependencies change', async () => {
     const model = reactive({ password: 'one', confirm: 'one' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model },
       slots: {
         default: () => [
-          h(FormItem, { name: 'password' }, () => h('input')),
+          h(CcFormItem, { name: 'password' }, () => h('input')),
           h(
-            FormItem,
+            CcFormItem,
             {
               name: 'confirm',
               dependencies: ['password'],
@@ -240,7 +262,7 @@ describe('form', () => {
     const scrollIntoView = vi.fn()
     Element.prototype.scrollIntoView = scrollIntoView
 
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         layout: 'vertical',
@@ -249,11 +271,11 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { label: 'Name', name: 'name', rules: { required: true }, extra: 'Visible hint' }, () =>
+          h(CcFormItem, { label: 'Name', name: 'name', rules: { required: true }, extra: 'Visible hint' }, () =>
             h('input'),
           ),
-          h(FormItem, { label: 'Nickname', name: 'nickname', hidden: true }, () => h('input')),
-          h(FormItem, { name: 'raw', noStyle: true }, () => h('input')),
+          h(CcFormItem, { label: 'Nickname', name: 'nickname', hidden: true }, () => h('input')),
+          h(CcFormItem, { name: 'raw', noStyle: true }, () => h('input')),
         ],
       },
     })
@@ -261,38 +283,38 @@ describe('form', () => {
     await nextTick()
     expect(wrapper.classes()).toContain(formNs.m('vertical').slice(1))
     expect(wrapper.find(itemNs.e('extra')).text()).toBe('Visible hint')
-    expect(wrapper.findAllComponents(FormItem)[1].classes()).toContain(itemNs.m('hidden').slice(1))
-    expect(wrapper.findAllComponents(FormItem)[2].classes()).toContain(itemNs.m('no-style').slice(1))
+    expect(wrapper.findAllComponents(CcFormItem)[1].classes()).toContain(itemNs.m('hidden').slice(1))
+    expect(wrapper.findAllComponents(CcFormItem)[2].classes()).toContain(itemNs.m('no-style').slice(1))
 
     await expect(getFormVm(wrapper).validate()).resolves.toBe(false)
     expect(scrollIntoView).toHaveBeenCalled()
   })
 
   it('renders top label position without fixed label width', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         labelWidth: 120,
         labelPosition: 'top',
       },
       slots: {
-        default: () => h(FormItem, { label: 'Name', name: 'name' }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Name', name: 'name' }, () => h('input')),
       },
     })
 
     expect(wrapper.classes()).toContain(formNs.m('label-top').slice(1))
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('top').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('top').slice(1))
     expect(wrapper.find(itemNs.e('label')).attributes('style')).toBeUndefined()
   })
 
   it('renders inline layout class', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { keyword: '' },
         layout: 'inline',
       },
       slots: {
-        default: () => h(FormItem, { label: 'Keyword', name: 'keyword' }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Keyword', name: 'keyword' }, () => h('input')),
       },
     })
 
@@ -300,27 +322,27 @@ describe('form', () => {
   })
 
   it('supports disabling required mark from form', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         requiredMark: false,
       },
       slots: {
-        default: () => h(FormItem, { label: 'Name', name: 'name', required: true }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Name', name: 'name', required: true }, () => h('input')),
       },
     })
 
-    expect(wrapper.findComponent(FormItem).classes()).not.toContain(itemNs.m('required').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).not.toContain(itemNs.m('required').slice(1))
   })
 
   it('renders optional mark for non-required fields', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { nickname: '' },
         requiredMark: 'optional',
       },
       slots: {
-        default: () => h(FormItem, { label: 'Nickname', name: 'nickname' }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Nickname', name: 'nickname' }, () => h('input')),
       },
     })
 
@@ -328,15 +350,15 @@ describe('form', () => {
   })
 
   it('supports form and item colon configuration', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { first: '', second: '' },
         colon: false,
       },
       slots: {
         default: () => [
-          h(FormItem, { label: 'First', name: 'first' }, () => h('input')),
-          h(FormItem, { label: 'Second', name: 'second', colon: true }, () => h('input')),
+          h(CcFormItem, { label: 'First', name: 'first' }, () => h('input')),
+          h(CcFormItem, { label: 'Second', name: 'second', colon: true }, () => h('input')),
         ],
       },
     })
@@ -347,12 +369,12 @@ describe('form', () => {
   })
 
   it('forwards htmlFor to the label', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { email: '' },
       },
       slots: {
-        default: () => h(FormItem, { label: 'Email', name: 'email', htmlFor: 'email-input' }, () => h('input')),
+        default: () => h(CcFormItem, { label: 'Email', name: 'email', htmlFor: 'email-input' }, () => h('input')),
       },
     })
 
@@ -360,29 +382,29 @@ describe('form', () => {
   })
 
   it('uses external validateStatus and help text', () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { email: '' },
       },
       slots: {
         default: () =>
-          h(FormItem, { label: 'Email', name: 'email', validateStatus: 'error', help: 'External error' }, () =>
+          h(CcFormItem, { label: 'Email', name: 'email', validateStatus: 'error', help: 'External error' }, () =>
             h('input'),
           ),
       },
     })
 
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('error').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('error').slice(1))
     expect(wrapper.find(itemNs.e('message')).text()).toBe('External error')
   })
 
-  it('associates an Input with its label and validation message', () => {
-    const wrapper = mount(Form, {
+  it('associates an CcInput with its label and validation message', () => {
+    const wrapper = mount(CcForm, {
       props: { model: { email: '' } },
       slots: {
         default: () =>
-          h(FormItem, { label: 'Email', name: 'email', htmlFor: 'email-input', help: 'Use a work email' }, () =>
-            h(Input, { id: 'email-input' }),
+          h(CcFormItem, { label: 'Email', name: 'email', htmlFor: 'email-input', help: 'Use a work email' }, () =>
+            h(CcInput, { id: 'email-input' }),
           ),
       },
     })
@@ -395,7 +417,7 @@ describe('form', () => {
   })
 
   it('clears validation state for all fields', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '', age: '' },
         rules: {
@@ -405,8 +427,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'name' }, () => h('input')),
-          h(FormItem, { name: 'age' }, () => h('input')),
+          h(CcFormItem, { name: 'name' }, () => h('input')),
+          h(CcFormItem, { name: 'age' }, () => h('input')),
         ],
       },
     })
@@ -422,12 +444,12 @@ describe('form', () => {
 
   it('resets only selected fields', async () => {
     const model = reactive({ name: 'Initial', age: '18' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model },
       slots: {
         default: () => [
-          h(FormItem, { name: 'name' }, () => h('input')),
-          h(FormItem, { name: 'age' }, () => h('input')),
+          h(CcFormItem, { name: 'name' }, () => h('input')),
+          h(CcFormItem, { name: 'age' }, () => h('input')),
         ],
       },
     })
@@ -442,7 +464,7 @@ describe('form', () => {
   })
 
   it('validates multiple selected fields', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '', age: '', city: '' },
         rules: {
@@ -453,9 +475,9 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'name' }, () => h('input')),
-          h(FormItem, { name: 'age' }, () => h('input')),
-          h(FormItem, { name: 'city' }, () => h('input')),
+          h(CcFormItem, { name: 'name' }, () => h('input')),
+          h(CcFormItem, { name: 'age' }, () => h('input')),
+          h(CcFormItem, { name: 'city' }, () => h('input')),
         ],
       },
     })
@@ -466,7 +488,7 @@ describe('form', () => {
   })
 
   it('emits submit with true when validation passes', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: 'Ready' },
         rules: {
@@ -474,7 +496,7 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'name' }, () => h('button', { type: 'submit' }, 'Submit')),
+        default: () => h(CcFormItem, { name: 'name' }, () => h('button', { type: 'submit' }, 'Submit')),
       },
     })
 
@@ -486,12 +508,12 @@ describe('form', () => {
   })
 
   it('returns true for fields without prop or rules', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
       },
       slots: {
-        default: () => [h(FormItem, null, () => h('input')), h(FormItem, { name: 'name' }, () => h('input'))],
+        default: () => [h(CcFormItem, null, () => h('input')), h(CcFormItem, { name: 'name' }, () => h('input'))],
       },
     })
 
@@ -500,7 +522,7 @@ describe('form', () => {
   })
 
   it('merges form rules and item rules', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { code: 'ab' },
         rules: {
@@ -508,7 +530,7 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'code', rules: { min: 3, message: 'Too short' } }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'code', rules: { min: 3, message: 'Too short' } }, () => h('input')),
       },
     })
 
@@ -521,13 +543,13 @@ describe('form', () => {
     const rules = reactive({
       name: { required: true, message: 'Missing name' },
     })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         rules,
       },
       slots: {
-        default: () => h(FormItem, { name: 'name' }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'name' }, () => h('input')),
       },
     })
 
@@ -540,14 +562,14 @@ describe('form', () => {
   })
 
   it('keeps validation state when validateOnRuleChange is false', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
         rules: { name: { required: true, message: 'Missing name' } },
         validateOnRuleChange: false,
       },
       slots: {
-        default: () => h(FormItem, { name: 'name' }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'name' }, () => h('input')),
       },
     })
 
@@ -558,7 +580,7 @@ describe('form', () => {
   })
 
   it('validates primitive and collection types', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: {
           title: 1,
@@ -577,11 +599,11 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'title' }, () => h('input')),
-          h(FormItem, { name: 'count' }, () => h('input')),
-          h(FormItem, { name: 'enabled' }, () => h('input')),
-          h(FormItem, { name: 'tags' }, () => h('input')),
-          h(FormItem, { name: 'profile' }, () => h('input')),
+          h(CcFormItem, { name: 'title' }, () => h('input')),
+          h(CcFormItem, { name: 'count' }, () => h('input')),
+          h(CcFormItem, { name: 'enabled' }, () => h('input')),
+          h(CcFormItem, { name: 'tags' }, () => h('input')),
+          h(CcFormItem, { name: 'profile' }, () => h('input')),
         ],
       },
     })
@@ -598,7 +620,7 @@ describe('form', () => {
   })
 
   it('validates email and url types', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { email: 'broken', site: 'ftp://example.com' },
         rules: {
@@ -608,8 +630,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'email' }, () => h('input')),
-          h(FormItem, { name: 'site' }, () => h('input')),
+          h(CcFormItem, { name: 'email' }, () => h('input')),
+          h(CcFormItem, { name: 'site' }, () => h('input')),
         ],
       },
     })
@@ -620,7 +642,7 @@ describe('form', () => {
   })
 
   it('validates enum and whitespace rules', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { role: 'guest', title: '   ' },
         rules: {
@@ -630,8 +652,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'role' }, () => h('input')),
-          h(FormItem, { name: 'title' }, () => h('input')),
+          h(CcFormItem, { name: 'role' }, () => h('input')),
+          h(CcFormItem, { name: 'title' }, () => h('input')),
         ],
       },
     })
@@ -642,7 +664,7 @@ describe('form', () => {
   })
 
   it('uses validate message templates for length and range checks', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { code: 'ab', score: 8, tags: ['one', 'two', 'three'] },
         rules: {
@@ -658,9 +680,9 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { label: 'Code', name: 'code' }, () => h('input')),
-          h(FormItem, { label: 'Score', name: 'score' }, () => h('input')),
-          h(FormItem, { label: 'Tags', name: 'tags' }, () => h('input')),
+          h(CcFormItem, { label: 'Code', name: 'code' }, () => h('input')),
+          h(CcFormItem, { label: 'Score', name: 'score' }, () => h('input')),
+          h(CcFormItem, { label: 'Tags', name: 'tags' }, () => h('input')),
         ],
       },
     })
@@ -675,7 +697,7 @@ describe('form', () => {
   })
 
   it('supports validators returning false and Error', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { first: 'bad', second: 'bad' },
         rules: {
@@ -685,8 +707,8 @@ describe('form', () => {
       },
       slots: {
         default: () => [
-          h(FormItem, { name: 'first' }, () => h('input')),
-          h(FormItem, { name: 'second' }, () => h('input')),
+          h(CcFormItem, { name: 'first' }, () => h('input')),
+          h(CcFormItem, { name: 'second' }, () => h('input')),
         ],
       },
     })
@@ -697,7 +719,7 @@ describe('form', () => {
   })
 
   it('validates hidden fields while keeping them hidden', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { token: '' },
         rules: {
@@ -705,25 +727,25 @@ describe('form', () => {
         },
       },
       slots: {
-        default: () => h(FormItem, { name: 'token', hidden: true }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'token', hidden: true }, () => h('input')),
       },
     })
 
     await nextTick()
     await expect(getFormVm(wrapper).validate()).resolves.toBe(false)
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('hidden').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('hidden').slice(1))
     expect(wrapper.find(itemNs.e('message')).text()).toBe('Token missing')
   })
 
   it('scrolls to a field through exposed scrollToField', async () => {
     const scrollIntoView = vi.fn()
     Element.prototype.scrollIntoView = scrollIntoView
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model: { name: '' },
       },
       slots: {
-        default: () => h(FormItem, { name: 'name' }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'name' }, () => h('input')),
       },
     })
 
@@ -736,18 +758,18 @@ describe('form', () => {
 describe('formList', () => {
   it('initializes from initialValue and registers nested fields under the list path', async () => {
     const model = reactive<{ users?: Array<{ name?: string }> }>({})
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model },
       slots: {
         default: () =>
           h(
-            FormList,
+            CcFormList,
             { name: 'users', initialValue: [{ name: 'Alice' }, { name: 'Bob' }] },
             {
               default: (fields: Array<{ key: number; name: number }>) =>
                 fields.map((field) =>
                   h(
-                    FormItem,
+                    CcFormItem,
                     { key: field.key, name: [field.name, 'name'], rules: { required: true, message: 'Missing' } },
                     () => h('input'),
                   ),
@@ -766,6 +788,46 @@ describe('formList', () => {
     expect(wrapper.find(itemNs.e('message')).text()).toBe('Missing')
   })
 
+  it('keeps errors with their row and unregisters removed fields even with preserve disabled', async () => {
+    const model = reactive({ users: [{ name: 'Alice' }, { name: '' }] })
+    let operations!: FormListOperation
+    const wrapper = mount(CcForm, {
+      props: { model, preserve: false },
+      slots: {
+        default: () =>
+          h(
+            CcFormList,
+            { name: 'users' },
+            {
+              default: (fields: FormListField[], op: FormListOperation) => {
+                operations = op
+                return fields.map(({ key, name }) =>
+                  h(CcFormItem, {
+                    key,
+                    name: [name, 'name'],
+                    rules: { required: true, message: 'Missing' },
+                  }),
+                )
+              },
+            },
+          ),
+      },
+    })
+    await nextTick()
+    const form = getFormVm(wrapper)
+    expect(await form.validate()).toBe(false)
+    operations.add({ name: 'Bob' }, 0)
+    await nextTick()
+    expect(wrapper.get('[data-field="users.2.name"]').text()).toBe('Missing')
+    operations.remove(1)
+    await nextTick()
+    expect(model.users).toEqual([{ name: 'Bob' }, { name: '' }])
+    expect(wrapper.get('[data-field="users.1.name"]').text()).toBe('Missing')
+    operations.remove(1)
+    await nextTick()
+    expect(await form.validate()).toBe(true)
+  })
+
   it('supports add / remove / move operations', async () => {
     const model = reactive<{ items: any[] }>({ items: [] })
 
@@ -774,12 +836,12 @@ describe('formList', () => {
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             { model },
             {
               default: () =>
                 h(
-                  FormList,
+                  CcFormList,
                   { name: 'items' },
                   {
                     default: (
@@ -788,7 +850,7 @@ describe('formList', () => {
                     ) => {
                       captured = op
                       return fields.map((field) =>
-                        h(FormItem, { key: field.key, name: [field.name, 'value'] }, () => h('input')),
+                        h(CcFormItem, { key: field.key, name: [field.name, 'value'] }, () => h('input')),
                       )
                     },
                   },
@@ -832,12 +894,12 @@ describe('formList', () => {
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             { model },
             {
               default: () =>
                 h(
-                  FormList,
+                  CcFormList,
                   { name: 'rows' },
                   {
                     default: (
@@ -846,7 +908,7 @@ describe('formList', () => {
                     ) => {
                       captured = op
                       seenKeys.push(fields.map((f) => f.key))
-                      return fields.map((field) => h(FormItem, { key: field.key, name: [field.name, 'value'] }))
+                      return fields.map((field) => h(CcFormItem, { key: field.key, name: [field.name, 'value'] }))
                     },
                   },
                 ),
@@ -877,12 +939,12 @@ describe('formList', () => {
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             { model },
             {
               default: () =>
                 h(
-                  FormList,
+                  CcFormList,
                   { name: 'rows' },
                   {
                     default: (
@@ -890,7 +952,7 @@ describe('formList', () => {
                       op: { add: any; remove: any; move: any },
                     ) => {
                       captured = op
-                      return fields.map((field) => h(FormItem, { key: field.key, name: [field.name, 'value'] }))
+                      return fields.map((field) => h(CcFormItem, { key: field.key, name: [field.name, 'value'] }))
                     },
                   },
                 ),
@@ -920,12 +982,12 @@ describe('form preserve', () => {
       setup(props) {
         return () =>
           h(
-            Form,
+            CcForm,
             { model },
             {
               default: () => [
-                h(FormItem, { name: 'name' }, () => h('input')),
-                props.showDraft ? h(FormItem, { name: 'draft' }, () => h('input')) : null,
+                h(CcFormItem, { name: 'name' }, () => h('input')),
+                props.showDraft ? h(CcFormItem, { name: 'draft' }, () => h('input')) : null,
               ],
             },
           )
@@ -946,12 +1008,12 @@ describe('form preserve', () => {
       setup(props) {
         return () =>
           h(
-            Form,
+            CcForm,
             { model },
             {
               default: () => [
-                h(FormItem, { name: 'name' }, () => h('input')),
-                props.showDraft ? h(FormItem, { name: 'draft', preserve: false }, () => h('input')) : null,
+                h(CcFormItem, { name: 'name' }, () => h('input')),
+                props.showDraft ? h(CcFormItem, { name: 'draft', preserve: false }, () => h('input')) : null,
               ],
             },
           )
@@ -972,12 +1034,12 @@ describe('form preserve', () => {
       setup(props) {
         return () =>
           h(
-            Form,
+            CcForm,
             { model, preserve: false },
             {
               default: () => [
-                h(FormItem, { name: 'name' }, () => h('input')),
-                props.showDraft ? h(FormItem, { name: 'draft' }, () => h('input')) : null,
+                h(CcFormItem, { name: 'name' }, () => h('input')),
+                props.showDraft ? h(CcFormItem, { name: 'draft' }, () => h('input')) : null,
               ],
             },
           )
@@ -998,12 +1060,12 @@ describe('form preserve', () => {
       setup(props) {
         return () =>
           h(
-            Form,
+            CcForm,
             { model, preserve: false },
             {
               default: () => [
-                h(FormItem, { name: 'name' }, () => h('input')),
-                props.showDraft ? h(FormItem, { name: 'draft', preserve: true }, () => h('input')) : null,
+                h(CcFormItem, { name: 'name' }, () => h('input')),
+                props.showDraft ? h(CcFormItem, { name: 'draft', preserve: true }, () => h('input')) : null,
               ],
             },
           )
@@ -1023,18 +1085,18 @@ describe('form provider', () => {
     const finishHandler = vi.fn()
     const model = reactive({ name: 'Ready' })
 
-    const wrapper = mount(FormProvider, {
+    const wrapper = mount(CcFormProvider, {
       attrs: { onFormFinish: finishHandler },
       slots: {
         default: () =>
           h(
-            Form,
+            CcForm,
             {
               name: 'profile',
               model,
               rules: { name: { required: true, message: 'Missing name' } },
             },
-            { default: () => h(FormItem, { name: 'name' }, () => h('input')) },
+            { default: () => h(CcFormItem, { name: 'name' }, () => h('input')) },
           ),
       },
     })
@@ -1049,18 +1111,18 @@ describe('form provider', () => {
     const finishHandler = vi.fn()
     const model = reactive({ name: '' })
 
-    const wrapper = mount(FormProvider, {
+    const wrapper = mount(CcFormProvider, {
       attrs: { onFormFinish: finishHandler },
       slots: {
         default: () =>
           h(
-            Form,
+            CcForm,
             {
               name: 'profile',
               model,
               rules: { name: { required: true, message: 'Missing name' } },
             },
-            { default: () => h(FormItem, { name: 'name' }, () => h('input')) },
+            { default: () => h(CcFormItem, { name: 'name' }, () => h('input')) },
           ),
       },
     })
@@ -1075,22 +1137,22 @@ describe('form provider', () => {
     const modelA = reactive({ value: 'a' })
     const modelB = reactive({ value: 'b' })
 
-    const wrapper = mount(FormProvider, {
+    const wrapper = mount(CcFormProvider, {
       attrs: { onFormFinish: finishHandler },
       slots: {
         default: () => [
           h(
-            Form,
+            CcForm,
             { name: 'one', model: modelA },
             {
-              default: () => h(FormItem, { name: 'value' }, () => h('input')),
+              default: () => h(CcFormItem, { name: 'value' }, () => h('input')),
             },
           ),
           h(
-            Form,
+            CcForm,
             { name: 'two', model: modelB },
             {
-              default: () => h(FormItem, { name: 'value' }, () => h('input')),
+              default: () => h(CcFormItem, { name: 'value' }, () => h('input')),
             },
           ),
         ],
@@ -1109,15 +1171,15 @@ describe('form provider', () => {
     const changeHandler = vi.fn()
     const model = reactive({ name: '' })
 
-    const wrapper = mount(FormProvider, {
+    const wrapper = mount(CcFormProvider, {
       attrs: { onFormChange: changeHandler },
       slots: {
         default: () =>
           h(
-            Form,
+            CcForm,
             { name: 'profile', model },
             {
-              default: () => h(FormItem, { name: 'name' }, () => h('input')),
+              default: () => h(CcFormItem, { name: 'name' }, () => h('input')),
             },
           ),
       },
@@ -1142,8 +1204,8 @@ describe('form validateDebounce', () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model, rules }, () =>
-            h(FormItem, { name: 'name', validateDebounce: 200 }, () =>
+          h(CcForm, { model, rules }, () =>
+            h(CcFormItem, { name: 'name', validateDebounce: 200 }, () =>
               h('input', {
                 value: model.name,
                 onInput: (e: Event) => (model.name = (e.target as HTMLInputElement).value),
@@ -1169,13 +1231,13 @@ describe('form validateDebounce', () => {
   it('settles every validation promise when repeated calls reset the debounce timer', async () => {
     vi.useFakeTimers()
     const model = reactive({ name: '' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         rules: { name: [{ required: true, message: 'required' }] },
       },
       slots: {
-        default: () => h(FormItem, { name: 'name', validateDebounce: 200 }, () => h('input')),
+        default: () => h(CcFormItem, { name: 'name', validateDebounce: 200 }, () => h('input')),
       },
     })
     const form = getFormVm(wrapper)
@@ -1195,8 +1257,8 @@ describe('form normalize', () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model }, () =>
-            h(FormItem, { name: 'tag', normalize: (v: string) => v.trim().toUpperCase() }, () =>
+          h(CcForm, { model }, () =>
+            h(CcFormItem, { name: 'tag', normalize: (v: string) => v.trim().toUpperCase() }, () =>
               h('input', {
                 value: model.tag,
                 onInput: (e: Event) => (model.tag = (e.target as HTMLInputElement).value),
@@ -1217,23 +1279,23 @@ describe('form normalize', () => {
 // ───────────────────────────────────────────────────────────────
 
 describe('L-1.6 labelCol / wrapperCol 栅格', () => {
-  it('FormItem 显式 labelCol.span 计算为百分比 width', async () => {
+  it('CcFormItem 显式 labelCol.span 计算为百分比 width', async () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: {} }, () => h(FormItem, { label: 'A', labelCol: { span: 6 } }, () => h('input'))),
+          h(CcForm, { model: {} }, () => h(CcFormItem, { label: 'A', labelCol: { span: 6 } }, () => h('input'))),
       }),
     )
     const label = wrapper.find('.ccui-form-item__label')
     expect(label.attributes('style')).toContain('width: 25%') // 6/24 = 25%
   })
 
-  it('FormItem 显式 wrapperCol 应用到 __content', async () => {
+  it('CcFormItem 显式 wrapperCol 应用到 __content', async () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: {} }, () =>
-            h(FormItem, { label: 'A', wrapperCol: { span: 18, offset: 2 } }, () => h('input')),
+          h(CcForm, { model: {} }, () =>
+            h(CcFormItem, { label: 'A', wrapperCol: { span: 18, offset: 2 } }, () => h('input')),
           ),
       }),
     )
@@ -1242,23 +1304,23 @@ describe('L-1.6 labelCol / wrapperCol 栅格', () => {
     expect(content.attributes('style')).toContain('margin-inline-start: 8.33333') // 2/24 ≈ 8.33%
   })
 
-  it('Form 级 labelCol 默认应用到所有 FormItem', async () => {
+  it('CcForm 级 labelCol 默认应用到所有 CcFormItem', async () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: {}, labelCol: { span: 8 } }, () => h(FormItem, { label: 'A' }, () => h('input'))),
+          h(CcForm, { model: {}, labelCol: { span: 8 } }, () => h(CcFormItem, { label: 'A' }, () => h('input'))),
       }),
     )
     const label = wrapper.find('.ccui-form-item__label')
     expect(label.attributes('style')).toContain('width: 33.3333') // 8/24
   })
 
-  it('FormItem labelCol 优先于 Form 级', async () => {
+  it('CcFormItem labelCol 优先于 CcForm 级', async () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: {}, labelCol: { span: 8 } }, () =>
-            h(FormItem, { label: 'A', labelCol: { span: 12 } }, () => h('input')),
+          h(CcForm, { model: {}, labelCol: { span: 8 } }, () =>
+            h(CcFormItem, { label: 'A', labelCol: { span: 12 } }, () => h('input')),
           ),
       }),
     )
@@ -1270,8 +1332,8 @@ describe('L-1.6 labelCol / wrapperCol 栅格', () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: {}, labelWidth: '200px', labelCol: { span: 6 } }, () =>
-            h(FormItem, { label: 'A' }, () => h('input')),
+          h(CcForm, { model: {}, labelWidth: '200px', labelCol: { span: 6 } }, () =>
+            h(CcFormItem, { label: 'A' }, () => h('input')),
           ),
       }),
     )
@@ -1282,13 +1344,13 @@ describe('L-1.6 labelCol / wrapperCol 栅格', () => {
 })
 
 describe('L-1.6 hasFeedback', () => {
-  it('FormItem hasFeedback=true 校验成功时显示 mdi:check-circle 图标', async () => {
+  it('CcFormItem hasFeedback=true 校验成功时显示 CheckCircle 图标', async () => {
     const model = reactive({ name: '' })
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model }, () =>
-            h(FormItem, { name: 'name', hasFeedback: true, rules: { required: true } }, () =>
+          h(CcForm, { model }, () =>
+            h(CcFormItem, { name: 'name', hasFeedback: true, rules: { required: true } }, () =>
               h('input', {
                 value: model.name,
                 onInput: (e: Event) => (model.name = (e.target as HTMLInputElement).value),
@@ -1303,16 +1365,16 @@ describe('L-1.6 hasFeedback', () => {
     const feedback = wrapper.find('.ccui-form-item__feedback')
     expect(feedback.exists()).toBe(true)
     expect(feedback.classes()).toContain('ccui-form-item__feedback--success')
-    expect(feedback.findComponent(IconifyIcon).props('icon')).toBe('mdi:check-circle')
+    expect(feedback.findComponent(CheckCircle).exists()).toBe(true)
   })
 
-  it('校验失败时显示 mdi:close-circle 图标 + error 类', async () => {
+  it('校验失败时显示 CloseCircle 图标 + error 类', async () => {
     const model = reactive({ name: 'x' })
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model }, () =>
-            h(FormItem, { name: 'name', hasFeedback: true, rules: { min: 5, message: '太短' } }, () =>
+          h(CcForm, { model }, () =>
+            h(CcFormItem, { name: 'name', hasFeedback: true, rules: { min: 5, message: '太短' } }, () =>
               h('input', {
                 value: model.name,
                 onInput: (e: Event) => (model.name = (e.target as HTMLInputElement).value),
@@ -1326,16 +1388,16 @@ describe('L-1.6 hasFeedback', () => {
     const feedback = wrapper.find('.ccui-form-item__feedback')
     expect(feedback.exists()).toBe(true)
     expect(feedback.classes()).toContain('ccui-form-item__feedback--error')
-    expect(feedback.findComponent(IconifyIcon).props('icon')).toBe('mdi:close-circle')
+    expect(feedback.findComponent(CloseCircle).exists()).toBe(true)
   })
 
-  it('Form 级 hasFeedback 默认应用到所有 FormItem', async () => {
+  it('CcForm 级 hasFeedback 默认应用到所有 CcFormItem', async () => {
     const model = reactive({ name: 'ok' })
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model, hasFeedback: true }, () =>
-            h(FormItem, { name: 'name', rules: { required: true } }, () =>
+          h(CcForm, { model, hasFeedback: true }, () =>
+            h(CcFormItem, { name: 'name', rules: { required: true } }, () =>
               h('input', {
                 value: model.name,
                 onInput: (e: Event) => (model.name = (e.target as HTMLInputElement).value),
@@ -1357,14 +1419,14 @@ describe('L-1.6 warningOnly rule', () => {
       defineComponent({
         setup: () => () =>
           h(
-            Form,
+            CcForm,
             {
               model,
               ref: 'f',
             },
             () =>
               h(
-                FormItem,
+                CcFormItem,
                 {
                   name: 'name',
                   rules: { min: 5, message: '太短', warningOnly: true },
@@ -1398,9 +1460,9 @@ describe('L-1.6 rules 函数式', () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model }, () =>
+          h(CcForm, { model }, () =>
             h(
-              FormItem,
+              CcFormItem,
               {
                 name: 'confirm',
                 // 函数式 rules：要求 confirm === pwd
@@ -1428,11 +1490,11 @@ describe('form deep-review regressions', () => {
   it('validates a dependent field once for one model mutation', async () => {
     const validator = vi.fn(() => true)
     const model = reactive({ source: 'one', dependent: 'value', unrelated: 'first' })
-    mount(Form, {
+    mount(CcForm, {
       props: { model },
       slots: {
         default: () =>
-          h(FormItem, { name: 'dependent', dependencies: ['source'], rules: { validator } }, () => h('input')),
+          h(CcFormItem, { name: 'dependent', dependencies: ['source'], rules: { validator } }, () => h('input')),
       },
     })
 
@@ -1453,7 +1515,7 @@ describe('form deep-review regressions', () => {
   it('does not let an older async validation overwrite the latest result', async () => {
     const resolvers: Array<(result: true | string) => void> = []
     const model = reactive({ name: 'old' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         rules: {
@@ -1462,7 +1524,7 @@ describe('form deep-review regressions', () => {
           },
         },
       },
-      slots: { default: () => h(FormItem, { name: 'name' }, () => h('input')) },
+      slots: { default: () => h(CcFormItem, { name: 'name' }, () => h('input')) },
     })
     const form = getFormVm(wrapper)
 
@@ -1476,13 +1538,13 @@ describe('form deep-review regressions', () => {
     await nextTick()
 
     expect(wrapper.find(itemNs.e('message')).exists()).toBe(false)
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('success').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('success').slice(1))
   })
 
   it('settles an obsolete multi-rule validation with its own blocking result', async () => {
     const resolvers: Array<(result: true) => void> = []
     const model = reactive({ name: 'invalid' })
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: {
         model,
         rules: {
@@ -1492,7 +1554,7 @@ describe('form deep-review regressions', () => {
           ],
         },
       },
-      slots: { default: () => h(FormItem, { name: 'name' }, () => h('input')) },
+      slots: { default: () => h(CcFormItem, { name: 'name' }, () => h('input')) },
     })
     const form = getFormVm(wrapper)
 
@@ -1505,7 +1567,7 @@ describe('form deep-review regressions', () => {
     await expect(older).resolves.toBe(false)
 
     expect(wrapper.find(itemNs.e('message')).exists()).toBe(false)
-    expect(wrapper.findComponent(FormItem).classes()).toContain(itemNs.m('success').slice(1))
+    expect(wrapper.findComponent(CcFormItem).classes()).toContain(itemNs.m('success').slice(1))
   })
 
   it.each(['clearValidate', 'resetFields'] as const)(
@@ -1513,14 +1575,14 @@ describe('form deep-review regressions', () => {
     async (method) => {
       vi.useFakeTimers()
       const model = reactive({ name: '' })
-      const wrapper = mount(Form, {
+      const wrapper = mount(CcForm, {
         props: { model, rules: { name: { required: true, message: 'required' } } },
         slots: {
-          default: () => h(FormItem, { name: 'name', validateDebounce: 200 }, () => h('input')),
+          default: () => h(CcFormItem, { name: 'name', validateDebounce: 200 }, () => h('input')),
         },
       })
       const form = getFormVm(wrapper)
-      const item = wrapper.findComponent(FormItem).vm.$.exposed as {
+      const item = wrapper.findComponent(CcFormItem).vm.$.exposed as {
         validate: () => Promise<boolean>
       }
 
@@ -1530,7 +1592,7 @@ describe('form deep-review regressions', () => {
       vi.advanceTimersByTime(200)
       await nextTick()
 
-      expect(wrapper.findComponent(FormItem).classes()).not.toContain(itemNs.m('error').slice(1))
+      expect(wrapper.findComponent(CcFormItem).classes()).not.toContain(itemNs.m('error').slice(1))
       expect(wrapper.find(itemNs.e('message')).exists()).toBe(false)
       vi.useRealTimers()
     },
@@ -1542,10 +1604,10 @@ describe('form deep-review regressions', () => {
     const wrapper = mount(
       defineComponent({
         setup: () => () =>
-          h(Form, { model: { name: 'value' } }, () =>
+          h(CcForm, { model: { name: 'value' } }, () =>
             show.value
               ? h(
-                  FormItem,
+                  CcFormItem,
                   {
                     name: 'name',
                     rules: {
@@ -1558,7 +1620,7 @@ describe('form deep-review regressions', () => {
           ),
       }),
     )
-    const formWrapper = wrapper.findComponent(Form)
+    const formWrapper = wrapper.findComponent(CcForm)
     const pending = getFormVm(formWrapper).validateField('name')
 
     show.value = false
@@ -1568,18 +1630,18 @@ describe('form deep-review regressions', () => {
     await nextTick()
 
     expect(formWrapper.emitted('validate')).toBeUndefined()
-    expect(wrapper.findComponent(FormItem).exists()).toBe(false)
+    expect(wrapper.findComponent(CcFormItem).exists()).toBe(false)
   })
 
   it('invalidates an active async validator as soon as a newer debounced request is queued', async () => {
     vi.useFakeTimers()
     const resolvers: Array<(result: true | string) => void> = []
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model: { name: 'value' } },
       slots: {
         default: () =>
           h(
-            FormItem,
+            CcFormItem,
             {
               name: 'name',
               validateDebounce: 200,
@@ -1589,8 +1651,8 @@ describe('form deep-review regressions', () => {
           ),
       },
     })
-    const formWrapper = wrapper.findComponent(Form)
-    const item = wrapper.findComponent(FormItem).vm.$.exposed as {
+    const formWrapper = wrapper.findComponent(CcForm)
+    const item = wrapper.findComponent(CcFormItem).vm.$.exposed as {
       validate: () => Promise<boolean>
     }
 
@@ -1614,12 +1676,12 @@ describe('form deep-review regressions', () => {
     vi.useRealTimers()
   })
 
-  it('keeps blur validation idle while focus moves inside one FormItem', async () => {
+  it('keeps blur validation idle while focus moves inside one CcFormItem', async () => {
     const validator = vi.fn(() => true)
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model: { value: 'ok' }, rules: { value: { trigger: 'blur', validator } } },
       slots: {
-        default: () => h(FormItem, { name: 'value' }, () => [h('input'), h('button', 'Next')]),
+        default: () => h(CcFormItem, { name: 'value' }, () => [h('input'), h('button', 'Next')]),
       },
     })
     const input = wrapper.find('input')
@@ -1636,9 +1698,9 @@ describe('form deep-review regressions', () => {
   })
 
   it('reuses global regular expressions without leaking lastIndex', async () => {
-    const wrapper = mount(Form, {
+    const wrapper = mount(CcForm, {
       props: { model: { code: 'ok' }, rules: { code: { pattern: /^ok$/g } } },
-      slots: { default: () => h(FormItem, { name: 'code' }, () => h('input')) },
+      slots: { default: () => h(CcFormItem, { name: 'code' }, () => h('input')) },
     })
     const form = getFormVm(wrapper)
 
@@ -1646,14 +1708,15 @@ describe('form deep-review regressions', () => {
     await expect(form.validateField('code')).resolves.toBe(true)
   })
 
-  it('updates FormProvider registration when the form name changes', async () => {
+  it('updates CcFormProvider registration when the form name changes', async () => {
     const changeHandler = vi.fn()
     const formName = reactive({ value: 'old-name' })
     const model = reactive({ name: '' })
-    const wrapper = mount(FormProvider, {
+    const wrapper = mount(CcFormProvider, {
       props: { onFormChange: changeHandler },
       slots: {
-        default: () => h(Form, { name: formName.value, model }, () => h(FormItem, { name: 'name' }, () => h('input'))),
+        default: () =>
+          h(CcForm, { name: formName.value, model }, () => h(CcFormItem, { name: 'name' }, () => h('input'))),
       },
     })
 

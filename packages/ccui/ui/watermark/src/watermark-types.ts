@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface WatermarkFont {
@@ -9,6 +10,7 @@ export interface WatermarkFont {
 }
 
 export const watermarkProps = {
+  ...uiProps<'overlay'>(),
   content: {
     type: [String, Array] as PropType<string | string[]>,
     default: '',
