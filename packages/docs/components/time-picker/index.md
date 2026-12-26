@@ -343,37 +343,37 @@ const BIZ_HOURS = new Set([9, 10, 11, 12, 13, 14, 15, 16, 17])
 
 ### Props
 
-| 参数              | 类型                                                       | 默认值                  | 说明                                                                                                       |
-| ----------------- | ---------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| modelValue        | string / Date / Dayjs / number / null                      | --                      | 当前选中时间，支持 `v-model`                                                                               |
-| format            | string                                                     | `''`                    | 输入框显示与字符串解析格式（dayjs format token）；为空时按 `use12Hours` 兜底 `'h:mm:ss a'` 或 `'HH:mm:ss'` |
-| use12Hours        | boolean                                                    | `false`                 | 12 小时制：小时列按 `[12, 1, ..., 11]` 排列并追加 AM / PM 列                                               |
-| valueFormat       | `'string' \| 'date' \| 'number'`                           | `'string'`              | `v-model` 输出形态：按 format 字符串 / Date 实例 / 毫秒时间戳                                              |
-| placeholder       | string                                                     | `请选择时间`            | 占位文案                                                                                                   |
-| disabled          | boolean                                                    | `false`                 | 是否禁用                                                                                                   |
-| clearable         | boolean                                                    | `true`                  | 是否显示清除按钮                                                                                           |
-| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                                                 |
-| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                       |
-| placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`          | 浮层方位                                                                                                   |
-| popupClassName    | string                                                     | --                      | 浮层根元素自定义 class                                                                                     |
-| popupAppendToBody | boolean                                                    | `false`                 | 是否把浮层 Teleport 到 `document.body`                                                                     |
-| getPopupContainer | `(trigger: HTMLElement \| null) => HTMLElement \| null`    | --                      | 自定义浮层挂载点，优先级高于 `popupAppendToBody`                                                           |
-| autoFocus         | boolean                                                    | `false`                 | 挂载后自动 focus 输入框                                                                                    |
-| inputReadOnly     | boolean                                                    | `true`                  | 输入框只读                                                                                                 |
-| transitionName    | string                                                     | `ccui-time-picker-fade` | 浮层过渡名                                                                                                 |
-| showHour          | boolean                                                    | `true`                  | 是否显示小时列                                                                                             |
-| showMinute        | boolean                                                    | `true`                  | 是否显示分钟列                                                                                             |
-| showSecond        | boolean                                                    | `true`                  | 是否显示秒列                                                                                               |
-| hourStep          | number                                                     | `1`                     | 小时步长                                                                                                   |
-| minuteStep        | number                                                     | `1`                     | 分钟步长                                                                                                   |
-| secondStep        | number                                                     | `1`                     | 秒步长                                                                                                     |
-| disabledHours     | `() => number[]`                                           | --                      | 不可选小时数组                                                                                             |
-| disabledMinutes   | `(hour: number) => number[]`                               | --                      | 不可选分钟（接收当前选中小时联动）                                                                         |
-| disabledSeconds   | `(hour: number, minute: number) => number[]`               | --                      | 不可选秒（接收当前小时分钟联动）                                                                           |
-| showNow           | boolean                                                    | `true`                  | 是否显示「此刻」按钮                                                                                       |
-| showOk            | boolean                                                    | `true`                  | 是否显示「确定」按钮；`false` 时点击单元格立即提交并关闭                                                   |
-| nowText           | string                                                     | `此刻`                  | 「此刻」按钮文案                                                                                           |
-| okText            | string                                                     | `确定`                  | 「确定」按钮文案                                                                                           |
+| 参数              | 类型                                                                      | 默认值                  | 说明                                                                                                       |
+| ----------------- | ------------------------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| modelValue        | string / Date / Dayjs / number / null                                     | --                      | 当前选中时间，支持 `v-model`                                                                               |
+| format            | string                                                                    | `''`                    | 输入框显示与字符串解析格式（dayjs format token）；为空时按 `use12Hours` 兜底 `'h:mm:ss a'` 或 `'HH:mm:ss'` |
+| use12Hours        | boolean                                                                   | `false`                 | 12 小时制：小时列按 `[12, 1, ..., 11]` 排列并追加 AM / PM 列                                               |
+| valueFormat       | `'string' \| 'date' \| 'number'`                                          | `'string'`              | `v-model` 输出形态：按 format 字符串 / Date 实例 / 毫秒时间戳                                              |
+| placeholder       | string                                                                    | `请选择时间`            | 占位文案                                                                                                   |
+| disabled          | boolean                                                                   | `false`                 | 是否禁用                                                                                                   |
+| clearable         | boolean                                                                   | `true`                  | 是否显示清除按钮                                                                                           |
+| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'` | `'default'`             | 输入框尺寸                                                                                                 |
+| status            | `'' \| 'error' \| 'warning' \| ...`                                       | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                     |
+| placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'`                | `'bottomLeft'`          | 浮层方位                                                                                                   |
+| popupClassName    | string                                                                    | --                      | 浮层根元素自定义 class                                                                                     |
+| popupAppendToBody | boolean                                                                   | `false`                 | 是否把浮层 Teleport 到 `document.body`                                                                     |
+| getPopupContainer | `(trigger: HTMLElement \| null) => HTMLElement \| null`                   | --                      | 自定义浮层挂载点，优先级高于 `popupAppendToBody`                                                           |
+| autoFocus         | boolean                                                                   | `false`                 | 挂载后自动 focus 输入框                                                                                    |
+| inputReadOnly     | boolean                                                                   | `true`                  | 输入框只读                                                                                                 |
+| transitionName    | string                                                                    | `ccui-time-picker-fade` | 浮层过渡名                                                                                                 |
+| showHour          | boolean                                                                   | `true`                  | 是否显示小时列                                                                                             |
+| showMinute        | boolean                                                                   | `true`                  | 是否显示分钟列                                                                                             |
+| showSecond        | boolean                                                                   | `true`                  | 是否显示秒列                                                                                               |
+| hourStep          | number                                                                    | `1`                     | 小时步长                                                                                                   |
+| minuteStep        | number                                                                    | `1`                     | 分钟步长                                                                                                   |
+| secondStep        | number                                                                    | `1`                     | 秒步长                                                                                                     |
+| disabledHours     | `() => number[]`                                                          | --                      | 不可选小时数组                                                                                             |
+| disabledMinutes   | `(hour: number) => number[]`                                              | --                      | 不可选分钟（接收当前选中小时联动）                                                                         |
+| disabledSeconds   | `(hour: number, minute: number) => number[]`                              | --                      | 不可选秒（接收当前小时分钟联动）                                                                           |
+| showNow           | boolean                                                                   | `true`                  | 是否显示「此刻」按钮                                                                                       |
+| showOk            | boolean                                                                   | `true`                  | 是否显示「确定」按钮；`false` 时点击单元格立即提交并关闭                                                   |
+| nowText           | string                                                                    | `此刻`                  | 「此刻」按钮文案                                                                                           |
+| okText            | string                                                                    | `确定`                  | 「确定」按钮文案                                                                                           |
 
 ### Events
 
