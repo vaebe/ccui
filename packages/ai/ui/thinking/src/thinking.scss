@@ -1,0 +1,16 @@
+@use '../../shared/styles/control';
+.ccui-thinking {
+  overflow-wrap: anywhere;
+  > summary {
+    cursor: pointer;
+    @include control.focus-ring;
+  }
+  &__summary {
+    white-space: pre-wrap;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font);
+    line-height: 1.7;
+  }
+}

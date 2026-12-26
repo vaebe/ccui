@@ -1,0 +1,23 @@
+.ccui-tool-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ccui-space-8);
+  overflow-wrap: anywhere;
+  &__content {
+    white-space: pre-wrap;
+  }
+  &__action {
+    justify-self: start;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    line-height: 1.7;
+    &[data-status='success'] > .ccui-tool-result__status {
+      color: var(--ccui-success);
+    }
+    &[data-status='failed'] > .ccui-tool-result__status {
+      color: var(--ccui-error);
+    }
+  }
+}
