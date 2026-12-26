@@ -47,7 +47,16 @@ try {
   await expect(settings.getByRole('status')).toContainText('已保存')
   await expect(dialog).toBeHidden()
 
+  const draft = page.getByLabel('会议记录')
+  await draft.focus()
+  await expect(draft).toHaveCSS('outline-style', 'none')
+  await expect(page.locator('#assistant form')).toHaveCSS('outline-style', 'solid')
   const local = page.locator('#local-theme')
+  const picker = local.getByLabel('局部配色')
+  await picker.click()
+  await expect(picker).toHaveCSS('appearance', 'base-select')
+  await expect(picker.locator('option:checked')).toHaveCSS('background-color', 'rgb(82, 55, 44)')
+  await page.keyboard.press('Escape')
   for (const [outer, inner, outerColor, before, after] of [
     ['light', 'dark', 'rgb(32, 33, 36)', 'rgb(241, 237, 230)', 'rgb(49, 43, 39)'],
     ['dark', 'light', 'rgb(236, 238, 240)', 'rgb(49, 43, 39)', 'rgb(241, 237, 230)'],
@@ -59,6 +68,11 @@ try {
       await trigger.press('Enter')
       const overlay = page.locator('body > :is(dialog[open], :popover-open)')
       await expect(overlay).toHaveCSS('color', before, { timeout: 1000 })
+      if (name === '弹窗') {
+        const actions = overlay.locator('form')
+        await expect(actions).toHaveCSS('justify-content', 'flex-end')
+        await expect(overlay).toContainText(inner === 'dark' ? '陶土 · 暗色' : '陶土 · 亮色')
+      }
       await overlay.getByRole('button', { name: '切换模式' }).click()
       await expect(overlay).toHaveCSS('color', after)
       await expect(trigger).toHaveCSS('color', after)

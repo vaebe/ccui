@@ -118,11 +118,79 @@ button:active {
   }
 }
 dialog.ccui-overlay {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
   border-radius: var(--ccui-radius-dialog);
   padding: var(--ccui-space-24);
-  width: min(360px, 72vw);
   overflow-wrap: anywhere;
 }
 dialog.ccui-overlay::backdrop {
   background: rgb(0 0 0 / 28%);
+}
+
+/* Keep the popup in the same palette as the trigger, including in a nested theme. */
+select {
+  min-inline-size: 96px;
+}
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    align-items: center;
+    gap: var(--ccui-space-12);
+  }
+  select::picker-icon {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border: solid var(--ccui-text-secondary);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  select::picker(select) {
+    min-width: max(anchor-size(width), 112px);
+    padding: 4px;
+    margin-block: 6px;
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-overlay);
+    background: var(--ccui-overlay);
+    color: var(--ccui-text);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 14%);
+  }
+  select option {
+    justify-content: space-between;
+    padding: 6px 10px;
+    color: var(--ccui-text);
+    background: transparent;
+    border-radius: var(--ccui-radius-small);
+    cursor: pointer;
+  }
+  select option::checkmark {
+    order: 1;
+    color: var(--ccui-primary);
+  }
+  select option:hover,
+  select option:focus-visible {
+    background: var(--ccui-hover);
+    outline-offset: -2px;
+  }
+  select option:checked {
+    background: var(--ccui-selected);
+  }
+}
+dialog.ccui-overlay h2 {
+  margin-bottom: 6px;
+}
+dialog.ccui-overlay p {
+  color: var(--ccui-text-secondary);
+  margin: 0 0 var(--ccui-space-24);
+}
+dialog.ccui-overlay form {
+  justify-content: flex-end;
+  gap: var(--ccui-space-8);
+}
+dialog.ccui-overlay button {
+  min-width: 72px;
 }
