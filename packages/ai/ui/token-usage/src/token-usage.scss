@@ -1,14 +1,62 @@
+@use '../../shared/styles/control';
 .ccui-token-usage {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: var(--ccui-space-8);
-  overflow-wrap: anywhere;
-  &:where(:not([data-unstyled])) {
-    font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  &__trigger {
+    @include control.reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 28px;
+    min-height: 28px;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  &:where(:not([data-unstyled])) &__trigger {
+    padding: 0 6px;
+    border-radius: var(--ccui-radius-control);
     color: var(--ccui-text-secondary);
     font-size: var(--ccui-font-sm);
-    > strong {
+    font-variant-numeric: tabular-nums;
+    &:hover,
+    &:focus-visible {
+      background: var(--ccui-hover);
       color: var(--ccui-text);
+    }
+    [data-over] {
+      color: var(--ccui-error);
+    }
+  }
+  &__details {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  &__breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+  }
+  &__popover.ccui-tooltip__popper:where(:not([data-unstyled])) {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    .ccui-token-usage__heading,
+    .ccui-token-usage__breakdown {
+      opacity: 0.76;
+      font-size: 12px;
+    }
+    .ccui-token-usage__percent {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .ccui-token-usage__breakdown {
+      margin-top: 5px;
+      padding-top: 7px;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
     }
   }
 }
