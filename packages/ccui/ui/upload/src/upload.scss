@@ -1,12 +1,5 @@
-@use '../../style-var/index.scss' as *;
-
-.#{$cls-prefix}-upload {
-  display: block;
-
-  &.is-disabled {
-    cursor: not-allowed;
-  }
-
+@use '../../shared/styles/control';
+.ccui-upload {
   &__input {
     position: absolute;
     width: 0;
@@ -14,263 +7,169 @@
     opacity: 0;
     pointer-events: none;
   }
-
-  &__trigger {
-    display: inline-block;
-    padding: 4px 16px;
-    height: 32px;
-    border: 1px solid $ccui-form-control-line;
-    border-radius: 6px;
-    background: $ccui-color-bg-container;
-    color: $ccui-color-text;
-    font-size: 14px;
-    line-height: 24px;
-    cursor: pointer;
-    transition: all 0.2s;
-
-    &:hover:not(.is-disabled) {
-      border-color: $ccui-color-primary;
-      color: $ccui-color-primary;
-    }
-
-    &.is-disabled {
-      background: $ccui-list-item-hover-bg;
-      color: $ccui-color-text-disabled;
-      cursor: not-allowed;
-    }
+  &__trigger,
+  &__drag,
+  &__item-name,
+  &__item-remove,
+  &__item-card-remove,
+  &__item-card-preview {
+    @include control.reset-button;
   }
-
   &__drag {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 32px 16px;
-    border: 1px dashed $ccui-color-border;
-    border-radius: 8px;
-    background: $ccui-area;
-    color: $ccui-color-text-secondary;
     text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-
-    &:hover {
-      border-color: $ccui-color-primary;
-      background: $ccui-color-primary-bg;
-    }
-
-    &.is-dragover {
-      border-color: $ccui-color-primary;
-      background: $ccui-color-primary-bg;
-    }
-
-    &.is-disabled {
-      cursor: not-allowed;
-      background: $ccui-list-item-hover-bg;
-      color: $ccui-color-text-disabled;
-
-      &:hover {
-        border-color: $ccui-color-border;
-        background: $ccui-list-item-hover-bg;
-      }
-    }
   }
-
-  &__drag-icon {
-    font-size: 32px;
-    line-height: 1;
-  }
-
-  &__drag-text {
-    font-size: 14px;
-  }
-
   &__list {
     list-style: none;
-    margin: 12px 0 0;
     padding: 0;
+    margin: 12px 0 0;
+    &--picture-card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
   }
-
   &__item {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 8px;
-    border-radius: 4px;
-    color: $ccui-color-text;
-    font-size: 13px;
-    transition: background 0.2s;
-
-    &:hover {
-      background: $ccui-color-fill-tertiary;
-    }
-
-    &--status-error {
-      color: $ccui-color-error;
-    }
-
-    &--status-uploading {
-      color: $ccui-color-text-secondary;
+    &--list-picture-card {
+      width: 104px;
+      max-width: 100%;
+      flex-direction: column;
+      gap: 4px;
     }
   }
-
-  &__item-icon {
-    width: 16px;
-    text-align: center;
+  &__item-icon,
+  &__item-remove,
+  &__item-card-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
   }
-
+  &__item-thumb img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    display: block;
+  }
   &__item-name {
     flex: 1;
     min-width: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
+    text-align: start;
+  }
+  &__item-name,
+  &__item-card-name {
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
-  &__item-size {
-    color: $ccui-color-text-tertiary;
-    font-size: 12px;
-  }
-
-  &__item-percent {
-    color: $ccui-color-primary;
-    font-size: 12px;
-  }
-
-  &__item-remove {
-    width: 20px;
-    height: 20px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: $ccui-color-text-tertiary;
-    font-size: 11px;
-    cursor: pointer;
-    transition:
-      background 0.2s,
-      color 0.2s;
-
-    &:hover {
-      background: $ccui-color-fill-secondary;
-      color: $ccui-color-text;
-    }
-  }
-
-  // listType='picture-card'：网格布局，每项 104x104 卡片 + 文件名 ellipsis
-  &__list--picture-card {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 0;
-    margin: 8px 0 0;
-    list-style: none;
-  }
-
-  &__item--list-picture-card {
-    width: 104px;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
   &__item-card-inner {
     position: relative;
-    width: 104px;
-    height: 104px;
-    border: 1px dashed $ccui-color-border;
-    border-radius: 6px;
+    width: 100%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: $ccui-color-fill-quaternary;
-
-    &:hover {
-      border-color: $ccui-color-primary;
-    }
   }
-
+  &__item-card-preview,
   &__item-card-thumb {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    cursor: pointer;
+    --ccui-focus-offset: -3px;
   }
-
-  &__item-card-preview {
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-
-  &__item-card-icon {
-    font-size: 28px;
-    color: $ccui-color-text-tertiary;
-  }
-
   &__item-card-percent {
     position: absolute;
     bottom: 4px;
-    left: 4px;
-    padding: 0 4px;
-    background: rgba(0, 0, 0, 0.55);
-    color: $ccui-color-text-light-solid;
-    border-radius: 2px;
-    font-size: 11px;
+    inset-inline-start: 4px;
+    pointer-events: none;
   }
-
   &__item-card-actions {
     position: absolute;
     top: 4px;
-    right: 4px;
-    display: flex;
-    gap: 4px;
+    inset-inline-end: 4px;
   }
-
-  &__item-card-remove {
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    color: $ccui-color-text-light-solid;
-    cursor: pointer;
-    font-size: 12px;
-
-    &:hover {
-      background: rgba(0, 0, 0, 0.75);
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    .ccui-upload__trigger,
+    .ccui-upload__drag,
+    .ccui-upload__item-card-inner {
+      border: 1px solid var(--ccui-border);
+      border-radius: var(--ccui-radius-control);
+      background: var(--ccui-upload-bg, var(--ccui-input));
+      &:hover:not(.is-disabled),
+      &.is-dragover {
+        border-color: var(--ccui-primary);
+        background: var(--ccui-hover);
+      }
+      &.is-disabled {
+        color: var(--ccui-text-disabled);
+        background: var(--ccui-hover);
+      }
     }
-  }
-
-  &__item-card-name {
-    display: block;
-    width: 104px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 12px;
-    color: $ccui-color-text-secondary;
-    text-align: center;
-  }
-
-  &__item--status-error &__item-card-inner {
-    border-color: $ccui-color-error;
+    button.ccui-upload__trigger {
+      height: 36px;
+      padding-inline: 16px;
+    }
+    div.ccui-upload__trigger {
+      display: inline-block;
+      border: none;
+      background: none;
+    }
+    .ccui-upload__drag {
+      padding: 32px 16px;
+      border-style: dashed;
+    }
+    .ccui-upload__drag-icon,
+    .ccui-upload__item-card-icon {
+      font-size: 28px;
+    }
+    .ccui-upload__item:not(.ccui-upload__item--list-picture-card) {
+      padding: 6px 8px;
+      border-radius: var(--ccui-radius-small);
+      &:hover {
+        background: var(--ccui-hover);
+      }
+    }
+    .ccui-upload__item--status-error {
+      color: var(--ccui-error);
+      .ccui-upload__item-card-inner {
+        border-color: var(--ccui-error);
+      }
+    }
+    .ccui-upload__item--status-uploading :is(.ccui-upload__item-icon, .ccui-upload__item-card-icon) {
+      display: inline-flex;
+      @include control.spin;
+    }
+    .ccui-upload__item-size,
+    .ccui-upload__item-percent,
+    .ccui-upload__item-card-name {
+      font-size: 12px;
+      color: var(--ccui-text-secondary);
+    }
+    .ccui-upload__item-card-percent {
+      padding: 0 4px;
+      border-radius: 4px;
+      font-size: 12px;
+      background: var(--ccui-surface);
+    }
+    .ccui-upload__item-remove,
+    .ccui-upload__item-card-remove {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ccui-surface);
+      &:hover {
+        color: var(--ccui-error);
+      }
+    }
   }
 }

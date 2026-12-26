@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { TreeNodeData } from '@ccui/tree/src/tree-types'
-import { ref } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
+import { CcAvatar } from '@ccui/avatar'
+import { CcUpload, type UploadFile } from '@ccui/upload'
 import { CcAffix } from '@ccui/affix'
 import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
@@ -8,8 +10,9 @@ import { CcCalendar } from '@ccui/calendar'
 import { CcCarousel } from '@ccui/carousel'
 import { CcCollapse, CcCollapseItem } from '@ccui/collapse'
 import { CcBackTop, CcFloatButton } from '@ccui/float-button'
-import { Image } from '@ccui/image'
-import { ImagePreview } from '@ccui/image-preview'
+import { CcConfigProvider } from '@ccui/config-provider'
+import { CcImage } from '@ccui/image'
+import { CcImagePreview } from '@ccui/image-preview'
 import { CcMasonry } from '@ccui/masonry'
 import { CcMenu } from '@ccui/menu'
 import { CcPagination } from '@ccui/pagination'
@@ -38,6 +41,18 @@ function makeImage(color: string, label: string) {
 
 const imageSource = makeImage('#2563eb', 'Image')
 const brokenImageSource = 'data:image/png;base64,broken'
+const localUrl = ref('')
+const previewState = ref({ visible: false, current: 0 })
+function clearPhoto() {
+  if (localUrl.value) URL.revokeObjectURL(localUrl.value)
+  localUrl.value = ''
+}
+function previewPhoto(file: UploadFile) {
+  clearPhoto()
+  if (file.raw) localUrl.value = URL.createObjectURL(file.raw)
+  previewState.value = { visible: true, current: 0 }
+}
+onBeforeUnmount(clearPhoto)
 const previewItems = [
   { src: makeImage('#dc2626', 'A'), alt: 'Preview A' },
   { src: makeImage('#16a34a', 'B'), alt: 'Preview B' },
@@ -202,9 +217,21 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="image-fixture">
       <h2>Image and ImagePreview</h2>
-      <Image :src="imageSource" alt="Fixture image" :width="160" :height="100" preview />
-      <Image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
-      <ImagePreview :items="previewItems" />
+      <cc-config-provider :theme="{ palette: 'clay', mode: 'dark' }">
+        <cc-image
+          :ui="{ previewMask: 'photo-overlay' }"
+          :src="imageSource"
+          alt="Fixture image"
+          :width="160"
+          :height="100"
+          preview
+        />
+        <cc-image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
+        <cc-image-preview :items="previewItems" />
+        <cc-avatar :img-src="brokenImageSource" custom-text="VIP" unstyled :ui="{ text: 'guest' }" />
+        <cc-upload list-type="picture-card" accept="image/*" @preview="previewPhoto" @remove="clearPhoto" />
+        <cc-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]"><span /></cc-image-preview>
+      </cc-config-provider>
     </section>
 
     <section class="fixture" data-testid="masonry-fixture">

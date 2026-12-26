@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { CcAlert } from '@ccui/alert'
-import { Avatar } from '@ccui/avatar'
+import { CcAvatar } from '@ccui/avatar'
 import { CcBadge } from '@ccui/badge'
 import { CcBadgeRibbon } from '@ccui/badge-ribbon'
 import { CcBorderBeam } from '@ccui/border-beam'
@@ -64,7 +64,7 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-identity">
-      <Avatar name="Ada Lovelace" :width="48" :height="48" />
+      <cc-avatar name="Ada Lovelace" :width="48" :height="48" />
       <cc-badge :count="120"><span>Inbox</span></cc-badge>
       <cc-badge-ribbon text="Featured" placement="end"><div>Ribbon content</div></cc-badge-ribbon>
       <cc-border-beam color="#1677ff"><div>Beam content</div></cc-border-beam>
