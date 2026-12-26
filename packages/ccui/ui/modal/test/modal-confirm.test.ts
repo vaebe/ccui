@@ -1,18 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { Modal } from '../index'
+import { CcModal } from '../index'
 
 afterEach(() => {
-  Modal.destroyAll()
+  CcModal.destroyAll()
   document.body.innerHTML = ''
   delete document.body.dataset.ccuiModalCount
   delete document.body.dataset.ccuiOriginalOverflow
   document.body.style.overflow = ''
 })
 
-describe('Modal.confirm 命令式', () => {
-  it('Modal.confirm 渲染 title + content + OK + Cancel 双按钮', async () => {
-    Modal.confirm({ title: '确认删除', content: '此操作不可恢复' })
+describe('CcModal.confirm 命令式', () => {
+  it('CcModal.confirm 渲染 title + content + OK + Cancel 双按钮', async () => {
+    CcModal.confirm({ title: '确认删除', content: '此操作不可恢复' })
     await nextTick()
     await nextTick()
     expect(document.body.textContent).toContain('确认删除')
@@ -21,37 +21,37 @@ describe('Modal.confirm 命令式', () => {
     expect(document.body.querySelector('.ccui-modal__btn--primary')).not.toBeNull()
   })
 
-  it('Modal.info / success / error / warning 只渲染单 OK 按钮', async () => {
-    Modal.info({ title: '提示', content: 'info' })
+  it('CcModal.info / success / error / warning 只渲染单 OK 按钮', async () => {
+    CcModal.info({ title: '提示', content: 'info' })
     await nextTick()
     await nextTick()
     expect(document.body.querySelector('.ccui-modal__btn--cancel')).toBeNull()
     expect(document.body.querySelector('.ccui-modal__btn--primary')).not.toBeNull()
-    Modal.destroyAll()
+    CcModal.destroyAll()
     await nextTick()
 
-    Modal.error({ title: '错误', content: 'err' })
+    CcModal.error({ title: '错误', content: 'err' })
     await nextTick()
     expect(document.body.querySelector('.ccui-modal__btn--cancel')).toBeNull()
     expect(document.body.querySelector('.ccui-modal__btn--danger')).not.toBeNull()
   })
 
   it('icon 默认按 type 渲染对应 modifier 类', async () => {
-    Modal.confirm({ title: 't', content: 'c' })
+    CcModal.confirm({ title: 't', content: 'c' })
     await nextTick()
     await nextTick()
     expect(document.body.querySelector('.ccui-modal-confirm__icon--confirm')).not.toBeNull()
-    Modal.destroyAll()
+    CcModal.destroyAll()
     await nextTick()
 
-    Modal.success({ title: 't' })
+    CcModal.success({ title: 't' })
     await nextTick()
     expect(document.body.querySelector('.ccui-modal-confirm__icon--success')).not.toBeNull()
   })
 
   it('点 OK 按钮触发 onOk + 关闭', async () => {
     const onOk = vi.fn()
-    Modal.confirm({ title: 't', content: 'c', onOk })
+    CcModal.confirm({ title: 't', content: 'c', onOk })
     await nextTick()
     await nextTick()
 
@@ -62,7 +62,7 @@ describe('Modal.confirm 命令式', () => {
 
   it('点 Cancel 按钮触发 onCancel', async () => {
     const onCancel = vi.fn()
-    Modal.confirm({ title: 't', content: 'c', onCancel })
+    CcModal.confirm({ title: 't', content: 'c', onCancel })
     await nextTick()
     await nextTick()
 
@@ -78,7 +78,7 @@ describe('Modal.confirm 命令式', () => {
     })
     const onOk = vi.fn(() => okPromise)
 
-    Modal.confirm({ title: 't', content: 'c', onOk })
+    CcModal.confirm({ title: 't', content: 'c', onOk })
     await nextTick()
     await nextTick()
 
@@ -96,7 +96,7 @@ describe('Modal.confirm 命令式', () => {
   })
 
   it('返回 { destroy, update } 句柄', async () => {
-    const handle = Modal.confirm({ title: 'old', content: 'c' })
+    const handle = CcModal.confirm({ title: 'old', content: 'c' })
     await nextTick()
     await nextTick()
     expect(typeof handle.destroy).toBe('function')
@@ -113,7 +113,7 @@ describe('Modal.confirm 命令式', () => {
   })
 
   it('update 接受函数形式', async () => {
-    const handle = Modal.confirm({ title: 'a', content: 'c' })
+    const handle = CcModal.confirm({ title: 'a', content: 'c' })
     await nextTick()
     await nextTick()
     handle.update((prev) => {
@@ -124,15 +124,15 @@ describe('Modal.confirm 命令式', () => {
     expect(document.body.textContent).toContain('a-updated')
   })
 
-  it('Modal.destroyAll 关闭所有活跃实例', async () => {
-    Modal.confirm({ title: 'one' })
-    Modal.confirm({ title: 'two' })
+  it('CcModal.destroyAll 关闭所有活跃实例', async () => {
+    CcModal.confirm({ title: 'one' })
+    CcModal.confirm({ title: 'two' })
     await nextTick()
     await nextTick()
     expect(document.body.textContent).toContain('one')
     expect(document.body.textContent).toContain('two')
 
-    Modal.destroyAll()
+    CcModal.destroyAll()
     // destroyAll 仅标记 open=false，DOM 卸载在 closed 事件后
     await nextTick()
     await nextTick()

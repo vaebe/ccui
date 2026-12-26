@@ -4,10 +4,10 @@ import type { TableColumn, TableSelectionKey, TableSortOrder, TableSorter } from
 import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-types'
 import { computed, nextTick, reactive, ref } from 'vue'
 import { Button } from '@ccui/button'
-import { Drawer } from '@ccui/drawer'
+import { CcDrawer } from '@ccui/drawer'
 import { Form, FormItem } from '@ccui/form'
 import { CcInput } from '@ccui/input'
-import { Modal } from '@ccui/modal'
+import { CcModal } from '@ccui/modal'
 import { Panel, Splitter } from '@ccui/splitter'
 import { Table } from '@ccui/table'
 import { Tab, Tabs } from '@ccui/tabs'
@@ -212,15 +212,15 @@ function controlledUploadState(file?: UploadFile) {
       <section v-if="showFixture('core')" class="fixture" data-testid="overlay-fixture">
         <h2>Modal and Drawer</h2>
         <Button data-testid="open-overlays" native-type="button" @click="openOverlays">Open overlays</Button>
-        <Modal v-model:visible="modalVisible" title="E2E modal">
+        <cc-modal v-model:visible="modalVisible" title="E2E modal">
           <Button native-type="button">Modal action</Button>
-        </Modal>
-        <Drawer v-model:visible="drawerVisible" title="E2E drawer">
+        </cc-modal>
+        <cc-drawer v-model:visible="drawerVisible" title="E2E drawer">
           <Button data-testid="close-underlying-modal" native-type="button" @click="modalVisible = false">
             Close underlying modal
           </Button>
           <Button native-type="button">Drawer last action</Button>
-        </Drawer>
+        </cc-drawer>
       </section>
 
       <section v-if="showFixture('core')" class="fixture" data-testid="table-section">

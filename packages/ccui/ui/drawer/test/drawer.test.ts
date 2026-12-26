@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Drawer } from '../index'
+import { CcDrawer } from '../index'
 
 const ns = useNamespace('drawer', true)
 
@@ -14,18 +14,18 @@ afterEach(() => {
 
 describe('drawer', () => {
   it('renders title and content when visible', async () => {
-    const wrapper = mount(Drawer, {
-      props: { visible: true, title: 'Drawer Title' },
-      slots: { default: '<p>Drawer body</p>' },
+    const wrapper = mount(CcDrawer, {
+      props: { visible: true, title: 'CcDrawer Title' },
+      slots: { default: '<p>CcDrawer body</p>' },
     })
     await nextTick()
-    expect(document.body.textContent).toContain('Drawer Title')
-    expect(document.body.textContent).toContain('Drawer body')
+    expect(document.body.textContent).toContain('CcDrawer Title')
+    expect(document.body.textContent).toContain('CcDrawer body')
     wrapper.unmount()
   })
 
   it('applies placement modifier', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true, placement: 'left' },
     })
     await nextTick()
@@ -34,7 +34,7 @@ describe('drawer', () => {
   })
 
   it('closes on close button click', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true },
     })
     await nextTick()
@@ -45,7 +45,7 @@ describe('drawer', () => {
   })
 
   it('closes on mask click when maskClosable', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true, maskClosable: true },
     })
     await nextTick()
@@ -56,7 +56,7 @@ describe('drawer', () => {
   })
 
   it('respects maskClosable=false', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true, maskClosable: false },
     })
     await nextTick()
@@ -67,7 +67,7 @@ describe('drawer', () => {
   })
 
   it('closes on escape when closeOnEsc is enabled', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true },
     })
     await nextTick()
@@ -80,7 +80,7 @@ describe('drawer', () => {
   })
 
   it('ignores escape when closeOnEsc is disabled', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true, closeOnEsc: false },
     })
     await nextTick()
@@ -92,7 +92,7 @@ describe('drawer', () => {
   })
 
   it('renders title and footer slots', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true },
       slots: {
         title: '<span class="custom-title">Custom title</span>',
@@ -107,14 +107,14 @@ describe('drawer', () => {
   })
 
   it('applies numeric width for horizontal placement and string height for vertical placement', async () => {
-    const horizontal = mount(Drawer, {
+    const horizontal = mount(CcDrawer, {
       props: { visible: true, placement: 'right', size: 420 },
     })
     await nextTick()
     expect((document.body.querySelector(ns.e('content')) as HTMLElement).style.width).toBe('420px')
     horizontal.unmount()
 
-    const vertical = mount(Drawer, {
+    const vertical = mount(CcDrawer, {
       props: { visible: true, placement: 'top', size: '40%' },
     })
     await nextTick()
@@ -123,7 +123,7 @@ describe('drawer', () => {
   })
 
   it('can render in place without mask or close button', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: true, appendToBody: false, mask: false, closable: false, title: 'Inline' },
     })
     await nextTick()
@@ -135,8 +135,8 @@ describe('drawer', () => {
   })
 
   it('locks body scroll for multiple visible drawers and restores on close', async () => {
-    const first = mount(Drawer, { props: { visible: true } })
-    const second = mount(Drawer, { props: { visible: true } })
+    const first = mount(CcDrawer, { props: { visible: true } })
+    const second = mount(CcDrawer, { props: { visible: true } })
     await nextTick()
 
     expect(document.body.dataset.ccuiOverlayCount).toBe('2')
@@ -156,7 +156,7 @@ describe('drawer', () => {
   })
 
   it('emits open when destroyOnClose drawer becomes visible', async () => {
-    const wrapper = mount(Drawer, {
+    const wrapper = mount(CcDrawer, {
       props: { visible: false, destroyOnClose: true },
     })
     expect(document.body.querySelector(ns.b())).toBeNull()
@@ -170,7 +170,7 @@ describe('drawer', () => {
 
   describe('closable 复合对象', () => {
     it('closable={ disabled: true } 渲染但 click 无效', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, closable: { disabled: true } },
       })
       await nextTick()
@@ -182,7 +182,7 @@ describe('drawer', () => {
     })
 
     it('closable.disabled only disables the close button, not mask or Escape dismissal', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, closable: { disabled: true }, maskClosable: true },
       })
       await nextTick()
@@ -195,7 +195,7 @@ describe('drawer', () => {
     })
 
     it('closable={ ariaLabel } 自定义 aria-label', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, closable: { ariaLabel: '关闭抽屉' } },
       })
       await nextTick()
@@ -205,7 +205,7 @@ describe('drawer', () => {
     })
 
     it('close-icon slot 优先于 closeIcon prop', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, closable: { closeIcon: 'mdi:close' } },
         slots: { 'close-icon': '<i class="custom-x">X</i>' },
       })
@@ -217,7 +217,7 @@ describe('drawer', () => {
 
   describe('extra slot', () => {
     it('extra slot 渲染到头部右侧', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, title: 'T' },
         slots: { extra: '<button class="extra-btn">操作</button>' },
       })
@@ -229,7 +229,7 @@ describe('drawer', () => {
     })
 
     it('无 extra slot 时不渲染 extra 区', async () => {
-      const wrapper = mount(Drawer, { props: { visible: true, title: 'T' } })
+      const wrapper = mount(CcDrawer, { props: { visible: true, title: 'T' } })
       await nextTick()
       expect(document.body.querySelector(ns.e('extra'))).toBeNull()
       wrapper.unmount()
@@ -238,7 +238,7 @@ describe('drawer', () => {
 
   describe('loading', () => {
     it('loading=true 显示骨架占位 + aria-busy', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, loading: true },
         slots: { default: '<p class="real-body">真实内容</p>' },
       })
@@ -252,7 +252,7 @@ describe('drawer', () => {
     })
 
     it('loading=false 渲染真实 body', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, loading: false },
         slots: { default: '<p class="real-body">x</p>' },
       })
@@ -265,21 +265,21 @@ describe('drawer', () => {
 
   describe('footer prop + slot', () => {
     it('footer=null 隐藏 footer', async () => {
-      const wrapper = mount(Drawer, { props: { visible: true, footer: null } })
+      const wrapper = mount(CcDrawer, { props: { visible: true, footer: null } })
       await nextTick()
       expect(document.body.querySelector(ns.e('footer'))).toBeNull()
       wrapper.unmount()
     })
 
     it('footer 接 string 渲染纯文本', async () => {
-      const wrapper = mount(Drawer, { props: { visible: true, footer: '底部文字' } })
+      const wrapper = mount(CcDrawer, { props: { visible: true, footer: '底部文字' } })
       await nextTick()
       expect(document.body.querySelector(ns.e('footer'))?.textContent).toBe('底部文字')
       wrapper.unmount()
     })
 
     it('footer slot 优先于 prop', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, footer: 'fallback' },
         slots: { footer: '<div class="custom-footer">slot wins</div>' },
       })
@@ -289,7 +289,7 @@ describe('drawer', () => {
     })
 
     it('未传 footer 也未传 slot 时不渲染 footer', async () => {
-      const wrapper = mount(Drawer, { props: { visible: true } })
+      const wrapper = mount(CcDrawer, { props: { visible: true } })
       await nextTick()
       expect(document.body.querySelector(ns.e('footer'))).toBeNull()
       wrapper.unmount()
@@ -298,7 +298,7 @@ describe('drawer', () => {
 
   describe('after-open-change 事件', () => {
     it('visible 切换时各 emit 一次', async () => {
-      const wrapper = mount(Drawer, { props: { visible: false } })
+      const wrapper = mount(CcDrawer, { props: { visible: false } })
       await wrapper.setProps({ visible: true })
       await nextTick()
       const events = wrapper.emitted('after-open-change')!
@@ -313,7 +313,7 @@ describe('drawer', () => {
 
   describe('keep-alive', () => {
     it('keep-alive=true 关闭后保留外层 DOM', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: false, keepAlive: true },
       })
       await nextTick()
@@ -325,12 +325,12 @@ describe('drawer', () => {
   describe('push 嵌套抽屉', () => {
     it('子抽屉打开时父抽屉 content 加 transform 让位', async () => {
       const Parent = {
-        components: { Drawer },
+        components: { CcDrawer },
         props: ['childOpen'],
         template: `
-          <Drawer :visible="true" placement="right" :size="400">
-            <Drawer :visible="childOpen" placement="right" :size="300" />
-          </Drawer>
+          <CcDrawer :visible="true" placement="right" :size="400">
+            <CcDrawer :visible="childOpen" placement="right" :size="300" />
+          </CcDrawer>
         `,
       }
       const wrapper = mount(Parent, { props: { childOpen: false } })
@@ -350,12 +350,12 @@ describe('drawer', () => {
 
     it('push={ distance } 自定义让位距离', async () => {
       const Parent = {
-        components: { Drawer },
+        components: { CcDrawer },
         props: ['childOpen'],
         template: `
-          <Drawer :visible="true" placement="right" :push="{ distance: 80 }">
-            <Drawer :visible="childOpen" placement="right" />
-          </Drawer>
+          <CcDrawer :visible="true" placement="right" :push="{ distance: 80 }">
+            <CcDrawer :visible="childOpen" placement="right" />
+          </CcDrawer>
         `,
       }
       const wrapper = mount(Parent, { props: { childOpen: true } })
@@ -367,12 +367,12 @@ describe('drawer', () => {
 
     it('push=false 时父抽屉不让位', async () => {
       const Parent = {
-        components: { Drawer },
+        components: { CcDrawer },
         props: ['childOpen'],
         template: `
-          <Drawer :visible="true" :push="false">
-            <Drawer :visible="childOpen" />
-          </Drawer>
+          <CcDrawer :visible="true" :push="false">
+            <CcDrawer :visible="childOpen" />
+          </CcDrawer>
         `,
       }
       const wrapper = mount(Parent, { props: { childOpen: true } })
@@ -385,8 +385,8 @@ describe('drawer', () => {
 
   describe('可访问性 ARIA', () => {
     it('关闭但保留挂载时从可访问性树中隐藏 dialog 语义', async () => {
-      const wrapper = mount(Drawer, {
-        props: { visible: false, title: 'Drawer Title' },
+      const wrapper = mount(CcDrawer, {
+        props: { visible: false, title: 'CcDrawer Title' },
       })
       await nextTick()
       const root = document.body.querySelector(ns.b()) as HTMLElement
@@ -399,8 +399,8 @@ describe('drawer', () => {
     })
 
     it('root 为 role=dialog aria-modal=true，并 aria-labelledby/aria-describedby 指向 title/body', async () => {
-      const wrapper = mount(Drawer, {
-        props: { visible: true, title: 'Drawer Title' },
+      const wrapper = mount(CcDrawer, {
+        props: { visible: true, title: 'CcDrawer Title' },
         slots: { default: '<p>Body</p>' },
       })
       await nextTick()
@@ -418,7 +418,7 @@ describe('drawer', () => {
     })
 
     it('无 title 时不设置 aria-labelledby', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, closable: false },
       })
       await nextTick()
@@ -430,7 +430,7 @@ describe('drawer', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, classNames: { root: 'my-root' } },
       })
       await nextTick()
@@ -440,7 +440,7 @@ describe('drawer', () => {
     })
 
     it('styles.root 注入到根节点 style', async () => {
-      const wrapper = mount(Drawer, {
+      const wrapper = mount(CcDrawer, {
         props: { visible: true, styles: { root: { color: 'red' } } },
       })
       await nextTick()

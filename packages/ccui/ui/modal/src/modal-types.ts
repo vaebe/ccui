@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -20,6 +21,7 @@ export interface ModalClosableObject {
 export type ModalClosable = boolean | ModalClosableObject
 
 export const modalProps = {
+  ...uiProps<'mask' | 'wrap' | 'header' | 'body' | 'footer' | 'close' | 'content'>(),
   /**
    * 显示对话框。支持 `v-model:visible`。
    */
@@ -142,7 +144,7 @@ export const modalProps = {
   },
   /**
    * 关闭后是否把焦点还给触发节点。默认 true。
-   * 触发节点通过 `data-ccui-modal-trigger` 自动捕获；外部也可通过 `expose.restoreFocus(el)` 显式指定。
+   * 打开时记录当前焦点。
    */
   focusTriggerAfterClose: {
     type: Boolean,

@@ -1,3 +1,5 @@
+import { Close } from '@vaebe/ccui-icons/icons/close'
+import { useConfig } from '../../config-provider/src/config-provider'
 import type { CSSProperties, VNode } from 'vue'
 import type { DrawerClosableObject, DrawerProps, DrawerPushObject } from './drawer-types'
 import { Icon as IconifyIcon } from '@iconify/vue'
@@ -15,7 +17,7 @@ import {
   watch,
 } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { activateOverlay, canUseDom, lockBodyScroll } from '../../shared/utils/overlay'
+import { activateOverlay, lockBodyScroll, restoreOverlayFocus } from '../../shared/utils/overlay'
 import { drawerParentInjectionKey, drawerProps } from './drawer-types'
 import './drawer.scss'
 
@@ -36,10 +38,12 @@ const DEFAULT_PUSH_DISTANCE = 180
 let drawerIdCounter = 0
 
 export default defineComponent({
-  name: 'CDrawer',
+  name: 'CcDrawer',
+  inheritAttrs: false,
   props: drawerProps,
   emits: ['update:visible', 'open', 'opened', 'close', 'closed', 'after-open-change'],
-  setup(props: DrawerProps, { emit, slots }) {
+  setup(props: DrawerProps, { emit, slots, attrs }) {
+    const cfg = useConfig()
     const ns = useNamespace('drawer')
     const drawerUid = ++drawerIdCounter
     const titleId = `${ns.b()}-title-${drawerUid}`
@@ -191,11 +195,8 @@ export default defineComponent({
       if (props.destroyOnClose && !props.keepAlive) {
         rendered.value = false
       }
-      if (canUseDom() && props.focusTriggerAfterClose && trigger.value && document.body.contains(trigger.value)) {
-        try {
-          trigger.value.focus({ preventScroll: true })
-        } catch {}
-      }
+      if (props.focusTriggerAfterClose) restoreOverlayFocus(trigger.value)
+      trigger.value = null
       emit('closed')
     }
 
@@ -203,7 +204,7 @@ export default defineComponent({
     const renderCloseIcon = (): VNode => {
       if (slots['close-icon']) return <>{slots['close-icon']()}</>
       const icon = closableObj.value?.closeIcon
-      if (!icon) return <span>×</span>
+      if (!icon) return <Close aria-hidden="true" />
       if (typeof icon === 'string') {
         return isIconifyName(icon) ? <IconifyIcon icon={icon} /> : <i class={icon}></i>
       }
@@ -215,15 +216,15 @@ export default defineComponent({
     const renderHeader = (): VNode | null => {
       if (!hasHeader.value) return null
       return (
-        <div class={[ns.e('header'), props.classNames?.header]} style={props.styles?.header}>
+        <div class={[ns.e('header'), props.classNames?.header, props.ui?.header]} style={props.styles?.header}>
           <div class={ns.e('title')} id={titleId}>
             {slots.title ? slots.title() : props.title}
           </div>
-          {slots.extra && <div class={ns.e('extra')}>{slots.extra()}</div>}
+          {slots.extra && <div class={[ns.e('extra'), props.ui?.extra]}>{slots.extra()}</div>}
           {closableEnabled.value && (
             <button
               type="button"
-              class={[ns.e('close'), closeDisabled.value && ns.is('disabled')]}
+              class={[ns.e('close'), props.ui?.close, closeDisabled.value && ns.is('disabled')]}
               onClick={close}
               disabled={closeDisabled.value}
               aria-label={closeAriaLabel.value}
@@ -239,7 +240,7 @@ export default defineComponent({
       if (props.loading) {
         return (
           <div
-            class={[ns.e('body'), ns.em('body', 'loading'), props.classNames?.body]}
+            class={[ns.e('body'), ns.em('body', 'loading'), props.classNames?.body, props.ui?.body]}
             id={bodyId}
             style={props.styles?.body}
           >
@@ -252,7 +253,7 @@ export default defineComponent({
         )
       }
       return (
-        <div class={[ns.e('body'), props.classNames?.body]} id={bodyId} style={props.styles?.body}>
+        <div class={[ns.e('body'), props.classNames?.body, props.ui?.body]} id={bodyId} style={props.styles?.body}>
           {slots.default?.()}
         </div>
       )
@@ -267,7 +268,7 @@ export default defineComponent({
 
     const renderFooter = (): VNode | null => {
       if (footerIsHidden.value) return null
-      const footerClass = [ns.e('footer'), props.classNames?.footer]
+      const footerClass = [ns.e('footer'), props.classNames?.footer, props.ui?.footer]
       const footerStyle = props.styles?.footer
       if (slots.footer) {
         return (
@@ -302,7 +303,10 @@ export default defineComponent({
       const hasTitle = !!(props.title || slots.title)
       const wrap = (
         <div
-          class={[ns.b(), ns.m(props.placement), props.classNames?.root]}
+          {...cfg.scopeAttrs}
+          {...attrs}
+          data-unstyled={props.unstyled || undefined}
+          class={[ns.b(), ns.m(props.placement), props.classNames?.root, props.ui?.root]}
           style={[{ zIndex: props.zIndex }, props.styles?.root] as any}
           aria-modal={isOpen.value ? 'true' : undefined}
           role={isOpen.value ? 'dialog' : undefined}
@@ -312,14 +316,18 @@ export default defineComponent({
         >
           <Transition name={`${ns.b()}-fade`}>
             {props.mask && isOpen.value && (
-              <div class={[ns.e('mask'), props.classNames?.mask]} style={props.styles?.mask} onClick={onMaskClick} />
+              <div
+                class={[ns.e('mask'), props.classNames?.mask, props.ui?.mask]}
+                style={props.styles?.mask}
+                onClick={onMaskClick}
+              />
             )}
           </Transition>
           <Transition name={`${ns.b()}-${props.placement}`} onAfterEnter={onAfterEnter} onAfterLeave={onAfterLeave}>
             {isOpen.value && (
               <div
                 ref={contentRef}
-                class={[ns.e('content'), props.classNames?.wrap]}
+                class={[ns.e('content'), props.classNames?.wrap, props.ui?.wrap]}
                 style={[sizeStyle.value, props.styles?.wrap] as any}
                 tabindex={-1}
               >

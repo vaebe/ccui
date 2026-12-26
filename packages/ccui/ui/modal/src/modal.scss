@@ -1,245 +1,175 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
+@use '../../shared/styles/dialog';
 
-.#{$cls-prefix}-modal {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-
-  &__mask {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
-    pointer-events: auto;
-  }
+.ccui-modal {
+  @include dialog.layout(ccui-modal);
 
   &__wrap {
     position: fixed;
     inset: 0;
-    overflow: auto;
-    outline: 0;
-    pointer-events: auto;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 100px 16px 24px;
+    overflow: auto;
+    padding: min(100px, 14vh) 16px 24px;
   }
-
-  &--centered &__wrap {
-    align-items: center;
+  &__wrap--maskless {
+    pointer-events: auto;
+  }
+  &--centered > &__wrap {
+    align-items: safe center;
     padding: 16px;
   }
-
   &__content {
     position: relative;
-    width: 520px;
     max-width: 100%;
-    padding: 0;
-    background-color: $ccui-color-bg-elevated;
-    border-radius: $ccui-border-radius;
-    box-shadow:
-      0 6px 16px 0 rgba(0, 0, 0, 0.08),
-      0 3px 6px -4px rgba(0, 0, 0, 0.12),
-      0 9px 28px 8px rgba(0, 0, 0, 0.05);
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
   }
-
   &__close {
     position: absolute;
-    top: 12px;
-    inset-inline-end: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    color: $ccui-color-text-secondary;
-    background: transparent;
-    border: 0;
-    border-radius: $ccui-border-radius-sm;
-    font-size: 20px;
-    cursor: pointer;
-    transition: all $ccui-motion-duration-mid;
-
-    &:hover {
-      color: $ccui-color-text;
-      background-color: $ccui-color-fill-secondary;
-    }
+    top: 16px;
+    inset-inline-end: 16px;
   }
-
-  &__header {
-    padding: 16px 24px 0;
-  }
-
-  &__title {
-    color: $ccui-color-text;
-    font-size: $ccui-font-size-lg;
-    font-weight: 600;
-    line-height: $ccui-line-height-lg;
-  }
-
   &__body {
-    padding: 16px 24px;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
-    word-wrap: break-word;
+    overflow: auto;
   }
-
-  &__footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 8px 24px 16px;
-  }
-
   &__btn {
-    height: 32px;
-    padding: 4px 15px;
-    font-size: $ccui-font-size;
-    line-height: 1.5714285714285714;
-    color: $ccui-color-text;
-    background-color: $ccui-color-bg-container;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius;
-    cursor: pointer;
-    transition: all $ccui-motion-duration-mid;
-
-    &:hover {
-      color: $ccui-color-primary;
-      border-color: $ccui-color-primary;
-    }
-
-    &--primary {
-      color: $ccui-color-text-light-solid;
-      background-color: $ccui-color-primary;
-      border-color: $ccui-color-primary;
-
-      &:hover {
-        background-color: $ccui-color-primary-hover;
-        border-color: $ccui-color-primary-hover;
-        color: $ccui-color-text-light-solid;
-      }
-    }
-
-    &--danger {
-      color: $ccui-color-text-light-solid;
-      background-color: $ccui-color-error;
-      border-color: $ccui-color-error;
-
-      &:hover {
-        background-color: $ccui-color-error-hover;
-        border-color: $ccui-color-error-hover;
-        color: $ccui-color-text-light-solid;
-      }
-    }
-
-    &.is-loading {
-      cursor: not-allowed;
-      opacity: 0.65;
-    }
+    @include control.reset-button;
+    overflow-wrap: anywhere;
   }
-
-  &__spinner {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    margin-inline-end: 8px;
-    border: 2px solid currentColor;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: ccuiModalSpin 0.8s linear infinite;
-    vertical-align: -2px;
-  }
-}
-
-.#{$cls-prefix}-modal-mask-fade-enter-active,
-.#{$cls-prefix}-modal-mask-fade-leave-active {
-  transition: opacity $ccui-motion-duration-mid;
-}
-
-.#{$cls-prefix}-modal-mask-fade-enter-from,
-.#{$cls-prefix}-modal-mask-fade-leave-to {
-  opacity: 0;
-}
-
-.#{$cls-prefix}-modal-zoom-enter-active,
-.#{$cls-prefix}-modal-zoom-leave-active {
-  transition:
-    transform $ccui-motion-duration-mid cubic-bezier(0.08, 0.82, 0.17, 1),
-    opacity $ccui-motion-duration-mid;
-}
-
-.#{$cls-prefix}-modal-zoom-enter-from,
-.#{$cls-prefix}-modal-zoom-leave-to {
-  transform: scale(0.9);
-  opacity: 0;
-}
-
-@keyframes ccuiModalSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-// L-3.1 / L-3.2 命令式 / Hook confirm 弹窗内部布局
-.#{$cls-prefix}-modal-confirm {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-
-  &__icon {
-    flex: 0 0 22px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    color: $ccui-color-text-light-solid;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1;
-
-    &--confirm {
-      background: $ccui-color-warning;
-    }
-    &--info {
-      background: $ccui-color-primary;
-    }
-    &--success {
-      background: $ccui-color-success;
-    }
-    &--warning {
-      background: $ccui-color-warning;
-    }
-    &--error {
-      background: $ccui-color-error;
-    }
-  }
-
-  &__body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  &__title {
-    margin-bottom: 8px;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size-lg;
-    font-weight: 500;
-    line-height: $ccui-line-height-lg;
-  }
-
-  &__content {
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
-    word-wrap: break-word;
-  }
-
-  &__footer {
+  &-confirm {
     display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 16px;
+    align-items: flex-start;
+    gap: 12px;
+    &__body {
+      min-width: 0;
+    }
+    &__icon {
+      display: inline-flex;
+      flex: none;
+    }
+    &__footer {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(72px, 1fr);
+      max-width: 100%;
+      gap: 8px;
+    }
+  }
+
+  &:where(:not([data-unstyled])) {
+    .ccui-modal__content {
+      border-radius: var(--ccui-radius-dialog);
+    }
+    .ccui-modal__header {
+      padding: 20px 24px 0;
+    }
+    .ccui-modal__close + :is(.ccui-modal__header, .ccui-modal__body) {
+      padding-inline-end: 56px;
+    }
+    .ccui-modal__body {
+      padding: 20px 24px;
+      > p:first-child {
+        margin-block-start: 0;
+      }
+      > p:last-child {
+        margin-block-end: 0;
+      }
+    }
+    .ccui-modal__header + .ccui-modal__body {
+      padding-block-start: 8px;
+    }
+    .ccui-modal__footer {
+      padding: 0 24px 20px;
+    }
+    .ccui-modal__btn {
+      min-height: 36px;
+      padding: 6px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--ccui-overlay);
+      border: 1px solid var(--ccui-border);
+      border-radius: var(--ccui-radius-control);
+      &:hover:enabled {
+        background: var(--ccui-hover);
+      }
+      &:disabled {
+        opacity: 0.65;
+      }
+      &--primary,
+      &--danger {
+        --_action: var(--ccui-primary);
+        color: var(--ccui-on-primary);
+        background: var(--_action);
+        border-color: transparent;
+        &:hover:enabled {
+          background: color-mix(in srgb, var(--_action) 90%, var(--ccui-bg));
+        }
+      }
+      &--danger {
+        --_action: var(--ccui-error);
+      }
+    }
+    .ccui-modal__spinner {
+      @include control.spin;
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-inline-end: 8px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+    }
+    .ccui-modal-confirm__icon {
+      font-size: 22px;
+      margin-block-start: 2px;
+      color: var(--ccui-warning);
+      &--info {
+        color: var(--ccui-info);
+      }
+      &--success {
+        color: var(--ccui-success);
+      }
+      &--error {
+        color: var(--ccui-error);
+      }
+    }
+    .ccui-modal-confirm__title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .ccui-modal-confirm__content {
+      color: var(--ccui-text-secondary);
+    }
+    .ccui-modal-confirm__title + .ccui-modal-confirm__content {
+      margin-top: 8px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      > :is(
+        .ccui-modal-mask-fade-enter-active,
+        .ccui-modal-mask-fade-leave-active,
+        .ccui-modal-zoom-enter-active,
+        .ccui-modal-zoom-leave-active
+      ) {
+        transition:
+          opacity 150ms,
+          transform 150ms;
+      }
+      > :is(
+        .ccui-modal-mask-fade-enter-from,
+        .ccui-modal-mask-fade-leave-to,
+        .ccui-modal-zoom-enter-from,
+        .ccui-modal-zoom-leave-to
+      ) {
+        opacity: 0;
+      }
+      > :is(.ccui-modal-zoom-enter-from, .ccui-modal-zoom-leave-to) {
+        transform: scale(0.98);
+      }
+    }
   }
 }

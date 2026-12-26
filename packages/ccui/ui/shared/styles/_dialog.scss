@@ -1,0 +1,81 @@
+@use './control';
+
+@mixin layout($block) {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  &__mask {
+    position: fixed;
+    inset: 0;
+    pointer-events: auto;
+  }
+  &__content {
+    @include control.focus-ring;
+    box-sizing: border-box;
+    pointer-events: auto;
+    overflow-wrap: anywhere;
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+  &__close {
+    @include control.reset-button;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+  }
+  &__footer {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    &:has(> button:first-child + button:last-child) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(min(72px, 45%), 1fr));
+      width: fit-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin-inline-start: auto;
+      > button {
+        min-width: 0;
+        white-space: normal;
+      }
+    }
+  }
+
+  &:where(:not([data-unstyled])) {
+    > .#{$block}__mask {
+      background: var(--ccui-color-bg-mask);
+    }
+    .#{$block}__content {
+      background: var(--ccui-overlay);
+      color: var(--ccui-text);
+      box-shadow: var(--ccui-box-shadow-secondary);
+    }
+    .#{$block}__close {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--ccui-radius-small);
+      font-size: 18px;
+      color: var(--ccui-text-secondary);
+      &:hover:enabled {
+        color: var(--ccui-text);
+        background: var(--ccui-hover);
+      }
+      &:disabled {
+        color: var(--ccui-text-disabled);
+      }
+    }
+    .#{$block}__title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .#{$block}__body {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+  }
+}

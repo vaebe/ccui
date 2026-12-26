@@ -2,10 +2,10 @@
 import { ref } from 'vue'
 import { Button } from '@ccui/button'
 import { CcConfigProvider } from '@ccui/config-provider'
-import { Drawer } from '@ccui/drawer'
+import { CcDrawer } from '@ccui/drawer'
 import { CcDropdown } from '@ccui/dropdown'
 import { message } from '@ccui/message'
-import { Modal } from '@ccui/modal'
+import { CcModal } from '@ccui/modal'
 import { notification } from '@ccui/notification'
 import { CcPopconfirm } from '@ccui/popconfirm'
 import { CcPopover } from '@ccui/popover'
@@ -206,21 +206,43 @@ function uploadState(file?: UploadFile) {
       <Button data-testid="open-parent-modal" native-type="button" @click="parentModalVisible = true">
         Open parent modal
       </Button>
+      <Button
+        data-testid="confirm-short"
+        @click="
+          CcModal.confirm({
+            title: 'Continue?',
+            content: 'OK?',
+            cancelText: 'Go back',
+            okText: 'Continue now',
+            onOk: () => {
+              modalResult = 'confirmed'
+            },
+            onCancel: () => {
+              modalResult = 'cancelled'
+            },
+          })
+        "
+        >Confirm</Button
+      >
       <output data-testid="modal-visible">{{ modalVisible }}</output>
       <output data-testid="modal-result">{{ modalResult }}</output>
 
-      <Modal
-        v-model:visible="modalVisible"
-        title="Basic modal"
-        ok-text="Save modal"
-        cancel-text="Cancel modal"
-        @ok="modalResult = 'ok'"
-        @cancel="modalResult = 'cancel'"
-      >
-        <Button native-type="button">Modal first action</Button>
-        <Button native-type="button">Modal last action</Button>
-      </Modal>
-      <Modal
+      <CcConfigProvider unstyled :theme="{ mode: 'dark', palette: 'clay' }">
+        <cc-modal
+          class="sample-modal"
+          :ui="{ footer: 'actions' }"
+          v-model:visible="modalVisible"
+          title="Basic modal"
+          ok-text="Save modal"
+          cancel-text="Cancel modal"
+          @ok="modalResult = 'ok'"
+          @cancel="modalResult = 'cancel'"
+        >
+          <Button native-type="button">Modal first action</Button>
+          <Button native-type="button">Modal last action</Button>
+        </cc-modal>
+      </CcConfigProvider>
+      <cc-modal
         v-model:visible="strictModalVisible"
         title="Strict modal"
         :closable="false"
@@ -229,18 +251,18 @@ function uploadState(file?: UploadFile) {
         :footer="null"
       >
         <Button native-type="button" @click="strictModalVisible = false">Close strict modal inside</Button>
-      </Modal>
-      <Modal v-model:visible="destroyModalVisible" title="Destroy modal" destroy-on-close :footer="null">
+      </cc-modal>
+      <cc-modal v-model:visible="destroyModalVisible" title="Destroy modal" destroy-on-close :footer="null">
         <label>Destroy modal input <input data-testid="destroy-modal-input" /></label>
         <Button native-type="button" @click="destroyModalVisible = false">Close destroy modal</Button>
-      </Modal>
-      <Modal v-model:visible="parentModalVisible" title="Parent modal" :footer="null">
+      </cc-modal>
+      <cc-modal v-model:visible="parentModalVisible" title="Parent modal" :footer="null">
         <Button native-type="button" @click="childModalVisible = true">Open child modal</Button>
         <Button native-type="button" @click="parentModalVisible = false">Close parent modal</Button>
-        <Modal v-model:visible="childModalVisible" title="Child modal" :footer="null">
+        <cc-modal v-model:visible="childModalVisible" title="Child modal" :footer="null">
           <Button native-type="button">Child modal action</Button>
-        </Modal>
-      </Modal>
+        </cc-modal>
+      </cc-modal>
     </div>
 
     <div class="fixture-group" data-testid="drawer-fixtures">
@@ -259,10 +281,12 @@ function uploadState(file?: UploadFile) {
       <output data-testid="drawer-visible">{{ drawerVisible }}</output>
       <output data-testid="drawer-result">{{ drawerResult }}</output>
 
-      <Drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
-        <Button native-type="button" @click="drawerResult = 'action'">Drawer action</Button>
-      </Drawer>
-      <Drawer
+      <CcConfigProvider unstyled :theme="{ mode: 'light', palette: 'graphite' }">
+        <cc-drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
+          <Button native-type="button" @click="drawerResult = 'action'">Drawer action</Button>
+        </cc-drawer>
+      </CcConfigProvider>
+      <cc-drawer
         v-model:visible="strictDrawerVisible"
         title="Strict drawer"
         :closable="false"
@@ -271,17 +295,17 @@ function uploadState(file?: UploadFile) {
         :footer="null"
       >
         <Button native-type="button" @click="strictDrawerVisible = false">Close strict drawer inside</Button>
-      </Drawer>
-      <Drawer v-model:visible="destroyDrawerVisible" title="Destroy drawer" destroy-on-close>
+      </cc-drawer>
+      <cc-drawer v-model:visible="destroyDrawerVisible" title="Destroy drawer" destroy-on-close>
         <label>Destroy drawer input <input data-testid="destroy-drawer-input" /></label>
         <Button native-type="button" @click="destroyDrawerVisible = false">Close destroy drawer</Button>
-      </Drawer>
-      <Drawer v-model:visible="parentDrawerVisible" title="Parent drawer" :push="{ distance: 120 }">
+      </cc-drawer>
+      <cc-drawer v-model:visible="parentDrawerVisible" title="Parent drawer" :push="{ distance: 120 }">
         <Button native-type="button" @click="childDrawerVisible = true">Open child drawer</Button>
-        <Drawer v-model:visible="childDrawerVisible" title="Child drawer">
+        <cc-drawer v-model:visible="childDrawerVisible" title="Child drawer">
           <Button native-type="button">Child drawer action</Button>
-        </Drawer>
-      </Drawer>
+        </cc-drawer>
+      </cc-drawer>
     </div>
 
     <div class="fixture-group" data-testid="small-overlay-fixtures">
