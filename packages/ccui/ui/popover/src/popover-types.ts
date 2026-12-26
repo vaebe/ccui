@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 /**
@@ -28,6 +29,7 @@ export type PopoverEffect = 'dark' | 'light'
 export type PopoverTrigger = 'hover' | 'click' | 'focus' | 'manual' | 'contextmenu'
 
 export const popoverProps = {
+  ...uiProps<'trigger' | 'popper' | 'arrow' | 'header' | 'content'>(),
   title: {
     type: String,
     default: '',

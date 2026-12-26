@@ -2,7 +2,7 @@ import type { SliderProps } from './slider-types'
 import { defineComponent, onBeforeUnmount, onUnmounted, ref } from 'vue'
 import { InputNumber } from '../../input-number'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Tooltip } from '../../tooltip'
+import { CcTooltip } from '../../tooltip'
 import {
   useSliderCalculation,
   useSliderInput,
@@ -86,7 +86,7 @@ export default defineComponent({
       }
 
       return props.showTooltip ? (
-        <Tooltip
+        <CcTooltip
           content={getTooltipContent(index)}
           visible={getTooltipVisible(index)}
           placement={getTooltipPlacement()}
@@ -96,7 +96,7 @@ export default defineComponent({
           popperClass={props.tooltipClass}
         >
           <div {...buttonProps} />
-        </Tooltip>
+        </CcTooltip>
       ) : (
         <div {...buttonProps} />
       )

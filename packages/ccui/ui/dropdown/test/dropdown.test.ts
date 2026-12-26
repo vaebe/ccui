@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Dropdown } from '../index'
+import { CcDropdown } from '../index'
 
 const ns = useNamespace('dropdown', true)
 
@@ -13,7 +13,7 @@ afterEach(() => {
 
 describe('dropdown', () => {
   it('renders menu items when visible', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [
@@ -32,7 +32,7 @@ describe('dropdown', () => {
   })
 
   it('emits select event on item click', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [
@@ -51,7 +51,7 @@ describe('dropdown', () => {
   })
 
   it('does not emit select on disabled item', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [{ key: 'x', label: 'X', disabled: true }],
@@ -67,7 +67,7 @@ describe('dropdown', () => {
   })
 
   it('renders danger and divided item classes', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [
@@ -85,7 +85,7 @@ describe('dropdown', () => {
   })
 
   it('renders item icon class when icon provided', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [{ key: '1', label: 'A', icon: 'icon-edit' }],
@@ -99,7 +99,7 @@ describe('dropdown', () => {
   })
 
   it('emits both visible-change and update:visible on selection', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [{ key: '1', label: 'A' }],
@@ -119,7 +119,7 @@ describe('dropdown', () => {
   })
 
   it('supports roving arrow navigation', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [
@@ -143,7 +143,7 @@ describe('dropdown', () => {
   })
 
   it('emits one close request for a real Escape keydown', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: { trigger: 'click', items: [{ key: 'a', label: 'A' }] },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -161,7 +161,7 @@ describe('dropdown', () => {
   })
 
   it('restores focus to the trigger after Escape closes the menu', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: { trigger: 'click', items: [{ key: 'a', label: 'A' }] },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -184,7 +184,7 @@ describe('dropdown', () => {
     ['Enter', 'Enter'],
     ['Space', ' '],
   ])('restores focus to the trigger after %s selects a menu item', async (_label, key) => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: { trigger: 'click', items: [{ key: 'a', label: 'A' }] },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -208,7 +208,7 @@ describe('dropdown', () => {
   it('does not steal focus back when an outside control closes the menu', async () => {
     const outside = document.createElement('input')
     document.body.appendChild(outside)
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: { trigger: 'click', items: [{ key: 'a', label: 'A' }] },
       slots: { default: '<button>Trigger</button>' },
       attachTo: document.body,
@@ -226,7 +226,7 @@ describe('dropdown', () => {
   })
 
   it('skips hiding when hideOnClick=false', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         hideOnClick: false,
@@ -245,7 +245,7 @@ describe('dropdown', () => {
   })
 
   it('renders custom menu via menu slot', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         items: [{ key: '1', label: 'A' }],
@@ -264,7 +264,7 @@ describe('dropdown', () => {
   })
 
   it('opens and closes from internal state in click mode', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         trigger: 'click',
         items: [{ key: '1', label: 'A' }],
@@ -285,7 +285,7 @@ describe('dropdown', () => {
   })
 
   it('does not open when disabled', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         trigger: 'click',
         disabled: true,
@@ -304,7 +304,7 @@ describe('dropdown', () => {
   })
 
   it('passes placement and width through to popover content', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: true,
         placement: 'top-start',
@@ -323,7 +323,7 @@ describe('dropdown', () => {
   })
 
   it('trigger 携带 aria-haspopup=menu / aria-expanded / aria-controls，popper role=menu', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         trigger: 'click',
         items: [{ key: '1', label: 'A' }],
@@ -353,7 +353,7 @@ describe('dropdown', () => {
   })
 
   it('updates visible state from v-model prop changes', async () => {
-    const wrapper = mount(Dropdown, {
+    const wrapper = mount(CcDropdown, {
       props: {
         visible: false,
         items: [{ key: '1', label: 'A' }],

@@ -1,20 +1,18 @@
 import type { DropdownItem, DropdownProps } from './dropdown-types'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
-import Popover from '../../popover/src/popover'
+import CcPopover from '../../popover/src/popover'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { dropdownProps } from './dropdown-types'
 import './dropdown.scss'
 
 export default defineComponent({
-  name: 'CDropdown',
+  name: 'CcDropdown',
   props: dropdownProps,
   emits: ['select', 'update:visible', 'visible-change'],
   setup(props: DropdownProps, { emit, slots }) {
     const ns = useNamespace('dropdown')
 
-    const popoverRef = ref<{ hide?: () => void } | null>(null)
     const menuRef = ref<HTMLElement | null>(null)
-    const triggerRef = ref<HTMLElement | null>(null)
     const innerVisible = ref(false)
     const isControlled = computed(() => props.visible !== undefined)
     const popoverVisible = computed(() => (isControlled.value ? props.visible : innerVisible.value))
@@ -28,38 +26,10 @@ export default defineComponent({
       },
     )
 
-    const captureTrigger = () => {
-      const popper = menuRef.value?.closest<HTMLElement>('[id]')
-      if (!popper?.id) return
-      triggerRef.value = document.querySelector<HTMLElement>(`[aria-controls="${popper.id}"]`)
-    }
-
-    const restoreTriggerFocus = () => {
-      captureTrigger()
-      const trigger = triggerRef.value
-      if (!trigger) return
-      void nextTick(() => {
-        const active = document.activeElement
-        if (
-          active instanceof HTMLElement &&
-          active !== document.body &&
-          !menuRef.value?.contains(active) &&
-          !trigger.contains(active)
-        ) {
-          return
-        }
-        const focusTarget = trigger.querySelector<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        )
-        ;(focusTarget ?? trigger).focus()
-      })
-    }
-
     const requestVisible = (value: boolean) => {
       if (!isControlled.value) innerVisible.value = value
       emit('update:visible', value)
       emit('visible-change', value)
-      if (!value) restoreTriggerFocus()
     }
 
     const onSelect = (item: DropdownItem) => {
@@ -106,8 +76,14 @@ export default defineComponent({
     }
 
     return () => (
-      <Popover
-        ref={popoverRef}
+      <CcPopover
+        onKeydown={(event: KeyboardEvent) => {
+          if (props.disabled || event.defaultPrevented || menuRef.value?.contains(event.target as Node)) return
+          if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) return
+          event.preventDefault()
+          if (!popoverVisible.value) requestVisible(true)
+          void nextTick(() => focusMenuItem(event, event.key === 'ArrowUp' ? 'last' : 'first'))
+        }}
         trigger={props.trigger}
         placement={props.placement}
         disabled={props.disabled}
@@ -115,6 +91,9 @@ export default defineComponent({
         showArrow={false}
         offset={4}
         popperClass={ns.b()}
+        ui={{ root: props.ui?.root, trigger: props.ui?.trigger, popper: props.ui?.popper }}
+        unstyled={props.unstyled}
+        teleported={props.teleported}
         width={props.width}
         role="menu"
         ariaHasPopup="menu"
@@ -122,7 +101,6 @@ export default defineComponent({
           requestVisible(val)
           if (val && props.trigger === 'click') {
             void nextTick(() => {
-              captureTrigger()
               menuRef.value?.querySelector<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])')?.focus()
             })
           }
@@ -130,7 +108,7 @@ export default defineComponent({
         v-slots={{
           default: () => slots.default?.(),
           content: () => (
-            <ul ref={menuRef} class={ns.e('menu')}>
+            <ul ref={menuRef} class={[ns.e('menu'), props.ui?.menu]}>
               {slots.menu
                 ? slots.menu({ select: onSelect })
                 : props.items.map((item, index) => (
@@ -138,6 +116,7 @@ export default defineComponent({
                       key={item.key}
                       class={[
                         ns.e('item'),
+                        props.ui?.item,
                         item.disabled && ns.em('item', 'disabled'),
                         item.danger && ns.em('item', 'danger'),
                         item.divided && ns.em('item', 'divided'),
@@ -150,8 +129,8 @@ export default defineComponent({
                       onClick={() => onSelect(item)}
                       onKeydown={(e: KeyboardEvent) => onItemKeydown(e, item)}
                     >
-                      {item.icon && <i class={[ns.e('icon'), item.icon]} />}
-                      <span class={ns.e('label')}>{item.label}</span>
+                      {item.icon && <i class={[ns.e('icon'), props.ui?.icon, item.icon]} />}
+                      <span class={[ns.e('label'), props.ui?.label]}>{item.label}</span>
                     </li>
                   ))}
             </ul>
