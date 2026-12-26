@@ -180,13 +180,13 @@ test('[CcModal,CcDrawer] closes only the top overlay on Escape and preserves und
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('hidden')
 })
 
-test('[Table] sortable header starts with aria-sort none', async ({ page }) => {
+test('[CcTable] sortable header starts with aria-sort none', async ({ page }) => {
   const ageHeader = page.getByTestId('table-fixture').getByRole('columnheader', { name: 'Age' })
   await expect(ageHeader).toHaveAttribute('tabindex', '0')
   await expect(ageHeader).toHaveAttribute('aria-sort', 'none')
 })
 
-test('[Table] Enter sorts ascending and orders rows at the lower boundary first', async ({ page }) => {
+test('[CcTable] Enter sorts ascending and orders rows at the lower boundary first', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -195,7 +195,7 @@ test('[Table] Enter sorts ascending and orders rows at the lower boundary first'
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['10', '20', '30'])
 })
 
-test('[Table] repeated keyboard sorting reaches descending order', async ({ page }) => {
+test('[CcTable] repeated keyboard sorting reaches descending order', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -205,7 +205,7 @@ test('[Table] repeated keyboard sorting reaches descending order', async ({ page
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['30', '20', '10'])
 })
 
-test('[Table] third sort activation resets order and row sequence', async ({ page }) => {
+test('[CcTable] third sort activation resets order and row sequence', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Age' })
   await ageHeader.focus()
@@ -216,31 +216,31 @@ test('[Table] third sort activation resets order and row sequence', async ({ pag
   await expect(fixture.locator('tbody tr td:nth-child(2)')).toHaveText(['30', '10', '20'])
 })
 
-test('[Table] renders the configured header columns', async ({ page }) => {
+test('[CcTable] renders the configured header columns', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   await expect(fixture.getByRole('columnheader')).toHaveCount(2)
   await expect(fixture.getByRole('columnheader', { name: 'Name' })).toBeVisible()
   await expect(fixture.getByRole('columnheader', { name: 'Age' })).toBeVisible()
 })
 
-test('[Table] renders one body row for every data source record', async ({ page }) => {
+test('[CcTable] renders one body row for every data source record', async ({ page }) => {
   await expect(page.getByTestId('table-fixture').locator('tbody tr')).toHaveCount(3)
 })
 
-test('[Table] preserves record-to-cell text mapping', async ({ page }) => {
+test('[CcTable] preserves record-to-cell text mapping', async ({ page }) => {
   const rows = page.getByTestId('table-fixture').locator('tbody tr')
   await expect(rows.nth(0)).toContainText('Alice30')
   await expect(rows.nth(1)).toContainText('Bob10')
   await expect(rows.nth(2)).toContainText('Carol20')
 })
 
-test('[Table] mouse activation follows the same ascending sort contract', async ({ page }) => {
+test('[CcTable] mouse activation follows the same ascending sort contract', async ({ page }) => {
   const fixture = page.getByTestId('table-fixture')
   await fixture.getByRole('columnheader', { name: 'Age' }).click()
   await expect(fixture.locator('tbody tr').first()).toContainText('Bob10')
 })
 
-test('[Table] controlled row selection updates checkbox DOM, row state, and change payload', async ({ page }) => {
+test('[CcTable] controlled row selection updates checkbox DOM, row state, and change payload', async ({ page }) => {
   const fixture = page.getByTestId('selection-table-fixture')
   const firstRowCheckbox = fixture.getByRole('checkbox', { name: 'Select row' }).first()
   await firstRowCheckbox.check()
@@ -249,7 +249,7 @@ test('[Table] controlled row selection updates checkbox DOM, row state, and chan
   await expect(fixture.getByTestId('selected-row-event')).toHaveText('1:Alice')
 })
 
-test('[Table] controlled row expansion renders details and emits record state', async ({ page }) => {
+test('[CcTable] controlled row expansion renders details and emits record state', async ({ page }) => {
   const fixture = page.getByTestId('expandable-table-fixture')
   const expand = fixture.getByRole('button', { name: 'Expand row' }).first()
   await expand.click()
@@ -258,7 +258,7 @@ test('[Table] controlled row expansion renders details and emits record state', 
   await expect(fixture.getByTestId('expanded-row-event')).toHaveText('true:Alice')
 })
 
-test('[Table] custom empty state is rendered in the table body', async ({ page }) => {
+test('[CcTable] custom empty state is rendered in the table body', async ({ page }) => {
   const fixture = page.getByTestId('state-table-fixture')
   const empty = fixture.locator('.ccui-table__empty')
   await expect(empty).toBeVisible()
@@ -266,7 +266,7 @@ test('[Table] custom empty state is rendered in the table body', async ({ page }
   await expect(empty).toHaveAttribute('colspan', '2')
 })
 
-test('[Table] loading overlay coexists with rows and can be removed', async ({ page }) => {
+test('[CcTable] loading overlay coexists with rows and can be removed', async ({ page }) => {
   const fixture = page.getByTestId('state-table-fixture')
   await fixture.getByRole('button', { name: 'Load table rows' }).click()
   await expect(fixture.locator('.ccui-table__loading')).toBeVisible()
@@ -276,7 +276,7 @@ test('[Table] loading overlay coexists with rows and can be removed', async ({ p
   await expect(fixture.locator('.ccui-table__loading')).toHaveCount(0)
 })
 
-test('[Table] controlled sorter updates aria, row order, and emitted sorter model', async ({ page }) => {
+test('[CcTable] controlled sorter updates aria, row order, and emitted sorter model', async ({ page }) => {
   const fixture = page.getByTestId('controlled-table-fixture')
   const ageHeader = fixture.getByRole('columnheader', { name: 'Controlled age' })
   await expect(ageHeader).toHaveAttribute('aria-sort', 'descending')
@@ -291,7 +291,7 @@ test('[Table] controlled sorter updates aria, row order, and emitted sorter mode
   await expect(fixture.getByTestId('controlled-sort-event')).toHaveText('age:ascend')
 })
 
-test('[Table] fixed columns and scroll dimensions reach sticky component DOM', async ({ page }) => {
+test('[CcTable] fixed columns and scroll dimensions reach sticky component DOM', async ({ page }) => {
   const fixture = page.getByTestId('controlled-table-fixture')
   const table = fixture.locator('table')
   const headers = fixture.getByRole('columnheader')

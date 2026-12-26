@@ -54,7 +54,7 @@ describe('Vue3CCUIResolver — importStyle', () => {
   it("'css' returns the same bundle for every component (so it dedupes)", () => {
     const r = Vue3CCUIResolver({ importStyle: 'css' })
     expect(call(r, 'CButton')?.sideEffects).toBe('@vaebe/ccui/style.css')
-    expect(call(r, 'CTable')?.sideEffects).toBe('@vaebe/ccui/style.css')
+    expect(call(r, 'CcTable')?.sideEffects).toBe('@vaebe/ccui/style.css')
     expect(call(r, 'CForm')?.sideEffects).toBe('@vaebe/ccui/style.css')
   })
 
@@ -69,10 +69,10 @@ describe('Vue3CCUIResolver — importStyle', () => {
     expect(call(r, 'CCol')?.sideEffects).toBe('@vaebe/ccui/ui/grid/src/grid.scss')
     expect(call(r, 'CRow')?.sideEffects).toBe('@vaebe/ccui/ui/grid/src/grid.scss')
     expect(call(r, 'CTypographyText')?.sideEffects).toBe('@vaebe/ccui/ui/typography/src/typography.scss')
-    // Table sub-components share the table dir (their own dirs ship no .scss).
-    expect(call(r, 'CTableColumn')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
-    expect(call(r, 'CTableColumnGroup')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
-    expect(call(r, 'CTableSummary')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
+    // CcTable sub-components share the table dir (their own dirs ship no .scss).
+    expect(call(r, 'CcTableColumn')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
+    expect(call(r, 'CcTableColumnGroup')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
+    expect(call(r, 'CcTableSummary')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
     // ButtonGroup falls back to the button dir (sibling button-group.scss is
     // not addressable by the `<dir>/src/<dir>.scss` resolver template).
     expect(call(r, 'CButtonGroup')?.sideEffects).toBe('@vaebe/ccui/ui/button/src/button.scss')

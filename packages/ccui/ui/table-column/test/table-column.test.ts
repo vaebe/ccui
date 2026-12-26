@@ -1,8 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { defineComponent, Fragment, h, nextTick, ref } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
-import { Table } from '../../table'
-import { TableColumn } from '../index'
+import { CcTable } from '../../table'
+import { CcTableColumn } from '../index'
 
 const dataSource = [
   { key: '1', name: 'Tom', age: 28 },
@@ -12,9 +12,9 @@ const dataSource = [
 
 function makeHost(slots: any) {
   return defineComponent({
-    components: { Table, TableColumn },
+    components: { CcTable, CcTableColumn },
     setup() {
-      return () => h(Table, { dataSource }, slots)
+      return () => h(CcTable, { dataSource }, slots)
     },
   })
 }
@@ -23,8 +23,8 @@ describe('table-column', () => {
   it('模板式列声明：渲染列头 + 行数据', async () => {
     const Host = makeHost({
       default: () => [
-        h(TableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' }),
-        h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
+        h(CcTableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' }),
+        h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }),
       ],
     })
     const wrapper = mount(Host)
@@ -44,13 +44,13 @@ describe('table-column', () => {
       setup() {
         return () =>
           h(
-            Table,
+            CcTable,
             {
               dataSource,
               columns: [{ title: '数组列', dataIndex: 'name', key: 'name' }],
             },
             {
-              default: () => [h(TableColumn, { title: '模板列', dataIndex: 'age', columnKey: 'age' })],
+              default: () => [h(CcTableColumn, { title: '模板列', dataIndex: 'age', columnKey: 'age' })],
             },
           )
       },
@@ -68,12 +68,12 @@ describe('table-column', () => {
       setup() {
         return () =>
           h(
-            Table,
+            CcTable,
             { dataSource: [{ key: '1', name: 'Tom' }] },
             {
               default: () => [
                 h(
-                  TableColumn,
+                  CcTableColumn,
                   {
                     title: '姓名',
                     dataIndex: 'name',
@@ -94,18 +94,18 @@ describe('table-column', () => {
     expect(wrapper.find('.my-cell').text()).toBe('slot-Tom')
   })
 
-  it('动态 props 与 customRender slot 更新会传递到 Table', async () => {
+  it('动态 props 与 customRender slot 更新会传递到 CcTable', async () => {
     const field = ref<'name' | 'age'>('name')
     const Host = defineComponent({
       setup() {
         return () =>
           h(
-            Table,
+            CcTable,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  TableColumn,
+                  CcTableColumn,
                   {
                     title: field.value === 'name' ? '姓名' : '年龄',
                     dataIndex: field.value,
@@ -149,12 +149,12 @@ describe('table-column', () => {
         const propRender = ({ text }: any) => `prop-${text}`
         return () =>
           h(
-            Table,
+            CcTable,
             { dataSource: [dataSource[0]] },
             {
               default: () => [
                 h(
-                  TableColumn,
+                  CcTableColumn,
                   {
                     title: '姓名',
                     dataIndex: 'name',
@@ -191,7 +191,7 @@ describe('table-column', () => {
 
   it('customRender slot 与 prop 都不存在时保留普通文本渲染', async () => {
     const Host = makeHost({
-      default: () => [h(TableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' })],
+      default: () => [h(CcTableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' })],
     })
     const wrapper = mount(Host)
     await nextTick()
@@ -199,10 +199,10 @@ describe('table-column', () => {
     expect(wrapper.findAll('tbody tr')[0].find('td').text()).toBe('Tom')
   })
 
-  it('width / align / fixed props 透传到 Table', async () => {
+  it('width / align / fixed props 透传到 CcTable', async () => {
     const Host = makeHost({
       default: () => [
-        h(TableColumn, {
+        h(CcTableColumn, {
           title: '左',
           dataIndex: 'name',
           columnKey: 'name',
@@ -210,7 +210,7 @@ describe('table-column', () => {
           align: 'center',
           fixed: 'left',
         }),
-        h(TableColumn, { title: '右', dataIndex: 'age', columnKey: 'age' }),
+        h(CcTableColumn, { title: '右', dataIndex: 'age', columnKey: 'age' }),
       ],
     })
     const wrapper = mount(Host)
@@ -224,8 +224,8 @@ describe('table-column', () => {
   it('sorter prop 启用排序点击 + 切换排序态', async () => {
     const Host = makeHost({
       default: () => [
-        h(TableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' }),
-        h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age', sorter: true }),
+        h(CcTableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' }),
+        h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age', sorter: true }),
       ],
     })
     const wrapper = mount(Host)
@@ -244,11 +244,11 @@ describe('table-column', () => {
         return {}
       },
       render() {
-        const cols = [h(TableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' })]
+        const cols = [h(CcTableColumn, { title: '姓名', dataIndex: 'name', columnKey: 'name' })]
         if (this.showAge) {
-          cols.push(h(TableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }))
+          cols.push(h(CcTableColumn, { title: '年龄', dataIndex: 'age', columnKey: 'age' }))
         }
-        return h(Table, { dataSource }, { default: () => cols })
+        return h(CcTable, { dataSource }, { default: () => cols })
       },
     })
     const wrapper = mount(Host)
@@ -269,14 +269,14 @@ describe('table-column', () => {
       },
       render() {
         return h(
-          Table,
+          CcTable,
           { dataSource },
           {
             default: () => [
               h(Fragment, null, [
                 h('span', { class: 'ignored-slot-node' }, '不会进入列定义'),
                 ...this.fields.map((field) =>
-                  h(TableColumn, {
+                  h(CcTableColumn, {
                     key: field,
                     title: field === 'name' ? '姓名' : '年龄',
                     dataIndex: field,
@@ -312,12 +312,12 @@ describe('table-column', () => {
       setup() {
         return () => {
           return h(
-            Table,
+            CcTable,
             { dataSource, class: `revision-${revision.value}` },
             {
               default: () => [
-                h(TableColumn, { key: 'name', title: '姓名', dataIndex: 'name', columnKey: 'name' }),
-                h(TableColumn, { key: 'age', title: '年龄', dataIndex: 'age', columnKey: 'age' }),
+                h(CcTableColumn, { key: 'name', title: '姓名', dataIndex: 'name', columnKey: 'name' }),
+                h(CcTableColumn, { key: 'age', title: '年龄', dataIndex: 'age', columnKey: 'age' }),
               ],
             },
           )
@@ -341,12 +341,12 @@ describe('table-column', () => {
       setup() {
         return () =>
           h(
-            Table,
+            CcTable,
             { dataSource },
             {
               default: () =>
                 fields.value.map((field) =>
-                  h(TableColumn, {
+                  h(CcTableColumn, {
                     key: field,
                     title: field === 'name' ? '姓名' : '年龄',
                     dataIndex: field,
@@ -375,8 +375,8 @@ describe('table-column', () => {
     ).toEqual(['Tom'])
   })
 
-  it('脱离 Table 父级时不渲染 DOM 节点', () => {
-    const wrapper = mount(TableColumn, { props: { title: '孤儿列' } })
+  it('脱离 CcTable 父级时不渲染 DOM 节点', () => {
+    const wrapper = mount(CcTableColumn, { props: { title: '孤儿列' } })
     // render() 返回 null → 挂载点为占位注释或空字符串，均无实际 DOM 元素。
     expect(wrapper.element.tagName).toBeUndefined()
   })

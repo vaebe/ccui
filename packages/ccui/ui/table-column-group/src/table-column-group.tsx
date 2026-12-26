@@ -24,7 +24,7 @@ interface ChildEntry {
 }
 
 export default defineComponent({
-  name: 'CTableColumnGroup',
+  name: 'CcTableColumnGroup',
   props: {
     ...tableColumnGroupProps,
     // Table 内部注入的顶层声明位置；不属于公开 TableColumnGroupProps，也不会渲染到 DOM。
@@ -34,7 +34,7 @@ export default defineComponent({
     const outer: TableColumnsCollector | null =
       inject(tableColumnGroupCollectorKey, null) ?? inject(tableColumnsCollectorKey, null)
 
-    const id = Symbol('CTableColumnGroup')
+    const id = Symbol('CcTableColumnGroup')
     const order = nextColumnOrder()
     let currentOnHeaderCell = props.onHeaderCell
     let hasOnHeaderCell = Boolean(currentOnHeaderCell)
@@ -153,7 +153,7 @@ export default defineComponent({
       outerRegistered = false
       outer?.unregister(id)
     })
-    // 脱离 <c-table> 父级时静默渲染 null。
+    // 脱离 <cc-table> 父级时静默渲染 null。
 
     // 默认 slot 必须渲染出来让子 TableColumn 走完 setup（触发 register）。
     // 子 TableColumn 自身返回 null，因此这里渲染的是「一组空节点」，不产生 DOM。
@@ -167,7 +167,7 @@ export default defineComponent({
       const attachDeclarationOrder = (vnode: VNode): VNode => {
         const componentName =
           typeof vnode.type === 'object' && vnode.type !== null ? (vnode.type as { name?: string }).name : undefined
-        if (componentName === 'CTableColumn') {
+        if (componentName === 'CcTableColumn') {
           return cloneVNode(vnode, { __ccuiDeclarationOrder: declarationOrder++ })
         }
         if (vnode.type === Fragment && Array.isArray(vnode.children)) {

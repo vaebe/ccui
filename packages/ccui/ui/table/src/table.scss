@@ -1,19 +1,18 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-table {
+.ccui-table {
+  @include control.sizes(ccui-table);
   position: relative;
-  color: $ccui-color-text;
-  font-size: $ccui-font-size;
-  line-height: $ccui-line-height-base;
-
+  min-width: 0;
   &__container {
     position: relative;
     overflow: auto;
-    background-color: $ccui-color-bg-container;
   }
 
-  // 组件结构选择器需高于宿主的 `.vp-doc table` 等标签规则，才能稳定隔离全局 table margin。
+  // Isolate the table from host document margins and display rules.
   & > &__container > &__table {
+    display: table;
     width: 100%;
     margin: 0;
     border-spacing: 0;
@@ -21,52 +20,29 @@
     table-layout: auto;
   }
 
-  &__thead > tr > th,
-  &__tbody > tr > td {
-    box-sizing: border-box;
-    padding: 16px;
-    text-align: start;
-    border-bottom: 1px solid $ccui-color-border-secondary;
-    transition: background-color $ccui-motion-duration-mid;
-  }
-
-  &__thead > tr > th {
-    color: $ccui-color-text-heading;
-    font-weight: 600;
-    background-color: $ccui-color-fill-quaternary;
-  }
-
-  &__tbody > tr:hover > td {
-    background-color: $ccui-color-fill-quaternary;
-  }
-
-  &__tbody > tr.#{$cls-prefix}-table__tr--selected > td {
-    background-color: $ccui-color-primary-bg;
-  }
-
-  &__summary--fixed-top > tr > th,
-  &__summary--fixed-top > tr > td,
-  &__summary--fixed-bottom > tr > th,
-  &__summary--fixed-bottom > tr > td {
-    background-color: $ccui-color-bg-container;
-  }
-
   &__th,
   &__td {
+    box-sizing: border-box;
+    text-align: start;
     &--center {
       text-align: center;
     }
-
     &--right {
       text-align: right;
     }
   }
 
-  &__th {
-    &--sortable {
-      cursor: pointer;
-      user-select: none;
-    }
+  &__th--sortable,
+  &__selection-input,
+  &__filter,
+  &__expand-icon,
+  &__tree-expand-icon {
+    @include control.focus-ring;
+  }
+  &__th--sortable {
+    --ccui-focus-offset: -2px;
+    cursor: pointer;
+    user-select: none;
   }
 
   &__title {
@@ -74,209 +50,169 @@
     align-items: center;
     gap: 6px;
   }
-
-  &__sorter {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    width: 10px;
-    height: 14px;
-
-    &::before,
-    &::after {
-      position: absolute;
-      left: 1px;
-      width: 0;
-      height: 0;
-      content: '';
-      border-inline: 4px solid transparent;
-    }
-
-    &::before {
-      top: 0;
-      border-bottom: 5px solid $ccui-color-text-disabled;
-    }
-
-    &::after {
-      bottom: 0;
-      border-top: 5px solid $ccui-color-text-disabled;
-    }
-  }
-
-  &__th--ascend &__sorter::before {
-    border-bottom-color: $ccui-color-primary;
-  }
-
-  &__th--descend &__sorter::after {
-    border-top-color: $ccui-color-primary;
-  }
-
   &__filter {
     display: block;
     min-width: 96px;
     margin-top: 8px;
-    padding: 2px 6px;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size-sm;
-    background-color: $ccui-color-bg-container;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius-sm;
-    outline: none;
   }
-
-  &__selection-cell {
+  &__selection-cell,
+  &__expand-cell {
     width: 48px;
     text-align: center;
   }
-
   &__selection-input {
     width: 16px;
     height: 16px;
     margin: 0;
     vertical-align: middle;
-    accent-color: $ccui-color-primary;
     cursor: pointer;
-
     &:disabled {
       cursor: not-allowed;
     }
-
-    &--mixed {
-      box-shadow: inset 0 0 0 4px $ccui-color-bg-container;
-    }
   }
-
-  &__empty {
-    padding: 48px 16px;
-    color: $ccui-color-text-tertiary;
-    text-align: center;
-  }
-
-  &__cell--fixed-left,
-  &__cell--fixed-right {
-    background-color: $ccui-color-bg-container;
-  }
-
-  &__tbody > tr:hover > .#{$cls-prefix}-table__cell--fixed-left,
-  &__tbody > tr:hover > .#{$cls-prefix}-table__cell--fixed-right {
-    background-color: $ccui-color-fill-quaternary;
-  }
-
-  &__tbody > tr.#{$cls-prefix}-table__tr--selected > .#{$cls-prefix}-table__cell--fixed-left,
-  &__tbody > tr.#{$cls-prefix}-table__tr--selected > .#{$cls-prefix}-table__cell--fixed-right {
-    background-color: $ccui-color-primary-bg;
-  }
-
-  &--has-fixed-left .#{$cls-prefix}-table__cell--fixed-left:last-of-type {
-    box-shadow: 6px 0 6px -4px rgba(0, 0, 0, 0.08);
-  }
-
-  &--has-fixed-right .#{$cls-prefix}-table__cell--fixed-right:first-of-type {
-    box-shadow: -6px 0 6px -4px rgba(0, 0, 0, 0.08);
-  }
-
-  &__expand-cell {
-    width: 48px;
-    text-align: center;
-  }
-
-  &__expand-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    color: $ccui-color-text;
-    font-size: 14px;
-    line-height: 1;
-    background-color: transparent;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius-sm;
-    cursor: pointer;
-    transition: all $ccui-motion-duration-mid;
-
-    &:hover {
-      color: $ccui-color-primary;
-      border-color: $ccui-color-primary;
-    }
-  }
-
+  &__expand-icon,
   &__tree-expand-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-    line-height: 1;
-    background: transparent;
-    border: 0;
     cursor: pointer;
   }
-
-  &__expanded-row > td {
-    padding: 12px 16px;
-    background-color: $ccui-color-fill-quaternary;
-  }
-
   &__loading {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    // 主题感知的半透明遮罩：跟随深/浅主题，spinner 保持不透明
-    background-color: color-mix(in srgb, $ccui-color-bg-container 65%, transparent);
   }
 
-  &__loading-dot {
-    width: 20px;
-    height: 20px;
-    border: 2px solid $ccui-color-primary-border;
-    border-top-color: $ccui-color-primary;
-    border-radius: 50%;
-    animation: ccui-table-spin 0.8s linear infinite;
-  }
-
-  &--bordered {
-    .#{$cls-prefix}-table__container {
-      border: 1px solid $ccui-color-border-secondary;
-      border-bottom: 0;
-      border-radius: $ccui-border-radius;
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--_font);
+    line-height: 1.5;
+    --_cell-padding: 16px;
+    &.ccui-table--xs {
+      --_cell-padding: 6px;
+    }
+    &.ccui-table--sm,
+    &.ccui-table--small {
+      --_cell-padding: 8px;
+    }
+    &.ccui-table--middle {
+      --_cell-padding: 12px;
+    }
+    &.ccui-table--lg {
+      --_cell-padding: 18px;
+    }
+    &.ccui-table--xl {
+      --_cell-padding: 20px;
+    }
+    > .ccui-table__container {
+      background-color: var(--ccui-input);
     }
 
-    .#{$cls-prefix}-table__thead > tr > th,
-    .#{$cls-prefix}-table__tbody > tr > td {
-      border-inline-end: 1px solid $ccui-color-border-secondary;
-
-      &:last-child {
-        border-inline-end: 0;
+    > .ccui-table__container > .ccui-table__table {
+      > :is(.ccui-table__thead, .ccui-table__tbody) > tr > :is(th, td) {
+        padding: var(--ccui-table-cell-padding, var(--_cell-padding));
+        border-bottom: 1px solid var(--ccui-border-subtle);
+      }
+      > .ccui-table__summary > tr > :is(th, td),
+      > tbody > tr > :is(.ccui-table__cell--fixed-left, .ccui-table__cell--fixed-right) {
+        background-color: var(--ccui-input);
+      }
+      > .ccui-table__thead > tr > th {
+        font-weight: 600;
+        background-color: var(--ccui-table-header-bg, var(--ccui-surface));
+      }
+      > tbody > .ccui-table__expanded-row > td {
+        background-color: var(--ccui-surface);
+      }
+      > tbody > tr:hover > td {
+        background-color: var(--ccui-hover);
+      }
+      > tbody > .ccui-table__tr--selected > td {
+        background-color: var(--ccui-selected);
+      }
+      > tbody > .ccui-table__empty-row > td.ccui-table__empty {
+        padding: 48px 16px;
+        color: var(--ccui-text-muted);
+        text-align: center;
       }
     }
-  }
 
-  &--middle {
-    .#{$cls-prefix}-table__thead > tr > th,
-    .#{$cls-prefix}-table__tbody > tr > td {
-      padding: 12px;
+    .ccui-table__sorter {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+      &::before,
+      &::after {
+        content: '';
+        border-inline: 4px solid transparent;
+      }
+      &::before {
+        border-bottom: 5px solid var(--ccui-text-disabled);
+      }
+      &::after {
+        border-top: 5px solid var(--ccui-text-disabled);
+      }
     }
-  }
-
-  &--small {
-    font-size: $ccui-font-size-sm;
-
-    .#{$cls-prefix}-table__thead > tr > th,
-    .#{$cls-prefix}-table__tbody > tr > td {
-      padding: 8px;
+    .ccui-table__th--ascend .ccui-table__sorter::before {
+      border-bottom-color: var(--ccui-primary);
     }
-  }
-}
+    .ccui-table__th--descend .ccui-table__sorter::after {
+      border-top-color: var(--ccui-primary);
+    }
 
-@keyframes ccui-table-spin {
-  to {
-    transform: rotate(360deg);
+    .ccui-table__filter,
+    .ccui-table__expand-icon {
+      color: var(--ccui-text);
+      background-color: var(--ccui-input);
+      border: 1px solid var(--ccui-border);
+      border-radius: var(--ccui-radius-small);
+    }
+    .ccui-table__filter {
+      padding: 2px 6px;
+      font-size: var(--ccui-font-sm);
+    }
+    .ccui-table__selection-input {
+      accent-color: var(--ccui-primary);
+    }
+    .ccui-table__tree-expand-icon {
+      background: transparent;
+      border: 0;
+      color: inherit;
+    }
+    .ccui-table__expand-icon,
+    .ccui-table__tree-expand-icon {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      font: inherit;
+      line-height: 1;
+      &:hover {
+        color: var(--ccui-primary);
+        border-color: var(--ccui-primary);
+      }
+    }
+
+    > .ccui-table__loading {
+      background-color: color-mix(in srgb, var(--ccui-input) 65%, transparent);
+      > .ccui-table__loading-dot {
+        @include control.spin;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--ccui-border);
+        border-top-color: var(--ccui-primary);
+        border-radius: 50%;
+      }
+    }
+
+    &.ccui-table--bordered > .ccui-table__container {
+      border: 1px solid var(--ccui-border-subtle);
+      border-bottom: 0;
+      border-radius: var(--_radius);
+      > table > :is(thead, tbody) > tr > :is(th, td):not(:last-child) {
+        border-inline-end: 1px solid var(--ccui-border-subtle);
+      }
+    }
   }
 }
