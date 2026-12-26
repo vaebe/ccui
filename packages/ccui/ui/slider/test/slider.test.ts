@@ -268,7 +268,7 @@ describe('slider', () => {
   it('shows input number when showInput is true', () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50 } })
     expect(wrapper.find(ns.e('input')).exists()).toBe(true)
-    expect(wrapper.findComponent({ name: 'CInputNumber' }).exists()).toBe(true)
+    expect(wrapper.findComponent({ name: 'CcInputNumber' }).exists()).toBe(true)
     wrapper.unmount()
   })
 
@@ -280,7 +280,7 @@ describe('slider', () => {
 
   it('input change emits clamped value', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    const input = wrapper.findComponent({ name: 'CInputNumber' })
+    const input = wrapper.findComponent({ name: 'CcInputNumber' })
 
     await input.vm.$emit('update:modelValue', 75)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(75)
@@ -290,27 +290,27 @@ describe('slider', () => {
 
   it('input value exceeding max is clamped to max', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', 150)
+    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', 150)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(100)
     wrapper.unmount()
   })
 
   it('input value below min is clamped to min', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', -10)
+    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', -10)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(0)
     wrapper.unmount()
   })
 
   it('inputSize prop is forwarded to InputNumber', () => {
     const wrapper = mount(Slider, { props: { showInput: true, inputSize: 'large', modelValue: 50 } })
-    expect(wrapper.findComponent({ name: 'CInputNumber' }).props('size')).toBe('large')
+    expect(wrapper.findComponent({ name: 'CcInputNumber' }).props('size')).toBe('large')
     wrapper.unmount()
   })
 
   it('showInputControls=false hides controls', () => {
     const wrapper = mount(Slider, { props: { showInput: true, showInputControls: false, modelValue: 50 } })
-    const input = wrapper.findComponent({ name: 'CInputNumber' })
+    const input = wrapper.findComponent({ name: 'CcInputNumber' })
     expect(input.props('controls')).toBe(false)
     wrapper.unmount()
   })

@@ -15,6 +15,7 @@ export default defineConfig({
   vite: {
     resolve: {
       alias: [
+        { find: /^@vaebe\/ccui-ai$/, replacement: fileURLToPath(new URL('../../ai/ui/index.ts', import.meta.url)) },
         {
           find: /^@vaebe\/ccui$/,
           replacement: fileURLToPath(new URL('../../ccui/ui/vue-ccui.ts', import.meta.url)),

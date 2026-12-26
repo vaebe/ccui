@@ -31,7 +31,7 @@ jobs:
         run: pnpm install
 
       - name: Run tests
-        run: pnpm --filter @vaebe/ccui test
+        run: pnpm test:unit
 
   e2e-coverage:
     runs-on: ubuntu-latest

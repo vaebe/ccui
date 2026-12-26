@@ -1,6 +1,6 @@
 import type { SliderProps } from './slider-types'
 import { defineComponent, onBeforeUnmount, onUnmounted, ref } from 'vue'
-import { InputNumber } from '../../input-number'
+import { CcInputNumber } from '../../input-number'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { CcTooltip } from '../../tooltip'
 import {
@@ -156,7 +156,7 @@ export default defineComponent({
         {/* 输入框 */}
         {this.showInput && !this.range && (
           <div class={this.ns.e('input')}>
-            <InputNumber
+            <CcInputNumber
               modelValue={this.currentValue as number}
               min={this.min}
               max={this.max}

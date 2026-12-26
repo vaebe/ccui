@@ -1,4 +1,18 @@
+import { readdirSync } from 'node:fs'
+import manifest from '../ccui/ui/shared/components.json' with { type: 'json' }
+
+const aiSuites = {}
+for (const file of readdirSync(new URL('./src/fixtures/ai/', import.meta.url))) {
+  if (!file.endsWith('.vue')) continue
+  const dir = file.slice(0, -4)
+  const covers = Object.entries(manifest.packages['@vaebe/ccui-ai'])
+    .filter(([, entry]) => entry.dir === dir)
+    .map(([name]) => name)
+  aiSuites['ai/' + dir] = { spec: 'tests/ai/' + dir + '.spec.ts', fixture: 'src/fixtures/ai/' + file, covers }
+}
+
 export const coverageSuites = {
+  ...aiSuites,
   core: {
     spec: 'tests/components.spec.ts',
     covers: [

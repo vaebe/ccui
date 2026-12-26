@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * 三包统一发布入口。
+ * 四包统一发布入口。
  *
  * 真实发布固定执行：main/远端预检 → 同步升版 → 根 Changelog 校验 →
- * check/test → release commit → 三包构建与 pack → 临时 dist-tag 发布 →
+ * check/test → release commit → 四包构建与 pack → 临时 dist-tag 发布 →
  * 全部成功后提升目标 dist-tag → annotated tag 与 push。
  *
  * 常用命令：
@@ -70,7 +70,7 @@ if (!TAG || TAG.startsWith('-')) fatal('--tag 缺少合法值')
 if (args.includes('--skip-bump')) warn('--skip-bump 已弃用，请改用 --use-current-version')
 
 // ── 发布矩阵 ─────────────────────────────────────────────────────────────────
-// 顺序同时表达依赖关系：ccui 依赖 icons，resolver peer 依赖 ccui。
+// 顺序同时表达依赖关系：ccui 依赖 icons，AI 包和 resolver peer 依赖 ccui。
 const PACKAGES = [
   {
     name: '@vaebe/ccui-icons',
@@ -90,6 +90,12 @@ const PACKAGES = [
     ],
     buildCwd: 'packages/cli',
     pubDir: 'packages/ccui/build',
+  },
+  {
+    name: '@vaebe/ccui-ai',
+    pkgJson: 'packages/ai/package.json',
+    build: ['pnpm', '--filter', '@vaebe/ccui-ai', 'build'],
+    pubDir: 'packages/ai',
   },
   {
     name: '@vaebe/unplugin-vue-components-ccui',
@@ -209,21 +215,21 @@ function ensureReleaseSource() {
   }
 }
 
-/** 使用 bumpp 同步修改三个公开包版本，不让 bumpp 自行 commit/tag/push。 */
+/** 使用 bumpp 同步修改四个公开包版本，不让 bumpp 自行 commit/tag/push。 */
 function bumpVersions() {
-  step('同步更新三个公开包版本')
+  step('同步更新四个公开包版本')
   const bumppArgs = ['bumpp', ...PACKAGES.map((pkg) => pkg.pkgJson), '--no-commit', '--no-tag', '--no-push']
   if (RELEASE) bumppArgs.push('--release', RELEASE)
   runOrFatal('pnpm', ['exec', ...bumppArgs])
 }
 
-/** 确保三个公开包采用同一个版本，并返回该版本。 */
+/** 确保四个公开包采用同一个版本，并返回该版本。 */
 function ensureVersionsAligned() {
   const versions = PACKAGES.map((pkg) => ({ name: pkg.name, version: readJson(pkg.pkgJson).version }))
   const unique = [...new Set(versions.map(({ version }) => version))]
   if (unique.length !== 1) {
     versions.forEach(({ name, version }) => console.log(`  ${name}: ${version}`))
-    fatal('三个公开包版本不一致')
+    fatal('四个公开包版本不一致')
   }
   return unique[0]
 }
@@ -248,13 +254,14 @@ async function ensureChangelog(version) {
   if (!hasVersion()) fatal(`${CHANGELOG} 仍缺少目标版本标题：## [${version}]`)
 }
 
-/** 发布提交只允许包含三个版本文件和根 Changelog。 */
+/** 发布提交只允许包含四个版本文件和根 Changelog。 */
 function createReleaseCommit(version) {
   ensureOnlyChangedPaths(RELEASE_PATHS, '发布准备期间出现了无关文件改动，请处理后重试')
   runOrFatal('git', ['add', ...RELEASE_PATHS])
   const staged = runCapture('git', ['diff', '--cached', '--quiet'])
   if (staged.status === 0) fatal('没有可提交的版本或 Changelog 变化，请改用 --use-current-version')
-  runOrFatal('git', ['commit', '-m', `chore: release v${version}`])
+  runOrFatal('git', ['commit', '-S', '-m', `chore: release v${version}`])
+  runOrFatal('git', ['verify-commit', 'HEAD'])
   ok(`已创建本地 release commit v${version}；发布成功前不会推送`)
 }
 
@@ -330,7 +337,7 @@ function inspectRegistry(packages, version) {
     fatal('目标版本已存在；普通发布不会跳过。确认是中断续发后使用 --resume')
   }
   if (existing.size > 0) warn(`续发将跳过 ${existing.size} 个 registry 已存在的包`)
-  else ok('三个目标版本均未占用')
+  else ok('四个目标版本均未占用')
   return existing
 }
 
@@ -399,7 +406,7 @@ async function publishTarball(pkg, index, stagingTag) {
   fatal(`${pkg.name} 连续三次发布失败；修复后使用 --use-current-version --resume`)
 }
 
-/** 三包全部存在后，才统一把用户可见 dist-tag 指向目标版本。 */
+/** 四包全部存在后，才统一把用户可见 dist-tag 指向目标版本。 */
 function promoteDistTags(packages, version, stagingTag) {
   step(`统一提升 dist-tag：${TAG}`)
   for (const pkg of packages) {
@@ -472,7 +479,7 @@ if (DRY_RUN) {
 
 if (YES) ok('--yes / -y：跳过发布确认')
 else {
-  const confirmation = await ask('确认发布三个 tarball？[y/N] ')
+  const confirmation = await ask('确认发布四个 tarball？[y/N] ')
   if (!/^y$/i.test(confirmation.trim())) fatal('已取消')
 }
 
