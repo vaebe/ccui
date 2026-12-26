@@ -1,3 +1,4 @@
+import type { HTMLAttributes } from 'vue'
 import type { DropdownItem, DropdownProps } from './dropdown-types'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import CcPopover from '../../popover/src/popover'
@@ -75,15 +76,19 @@ export default defineComponent({
       }
     }
 
+    const triggerListeners = {
+      onKeydown: (event: KeyboardEvent) => {
+        if (props.disabled || event.defaultPrevented || menuRef.value?.contains(event.target as Node)) return
+        if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) return
+        event.preventDefault()
+        if (!popoverVisible.value) requestVisible(true)
+        void nextTick(() => focusMenuItem(event, event.key === 'ArrowUp' ? 'last' : 'first'))
+      },
+    } satisfies HTMLAttributes
+
     return () => (
       <CcPopover
-        onKeydown={(event: KeyboardEvent) => {
-          if (props.disabled || event.defaultPrevented || menuRef.value?.contains(event.target as Node)) return
-          if (!['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(event.key)) return
-          event.preventDefault()
-          if (!popoverVisible.value) requestVisible(true)
-          void nextTick(() => focusMenuItem(event, event.key === 'ArrowUp' ? 'last' : 'first'))
-        }}
+        {...triggerListeners}
         trigger={props.trigger}
         placement={props.placement}
         disabled={props.disabled}
