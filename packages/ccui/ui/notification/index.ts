@@ -6,6 +6,8 @@ export { notification, useNotification }
 export type { UseNotificationReturn } from './src/use-notification'
 export const Notification = notification
 
+export { Notification as CcNotification }
+
 export default {
   title: 'Notification 通知',
   category: '反馈',

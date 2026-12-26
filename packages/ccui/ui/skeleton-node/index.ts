@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import SkeletonNode from './src/skeleton-node'
 
 SkeletonNode.install = function (app: App): void {
-  app.component(SkeletonNode.name!, SkeletonNode)
+  register(app, SkeletonNode)
 }
 
-export { SkeletonNode }
+export { SkeletonNode, SkeletonNode as CcSkeletonNode }
 
 export type { SkeletonNodeProps } from './src/skeleton-node-types'
 
@@ -14,6 +15,6 @@ export default {
   category: '反馈',
   status: '90%',
   install(app: App): void {
-    app.component(SkeletonNode.name!, SkeletonNode)
+    register(app, SkeletonNode)
   },
 }

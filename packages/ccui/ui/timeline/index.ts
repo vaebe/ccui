@@ -1,13 +1,14 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Timeline from './src/timeline'
 import TimelineItem from './src/timeline-item'
 
 Timeline.install = function (app: App) {
-  app.component(Timeline.name!, Timeline)
-  app.component(TimelineItem.name!, TimelineItem)
+  register(app, Timeline)
+  register(app, TimelineItem)
 }
 
-export { Timeline, TimelineItem }
+export { Timeline, Timeline as CcTimeline, TimelineItem, TimelineItem as CcTimelineItem }
 export type { TimelineItemProps, TimelineItemType, TimelineProps } from './src/timeline-types'
 
 export default {

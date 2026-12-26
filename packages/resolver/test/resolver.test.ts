@@ -153,10 +153,10 @@ describe('Vue3CCUIResolver — options', () => {
 describe('Vue3CCUIResolver — coverage of the component map', () => {
   it('component map and exported names stay in sync', () => {
     // 数字硬编码每次新增/删除 sub-component 都要同步改，太脆。改成做自一致性
-    // 校验 + 维护一个上下限，发现明显漂移再人工对账。
-    expect(componentNames.length).toBe(Object.keys(componentMap).length)
+    // 校验 + 维护一个下限，发现明显漂移再人工对账。
+    expect(componentNames).toEqual(Object.keys(componentMap).filter((name) => name.startsWith('Cc')))
     expect(componentNames.length).toBeGreaterThanOrEqual(80)
-    expect(componentNames.length).toBeLessThanOrEqual(120)
+    expect(new Set(componentNames).size).toBe(componentNames.length)
   })
 
   it('every entry resolves with default options', () => {
@@ -164,7 +164,7 @@ describe('Vue3CCUIResolver — coverage of the component map', () => {
     for (const name of componentNames) {
       const result = call(r, name)
       expect(result, `failed to resolve ${name}`).toBeDefined()
-      expect(result?.from).toBe('@vaebe/ccui')
+      expect(result?.from).toBe(componentMap[name]!.packageName)
       expect(result?.name).toBe(componentMap[name]!.exportName)
     }
   })
@@ -174,4 +174,19 @@ describe('Vue3CCUIResolver — coverage of the component map', () => {
       expect(entry.styleDir, `${name} styleDir`).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
     }
   })
+})
+
+it('resolves exact Cc names to the owning package and its styles', () => {
+  const r = Vue3CCUIResolver()
+  expect(call(r, 'CcButton')).toEqual({ name: 'CcButton', from: '@vaebe/ccui', sideEffects: '@vaebe/ccui/style.css' })
+  expect(call(r, 'CcSender')).toEqual({
+    name: 'CcSender',
+    from: '@vaebe/ccui-ai',
+    sideEffects: '@vaebe/ccui-ai/style.css',
+  })
+  expect(call(Vue3CCUIResolver({ importStyle: 'scss' }), 'CcHeader')?.sideEffects).toBe(
+    '@vaebe/ccui/ui/layout/src/layout.scss',
+  )
+  expect(call(r, 'CcMessage')).toBeUndefined()
+  expect(call(r, 'CcSenderExtra')).toBeUndefined()
 })

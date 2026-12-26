@@ -1,13 +1,14 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Collapse from './src/collapse'
 import CollapseItem from './src/collapse-item'
 
 Collapse.install = function (app: App): void {
-  app.component(Collapse.name!, Collapse)
-  app.component(CollapseItem.name!, CollapseItem)
+  register(app, Collapse)
+  register(app, CollapseItem)
 }
 
-export { Collapse, CollapseItem }
+export { Collapse, Collapse as CcCollapse, CollapseItem, CollapseItem as CcCollapseItem }
 export type {
   CollapseContext,
   CollapseExpandIconPosition,
@@ -21,7 +22,7 @@ export default {
   category: '数据展示',
   status: '100%',
   install(app: App): void {
-    app.component(Collapse.name!, Collapse)
-    app.component(CollapseItem.name!, CollapseItem)
+    register(app, Collapse)
+    register(app, CollapseItem)
   },
 }

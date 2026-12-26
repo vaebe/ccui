@@ -1,5 +1,5 @@
 import { camelCase } from 'lodash-es'
-import { UI_NAMESPACE, CSS_CLASS_PREFIX } from '../shared/constant.js'
+import { UI_NAMESPACE, CSS_CLASS_PREFIX, publicName } from '../shared/constant.js'
 import { bigCamelCase } from '../shared/utils.js'
 
 // 创建组件模板
@@ -9,7 +9,7 @@ import { ${camelCase(componentName)}Props, ${bigCamelCase(componentName)}Props }
 import './${styleName}.scss'
 
 export default defineComponent({
-  name: '${bigCamelCase(UI_NAMESPACE)}${bigCamelCase(componentName)}',
+  name: '${publicName(bigCamelCase(componentName))}',
   props: ${camelCase(componentName)}Props,
   emits: [],
   setup(props: ${bigCamelCase(componentName)}Props, ctx) {
@@ -75,7 +75,7 @@ export const createIndexTemplate = ({
   directiveName,
   serviceName,
 }) => {
-  const Comp = bigCamelCase(componentName)
+  const Comp = publicName(bigCamelCase(componentName))
   const Dir = bigCamelCase(directiveName)
   const Svc = bigCamelCase(serviceName)
 
@@ -85,7 +85,7 @@ export const createIndexTemplate = ({
     parts.push({
       symbol: Comp,
       file: componentName,
-      install: `app.component(${Comp}.name, ${Comp})`,
+      install: `app.component(${Comp}.name!, ${Comp})`,
     })
   }
   if (hasDirective) {
@@ -109,7 +109,7 @@ export const createIndexTemplate = ({
 
   // hasComponent 时给组件类挂一个独立 install 函数（兼容直接 import 单个组件 + app.use 的用法）
   const componentInstallSection = hasComponent
-    ? `${Comp}.install = function(app: App): void {\n  app.component(${Comp}.name, ${Comp})\n}\n\n`
+    ? `${Comp}.install = function(app: App): void {\n  app.component(${Comp}.name!, ${Comp})\n}\n\n`
     : ''
 
   return `\
@@ -139,11 +139,10 @@ export const createTestsTemplate = ({
   hasService,
 }) => `\
 import { shallowMount } from '@vue/test-utils';
-import { expect, test, it } from 'vitest';
-import { useNamespace } from '../../shared/hooks/use-namespace';
+import { expect, test } from 'vitest';
 
 import { ${[
-  hasComponent ? bigCamelCase(componentName) : null,
+  hasComponent ? publicName(bigCamelCase(componentName)) : null,
   hasDirective ? bigCamelCase(directiveName) : null,
   hasService ? bigCamelCase(serviceName) : null,
 ]
@@ -151,19 +150,17 @@ import { ${[
   .join(', ')} } from '../index';
 
 test('${componentName} test', () => {
-  const wrapper = shallowMount(${bigCamelCase(componentName)}, {
+  const wrapper = shallowMount(${publicName(bigCamelCase(componentName))}, {
     props: {}
   });
 
-  it('${componentName} demo has created successfully', async () => {
-    expect(wrapper).toBeTruthy();
-  });
+  expect(wrapper.exists()).toBe(true);
 });
 `
 
 // 创建文档模板
 export const createDocumentTemplate = ({ componentName, title }) => `\
-# ${bigCamelCase(componentName)} ${title}
+# ${publicName(bigCamelCase(componentName))} ${title}
 
 // todo 组件描述
 
@@ -178,24 +175,9 @@ export const createDocumentTemplate = ({ componentName, title }) => `\
 
 \`\`\`vue
 <template>
-  <div>{{ msg }}</div>
+  <${UI_NAMESPACE}-${componentName} />
 </template>
 
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      msg: '${bigCamelCase(componentName)} ${title} 组件文档示例'
-    }
-  }
-})
-</script>
-
-<style>
-
-</style>
 \`\`\`
 
 :::

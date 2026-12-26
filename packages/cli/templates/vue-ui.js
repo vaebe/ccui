@@ -1,3 +1,4 @@
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import { relative } from 'node:path'
 import { CCUI_VERSION, INDEX_FILE_NAME, VUE_UI_FILE } from '../shared/constant.js'
 
@@ -20,6 +21,16 @@ export const createUiTemplate = (exportModules = []) => {
     installs.push(m.default)
   })
 
+  const globals = []
+  for (const [name, entry] of Object.entries(manifest.packages['@vaebe/ccui'])) {
+    const parts = exportModules.find((m) => m.fileInfo.dirname === entry.dir)?.parts
+    if (!entry.globalOnly && !parts?.includes(name)) throw new Error(`${entry.dir} must export ${name}`)
+    if (entry.imperative) continue
+    const type = entry.globalOnly ? `typeof import('./${entry.dir}/${entry.globalOnly}').default` : `typeof ${name}`
+    globals.push(`${name}: ${type}`)
+    if (entry.legacy) globals.push(`${entry.legacy}: ${type}`)
+  }
+
   return `\
 import type { App } from 'vue';
 
@@ -28,6 +39,12 @@ ${imports.join('\n')}
 
 // 国际化语言包导出（cli 在 vue-ui 模板内静态注入；语言包文件不是组件、走单独路径）
 export { zhCN, enUS, jaJP, koKR, defaultLocale } from './locale';
+
+declare module 'vue' {
+  interface GlobalComponents {
+    ${globals.join('\n    ')}
+  }
+}
 
 const installs = [
   ${installs.join(',\n\t')}

@@ -1,4 +1,5 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Icon from './src/icon'
 export type {
   IconProps,
@@ -13,16 +14,16 @@ import { clearIconRegistry, registerIcon, resolveIcon, unregisterIcon } from './
 export { addAPIProvider, addCollection, addIcon, loadIcon, loadIcons } from '@iconify/vue'
 
 Icon.install = function (app: App): void {
-  app.component(Icon.name!, Icon)
+  register(app, Icon)
 }
 
-export { clearIconRegistry, Icon, registerIcon, resolveIcon, unregisterIcon }
+export { clearIconRegistry, Icon, Icon as CcIcon, registerIcon, resolveIcon, unregisterIcon }
 
 export default {
   title: 'Icon 图标',
   category: '通用',
   status: '100%',
   install(app: App): void {
-    app.component(Icon.name!, Icon)
+    register(app, Icon)
   },
 }
