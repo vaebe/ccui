@@ -14,6 +14,7 @@ try {
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 })
     const [left, right] = await Promise.all(['拒绝', '同意'].map((name) => button(name).boundingBox()))
+    expect(right.width).toBeLessThanOrEqual(72)
     expect([right.width, right.height, right.y, right.x - left.x - left.width]).toEqual([
       left.width,
       left.height,
@@ -64,6 +65,8 @@ try {
   await expect(app).toContainText('保留草稿')
   await page.clock.runFor(4000)
   await expect(app.getByRole('progressbar')).toHaveCount(0)
+  await expect(button('任务计划')).toHaveAttribute('aria-expanded', 'false')
+  await button('任务计划').click()
   await expect(app.getByRole('region', { name: '任务计划 · 4' })).toContainText('清单.md')
   const result = app.getByRole('region', { name: '保存 清单.md' })
   await expect(result).toContainText('执行成功')

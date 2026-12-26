@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { CcButton, CcSelect, CcConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
+import { ChevronDown, FileText, FileAdd, List, Refresh, Globe } from '@vaebe/ccui-icons'
+import { CcSelect, CcConfigProvider, enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
 import {
   CcBubble,
   CcMarkdown,
@@ -47,6 +48,7 @@ const files = ref<File[]>([])
 const initial = '请整理周会纪要，列出负责人和交付日期。'
 const message = ref(initial)
 const expanded = ref(false)
+const planVisible = ref(false)
 const generating = ref(false)
 let replyTimer: number
 function send(text: string, attachments: File[]) {
@@ -86,6 +88,7 @@ function reset() {
   outcome.value = 'success'
   message.value = initial
   expanded.value = false
+  planVisible.value = false
   calls.value = []
   createCall('摘要.md')
 }
@@ -137,11 +140,12 @@ function phase(status: Call['status']): ToolCallStatus {
     <section aria-label="会议助手" class="meeting">
       <header>
         <div class="setting">
-          界面语言
+          <Globe :size="15" aria-hidden="true" />
           <cc-select
             v-model="language"
             aria-label="界面语言"
             size="sm"
+            variant="borderless"
             :options="[
               { value: 'zh', label: '简体中文' },
               { value: 'en', label: 'English' },
@@ -156,31 +160,45 @@ function phase(status: Call['status']): ToolCallStatus {
             v-model="outcome"
             aria-label="模拟结果"
             size="sm"
+            variant="borderless"
             :options="[
               { value: 'success', label: '成功' },
               { value: 'failed', label: '失败' },
             ]"
           />
         </div>
-        <cc-button size="sm" @click="reset">重新演示</cc-button>
+        <button class="quiet reset" type="button" title="重新演示" aria-label="重新演示" @click="reset">
+          <Refresh :size="16" />
+        </button>
       </header>
       <cc-bubble role="user" :content="message" />
       <cc-bubble>
         <template #header><cc-thinking :generating="generating" summary="提取决定和负责人。" /></template>
         <template v-if="!generating">
-          下周一开放试用，周五汇总反馈。纪要已整理好，等你确认后保存。
+          <div>下周一开放试用。<strong>小朱</strong>负责周四复查问题，<strong>小林</strong>负责周五汇总试用反馈。</div>
           <cc-markdown v-if="expanded" :content="minutes" :ui="{ table: 'schedule' }" />
         </template>
-        <template #footer
-          ><cc-button v-if="!generating" size="sm" @click="expanded = !expanded">{{
-            expanded ? '收起纪要' : '展开完整纪要'
-          }}</cc-button></template
-        >
+        <template #footer>
+          <div v-if="!generating" class="tools">
+            <button type="button" class="quiet" :aria-expanded="expanded" @click="expanded = !expanded">
+              <FileText :size="15" />{{ expanded ? '收起纪要' : '展开完整纪要' }}<ChevronDown :size="13" />
+            </button>
+            <button type="button" class="quiet" :aria-expanded="planVisible" @click="planVisible = !planVisible">
+              <List :size="15" />任务计划<ChevronDown :size="13" />
+            </button>
+          </div>
+        </template>
       </cc-bubble>
       <template v-if="!generating">
         <div v-for="call in calls" :key="call.callId" class="run">
-          <cc-task-plan :call-id="call.callId" :steps="['提取会议决定', '写入 ' + call.title]" />
-          <cc-tool-call :call-id="call.callId" operation="保存" :target="call.title" :status="phase(call.status)">
+          <cc-task-plan v-if="planVisible" :call-id="call.callId" :steps="['提取会议决定', '写入 ' + call.title]" />
+          <cc-tool-call
+            :class="{ prompt: call.status === 'approval' }"
+            :call-id="call.callId"
+            operation="保存"
+            :target="call.title"
+            :status="phase(call.status)"
+          >
             <template #approval="invocation"><cc-approval v-bind="invocation" @decide="decide" /></template>
             <template #progress
               ><cc-task-progress
@@ -207,9 +225,14 @@ function phase(status: Call['status']): ToolCallStatus {
           <small v-if="call.stops">停止请求 {{ call.stops }} 次</small>
           <small v-if="call.retries">重试请求 {{ call.retries }} 次</small>
         </div>
-        <cc-button v-if="!calls.some((call) => call.title === '清单.md')" size="sm" @click="createCall('清单.md')"
-          >并行保存清单</cc-button
+        <button
+          v-if="!calls.some((call) => call.title === '清单.md')"
+          class="quiet parallel"
+          type="button"
+          @click="createCall('清单.md')"
         >
+          <FileAdd :size="15" />并行保存清单
+        </button>
         <cc-execution-timeline v-if="history.length" :entries="history" />
       </template>
       <cc-sender
@@ -220,7 +243,7 @@ function phase(status: Call['status']): ToolCallStatus {
         :ui="{ root: 'composer' }"
         @send="send"
       >
-        <template #toolbar><small>发送新一轮 · /摘要</small></template>
+        <template #toolbar><small>输入 / 选择指令</small></template>
       </cc-sender>
     </section>
   </cc-config-provider>
@@ -235,29 +258,113 @@ function phase(status: Call['status']): ToolCallStatus {
   color: var(--ccui-text);
 }
 .meeting {
-  padding: 16px;
-  border: 1px solid var(--ccui-border);
-  border-radius: 16px;
+  container-type: inline-size;
+  margin-block: 24px;
+  line-height: 1.6;
+}
+.meeting > header,
+.tools,
+.setting,
+.quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--ccui-text-secondary);
+  font-size: var(--ccui-font-sm);
 }
 .meeting > header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: space-between;
-}
-.setting {
-  display: flex;
   gap: 8px;
-  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ccui-border-subtle);
+}
+.setting:first-child {
+  margin-inline-end: auto;
 }
 .setting .ccui-select {
-  width: 120px;
+  width: 104px;
+}
+.setting + .setting .ccui-select {
+  width: 76px;
+}
+.tools {
+  gap: 4px;
+  margin-inline-start: -8px;
+}
+.quiet {
+  border-radius: var(--ccui-radius-control);
+  min-height: 30px;
+  padding-inline: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.quiet:hover,
+.quiet[aria-expanded='true'] {
+  color: var(--ccui-text);
+  background: var(--ccui-hover);
+}
+.quiet[aria-expanded='true'] :last-child {
+  rotate: 180deg;
+}
+.quiet:focus-visible {
+  outline: 2px solid var(--ccui-focus);
+}
+.meeting :deep(.ccui-thinking) {
+  margin: 0;
+  font-size: var(--ccui-font-sm);
+}
+.meeting :deep(.ccui-thinking > summary) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.meeting :deep(.ccui-thinking > summary::after) {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-inline-end: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  rotate: 45deg;
+  margin-bottom: 3px;
+}
+.meeting :deep(.ccui-thinking[open] > summary::after) {
+  rotate: 225deg;
+  margin-bottom: -3px;
+}
+.meeting :deep(.ccui-bubble[data-role='assistant'] .ccui-bubble__body) {
+  gap: 6px;
 }
 .run {
-  border-top: 1px solid var(--ccui-border);
-  padding-top: 12px;
-  gap: 8px;
+  gap: 10px;
+}
+.run :deep(.ccui-tool-call) {
+  background: transparent;
+  border: 1px solid var(--ccui-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.run :deep(.prompt > header) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 6px;
+}
+.run :deep(.prompt .ccui-tool-call__status) {
+  grid-column: 1 / -1;
+  margin-inline-start: 0;
+}
+@container (min-width: 380px) {
+  .run :deep(.prompt) {
+    grid-template-columns: minmax(0, 1fr) 152px;
+    align-items: center;
+  }
+}
+.parallel {
+  justify-self: start;
+  margin-block-start: -10px;
+  margin-inline-start: -8px;
+}
+.meeting :deep(.composer) {
+  box-shadow: 0 2px 12px rgb(0 0 0 / 5%);
 }
 .meeting :deep(.schedule) {
   white-space: nowrap;
