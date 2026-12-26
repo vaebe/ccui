@@ -1,0 +1,28 @@
+@use '../../shared/styles/control';
+.ccui-suggestion {
+  @include control.focus-ring;
+  max-height: 12lh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  &__option {
+    cursor: pointer;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    background: var(--ccui-overlay);
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-overlay);
+    padding: var(--ccui-space-4);
+    .ccui-suggestion__option {
+      padding: var(--ccui-space-8) var(--ccui-space-12);
+      border-radius: var(--ccui-radius-small);
+      &:hover {
+        background: var(--ccui-hover);
+      }
+      &[aria-selected='true'] {
+        background: var(--ccui-selected);
+        font-weight: 600;
+      }
+    }
+  }
+}
