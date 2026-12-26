@@ -4,7 +4,7 @@ import { ref } from 'vue'
 import { CcAffix } from '@ccui/affix'
 import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
-import { Calendar } from '@ccui/calendar'
+import { CcCalendar } from '@ccui/calendar'
 import { CcCarousel } from '@ccui/carousel'
 import { Collapse, CollapseItem } from '@ccui/collapse'
 import { CcBackTop, CcFloatButton } from '@ccui/float-button'
@@ -142,8 +142,8 @@ function updateAdvancedTreeExternally() {
     </section>
 
     <section class="fixture" data-testid="calendar-fixture">
-      <h2>Calendar</h2>
-      <Calendar v-model="calendarValue">
+      <h2>CcCalendar</h2>
+      <CcCalendar v-model="calendarValue">
         <template #header="{ currentMonth, changeMonth }">
           <div class="calendar-header">
             <output data-testid="calendar-month">{{ currentMonth }}</output>
@@ -152,7 +152,7 @@ function updateAdvancedTreeExternally() {
             >
           </div>
         </template>
-      </Calendar>
+      </CcCalendar>
       <output data-testid="calendar-value">{{ calendarValue }}</output>
     </section>
 

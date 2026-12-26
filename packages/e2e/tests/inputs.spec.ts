@@ -189,11 +189,11 @@ test('[CcColorPicker] disables its trigger', async ({ page }) => {
   await expect(page.getByTestId('color-picker-fixture').locator('.ccui-color-picker__trigger').nth(1)).toBeDisabled()
 })
 
-test('[DatePicker] displays a formatted controlled date', async ({ page }) => {
+test('[CcDatePicker] displays a formatted controlled date', async ({ page }) => {
   await expect(page.getByTestId('date-fixture').locator('.ccui-date-picker__input').first()).toHaveValue('2026-07-21')
 })
 
-test('[DatePicker] opens and closes with Escape', async ({ page }) => {
+test('[CcDatePicker] opens and closes with Escape', async ({ page }) => {
   const input = page.getByTestId('date-fixture').locator('.ccui-date-picker__input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -201,44 +201,44 @@ test('[DatePicker] opens and closes with Escape', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[DatePicker] clears a date', async ({ page }) => {
+test('[CcDatePicker] clears a date', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-date-picker').first().hover()
   await fixture.locator('.ccui-date-picker__clear').first().click()
   await expect(fixture.getByTestId('date-value')).toHaveText('empty')
 })
 
-test('[DatePicker] follows an external date update', async ({ page }) => {
+test('[CcDatePicker] follows an external date update', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.getByTestId('date-external').click()
   await expect(fixture.locator('.ccui-date-picker__input').first()).toHaveValue('2026-08-01')
 })
 
-test('[DatePicker] disables date entry', async ({ page }) => {
+test('[CcDatePicker] disables date entry', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled date')).toBeDisabled()
 })
 
-test('[RangePicker] displays both controlled endpoints', async ({ page }) => {
+test('[CcRangePicker] displays both controlled endpoints', async ({ page }) => {
   const inputs = page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('input')
   await expect(inputs.nth(0)).toHaveValue('2026-07-20')
   await expect(inputs.nth(1)).toHaveValue('2026-07-22')
 })
 
-test('[RangePicker] exposes two date comboboxes', async ({ page }) => {
+test('[CcRangePicker] exposes two date comboboxes', async ({ page }) => {
   const inputs = page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('input')
   await expect(inputs).toHaveCount(2)
   await expect(inputs.nth(0)).toHaveAttribute('aria-haspopup', 'dialog')
   await expect(inputs.nth(1)).toHaveAttribute('aria-haspopup', 'dialog')
 })
 
-test('[RangePicker] clears both endpoints', async ({ page }) => {
+test('[CcRangePicker] clears both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-range-picker').first().hover()
   await fixture.locator('.ccui-range-picker__clear').first().click()
   await expect(fixture.getByTestId('range-value')).toHaveText('null')
 })
 
-test('[RangePicker] follows an external range update', async ({ page }) => {
+test('[CcRangePicker] follows an external range update', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.getByTestId('range-external').click()
   await expect(fixture.getByTestId('range-value')).toHaveText('["2026-08-01","2026-08-05"]')
@@ -247,7 +247,7 @@ test('[RangePicker] follows an external range update', async ({ page }) => {
   await expect(inputs.nth(1)).toHaveValue('2026-08-05')
 })
 
-test('[RangePicker] disables both endpoints', async ({ page }) => {
+test('[CcRangePicker] disables both endpoints', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled start')).toBeDisabled()
   await expect(page.getByPlaceholder('Disabled end')).toBeDisabled()
 })
@@ -717,11 +717,11 @@ test('[CcSwitch] disables native activation', async ({ page }) => {
   await expect(page.getByTestId('choice-fixture').getByRole('switch').nth(1)).toBeDisabled()
 })
 
-test('[TimePicker] displays a controlled time', async ({ page }) => {
+test('[CcTimePicker] displays a controlled time', async ({ page }) => {
   await expect(page.getByTestId('time-fixture').locator('.ccui-time-picker__input').first()).toHaveValue('09:30:00')
 })
 
-test('[TimePicker] opens and closes with Escape', async ({ page }) => {
+test('[CcTimePicker] opens and closes with Escape', async ({ page }) => {
   const input = page.getByTestId('time-fixture').locator('.ccui-time-picker__input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -735,30 +735,30 @@ test('[TimePicker] opens and closes with Escape', async ({ page }) => {
   await expect(input).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[TimePicker] clears a selected time', async ({ page }) => {
+test('[CcTimePicker] clears a selected time', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.locator('.ccui-time-picker').first().hover()
   await fixture.locator('.ccui-time-picker__clear').first().click()
   await expect(fixture.getByTestId('time-value')).toHaveText('empty')
 })
 
-test('[TimePicker] follows an external update', async ({ page }) => {
+test('[CcTimePicker] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.getByTestId('time-external').click()
   await expect(fixture.locator('.ccui-time-picker__input').first()).toHaveValue('10:45:30')
 })
 
-test('[TimePicker] disables time entry', async ({ page }) => {
+test('[CcTimePicker] disables time entry', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled time', { exact: true })).toBeDisabled()
 })
 
-test('[TimeRangePicker] displays both controlled endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] displays both controlled endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture').locator('.ccui-time-range-picker').first()
   await expect(fixture.locator('.ccui-time-range-picker__start input')).toHaveValue('09:00:00')
   await expect(fixture.locator('.ccui-time-range-picker__end input')).toHaveValue('18:00:00')
 })
 
-test('[TimeRangePicker] exposes a separator between endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] exposes a separator between endpoints', async ({ page }) => {
   await expect(
     page
       .getByTestId('time-fixture')
@@ -768,14 +768,14 @@ test('[TimeRangePicker] exposes a separator between endpoints', async ({ page })
   ).toHaveText('~')
 })
 
-test('[TimeRangePicker] clears both endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] clears both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.locator('.ccui-time-range-picker').first().hover()
   await fixture.locator('.ccui-time-range-picker__clear').first().click()
   await expect(fixture.getByTestId('time-range-value')).toHaveText('null')
 })
 
-test('[TimeRangePicker] follows an external update', async ({ page }) => {
+test('[CcTimeRangePicker] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   await fixture.getByTestId('time-range-external').click()
   await expect(fixture.getByTestId('time-range-value')).toHaveText('["08:00:00","12:00:00"]')
@@ -784,7 +784,7 @@ test('[TimeRangePicker] follows an external update', async ({ page }) => {
   await expect(range.locator('.ccui-time-range-picker__end input')).toHaveValue('12:00:00')
 })
 
-test('[TimeRangePicker] disables both endpoint inputs', async ({ page }) => {
+test('[CcTimeRangePicker] disables both endpoint inputs', async ({ page }) => {
   const disabled = page.getByPlaceholder('Disabled time range')
   await expect(disabled).toHaveCount(2)
   await expect(disabled.nth(0)).toBeDisabled()
@@ -927,7 +927,7 @@ test('[CcCascader] selects a complete leaf path through columns', async ({ page 
   await expect(fixture.getByTestId('cascader-value')).toHaveText('["asia","china","shanghai"]')
 })
 
-test('[DatePicker] marks the controlled day selected in its grid', async ({ page }) => {
+test('[CcDatePicker] marks the controlled day selected in its grid', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   await fixture.locator('.ccui-date-picker__input').first().click()
   const selected = fixture.locator('.ccui-date-picker__cell[aria-selected="true"]')
@@ -935,7 +935,7 @@ test('[DatePicker] marks the controlled day selected in its grid', async ({ page
   await expect(selected).toContainText('21')
 })
 
-test('[RangePicker] renders the configured separator', async ({ page }) => {
+test('[CcRangePicker] renders the configured separator', async ({ page }) => {
   await expect(
     page.getByTestId('date-fixture').locator('.ccui-range-picker').first().locator('.ccui-range-picker__separator'),
   ).toHaveText('~')
@@ -949,7 +949,7 @@ test('[CcSelect] closes its listbox with Escape', async ({ page }) => {
   await expect(select).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[TimePicker] renders hour minute and second listboxes', async ({ page }) => {
+test('[CcTimePicker] renders hour minute and second listboxes', async ({ page }) => {
   const scope = page.getByTestId('time-fixture').locator('.ccui-time-picker').first()
   const input = scope.locator('input')
   await input.click()
@@ -959,14 +959,14 @@ test('[TimePicker] renders hour minute and second listboxes', async ({ page }) =
   await expect(popup.getByRole('listbox', { name: '秒' })).toBeVisible()
 })
 
-test('[TimeRangePicker] gives both endpoints dialog popup semantics', async ({ page }) => {
+test('[CcTimeRangePicker] gives both endpoints dialog popup semantics', async ({ page }) => {
   const range = page.getByTestId('time-fixture').locator('.ccui-time-range-picker').first()
   await expect(range.locator('input')).toHaveCount(2)
   await expect(range.locator('input').nth(0)).toHaveAttribute('aria-haspopup', 'dialog')
   await expect(range.locator('input').nth(1)).toHaveAttribute('aria-haspopup', 'dialog')
 })
 
-test('[RangePicker] keeps its dual calendar panel inside a narrow viewport', async ({ page }) => {
+test('[CcRangePicker] keeps its dual calendar panel inside a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   const range = page.getByTestId('date-fixture').locator('.ccui-range-picker').first()
@@ -1010,7 +1010,7 @@ test('[CcCascader] keeps all three menu levels accessible inside a narrow viewpo
   expect(geometry.scrollWidth).toBeGreaterThan(geometry.clientWidth)
 })
 
-test('[TimeRangePicker] shrinks to the available width in a narrow form column', async ({ page }) => {
+test('[CcTimeRangePicker] shrinks to the available width in a narrow form column', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 })
   await page.reload()
 
@@ -1069,7 +1069,7 @@ test('[Transfer] stacks its columns within the available narrow width', async ({
   }
 })
 
-test('[DatePicker] selects a new day and commits input plus model', async ({ page }) => {
+test('[CcDatePicker] selects a new day and commits input plus model', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   const input = fixture.locator('.ccui-date-picker__input').first()
   await input.click()
@@ -1082,7 +1082,7 @@ test('[DatePicker] selects a new day and commits input plus model', async ({ pag
   await expect(fixture.getByTestId('date-value')).toHaveText('2026-07-22')
 })
 
-test('[RangePicker] selects a new complete range and commits both inputs', async ({ page }) => {
+test('[CcRangePicker] selects a new complete range and commits both inputs', async ({ page }) => {
   const fixture = page.getByTestId('date-fixture')
   const range = fixture.locator('.ccui-range-picker').first()
   await range.locator('input').first().click()
@@ -1100,7 +1100,7 @@ test('[RangePicker] selects a new complete range and commits both inputs', async
   await expect(fixture.getByTestId('range-value')).toHaveText('["2026-07-23","2026-07-25"]')
 })
 
-test('[TimePicker] selects a new time and commits input plus model', async ({ page }) => {
+test('[CcTimePicker] selects a new time and commits input plus model', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   const picker = fixture.locator('.ccui-time-picker').first()
   const input = picker.locator('input')
@@ -1114,7 +1114,7 @@ test('[TimePicker] selects a new time and commits input plus model', async ({ pa
   await expect(fixture.getByTestId('time-value')).toHaveText('10:45:30')
 })
 
-test('[TimeRangePicker] selects a new start time and commits both endpoints', async ({ page }) => {
+test('[CcTimeRangePicker] selects a new start time and commits both endpoints', async ({ page }) => {
   const fixture = page.getByTestId('time-fixture')
   const range = fixture.locator('.ccui-time-range-picker').first()
   const start = range.locator('.ccui-time-range-picker__start')
@@ -1199,4 +1199,16 @@ test('[CcAutoComplete] body popup inherits the scoped overlay and matches its tr
   expect((await popup.boundingBox())!.width).toBeGreaterThanOrEqual((await input.boundingBox())!.width)
   await input.press('Escape')
   await expect(popup).toBeHidden()
+})
+
+test('[CcDatePicker] supports keyboard clearing from a standard sized field', async ({ page }) => {
+  const fixture = page.getByTestId('date-fixture')
+  const date = fixture.locator('.ccui-date-picker').first()
+  await expect(date).toHaveCSS('height', '36px')
+  const input = date.getByRole('textbox')
+  await input.focus()
+  await input.press('Tab')
+  await expect(date.getByRole('button', { name: '清除' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(fixture.getByTestId('date-value')).toHaveText('empty')
 })

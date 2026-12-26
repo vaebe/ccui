@@ -1,9 +1,10 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { Dayjs } from 'dayjs'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 import type { DateValue } from '../../shared/utils/date'
 
-export type DatePickerSize = 'large' | 'default' | 'small'
+export type DatePickerSize = ControlSize | 'large' | 'default' | 'small'
 export type DatePickerStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type DatePickerPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type DatePickerType = 'date' | 'week' | 'month' | 'year' | 'quarter'
@@ -61,6 +62,7 @@ export const DEFAULT_FORMAT_BY_PICKER: Record<DatePickerType, string> = {
 export const DEFAULT_TIME_FORMAT = 'HH:mm:ss'
 
 export const datePickerProps = {
+  ...uiProps<'input' | 'popup' | 'clear' | 'suffix'>(),
   modelValue: {
     type: [String, Number, Date, Object] as PropType<DateValue>,
     default: undefined,

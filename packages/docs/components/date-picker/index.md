@@ -1,6 +1,8 @@
-# DatePicker 日期选择框
+# CcDatePicker 日期选择框
 
-输入或选择日期/周/月/年/季度的控件。支持 `picker` 切换 5 种粒度、面板逐级展开（date → month → year）、`weekStart` 周起始、ConfigProvider 注入 locale 与周文案。
+输入或选择日期/周/月/年/季度的控件。支持 `picker` 切换 5 种粒度、面板逐级展开（date → month → year）、`weekStart` 周起始、CcConfigProvider 注入 locale 与周文案。
+
+可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
 
 ## 基本使用
 
@@ -16,7 +18,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" />
+  <cc-date-picker v-model="value" />
 </template>
 ```
 
@@ -36,7 +38,7 @@ const today = ref('2026-05-09')
 </script>
 
 <template>
-  <c-date-picker v-model="today" />
+  <cc-date-picker v-model="today" />
 </template>
 ```
 
@@ -62,9 +64,9 @@ const c = ref<number | null>(null)
 </script>
 
 <template>
-  <c-date-picker v-model="a" format="YYYY/MM/DD" />
-  <c-date-picker v-model="b" value-format="date" />
-  <c-date-picker v-model="c" value-format="number" />
+  <cc-date-picker v-model="a" format="YYYY/MM/DD" />
+  <cc-date-picker v-model="b" value-format="date" />
+  <cc-date-picker v-model="c" value-format="number" />
 </template>
 ```
 
@@ -89,7 +91,7 @@ function disabledDate(current: Dayjs) {
 </script>
 
 <template>
-  <c-date-picker v-model="value" :disabled-date="disabledDate" />
+  <cc-date-picker v-model="value" :disabled-date="disabledDate" />
 </template>
 ```
 
@@ -115,7 +117,7 @@ const max = today.add(30, 'day')
 </script>
 
 <template>
-  <c-date-picker
+  <cc-date-picker
     v-model="reserveDate"
     :min-date="today.toDate()"
     :max-date="max.toDate()"
@@ -128,7 +130,7 @@ const max = today.add(30, 'day')
 
 ## 三种尺寸
 
-`size` 支持 `small` / `default` / `large`。
+`size` 支持 `xs` / `sm` / `md` / `lg` / `xl`，兼容 `small` / `default` / `large`。
 
 :::demo
 
@@ -140,9 +142,9 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" size="small" placeholder="small" />
-  <c-date-picker v-model="value" placeholder="default" />
-  <c-date-picker v-model="value" size="large" placeholder="large" />
+  <cc-date-picker v-model="value" size="sm" placeholder="small" />
+  <cc-date-picker v-model="value" placeholder="default" />
+  <cc-date-picker v-model="value" size="lg" placeholder="large" />
 </template>
 ```
 
@@ -160,8 +162,8 @@ const value = ref('2026-05-09')
 </script>
 
 <template>
-  <c-date-picker v-model="value" disabled />
-  <c-date-picker v-model="value" :clearable="false" />
+  <cc-date-picker v-model="value" disabled />
+  <cc-date-picker v-model="value" :clearable="false" />
 </template>
 ```
 
@@ -169,7 +171,7 @@ const value = ref('2026-05-09')
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `c-form-item` 内时，`status` 会自动跟随 `CcFormItem` 的校验状态。
 
 :::demo
 
@@ -183,14 +185,14 @@ const rules = { birthday: [{ required: true, message: '请选择生日' }] }
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="birthday" label="生日" prop="birthday">
-      <c-date-picker v-model="form.birthday" />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="birthday" label="生日" prop="birthday">
+      <cc-date-picker v-model="form.birthday" />
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
+      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -210,7 +212,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" popup-append-to-body />
+  <cc-date-picker v-model="value" popup-append-to-body />
 </template>
 ```
 
@@ -230,7 +232,7 @@ const week = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="week" picker="week" />
+  <cc-date-picker v-model="week" picker="week" />
   <p>当前值：{{ week || '（未选择）' }}</p>
 </template>
 ```
@@ -248,8 +250,8 @@ const monthDisabled = ref('2026-01')
 </script>
 
 <template>
-  <c-date-picker v-model="month" picker="month" />
-  <c-date-picker v-model="monthDisabled" picker="month" disabled />
+  <cc-date-picker v-model="month" picker="month" />
+  <cc-date-picker v-model="monthDisabled" picker="month" disabled />
 </template>
 ```
 
@@ -266,8 +268,8 @@ const yearDefault = ref('2026')
 </script>
 
 <template>
-  <c-date-picker v-model="year" picker="year" placeholder="请选择年份" />
-  <c-date-picker v-model="yearDefault" picker="year" />
+  <cc-date-picker v-model="year" picker="year" placeholder="请选择年份" />
+  <cc-date-picker v-model="yearDefault" picker="year" />
 </template>
 ```
 
@@ -284,8 +286,8 @@ const quarterDefault = ref('2026-Q2')
 </script>
 
 <template>
-  <c-date-picker v-model="quarter" picker="quarter" />
-  <c-date-picker v-model="quarterDefault" picker="quarter" />
+  <cc-date-picker v-model="quarter" picker="quarter" />
+  <cc-date-picker v-model="quarterDefault" picker="quarter" />
 </template>
 ```
 
@@ -305,7 +307,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" show-time />
+  <cc-date-picker v-model="value" show-time />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
@@ -322,7 +324,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" :show-time="{ format: 'HH:mm' }" />
+  <cc-date-picker v-model="value" :show-time="{ format: 'HH:mm' }" />
 </template>
 ```
 
@@ -343,7 +345,7 @@ const timeConfig = {
 </script>
 
 <template>
-  <c-date-picker v-model="value" :show-time="timeConfig" />
+  <cc-date-picker v-model="value" :show-time="timeConfig" />
 </template>
 ```
 
@@ -363,7 +365,7 @@ const timeConfig = {
 </script>
 
 <template>
-  <c-date-picker v-model="value" :show-time="timeConfig" :show-now="false" />
+  <cc-date-picker v-model="value" :show-time="timeConfig" :show-now="false" />
 </template>
 ```
 
@@ -395,7 +397,7 @@ function disabledTime() {
 </script>
 
 <template>
-  <c-date-picker v-model="apptTime" show-time :disabled-time="disabledTime" placeholder="选择预约时间" />
+  <cc-date-picker v-model="apptTime" show-time :disabled-time="disabledTime" placeholder="选择预约时间" />
 </template>
 ```
 
@@ -415,9 +417,9 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value">
+  <cc-date-picker v-model="value">
     <template #extra-footer> 以最终下单时间为准，订单生成后不可修改 </template>
-  </c-date-picker>
+  </cc-date-picker>
 </template>
 ```
 
@@ -445,14 +447,14 @@ function isHoliday(d: Dayjs) {
 </script>
 
 <template>
-  <c-date-picker v-model="value">
+  <cc-date-picker v-model="value">
     <template #cell="{ current, type }">
       <span class="my-day-cell">
         {{ type === 'date' ? current.date() : current.month() + 1 }}
         <span v-if="type === 'date' && isHoliday(current)" class="my-holiday-dot" />
       </span>
     </template>
-  </c-date-picker>
+  </cc-date-picker>
 </template>
 
 <style scoped>
@@ -498,7 +500,7 @@ const value = ref('')
 </script>
 
 <template>
-  <c-date-picker v-model="value" placeholder="聚焦后按方向键试试" />
+  <cc-date-picker v-model="value" placeholder="聚焦后按方向键试试" />
 </template>
 ```
 
@@ -525,7 +527,7 @@ const presets = [
 </script>
 
 <template>
-  <c-date-picker v-model="value" :presets="presets" />
+  <cc-date-picker v-model="value" :presets="presets" />
 </template>
 ```
 
@@ -548,7 +550,7 @@ const presets = [
 </script>
 
 <template>
-  <c-date-picker v-model="week" picker="week" :presets="presets" />
+  <cc-date-picker v-model="week" picker="week" :presets="presets" />
 </template>
 ```
 
@@ -568,7 +570,7 @@ const presets = [{ label: '上次会议', value: () => dayjs('2026-05-09 14:30:0
 </script>
 
 <template>
-  <c-date-picker v-model="value" show-time :presets="presets" />
+  <cc-date-picker v-model="value" show-time :presets="presets" />
   <p>v-model 值: {{ value }}</p>
 </template>
 ```
@@ -593,11 +595,11 @@ const b = ref('')
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 280px">
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">weekStart=0（默认，周日开头）</p>
-      <c-date-picker v-model="a" :week-start="0" />
+      <cc-date-picker v-model="a" :week-start="0" />
     </div>
     <div>
       <p style="margin: 0 0 4px; color: var(--ccui-color-text-secondary)">weekStart=1（周一开头）</p>
-      <c-date-picker v-model="b" :week-start="1" />
+      <cc-date-picker v-model="b" :week-start="1" />
     </div>
   </div>
 </template>
@@ -607,7 +609,7 @@ const b = ref('')
 
 ## 校验状态 status
 
-`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<c-form-item>` 时自动继承。
+`status` 支持 `'error'` / `'warning'` / `'success'` / `'validating'`，置于 `<cc-form-item>` 时自动继承。
 
 :::demo
 
@@ -622,9 +624,9 @@ const v3 = ref('')
 
 <template>
   <div style="display: flex; flex-direction: column; gap: 12px; max-width: 280px">
-    <c-date-picker v-model="v1" status="error" placeholder="error" />
-    <c-date-picker v-model="v2" status="warning" placeholder="warning" />
-    <c-date-picker v-model="v3" status="success" placeholder="success" />
+    <cc-date-picker v-model="v1" status="error" placeholder="error" />
+    <cc-date-picker v-model="v2" status="warning" placeholder="warning" />
+    <cc-date-picker v-model="v3" status="success" placeholder="success" />
   </div>
 </template>
 ```
@@ -650,7 +652,7 @@ function onChange(v, dateString) {
 </script>
 
 <template>
-  <c-date-picker v-model="value" value-format="date" @change="onChange" />
+  <cc-date-picker v-model="value" value-format="date" @change="onChange" />
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-secondary)">最近一次 change：</p>
   <p style="margin: 4px 0 0; color: var(--ccui-color-text-secondary); font-size: 12px">{{ lastChange }}</p>
 </template>
@@ -677,7 +679,7 @@ function onPanelChange(mode, viewMonth) {
 </script>
 
 <template>
-  <c-date-picker v-model="value" @panel-change="onPanelChange" />
+  <cc-date-picker v-model="value" @panel-change="onPanelChange" />
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-secondary)">最近一次 panel-change：</p>
   <p style="margin: 4px 0 0; color: var(--ccui-color-text-secondary); font-size: 12px">{{ lastPanel }}</p>
   <p style="margin: 8px 0 0; color: var(--ccui-color-text-tertiary); font-size: 12px">
@@ -699,7 +701,7 @@ function onPanelChange(mode, viewMonth) {
   <div style="margin-bottom: 12px">
     <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-date-picker v-model="value" :variant="variant" />
+  <cc-date-picker v-model="value" :variant="variant" />
 </template>
 
 <script setup>
@@ -723,8 +725,8 @@ const value = ref('')
 | placeholder       | string                                                     | `请选择日期`            | 占位文案                                                                                                                                                                                                                                                                                          |
 | disabled          | boolean                                                    | `false`                 | 是否禁用                                                                                                                                                                                                                                                                                          |
 | clearable         | boolean                                                    | `true`                  | 是否显示清除按钮                                                                                                                                                                                                                                                                                  |
-| size              | `'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                                                                                                                                                                                                                                        |
-| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `FormItem` 时自动继承                                                                                                                                                                                                                                                              |
+| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                                                                                                                                                                                                                                        |
+| status            | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `CcFormItem` 时自动继承                                                                                                                                                                                                                                                              |
 | disabledDate      | `(current: Dayjs) => boolean`                              | --                      | 不可选日期回调，返回 `true` 表示禁用                                                                                                                                                                                                                                                              |
 | minDate           | `string \| Date \| Dayjs \| number`                        | --                      | 最早可选日期；超出区间的 cell 自动 disabled。与 `disabledDate` / `maxDate` 取并集；非 `date` 粒度按对应单元（月 / 年 / 季度）比较                                                                                                                                                                 |
 | maxDate           | `string \| Date \| Dayjs \| number`                        | --                      | 最晚可选日期。语义同 `minDate`                                                                                                                                                                                                                                                                    |
@@ -766,8 +768,7 @@ const value = ref('')
 
 以下能力当前未覆盖：
 
-- range 区间选择（请使用独立的 `RangePicker` 组件）。
-- `TimePicker` 组件、`format` 含时分秒时的面板分栏。
+- range 区间选择（请使用独立的 `CcRangePicker` 组件）。
 - `showToday`。
 
 ## 语义化 DOM

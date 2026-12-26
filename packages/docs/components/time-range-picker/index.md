@@ -1,6 +1,8 @@
-# TimeRangePicker 时间范围选择
+# CcTimeRangePicker 时间范围选择
 
-时间区间选择控件，`v-model` 是 `[start, end]` 元组。两端各自独立的 TimePicker 面板，支持独立 `disabled` / `allowEmpty` / `placeholder`，可配 `order` 自动保序。
+时间区间选择控件，`v-model` 是 `[start, end]` 元组。两端各自独立的 CcTimePicker 面板，支持独立 `disabled` / `allowEmpty` / `placeholder`，可配 `order` 自动保序。
+
+可通过 `ui` 设置 `root`、`input`、`popup`、`clear`、`suffix` 的类名。`unstyled` 可关闭默认外观。
 
 ## 基本使用
 
@@ -16,7 +18,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-time-range-picker v-model="value" />
+  <cc-time-range-picker v-model="value" />
   <p>v-model：{{ value }}</p>
 </template>
 ```
@@ -37,7 +39,7 @@ const value = ref<[string, string] | null>(['09:00', '18:00'])
 </script>
 
 <template>
-  <c-time-range-picker v-model="value" format="HH:mm" />
+  <cc-time-range-picker v-model="value" format="HH:mm" />
 </template>
 ```
 
@@ -57,7 +59,7 @@ const value = ref<[string, string] | null>(['09:00:00', '18:00:00'])
 </script>
 
 <template>
-  <c-time-range-picker v-model="value" :disabled="[false, true]" />
+  <cc-time-range-picker v-model="value" :disabled="[false, true]" />
 </template>
 ```
 
@@ -77,7 +79,7 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-time-range-picker v-model="value" :allow-empty="[true, false]" />
+  <cc-time-range-picker v-model="value" :allow-empty="[true, false]" />
 </template>
 ```
 
@@ -97,8 +99,8 @@ const value = ref<[string, string] | null>(null)
 </script>
 
 <template>
-  <c-time-range-picker v-model="value" separator="→" />
-  <c-time-range-picker v-model="value" separator="至" />
+  <cc-time-range-picker v-model="value" separator="→" />
+  <cc-time-range-picker v-model="value" separator="至" />
 </template>
 ```
 
@@ -119,7 +121,7 @@ const value = ref<[string, string] | null>(null)
 | allowEmpty        | `boolean \| [boolean, boolean]`                                       | `false`      | 是否允许该端为空；元组分别配置                    |
 | order             | boolean                                                               | `true`       | start > end 时自动交换                            |
 | separator         | string                                                                | `~`          | 中间分隔符                                        |
-| size              | `'small' \| 'default' \| 'large'`                                     | `'default'`  | 输入框尺寸                                        |
+| size              | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'small' \| 'default' \| 'large'`                                     | `'default'`  | 输入框尺寸                                        |
 | status            | `'' \| 'error' \| 'warning' \| 'success' \| 'validating'`             | `''`         | 校验状态                                          |
 | placement         | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'`            | `bottomLeft` | 浮层方位                                          |
 | clearable         | boolean                                                               | `true`       | 是否显示清除按钮                                  |

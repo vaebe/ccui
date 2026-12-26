@@ -1,128 +1,23 @@
+@use '../../shared/styles/picker';
+@use '../../shared/styles/suggestion';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-time-picker {
-  position: relative;
-  display: inline-block;
-  width: 160px;
-  color: $ccui-text;
-  font-size: $ccui-font-size;
-  vertical-align: middle;
-
-  &.is-disabled {
-    cursor: not-allowed;
-  }
-
-  // M-A1：录入组件统一 variant 形态 —— 视觉边框在 __input-wrap
-  @include form-control-variants-on('.#{$cls-prefix}-time-picker__input-wrap');
-
-  &--small &__input-wrap {
-    min-height: 24px;
-    padding: 0 8px;
-  }
-
-  &--large &__input-wrap {
-    min-height: 40px;
-    padding: 0 12px;
-  }
-
-  &--status-error &__input-wrap {
-    border-color: $ccui-color-error;
-  }
-
-  &--status-warning &__input-wrap {
-    border-color: $ccui-color-warning;
-  }
-
+  @include suggestion.trigger(ccui-time-picker, input-wrap, 160px);
   &__input-wrap {
-    display: flex;
-    min-height: 32px;
-    box-sizing: border-box;
-    align-items: center;
-    padding: 0 11px;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius;
-    background-color: $ccui-color-bg-container;
     cursor: pointer;
-    transition: border-color 0.2s;
-
-    &:hover {
-      border-color: $ccui-primary;
-    }
   }
-
-  &.is-disabled &__input-wrap {
-    background-color: $ccui-disabled-bg;
-    border-color: $ccui-color-border;
-    cursor: not-allowed;
-
-    &:hover {
-      border-color: $ccui-color-border;
-    }
-  }
-
-  &.is-open &__input-wrap {
-    border-color: $ccui-primary;
-  }
-
-  &__input {
-    flex: 1;
-    // 关键：允许 flex 子项收缩到比 input 固有宽度更小，
-    // 否则 input 撑满后会把后缀时钟图标挤出边框外
-    min-width: 0;
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: inherit;
-    font-size: inherit;
-    cursor: inherit;
-    padding: 0;
-
-    &::placeholder {
-      color: $ccui-color-text-placeholder;
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-    }
-  }
-
-  &__suffix,
-  &__clear {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    margin-left: 4px;
-    color: $ccui-color-text-tertiary;
-    font-size: $ccui-font-size-icon;
-  }
-
-  &__clear {
-    cursor: pointer;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-
-    &:hover {
-      background-color: $ccui-color-fill-tertiary;
-      color: $ccui-text;
-    }
-  }
-
   &__panel {
-    position: absolute;
-    z-index: 1050;
-    background-color: $ccui-color-bg-elevated;
-    border-radius: $ccui-border-radius;
-    box-shadow: $ccui-box-shadow-secondary;
-    box-sizing: border-box;
+    @include picker.panel;
+
     overflow: hidden;
   }
 
   &__columns {
     display: flex;
-    border-bottom: 1px solid $ccui-color-border-secondary;
+    @include picker.styled {
+      border-bottom: 1px solid $ccui-color-border-secondary;
+    }
   }
 
   &__column {
@@ -133,7 +28,9 @@
     padding: 4px 0;
     list-style: none;
     overflow-y: auto;
-    border-right: 1px solid $ccui-color-border-secondary;
+    @include picker.styled {
+      border-right: 1px solid $ccui-color-border-secondary;
+    }
 
     &:last-child {
       border-right: none;
@@ -147,34 +44,41 @@
     height: 28px;
     margin: 0 4px;
     padding: 0 8px;
-    border-radius: $ccui-border-radius;
-    color: $ccui-text;
+    @include picker.styled {
+      border-radius: $ccui-border-radius;
+      color: $ccui-text;
+    }
     cursor: pointer;
-    transition:
-      background-color 0.2s,
-      color 0.2s;
 
     &:hover {
-      background-color: $ccui-color-fill-tertiary;
+      @include picker.styled {
+        background-color: $ccui-color-fill-tertiary;
+      }
     }
 
     &--selected,
     &--selected:hover {
-      background-color: $ccui-primary;
-      color: #fff;
+      @include picker.styled {
+        background-color: $ccui-primary;
+        color: var(--ccui-on-primary);
+      }
     }
 
     &--disabled,
     &--disabled:hover {
       cursor: not-allowed;
-      color: $ccui-color-text-disabled;
+      @include picker.styled {
+        color: $ccui-color-text-disabled;
+      }
       background-color: transparent;
     }
 
     &--selected#{&}--disabled,
     &--selected#{&}--disabled:hover {
-      background-color: $ccui-color-fill-quaternary;
-      color: $ccui-color-text-disabled;
+      @include picker.styled {
+        background-color: $ccui-color-fill-quaternary;
+        color: $ccui-color-text-disabled;
+      }
     }
   }
 
@@ -186,62 +90,75 @@
   }
 
   &__footer-btn {
+    flex: 1 1 0;
+    min-width: 0;
     height: 24px;
     padding: 0 12px;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius;
-    background-color: $ccui-color-bg-container;
-    color: $ccui-text;
-    font-size: $ccui-font-size-sm;
+    @include picker.styled {
+      border: 1px solid $ccui-color-border;
+      border-radius: $ccui-border-radius;
+      background-color: $ccui-color-bg-container;
+      color: $ccui-text;
+      font-size: $ccui-font-size-sm;
+    }
     cursor: pointer;
-    transition:
-      background-color 0.2s,
-      border-color 0.2s,
-      color 0.2s;
 
     &:hover {
-      border-color: $ccui-primary;
-      color: $ccui-primary;
+      @include picker.styled {
+        border-color: $ccui-primary;
+        color: $ccui-primary;
+      }
     }
 
     &:disabled,
     &:disabled:hover {
-      border-color: $ccui-color-border;
-      background-color: $ccui-disabled-bg;
-      color: $ccui-color-text-disabled;
-      cursor: not-allowed;
-    }
-
-    &--ok {
-      border-color: $ccui-primary;
-      background-color: $ccui-primary;
-      color: #fff;
-
-      &:hover {
-        border-color: $ccui-color-primary-hover;
-        background-color: $ccui-color-primary-hover;
-        color: #fff;
-      }
-
-      &:disabled,
-      &:disabled:hover {
+      @include picker.styled {
         border-color: $ccui-color-border;
         background-color: $ccui-disabled-bg;
         color: $ccui-color-text-disabled;
       }
+      cursor: not-allowed;
+    }
+
+    &--ok {
+      @include picker.styled {
+        border-color: $ccui-primary;
+        background-color: $ccui-primary;
+        color: var(--ccui-on-primary);
+      }
+
+      &:hover {
+        @include picker.styled {
+          border-color: $ccui-color-primary-hover;
+          background-color: $ccui-color-primary-hover;
+          color: var(--ccui-on-primary);
+        }
+      }
+
+      &:disabled,
+      &:disabled:hover {
+        @include picker.styled {
+          border-color: $ccui-color-border;
+          background-color: $ccui-disabled-bg;
+          color: $ccui-color-text-disabled;
+        }
+      }
     }
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .#{$cls-prefix}-time-picker-fade-enter-active,
+  .#{$cls-prefix}-time-picker-fade-leave-active {
+    &:where(:not([data-unstyled], [data-motion='off'])) {
+      transition:
+        opacity 0.18s ease,
+        transform 0.18s ease;
+    }
+  }
 
-.#{$cls-prefix}-time-picker-fade-enter-active,
-.#{$cls-prefix}-time-picker-fade-leave-active {
-  transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
-}
-
-.#{$cls-prefix}-time-picker-fade-enter-from,
-.#{$cls-prefix}-time-picker-fade-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
+  .#{$cls-prefix}-time-picker-fade-enter-from,
+  .#{$cls-prefix}-time-picker-fade-leave-to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }

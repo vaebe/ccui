@@ -1,0 +1,28 @@
+@use 'control';
+@use '../../style-var/index.scss' as *;
+
+// Only the picker surface owns the opt-out, including when teleported out of the trigger.
+@mixin styled {
+  &:where(:not([data-unstyled], .ccui-calendar[data-unstyled] *, .ccui-picker-panel[data-unstyled] *)) {
+    @content;
+  }
+}
+
+@mixin panel {
+  position: absolute;
+  z-index: 1050;
+  box-sizing: border-box;
+  button {
+    @include control.reset-button;
+  }
+  [tabindex] {
+    @include control.focus-ring;
+  }
+  &:where(:not([data-unstyled])) {
+    background-color: var(--ccui-overlay);
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    border-radius: var(--ccui-radius-overlay);
+    box-shadow: $ccui-box-shadow-secondary;
+  }
+}
