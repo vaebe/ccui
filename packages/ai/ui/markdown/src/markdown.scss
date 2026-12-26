@@ -1,0 +1,41 @@
+@use '../../shared/styles/control';
+.ccui-markdown {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  &__table {
+    overflow: auto;
+    overflow-wrap: normal;
+    @include control.focus-ring;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    line-height: 1.7;
+    > :first-child {
+      margin-top: 0;
+    }
+    > :last-child {
+      margin-bottom: 0;
+    }
+    th,
+    td {
+      padding: 6px 12px;
+      border: 1px solid var(--ccui-border);
+    }
+    th {
+      background: var(--ccui-surface);
+    }
+    a {
+      color: var(--ccui-primary);
+    }
+    blockquote {
+      margin-inline: 0;
+      padding-inline-start: 12px;
+      border-inline-start: 3px solid var(--ccui-border);
+      color: var(--ccui-text-secondary);
+    }
+  }
+}

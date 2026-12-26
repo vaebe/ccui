@@ -1,0 +1,18 @@
+.ccui-mermaid {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  img {
+    display: block;
+    margin: auto;
+    max-width: 100%;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    background: var(--ccui-surface);
+  }
+}

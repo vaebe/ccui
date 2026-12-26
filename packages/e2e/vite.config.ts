@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [vue(), vueJsx()],
+  // Scan dynamic AI renderers before parallel tests to avoid optimizer reloads.
+  optimizeDeps: { entries: ['index.html', '../ai/ui/{markdown,code-block,math,mermaid}/src/*.tsx'] },
   resolve: {
     alias: {
       '@vaebe/ccui-ai': fileURLToPath(new URL('../ai/ui/index.ts', import.meta.url)),
