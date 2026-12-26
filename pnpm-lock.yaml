@@ -70,6 +70,12 @@ importers:
         specifier: ^3.2.7
         version: 3.2.7(typescript@5.9.3)
 
+  examples/preview:
+    devDependencies:
+      markdown-it:
+        specifier: 13.0.2
+        version: 13.0.2
+
   packages/ccui:
     dependencies:
       '@floating-ui/dom':
