@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
 
 export type LabelType = string | number | boolean
@@ -7,6 +8,8 @@ export type BeforeChangeType = (isChecked: boolean, v: LabelType) => boolean | P
 export type DirectionType = 'row' | 'column'
 
 export const checkBoxProps = {
+  ...uiProps<'input' | 'icon'>(),
+  size: String as PropType<ControlSize>,
   modelValue: {
     type: Boolean,
     default: null,
@@ -42,6 +45,7 @@ export type CheckBoxProps = ExtractPropTypes<typeof checkBoxProps>
 // 多选框组
 export const checkBoxGroupProps = {
   ...checkBoxProps,
+  ...uiProps<'item'>(),
   modelValue: {
     type: Array,
     default: () => [],
@@ -57,6 +61,7 @@ export type CheckBoxGroupProps = ExtractPropTypes<typeof checkBoxGroupProps>
 
 /** checkBox-group 注入字段的接口 */
 interface CheckBoxGroupInjection {
+  appearance: CheckBoxGroupProps
   disabled: Ref<boolean>
   color: Ref<string | undefined>
   name: Ref<string>

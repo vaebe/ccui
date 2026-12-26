@@ -162,7 +162,7 @@ const styleMode = ref('solid')
 </script>
 
 <template>
-  <c-segmented v-model="styleMode" :options="['solid', 'dashed']" style="margin-bottom: 12px" />
+  <cc-segmented v-model="styleMode" :options="['solid', 'dashed']" style="margin-bottom: 12px" />
   <c-divider :border-style="styleMode">当前线型：{{ styleMode }}</c-divider>
 </template>
 ```

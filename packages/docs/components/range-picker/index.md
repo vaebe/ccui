@@ -373,7 +373,7 @@ const presets = [{ label: '上次会议', value: ['2026-05-08 14:00:00', '2026-0
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-range-picker v-model="value" :variant="variant" />
 </template>

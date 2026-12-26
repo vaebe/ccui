@@ -3,19 +3,18 @@ import type { RadioProps, RadioValue } from './radio-types'
 import { computed, defineComponent, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import IconActive from './components/icon-active'
-import IconCircle from './components/icon-circle'
 import { radioGroupInjectionKey, radioProps } from './radio-types'
 import './radio.scss'
 
 export default defineComponent({
-  name: 'CRadio',
+  name: 'CcRadio',
   props: radioProps,
   emits: ['change', 'update:modelValue'],
   setup(props: RadioProps, { emit, slots }) {
     const ns = useNamespace('radio')
 
     const radioGroupInject = inject(radioGroupInjectionKey, null)
+    const appearance = radioGroupInject?.appearance
     const formItem = inject<FormItemInjectedContext | null>(formItemInjectionKey, null)
     const isPending = ref(false)
     let requestId = 0
@@ -147,10 +146,13 @@ export default defineComponent({
 
     return () => {
       return (
-        <label class={labelClass.value}>
+        <label
+          class={[labelClass.value, ns.m(props.size ?? appearance?.size ?? 'md'), appearance?.ui?.item, props.ui?.root]}
+          data-unstyled={props.unstyled || appearance?.unstyled || undefined}
+        >
           <input
             ref={setInputElement}
-            class={ns.e('input')}
+            class={[ns.e('input'), props.ui?.input]}
             onChange={handleChange}
             onBlur={handleBlur}
             type="radio"
@@ -164,8 +166,7 @@ export default defineComponent({
             aria-invalid={!radioGroupInject && formItem?.validateStatus.value === 'error' ? true : undefined}
             aria-describedby={!radioGroupInject ? formItem?.messageId?.value : undefined}
           />
-          {/* 判断展示那种icon */}
-          <span class={ns.e('icon')}>{isActive.value ? <IconActive /> : <IconCircle />}</span>
+          <span class={[ns.e('icon'), props.ui?.icon]} aria-hidden="true" />
 
           {/* 默认插槽 存在展示默认插槽的数据 否则展示label */}
           {slots.default ? slots.default() : props.label}

@@ -1,0 +1,73 @@
+@use 'control';
+
+@mixin focus {
+  &:has(> input:focus-visible) {
+    outline: 2px solid var(--ccui-focus, currentColor);
+    outline-offset: var(--ccui-focus-offset, 2px);
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+}
+
+@mixin input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@mixin option($block, $radius) {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  vertical-align: middle;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  @include focus;
+  &.disabled {
+    cursor: not-allowed;
+  }
+  &__input {
+    @include input;
+  }
+  &__icon {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: none;
+  }
+
+  &:where(:not([data-unstyled])) {
+    @include control.sizes($block);
+    min-height: var(--_height);
+    font-size: var(--_font);
+    color: var(--ccui-text);
+    .#{$block}__icon {
+      width: calc(var(--_icon-size) - 4px);
+      aspect-ratio: 1;
+      background: var(--ccui-input);
+      border: 1px solid currentColor;
+      border-radius: $radius;
+      color: var(--ccui-border);
+    }
+    &:hover,
+    &.active,
+    &.indeterminate {
+      .#{$block}__icon {
+        color: var(--ccui-choice-accent, var(--ccui-primary));
+      }
+    }
+    &.disabled {
+      color: var(--ccui-text-disabled);
+      .#{$block}__icon {
+        color: var(--ccui-text-disabled);
+        background: var(--ccui-hover);
+      }
+    }
+  }
+}

@@ -3,11 +3,11 @@ import { computed, defineComponent, h, inject, provide, ref, useAttrs, watch } f
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import CheckableTag from './checkable-tag'
+import CcCheckableTag from './checkable-tag'
 import { checkableTagGroupInjectionKey, checkableTagGroupProps } from './checkable-tag-types'
 
 export default defineComponent({
-  name: 'CCheckableTagGroup',
+  name: 'CcCheckableTagGroup',
   inheritAttrs: false,
   props: checkableTagGroupProps,
   emits: ['update:modelValue', 'change'],
@@ -23,7 +23,7 @@ export default defineComponent({
     const maxCountRef = computed(() => props.maxCount)
 
     watch(
-      () => props.modelValue,
+      () => props.modelValue?.slice(),
       (newVal) => {
         const next = [...(newVal ?? [])]
         if (next.length !== inner.value.length || next.some((v, i) => v !== inner.value[i])) {
@@ -52,6 +52,7 @@ export default defineComponent({
     }
 
     provide(checkableTagGroupInjectionKey, {
+      appearance: props,
       modelValue: inner,
       disabled: disabledRef,
       size: sizeRef,
@@ -70,9 +71,9 @@ export default defineComponent({
       const items = props.options
         ? props.options.map((opt) =>
             h(
-              CheckableTag,
+              CcCheckableTag,
               {
-                key: String(opt.value),
+                key: opt.value,
                 value: opt.value,
                 disabled: !!opt.disabled,
               },
@@ -85,7 +86,8 @@ export default defineComponent({
         'div',
         {
           ...attrs,
-          class: [wrapperCls.value, attrs.class],
+          class: [wrapperCls.value, props.ui?.root, attrs.class],
+          'data-unstyled': props.unstyled || undefined,
           role: 'group',
           'aria-disabled': props.disabled ? true : undefined,
           'aria-invalid': formItem?.validateStatus.value === 'error' ? true : undefined,

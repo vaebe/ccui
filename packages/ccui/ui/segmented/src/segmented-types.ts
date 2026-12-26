@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface SegmentedOption {
@@ -7,9 +8,10 @@ export interface SegmentedOption {
   icon?: string
 }
 
-export type SegmentedSize = 'small' | 'middle' | 'large'
+export type SegmentedSize = ControlSize | 'small' | 'middle' | 'large'
 
 export const segmentedProps = {
+  ...uiProps<'group' | 'item' | 'input' | 'label' | 'icon'>(),
   modelValue: {
     type: [String, Number] as PropType<string | number>,
     default: '',

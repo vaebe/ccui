@@ -85,7 +85,7 @@ const preset = computed(() => borderBeamPresets[current.value])
 
 <template>
   <div style="max-width: 380px">
-    <c-segmented v-model="current" :options="options" block style="margin-bottom: 16px" />
+    <cc-segmented v-model="current" :options="options" block style="margin-bottom: 16px" />
     <c-border-beam :color="preset.color">
       <c-card :header="preset.name">
         内置 {{ borderBeamPresetKeys.length }} 套配色，可直接传给 <code>color</code>。

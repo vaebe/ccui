@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vite-plus/test'
 import { computed, h, nextTick, ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Radio, RadioGroup } from '../index'
+import { CcRadio, CcRadioGroup } from '../index'
 
 const ns = useNamespace('radio', true)
 const groupNs = useNamespace('radio-group', true)
@@ -11,7 +11,7 @@ const baseClass = ns.b()
 
 describe('radio', () => {
   it('dom', async () => {
-    const wrapper = shallowMount(Radio)
+    const wrapper = shallowMount(CcRadio)
 
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
 
@@ -19,7 +19,7 @@ describe('radio', () => {
   })
 
   it('renders correctly with label prop', () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         label: 'Test Label',
       },
@@ -29,7 +29,7 @@ describe('radio', () => {
   })
 
   it('renders correctly with default slot', () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       slots: {
         default: 'Slot Content',
       },
@@ -39,7 +39,7 @@ describe('radio', () => {
   })
 
   it('applies active class when checked', async () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'test',
         label: 'test',
@@ -50,7 +50,7 @@ describe('radio', () => {
   })
 
   it('applies disabled class when disabled', async () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         disabled: true,
       },
@@ -60,7 +60,7 @@ describe('radio', () => {
   })
 
   it('emits change and update:modelValue events when clicked', async () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         label: 'Test',
       },
@@ -73,7 +73,7 @@ describe('radio', () => {
   })
 
   it('does not emit events when disabled', async () => {
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         disabled: true,
         label: 'Test',
@@ -86,31 +86,33 @@ describe('radio', () => {
     expect(wrapper.emitted('update:modelValue')).toBeFalsy()
   })
 
-  it('shows IconActive when checked', () => {
-    const wrapper = mount(Radio, {
+  it('exposes indicator state when checked', () => {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'test',
         label: 'test',
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconActive' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(true)
   })
 
-  it('shows IconCircle when not checked', () => {
-    const wrapper = mount(Radio, {
+  it('exposes indicator state when not checked', () => {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'other',
         label: 'test',
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconCircle' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(false)
   })
 
   it('calls beforeChange function when provided', async () => {
     const beforeChange = vi.fn().mockResolvedValue(true)
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         label: 'Test',
         beforeChange,
@@ -123,13 +125,13 @@ describe('radio', () => {
   })
 
   it('renders radio group direction and active child', () => {
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: {
         modelValue: 'a',
         direction: 'row',
       },
       slots: {
-        default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })],
+        default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })],
       },
     })
 
@@ -139,12 +141,12 @@ describe('radio', () => {
   })
 
   it('emits selected value from radio group', async () => {
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: {
         modelValue: 'a',
       },
       slots: {
-        default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })],
+        default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })],
       },
     })
 
@@ -157,14 +159,14 @@ describe('radio', () => {
 
   it('passes disabled and beforeChange through radio group', async () => {
     const beforeChange = vi.fn().mockReturnValue(false)
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: {
         modelValue: '',
         disabled: true,
         beforeChange,
       },
       slots: {
-        default: () => h(Radio, { label: 'a' }),
+        default: () => h(CcRadio, { label: 'a' }),
       },
     })
 
@@ -176,13 +178,13 @@ describe('radio', () => {
   })
 
   it('preserves boolean values in standalone and grouped radios', async () => {
-    const standalone = mount(Radio, { props: { modelValue: false, label: false } })
+    const standalone = mount(CcRadio, { props: { modelValue: false, label: false } })
     expect(standalone.find('input').element.checked).toBe(true)
 
-    const group = mount(RadioGroup, {
+    const group = mount(CcRadioGroup, {
       props: { modelValue: false },
       slots: {
-        default: () => [h(Radio, { label: false }), h(Radio, { label: true })],
+        default: () => [h(CcRadio, { label: false }), h(CcRadio, { label: true })],
       },
     })
     expect(group.findAll('input').map((input) => input.element.checked)).toEqual([true, false])
@@ -194,11 +196,11 @@ describe('radio', () => {
   it('uses one reactive name for native grouping and form submission', async () => {
     const form = document.createElement('form')
     document.body.append(form)
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       attachTo: form,
       props: { modelValue: true, name: 'enabled' },
       slots: {
-        default: () => [h(Radio, { label: false, name: 'ignored' }), h(Radio, { label: true })],
+        default: () => [h(CcRadio, { label: false, name: 'ignored' }), h(CcRadio, { label: true })],
       },
     })
 
@@ -214,9 +216,9 @@ describe('radio', () => {
   })
 
   it('generates a shared native group name when name is omitted', () => {
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: { modelValue: 'a' },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
     })
     const names = wrapper.findAll('input').map((input) => input.attributes('name'))
     expect(names[0]).toMatch(/^ccui-radio-/)
@@ -226,9 +228,9 @@ describe('radio', () => {
   it('reacts to a dynamically replaced group beforeChange', async () => {
     const blocked = vi.fn().mockReturnValue(false)
     const allowed = vi.fn().mockReturnValue(true)
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: { modelValue: 'a', beforeChange: blocked },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
     })
     await wrapper.setProps({ beforeChange: allowed })
     await wrapper.findAll('input')[1].trigger('change')
@@ -244,9 +246,9 @@ describe('radio', () => {
       new Promise<boolean>((resolve) => {
         resolveOld = resolve
       })
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: { modelValue: 'a', beforeChange: oldGuard },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
     })
     await wrapper.findAll('input')[1].trigger('change')
     await wrapper.setProps({ beforeChange: () => true })
@@ -264,7 +266,7 @@ describe('radio', () => {
       },
       () => Promise.reject(new Error('blocked')),
     ]) {
-      const wrapper = mount(Radio, { props: { modelValue: 'a', label: 'b', beforeChange } })
+      const wrapper = mount(CcRadio, { props: { modelValue: 'a', label: 'b', beforeChange } })
       await wrapper.find('input').trigger('change')
       await flushPromises()
       expect(wrapper.emitted('change')).toBeUndefined()
@@ -280,10 +282,10 @@ describe('radio', () => {
           resolvers.set(String(value), resolve)
         }),
     )
-    const wrapper = mount(RadioGroup, {
+    const wrapper = mount(CcRadioGroup, {
       props: { modelValue: 'a', beforeChange },
       slots: {
-        default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' }), h(Radio, { label: 'c' })],
+        default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' }), h(CcRadio, { label: 'c' })],
       },
     })
     const inputs = wrapper.findAll('input')
@@ -304,7 +306,7 @@ describe('radio', () => {
 
   it('invalidates pending changes across controlled ABA and dynamic disabled transitions', async () => {
     let resolveModelGuard!: (value: boolean) => void
-    const modelWrapper = mount(RadioGroup, {
+    const modelWrapper = mount(CcRadioGroup, {
       props: {
         modelValue: 'a',
         beforeChange: () =>
@@ -312,7 +314,7 @@ describe('radio', () => {
             resolveModelGuard = resolve
           }),
       },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
     })
     await modelWrapper.findAll('input')[1].trigger('change')
     await modelWrapper.setProps({ modelValue: 'b' })
@@ -322,7 +324,7 @@ describe('radio', () => {
     expect(modelWrapper.emitted('change')).toBeUndefined()
 
     let resolveDisabledGuard!: (value: boolean) => void
-    const disabledWrapper = mount(RadioGroup, {
+    const disabledWrapper = mount(CcRadioGroup, {
       props: {
         modelValue: 'a',
         beforeChange: () =>
@@ -330,7 +332,7 @@ describe('radio', () => {
             resolveDisabledGuard = resolve
           }),
       },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
     })
     await disabledWrapper.findAll('input')[1].trigger('change')
     await disabledWrapper.setProps({ disabled: true })
@@ -342,7 +344,7 @@ describe('radio', () => {
 
   it('does not commit an async decision after unmount', async () => {
     let resolveGuard!: (value: boolean) => void
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'a',
         label: 'b',
@@ -361,7 +363,7 @@ describe('radio', () => {
 
   it('does not emit when a selected radio receives a duplicate native change', async () => {
     const beforeChange = vi.fn().mockReturnValue(true)
-    const wrapper = mount(Radio, { props: { modelValue: 'a', label: 'a', beforeChange } })
+    const wrapper = mount(CcRadio, { props: { modelValue: 'a', label: 'a', beforeChange } })
     await wrapper.find('input').trigger('change')
     await flushPromises()
     expect(beforeChange).not.toHaveBeenCalled()
@@ -369,7 +371,7 @@ describe('radio', () => {
   })
 
   it('keeps the native label click path and emits exactly once', async () => {
-    const wrapper = mount(Radio, { props: { modelValue: 'a', label: 'b' }, attachTo: document.body })
+    const wrapper = mount(CcRadio, { props: { modelValue: 'a', label: 'b' }, attachTo: document.body })
     wrapper.find('label').element.click()
     await flushPromises()
     expect(wrapper.emitted('change')).toEqual([['b']])
@@ -379,7 +381,7 @@ describe('radio', () => {
 
   it('invalidates a standalone pending request after label and disabled ABA changes', async () => {
     let resolveGuard!: (value: boolean) => void
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'a',
         label: 'b',
@@ -399,7 +401,7 @@ describe('radio', () => {
 
   it('invalidates a standalone pending request after controlled model ABA changes', async () => {
     let resolveGuard!: (value: boolean) => void
-    const wrapper = mount(Radio, {
+    const wrapper = mount(CcRadio, {
       props: {
         modelValue: 'a',
         label: 'b',
@@ -419,7 +421,7 @@ describe('radio', () => {
 
   it('validates standalone and grouped radios at FormItem boundaries', async () => {
     const standaloneValidate = vi.fn().mockResolvedValue(true)
-    const standalone = mount(Radio, {
+    const standalone = mount(CcRadio, {
       props: { modelValue: 'a', label: 'b' },
       global: {
         provide: {
@@ -441,9 +443,9 @@ describe('radio', () => {
     expect(standaloneValidate).toHaveBeenNthCalledWith(2, 'blur')
 
     const groupValidate = vi.fn().mockResolvedValue(true)
-    const group = mount(RadioGroup, {
+    const group = mount(CcRadioGroup, {
       props: { modelValue: 'a' },
-      slots: { default: () => [h(Radio, { label: 'a' }), h(Radio, { label: 'b' })] },
+      slots: { default: () => [h(CcRadio, { label: 'a' }), h(CcRadio, { label: 'b' })] },
       global: {
         provide: {
           [formItemInjectionKey as symbol]: {
@@ -468,16 +470,16 @@ describe('radio', () => {
   })
 
   describe('XL-4 ARIA', () => {
-    it('RadioGroup 根加 role="radiogroup"', () => {
-      const wrapper = mount(RadioGroup, {
+    it('CcRadioGroup 根加 role="radiogroup"', () => {
+      const wrapper = mount(CcRadioGroup, {
         props: { modelValue: 'a' },
-        slots: { default: () => h(Radio, { label: 'a' }) },
+        slots: { default: () => h(CcRadio, { label: 'a' }) },
       })
       expect(wrapper.attributes('role')).toBe('radiogroup')
     })
 
-    it('Radio input 加 aria-checked / aria-disabled', () => {
-      const wrapper = mount(Radio, { props: { modelValue: 'a', label: 'a', disabled: true } })
+    it('CcRadio input 加 aria-checked / aria-disabled', () => {
+      const wrapper = mount(CcRadio, { props: { modelValue: 'a', label: 'a', disabled: true } })
       const inp = wrapper.find('input')
       expect(inp.attributes('aria-checked')).toBe('true')
       expect(inp.attributes('aria-disabled')).toBe('true')

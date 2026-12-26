@@ -85,13 +85,13 @@ test('[Cascader] prevents opening while disabled', async ({ page }) => {
   await expect(fixture.getByTestId('disabled-cascader-changes')).toHaveText('0')
 })
 
-test('[CheckBox] toggles its controlled boolean', async ({ page }) => {
+test('[CcCheckBox] toggles its controlled boolean', async ({ page }) => {
   const fixture = page.getByTestId('checkbox-fixture')
   await fixture.getByText('Accept terms', { exact: true }).click()
   await expect(fixture.getByTestId('checkbox-value')).toHaveText('true')
 })
 
-test('[CheckBox] reflects checked ARIA state', async ({ page }) => {
+test('[CcCheckBox] reflects checked ARIA state', async ({ page }) => {
   const fixture = page.getByTestId('checkbox-fixture')
   const checkbox = fixture.getByRole('checkbox', { name: 'Accept terms' })
   await expect(checkbox).toHaveAttribute('aria-checked', 'false')
@@ -99,7 +99,7 @@ test('[CheckBox] reflects checked ARIA state', async ({ page }) => {
   await expect(checkbox).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[CheckBox] preserves state while disabled', async ({ page }) => {
+test('[CcCheckBox] preserves state while disabled', async ({ page }) => {
   const fixture = page.getByTestId('checkbox-fixture')
   const checkbox = fixture.getByRole('checkbox', { name: 'Disabled checkbox' })
   await expect(checkbox).toBeDisabled()
@@ -110,7 +110,7 @@ test('[CheckBox] preserves state while disabled', async ({ page }) => {
   await expect(fixture.getByTestId('disabled-checkbox-changes')).toHaveText('0')
 })
 
-test('[CheckableTag] toggles on pointer activation', async ({ page }) => {
+test('[CcCheckableTag] toggles on pointer activation', async ({ page }) => {
   const fixture = page.getByTestId('checkable-tag-fixture')
   const tag = fixture.getByRole('checkbox', { name: 'Standalone tag' })
   await tag.click()
@@ -118,31 +118,31 @@ test('[CheckableTag] toggles on pointer activation', async ({ page }) => {
   await expect(fixture.getByTestId('tag-value')).toHaveText('true')
 })
 
-test('[CheckableTag] toggles with Space', async ({ page }) => {
+test('[CcCheckableTag] toggles with Space', async ({ page }) => {
   const tag = page.getByRole('checkbox', { name: 'Standalone tag' })
   await tag.press('Space')
   await expect(tag).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[CheckableTag] exposes disabled semantics', async ({ page }) => {
+test('[CcCheckableTag] exposes disabled semantics', async ({ page }) => {
   const tag = page.getByRole('checkbox', { name: 'Disabled tag' })
   await expect(tag).toHaveAttribute('aria-disabled', 'true')
   await expect(tag).toHaveAttribute('tabindex', '-1')
 })
 
-test('[CheckableTagGroup] renders the controlled initial selection', async ({ page }) => {
+test('[CcCheckableTagGroup] renders the controlled initial selection', async ({ page }) => {
   const fixture = page.getByTestId('checkable-tag-fixture')
   await expect(fixture.getByRole('checkbox', { name: 'Vue' })).toHaveAttribute('aria-checked', 'true')
   await expect(fixture.getByTestId('tag-group-value')).toHaveText('["vue"]')
 })
 
-test('[CheckableTagGroup] appends another option', async ({ page }) => {
+test('[CcCheckableTagGroup] appends another option', async ({ page }) => {
   const fixture = page.getByTestId('checkable-tag-fixture')
   await fixture.getByRole('checkbox', { name: 'React' }).click()
   await expect(fixture.getByTestId('tag-group-value')).toHaveText('["vue","react"]')
 })
 
-test('[CheckableTagGroup] rejects a disabled option', async ({ page }) => {
+test('[CcCheckableTagGroup] rejects a disabled option', async ({ page }) => {
   const fixture = page.getByTestId('checkable-tag-fixture')
   const angular = fixture.getByRole('checkbox', { name: 'Angular' })
   await expect(angular).toHaveAttribute('aria-disabled', 'true')
@@ -485,33 +485,33 @@ test('[Mentions] disables the textarea', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled mentions')).toBeDisabled()
 })
 
-test('[Radio] activates a standalone radio', async ({ page }) => {
+test('[CcRadio] activates a standalone radio', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByText('Standalone radio', { exact: true }).click()
   await expect(fixture.getByTestId('standalone-radio-value')).toHaveText('Standalone radio')
 })
 
-test('[Radio] exposes native checked state', async ({ page }) => {
+test('[CcRadio] exposes native checked state', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const radio = fixture.getByRole('radio', { name: 'Standalone radio' })
   await fixture.getByText('Standalone radio', { exact: true }).click()
   await expect(radio).toBeChecked()
 })
 
-test('[RadioGroup] renders the initial group selection', async ({ page }) => {
+test('[CcRadioGroup] renders the initial group selection', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await expect(fixture.getByRole('radio', { name: 'Alpha' })).toBeChecked()
   await expect(fixture.getByTestId('radio-value')).toHaveText('alpha')
 })
 
-test('[RadioGroup] changes group selection', async ({ page }) => {
+test('[CcRadioGroup] changes group selection', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByText('Beta', { exact: true }).click()
   await expect(fixture.getByRole('radio', { name: 'Beta' })).toBeChecked()
   await expect(fixture.getByTestId('radio-value')).toHaveText('beta')
 })
 
-test('[RadioGroup] rejects a disabled radio', async ({ page }) => {
+test('[CcRadioGroup] rejects a disabled radio', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const gamma = fixture.getByRole('radio', { name: 'Gamma' })
   await expect(gamma).toBeDisabled()
@@ -541,24 +541,24 @@ test('[Rate] marks readonly stars as disabled', async ({ page }) => {
   await expect(readonly.getByRole('radio', { name: '4 stars' })).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('[Segmented] renders an initial checked option', async ({ page }) => {
+test('[CcSegmented] renders an initial checked option', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await expect(fixture.locator('.ccui-segmented').getByRole('radio', { name: 'daily' })).toBeChecked()
 })
 
-test('[Segmented] switches options by visible label', async ({ page }) => {
+test('[CcSegmented] switches options by visible label', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByText('weekly', { exact: true }).click()
   await expect(fixture.getByTestId('segmented-value')).toHaveText('weekly')
 })
 
-test('[Segmented] disables an individual option', async ({ page }) => {
+test('[CcSegmented] disables an individual option', async ({ page }) => {
   await expect(
     page.getByTestId('choice-fixture').locator('.ccui-segmented').getByRole('radio', { name: 'monthly' }),
   ).toBeDisabled()
 })
 
-test('[Segmented] follows an external selected value', async ({ page }) => {
+test('[CcSegmented] follows an external selected value', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('segmented-external').click()
   await expect(fixture.locator('.ccui-segmented').getByRole('radio', { name: 'weekly' })).toBeChecked()
@@ -691,7 +691,7 @@ test('[Slider] exposes disabled semantics', async ({ page }) => {
   await expect(disabled).toHaveAttribute('aria-disabled', 'true')
 })
 
-test('[Switch] toggles checked state', async ({ page }) => {
+test('[CcSwitch] toggles checked state', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   const control = fixture.getByRole('switch').first()
   await control.click()
@@ -699,19 +699,19 @@ test('[Switch] toggles checked state', async ({ page }) => {
   await expect(fixture.getByTestId('switch-value')).toHaveText('true')
 })
 
-test('[Switch] toggles with Space', async ({ page }) => {
+test('[CcSwitch] toggles with Space', async ({ page }) => {
   const control = page.getByTestId('choice-fixture').getByRole('switch').first()
   await control.press('Space')
   await expect(control).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[Switch] follows an external update', async ({ page }) => {
+test('[CcSwitch] follows an external update', async ({ page }) => {
   const fixture = page.getByTestId('choice-fixture')
   await fixture.getByTestId('switch-external').click()
   await expect(fixture.getByRole('switch').first()).toHaveAttribute('aria-checked', 'true')
 })
 
-test('[Switch] disables native activation', async ({ page }) => {
+test('[CcSwitch] disables native activation', async ({ page }) => {
   await expect(page.getByTestId('choice-fixture').getByRole('switch').nth(1)).toBeDisabled()
 })
 
@@ -1144,4 +1144,46 @@ test('[CcInputNumber,CcTextarea] highlights the shell without a second native ou
     await expect(field).toHaveCSS('outline-style', 'none')
     await expect(root).toHaveCSS('outline-style', 'solid')
   }
+})
+
+test('[CcSwitch] held Enter commits one change', async ({ page }) => {
+  await page.getByRole('switch').first().focus()
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(page.getByTestId('switch-changes')).toHaveText('1')
+})
+
+test('[CcSegmented] arrows skip disabled options and keep visible keyboard focus', async ({ page }) => {
+  const daily = page.getByRole('radio', { name: 'daily' })
+  await daily.press('ArrowLeft')
+  const weekly = page.getByRole('radio', { name: 'weekly' })
+  await expect(weekly).toBeFocused()
+  await expect(weekly).toBeChecked()
+  await expect(weekly.locator('..')).toHaveCSS('outline-style', 'solid')
+})
+
+test('[CcCheckBox] global CcCheckBoxGroup preserves typed values on Space and external updates', async ({ page }) => {
+  const tools = page.getByRole('group', { name: 'Tools' })
+  await tools.getByRole('checkbox', { name: 'Files' }).press('Space')
+  await expect(page.getByTestId('checked-items')).toHaveText('[1,0]')
+  await expect(tools.getByRole('checkbox', { name: 'Locked' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Restore files' }).click()
+  await expect(tools.getByRole('checkbox', { name: 'Search' })).not.toBeChecked()
+  await expect(tools.getByRole('checkbox', { name: 'Files' })).toBeChecked()
+  await expect(page.getByTestId('checked-changes')).toHaveText('1')
+})
+
+test('[CcCheckBox] scoped theme reaches the selection indicator through custom classes', async ({ page }) => {
+  const mark = page.locator('.tool .tool-mark')
+  const light = await mark.evaluate((node) => getComputedStyle(node).backgroundColor)
+  await page.getByRole('button', { name: 'Toggle tools theme' }).click()
+  await expect(mark).not.toHaveCSS('background-color', light)
+})
+
+test('[CcRadioGroup] arrows wrap around the disabled option', async ({ page }) => {
+  const fixture = page.getByTestId('choice-fixture')
+  await fixture.getByRole('radio', { name: 'Alpha' }).press('ArrowLeft')
+  await expect(fixture.getByRole('radio', { name: 'Beta' })).toBeChecked()
+  await expect(fixture.getByTestId('radio-value')).toHaveText('beta')
 })

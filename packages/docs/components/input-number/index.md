@@ -376,7 +376,7 @@ const b = ref(10)
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <cc-input-number v-model="value" :variant="variant" />
 </template>

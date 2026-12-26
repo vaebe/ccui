@@ -299,7 +299,7 @@ const model = reactive({ name: '', desc: '' })
 
 <template>
   <div style="margin-bottom:12px">
-    <c-segmented v-model="mark" :options="['true', 'false', 'optional']" />
+    <cc-segmented v-model="mark" :options="['true', 'false', 'optional']" />
   </div>
   <c-form :model="model" :required-mark="value" label-width="80px">
     <c-form-item label="姓名" name="name" required>

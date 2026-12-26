@@ -3,27 +3,27 @@ import { describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Segmented } from '../index'
+import { CcSegmented } from '../index'
 
 const ns = useNamespace('segmented', true)
 
 describe('segmented', () => {
   it('renders all options', () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: { modelValue: 'a', options: ['a', 'b', 'c'] },
     })
     expect(wrapper.findAll(ns.e('item')).length).toBe(3)
   })
 
   it('marks selected item', () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: { modelValue: 'b', options: ['a', 'b'] },
     })
     expect(wrapper.findAll(ns.em('item', 'selected')).length).toBe(1)
   })
 
   it('renders an option icon only when the default slot does not replace the label', () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: { modelValue: 'a', options: [{ label: 'A', value: 'a', icon: 'icon-calendar' }] },
     })
 
@@ -34,7 +34,7 @@ describe('segmented', () => {
   })
 
   it('emits update:modelValue on click', async () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: { modelValue: 'a', options: ['a', 'b'] },
     })
     await wrapper.findAll(ns.e('item'))[1].trigger('click')
@@ -42,7 +42,7 @@ describe('segmented', () => {
   })
 
   it('does not switch on disabled option', async () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: {
         modelValue: 'a',
         options: [
@@ -56,7 +56,7 @@ describe('segmented', () => {
   })
 
   it('uses a radio group and only emits one change for an input selection', async () => {
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: { modelValue: 'a', options: ['a', 'b'] },
     })
     const inputs = wrapper.findAll('input')
@@ -70,7 +70,7 @@ describe('segmented', () => {
 
   it('moves selection with keyboard navigation while skipping disabled options', async () => {
     const onUpdate = vi.fn()
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       props: {
         modelValue: 'a',
         options: [
@@ -95,7 +95,7 @@ describe('segmented', () => {
 
   it('forwards root attributes and validates FormItem on change and leaving the group', async () => {
     const validate = vi.fn()
-    const wrapper = mount(Segmented, {
+    const wrapper = mount(CcSegmented, {
       global: {
         provide: {
           [formItemInjectionKey as symbol]: {

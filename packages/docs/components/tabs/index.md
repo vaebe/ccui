@@ -205,12 +205,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-radio-group v-model="checkedRadio" direction="row">
-    <c-radio label="top"> top </c-radio>
-    <c-radio label="right"> right </c-radio>
-    <c-radio label="bottom"> bottom </c-radio>
-    <c-radio label="left"> left </c-radio>
-  </c-radio-group>
+  <cc-radio-group v-model="checkedRadio" direction="row">
+    <cc-radio label="top"> top </cc-radio>
+    <cc-radio label="right"> right </cc-radio>
+    <cc-radio label="bottom"> bottom </cc-radio>
+    <cc-radio label="left"> left </cc-radio>
+  </cc-radio-group>
 
   <c-tabs v-model="activeTab" class="my-tabs" :tab-position="checkedRadio">
     <c-tab label="周一" name="1"> 疲惫的一天 </c-tab>

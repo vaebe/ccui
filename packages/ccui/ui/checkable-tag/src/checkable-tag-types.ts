@@ -1,8 +1,9 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
 
 export type CheckableTagValue = string | number
 
-export type CheckableTagSize = 'large' | 'default' | 'small'
+export type CheckableTagSize = ControlSize | 'large' | 'default' | 'small'
 
 export interface CheckableTagOption {
   label: string
@@ -17,6 +18,8 @@ export interface CheckableTagOption {
  * - 在 `CheckableTagGroup` 内：由 group 注入受控值，本地 `checked` 与 `v-model:checked` 仍可用作初值与同步。
  */
 export const checkableTagProps = {
+  ...uiProps(),
+  size: String as PropType<CheckableTagSize>,
   /**
    * 受控勾选状态。group 模式下由 group 注入决定，prop 仅作初值。
    */
@@ -40,6 +43,7 @@ export const checkableTagProps = {
 export type CheckableTagProps = ExtractPropTypes<typeof checkableTagProps>
 
 export const checkableTagGroupProps = {
+  ...uiProps<'item'>(),
   /**
    * 已勾选的值列表（v-model）。
    */
@@ -81,6 +85,7 @@ export type CheckableTagGroupProps = ExtractPropTypes<typeof checkableTagGroupPr
 
 export interface CheckableTagGroupContext {
   modelValue: Ref<CheckableTagValue[]>
+  appearance?: CheckableTagGroupProps
   disabled: Ref<boolean>
   size: Ref<CheckableTagSize>
   maxCount: Ref<number | undefined>

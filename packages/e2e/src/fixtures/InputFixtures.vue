@@ -3,8 +3,9 @@ import { defineComponent, h, reactive, ref } from 'vue'
 import { AutoComplete } from '@ccui/auto-complete'
 import { Button } from '@ccui/button'
 import { Cascader } from '@ccui/cascader'
-import { CheckBox } from '@ccui/check-box'
-import { CheckableTag, CheckableTagGroup } from '@ccui/checkable-tag'
+import { CcCheckBox } from '@ccui/check-box'
+import { CcCheckableTag, CcCheckableTagGroup } from '@ccui/checkable-tag'
+import { CcConfigProvider } from '@ccui/config-provider'
 import { ColorPicker } from '@ccui/color-picker'
 import { DatePicker } from '@ccui/date-picker'
 import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
@@ -13,13 +14,13 @@ import { CcInputNumber } from '@ccui/input-number'
 import { CcInputOtp } from '@ccui/input-otp'
 import { CcInputSearch } from '@ccui/input-search'
 import { Mentions } from '@ccui/mentions'
-import { Radio, RadioGroup } from '@ccui/radio'
+import { CcRadio, CcRadioGroup } from '@ccui/radio'
 import { RangePicker } from '@ccui/range-picker'
 import { Rate } from '@ccui/rate'
-import { Segmented } from '@ccui/segmented'
+import { CcSegmented } from '@ccui/segmented'
 import { Select } from '@ccui/select'
 import { Slider } from '@ccui/slider'
-import { Switch } from '@ccui/switch'
+import { CcSwitch } from '@ccui/switch'
 import { CcTextarea } from '@ccui/textarea'
 import { TimePicker } from '@ccui/time-picker'
 import { TimeRangePicker } from '@ccui/time-range-picker'
@@ -30,6 +31,9 @@ const autoCompleteValue = ref('')
 const cascaderValue = ref<Array<string | number> | null>(['asia', 'china', 'shanghai'])
 const disabledCascaderValue = ref<Array<string | number> | null>(null)
 const disabledCascaderChanges = ref(0)
+const checkedItems = ref([1])
+const checkedChanges = ref(0)
+const darkChoices = ref(false)
 const checkboxValue = ref(false)
 const disabledCheckboxValue = ref(false)
 const disabledCheckboxChanges = ref(0)
@@ -52,6 +56,7 @@ const selectValue = ref<string | number | null>(null)
 const searchableSelectValue = ref<string | number | null>(null)
 const multipleSelectValue = ref<Array<string | number>>([])
 const sliderValue = ref(20)
+const switchChanges = ref(0)
 const switchValue = ref(false)
 const timeValue = ref<string | null>('09:30:00')
 const timeRangeValue = ref<[string, string] | null>(['09:00:00', '18:00:00'])
@@ -218,9 +223,9 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
     </section>
 
     <section data-testid="checkbox-fixture">
-      <h2>CheckBox</h2>
-      <CheckBox v-model="checkboxValue" label="Accept terms" />
-      <CheckBox
+      <h2>CcCheckBox</h2>
+      <cc-check-box v-model="checkboxValue" label="Accept terms" />
+      <cc-check-box
         v-model="disabledCheckboxValue"
         label="Disabled checkbox"
         disabled
@@ -229,16 +234,27 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <Button data-testid="checkbox-external" native-type="button" @click="checkboxValue = true"
         >Check externally</Button
       >
+      <cc-config-provider :theme="{ palette: 'clay', mode: darkChoices ? 'dark' : 'light' }">
+        <cc-check-box-group v-model="checkedItems" aria-label="Tools" :ui="{ item: 'tool' }" @change="checkedChanges++">
+          <cc-check-box :label="1" :ui="{ icon: 'tool-mark' }">Search</cc-check-box>
+          <cc-check-box :label="0">Files</cc-check-box>
+          <cc-check-box :label="2" disabled>Locked</cc-check-box>
+        </cc-check-box-group>
+        <button type="button" @click="checkedItems = [0]">Restore files</button>
+        <button type="button" @click="darkChoices = !darkChoices">Toggle tools theme</button>
+        <output data-testid="checked-items">{{ JSON.stringify(checkedItems) }}</output>
+        <output data-testid="checked-changes">{{ checkedChanges }}</output>
+      </cc-config-provider>
       <output data-testid="checkbox-value">{{ checkboxValue }}</output>
       <output data-testid="disabled-checkbox-value">{{ disabledCheckboxValue }}</output>
       <output data-testid="disabled-checkbox-changes">{{ disabledCheckboxChanges }}</output>
     </section>
 
     <section data-testid="checkable-tag-fixture">
-      <h2>CheckableTag</h2>
-      <CheckableTag v-model:checked="tagChecked">Standalone tag</CheckableTag>
-      <CheckableTag disabled>Disabled tag</CheckableTag>
-      <CheckableTagGroup
+      <h2>CcCheckableTag</h2>
+      <cc-checkable-tag v-model:checked="tagChecked">Standalone tag</cc-checkable-tag>
+      <cc-checkable-tag disabled>Disabled tag</cc-checkable-tag>
+      <cc-checkable-tag-group
         v-model="tagGroupValue"
         :options="[
           { label: 'Vue', value: 'vue' },
@@ -337,15 +353,15 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
 
     <section data-testid="choice-fixture">
       <h2>Choice controls</h2>
-      <Radio v-model="standaloneRadio" label="Standalone radio" />
-      <RadioGroup v-model="radioValue">
-        <Radio label="alpha">Alpha</Radio>
-        <Radio label="beta">Beta</Radio>
-        <Radio label="gamma" disabled>Gamma</Radio>
-      </RadioGroup>
+      <cc-radio v-model="standaloneRadio" label="Standalone radio" />
+      <cc-radio-group v-model="radioValue">
+        <cc-radio label="alpha">Alpha</cc-radio>
+        <cc-radio label="beta">Beta</cc-radio>
+        <cc-radio label="gamma" disabled>Gamma</cc-radio>
+      </cc-radio-group>
       <Rate v-model="rateValue" />
       <Rate :model-value="4" read-only />
-      <Segmented
+      <cc-segmented
         v-model="segmentedValue"
         :options="['daily', 'weekly', { label: 'monthly', value: 'monthly', disabled: true }]"
       />
@@ -384,10 +400,11 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
         />
       </div>
       <Slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
-      <Switch v-model="switchValue" />
+      <cc-switch v-model="switchValue" @change="switchChanges++" />
+      <output data-testid="switch-changes">{{ switchChanges }}</output>
       <Select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
       <Slider :model-value="50" disabled aria-label="Disabled slider" />
-      <Switch disabled />
+      <cc-switch disabled />
       <Button data-testid="rate-external" native-type="button" @click="rateValue = 5">Set five stars</Button>
       <Button data-testid="segmented-external" native-type="button" @click="segmentedValue = 'weekly'"
         >Set weekly</Button

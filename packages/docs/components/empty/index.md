@@ -229,7 +229,7 @@ const active = ref('订单')
 </script>
 
 <template>
-  <c-segmented v-model="active" :options="['订单', '退款', '评价']" style="margin-bottom: 16px" />
+  <cc-segmented v-model="active" :options="['订单', '退款', '评价']" style="margin-bottom: 16px" />
   <c-empty :description="`暂无任何${active}记录`" :image-style="{ height: '48px' }" />
 </template>
 ```

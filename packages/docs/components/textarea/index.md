@@ -154,7 +154,7 @@ export default defineComponent({
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <cc-textarea v-model="value" :variant="variant" :rows="3" placeholder="切换 variant 观察样式" />
 </template>

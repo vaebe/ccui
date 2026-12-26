@@ -189,7 +189,7 @@ const v = ref('')
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
 </template>

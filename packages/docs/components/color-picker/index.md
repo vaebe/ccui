@@ -230,7 +230,7 @@ const rules = { brand: [{ required: true, message: '请选择品牌色', trigger
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
   <c-color-picker v-model="value" :variant="variant" />
 </template>
