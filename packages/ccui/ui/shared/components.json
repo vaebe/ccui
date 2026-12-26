@@ -28,7 +28,7 @@
       "CcCollapse": { "dir": "collapse", "legacy": "CCollapse" },
       "CcCollapseItem": { "dir": "collapse", "legacy": "CCollapseItem" },
       "CcColorPicker": { "dir": "color-picker", "legacy": "CColorPicker" },
-      "CcConfigProvider": { "dir": "config-provider", "legacy": "CConfigProvider", "hasStyle": false },
+      "CcConfigProvider": { "dir": "config-provider", "legacy": "CConfigProvider" },
       "CcDatePicker": { "dir": "date-picker", "legacy": "CDatePicker" },
       "CcDescriptions": { "dir": "descriptions", "legacy": "CDescriptions" },
       "CcDescriptionsItem": { "dir": "descriptions", "legacy": "CDescriptionsItem" },

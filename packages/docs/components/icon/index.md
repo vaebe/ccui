@@ -164,17 +164,17 @@ function handleClick() {
 
 :::
 
-## 全局默认（ConfigProvider）
+## 全局默认（CcConfigProvider）
 
-外层套 `<c-config-provider :component-size="..." :icon-prefix-cls="...">` 时，Icon 自动读取：
+外层套 `<cc-config-provider :component-size="..." :icon-prefix-cls="...">` 时，Icon 自动读取：
 
 - `componentSize`：`small`/`middle`/`large` 映射为 14px / 默认级联 / 20px。`size` prop 显式覆盖。
 - `iconPrefixCls`：作为字体图标兜底类名前缀（默认 `ccui-icon`）。`prefixCls` prop 显式覆盖。
 
 ```vue
-<c-config-provider component-size="small" icon-prefix-cls="my-iconfont">
+<cc-config-provider component-size="small" icon-prefix-cls="my-iconfont">
   <c-icon name="edit" />  <!-- 渲染 <i class="my-iconfont my-iconfont-edit"/>，14px -->
-</c-config-provider>
+</cc-config-provider>
 ```
 
 ## 离线 / 自带图标包
@@ -359,7 +359,7 @@ import { CaretRightOutlined } from '@vaebe/ccui-icons'
 | iconifyPrefix  | `string`                                              | --     | 当 `name` 不含 `:` 时自动拼成 `${prefix}:${name}`         |
 | title          | `string`                                              | --     | 可访问标题（同时设置 `role="img"`）                       |
 | ariaLabel      | `string`                                              | --     | 可访问标签                                                |
-| prefixCls      | `string`                                              | --     | 字体类名前缀，默认读 ConfigProvider 的 `iconPrefixCls`    |
+| prefixCls      | `string`                                              | --     | 字体类名前缀，默认读 CcConfigProvider 的 `iconPrefixCls`  |
 
 ## 解析优先级
 

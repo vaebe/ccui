@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { RangePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -473,17 +473,17 @@ describe('range-picker integrations', () => {
 })
 
 describe('range-picker locale', () => {
-  it('switches placeholders / weekdays / panel labels to enUS via ConfigProvider', async () => {
+  it('switches placeholders / weekdays / panel labels to enUS via CcConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { ConfigProvider, RangePicker },
+        components: { CcConfigProvider, RangePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <ConfigProvider :locale="enUS">
+          <CcConfigProvider :locale="enUS">
             <RangePicker />
-          </ConfigProvider>
+          </CcConfigProvider>
         `,
       }),
       { attachTo: document.body },

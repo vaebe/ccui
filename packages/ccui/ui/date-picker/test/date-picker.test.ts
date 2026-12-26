@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { DatePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -503,17 +503,17 @@ describe('date-picker popup teleport', () => {
 })
 
 describe('date-picker locale', () => {
-  it('switches placeholder / weekdays / panel label / aria-labels to enUS via ConfigProvider', async () => {
+  it('switches placeholder / weekdays / panel label / aria-labels to enUS via CcConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { ConfigProvider, DatePicker },
+        components: { CcConfigProvider, DatePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <ConfigProvider :locale="enUS">
+          <CcConfigProvider :locale="enUS">
             <DatePicker model-value="2026-05-09" />
-          </ConfigProvider>
+          </CcConfigProvider>
         `,
       }),
       { attachTo: document.body },

@@ -1,0 +1,22 @@
+import { test, expect } from './support/test'
+
+test('[CcConfigProvider] switches a local theme and its portal without changing outer controls', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/theme.html')
+  await expect(page.getByRole('button', { name: 'Default' })).toHaveCSS('background-color', 'rgb(33, 34, 37)')
+  await expect(page.getByRole('button', { name: 'Outer' })).toHaveCSS('background-color', 'rgb(231, 232, 234)')
+  const inner = page.getByRole('button', { name: 'Inner' })
+  const portal = page.locator('body > aside')
+  await expect(inner).toHaveCSS('background-color', 'rgb(149, 70, 40)')
+  await expect(portal).toHaveCSS('--ccui-primary', '#954628')
+  await page.getByRole('button', { name: 'System' }).click()
+  await expect(inner).toHaveCSS('background-color', 'rgb(230, 161, 124)')
+  await expect(portal).toHaveCSS('--ccui-primary', '#e6a17c')
+  await page.emulateMedia({ colorScheme: 'light' })
+  await expect(portal).toHaveCSS('--ccui-primary', '#954628')
+  await expect(page.getByRole('button', { name: 'Outer' })).toHaveCSS('background-color', 'rgb(231, 232, 234)')
+  await page.getByRole('button', { name: 'Reverse' }).click()
+  await expect(page.getByRole('button', { name: 'Outer' })).toHaveCSS('background-color', 'rgb(33, 34, 37)')
+  await expect(inner).toHaveCSS('background-color', 'rgb(230, 161, 124)')
+  await expect(portal).toHaveCSS('--ccui-primary', '#e6a17c')
+})

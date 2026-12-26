@@ -91,7 +91,7 @@ function resolveStylePath(
   cssBundle: string,
 ): string | undefined {
   if (importStyle === false) return undefined
-  // hasStyle:false 的组件（如 ConfigProvider）没有 .scss / .css 资产，
+  // hasStyle:false 的组件没有 .scss / .css 资产，
   // 跳过 side-effect 注入避免 resolver 制造一个不存在的导入路径。
   // 'css' 模式注入的是全局 bundle，不受单组件 hasStyle 影响。
   if (importStyle === 'scss') {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Button } from '@ccui/button'
-import { ConfigProvider } from '@ccui/config-provider'
+import { CcConfigProvider } from '@ccui/config-provider'
 import { Drawer } from '@ccui/drawer'
 import { Dropdown } from '@ccui/dropdown'
 import { message } from '@ccui/message'
@@ -170,9 +170,9 @@ function uploadState(file?: UploadFile) {
   <section class="fixture overlay-components-fixture" data-testid="overlay-components-fixture">
     <h2>Overlay and provider components</h2>
 
-    <ConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
+    <CcConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
       <Button data-testid="configured-button">Configured button</Button>
-    </ConfigProvider>
+    </CcConfigProvider>
 
     <div class="fixture-group" data-testid="modal-fixtures">
       <Button data-ccui-modal-trigger data-testid="open-basic-modal" native-type="button" @click="modalVisible = true">

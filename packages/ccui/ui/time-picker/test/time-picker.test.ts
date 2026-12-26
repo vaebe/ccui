@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { TimePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -602,17 +602,17 @@ describe('time-picker integrations', () => {
 })
 
 describe('time-picker locale', () => {
-  it('switches placeholder / footer buttons / clear label to enUS via ConfigProvider', async () => {
+  it('switches placeholder / footer buttons / clear label to enUS via CcConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { ConfigProvider, TimePicker },
+        components: { CcConfigProvider, TimePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <ConfigProvider :locale="enUS">
+          <CcConfigProvider :locale="enUS">
             <TimePicker model-value="10:30:45" />
-          </ConfigProvider>
+          </CcConfigProvider>
         `,
       }),
       { attachTo: document.body },

@@ -5,15 +5,15 @@ test.beforeEach(async ({ page }) => {
   await openFixture(page, 'overlays', 'overlay-components-fixture')
 })
 
-test('[ConfigProvider] applies RTL direction to its subtree', async ({ page }) => {
+test('[CcConfigProvider] applies RTL direction to its subtree', async ({ page }) => {
   await expect(page.locator('.ccui-config-provider')).toHaveAttribute('dir', 'rtl')
 })
 
-test('[ConfigProvider] applies the configured primary color token', async ({ page }) => {
+test('[CcConfigProvider] applies the configured primary color token', async ({ page }) => {
   await expect(page.locator('.ccui-config-provider')).toHaveCSS('--ccui-color-primary', '#123456')
 })
 
-test('[ConfigProvider] applies the compact control height token', async ({ page }) => {
+test('[CcConfigProvider] applies the compact control height token', async ({ page }) => {
   await expect(page.locator('.ccui-config-provider')).toHaveCSS('--ccui-control-height', '24px')
 })
 

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { Image } from '../index'
@@ -246,16 +246,16 @@ describe('image', () => {
     expect(wrapper.find(ns.e('error')).text()).toBe('加载失败')
   })
 
-  it('switches to enUS loading/error text via ConfigProvider', async () => {
+  it('switches to enUS loading/error text via CcConfigProvider', async () => {
     const wrapper = mount({
-      components: { ConfigProvider, Image },
+      components: { CcConfigProvider, Image },
       data() {
         return { enUS }
       },
       template: `
-        <ConfigProvider :locale="enUS">
+        <CcConfigProvider :locale="enUS">
           <Image src="/foo.png" />
-        </ConfigProvider>
+        </CcConfigProvider>
       `,
     })
     expect(wrapper.find(ns.e('loading')).text()).toBe('Loading')

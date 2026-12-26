@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { Pagination } from '../index'
@@ -201,16 +201,16 @@ describe('pagination', () => {
     expect(wrapper.find(ns.e('next')).attributes('aria-label')).toBe('下一页')
   })
 
-  it('switches to enUS locale via ConfigProvider', () => {
+  it('switches to enUS locale via CcConfigProvider', () => {
     const wrapper = mount({
-      components: { ConfigProvider, Pagination },
+      components: { CcConfigProvider, Pagination },
       data() {
         return { enUS }
       },
       template: `
-        <ConfigProvider :locale="enUS">
+        <CcConfigProvider :locale="enUS">
           <Pagination :current="2" :total="25" :page-size="10" :show-total="true" :show-size-changer="true" :show-quick-jumper="true" />
-        </ConfigProvider>
+        </CcConfigProvider>
       `,
     })
     expect(wrapper.find(ns.e('total-text')).text()).toBe('Total 25 items')

@@ -3,6 +3,8 @@ import type { ExtractPropTypes, PropType } from 'vue'
 export type ComponentSize = 'small' | 'middle' | 'large'
 
 export interface ThemeConfig {
+  palette?: 'graphite' | 'clay'
+  mode?: 'light' | 'dark' | 'system'
   token?: Record<string, string | number>
   algorithm?: 'default' | 'dark' | 'compact'
 }
@@ -105,13 +107,16 @@ export interface Locale {
 }
 
 export const configProviderProps = {
+  motion: { type: Boolean, default: true },
+  unstyled: Boolean,
+  ui: Object as PropType<{ root?: string }>,
   prefixCls: {
     type: String,
-    default: 'ccui',
+    default: undefined,
   },
   componentSize: {
     type: String as PropType<ComponentSize>,
-    default: 'middle',
+    default: undefined,
   },
   locale: {
     type: Object as PropType<Locale>,
@@ -119,7 +124,7 @@ export const configProviderProps = {
   },
   direction: {
     type: String as PropType<'ltr' | 'rtl'>,
-    default: 'ltr',
+    default: undefined,
   },
   theme: {
     type: Object as PropType<ThemeConfig>,
@@ -127,13 +132,13 @@ export const configProviderProps = {
   },
   iconPrefixCls: {
     type: String,
-    default: 'ccui-icon',
+    default: undefined,
   },
 } as const
 
 export type ConfigProviderProps = ExtractPropTypes<typeof configProviderProps>
 
-export const CONFIG_INJECT_KEY = Symbol('ccui-config')
+export const CONFIG_INJECT_KEY = Symbol.for('@vaebe/ccui/config/v3')
 
 export interface ConfigContext {
   prefixCls: string
@@ -142,4 +147,16 @@ export interface ConfigContext {
   direction: 'ltr' | 'rtl'
   theme: ThemeConfig | undefined
   iconPrefixCls: string
+}
+
+export interface EffectiveConfig extends ConfigContext {
+  scopeAttrs: {
+    'data-motion'?: 'off'
+    class?: string
+    style?: Record<string, string>
+    'data-mode'?: 'light' | 'dark'
+    'data-palette'?: ThemeConfig['palette']
+    dir?: 'ltr' | 'rtl'
+    lang?: string
+  }
 }

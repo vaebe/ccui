@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import path, { dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import logger from '../shared/logger.js'
@@ -25,7 +26,11 @@ export const generateTheme = async () => {
     .map(([key, value]) => `  --${CSS_CLASS_PREFIX}-${key}: ${value};`)
     .join('\n')
 
-  const lightFileStr = `${lightScssVars};\n\n:root {\n${lightCssVars}\n}\n`
+  const v3 = (name) => readFile(path.resolve(themesDir, '../v3', name), 'utf8')
+  const legacy = `${lightScssVars};\n\n:where(:root) {\n${lightCssVars}\n}\n`
+
+  // Keep a single self-contained entry for full CSS, per-component styles and published SCSS.
+  const lightFileStr = `${await v3('tokens.scss')}\n${legacy}\n${await v3('runtime.scss')}`
 
   // dark 主题只覆盖颜色相关 token（参见 themes/dark.ts），但运行期切换到 .dark
   // 时仍需要 border-radius / spacing / motion 这些非颜色 token。这里把 light 全集
@@ -36,7 +41,7 @@ export const generateTheme = async () => {
   const darkCssVars = Object.entries(mergedDarkTheme)
     .map(([key, value]) => `--${CSS_CLASS_PREFIX}-${key}: ${value}`)
     .join(';\n')
-  const darkFileStr = `.dark{\n${darkCssVars}\n}`
+  const darkFileStr = `:where(.dark){\n${darkCssVars}\n}`
 
   const lightThemeFilePath = path.resolve(__dirname, '../../theme/theme.scss')
   const darkThemeFilePath = path.resolve(__dirname, '../../theme/darkTheme.css')
