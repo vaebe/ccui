@@ -1,11 +1,6 @@
 # Calendar 日历
 
-按月展示日期，常用于"日程 / 任务 / 排班"场景。
-
-## 何时使用
-
-- 单选某一天作为业务输入。
-- 自定义每天的 cell，叠加业务标记（如待办数量、状态徽标）。
+按月展示日期，适合查看日程、任务和排班。
 
 ## 基本使用
 
@@ -14,7 +9,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date().toISOString().slice(0, 10))
@@ -35,7 +30,7 @@ const date = ref(new Date().toISOString().slice(0, 10))
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date().toISOString().slice(0, 10))
@@ -56,12 +51,12 @@ function onChange(val) {
 
 ## 只读模式
 
-`read-only` 让用户无法点击切换，常用于"展示一份排期表"。
+设置 `read-only` 后，默认表头只显示年月。用户可以查看排期，无法切换月份或选中其他日期。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date().toISOString().slice(0, 10))
@@ -74,7 +69,7 @@ const date = ref(new Date().toISOString().slice(0, 10))
 
 :::
 
-## 自定义 header
+## 自定义头部
 
 `#header` 插槽接收作用域对象 `{ value, currentMonth, setDate, changeMonth }`，slot 内可直接调用月份切换 API，无需从外部维护状态。
 
@@ -88,7 +83,7 @@ const date = ref(new Date().toISOString().slice(0, 10))
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date().toISOString().slice(0, 10))
@@ -100,9 +95,13 @@ const date = ref(new Date().toISOString().slice(0, 10))
       <div
         style="padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ccui-color-border-secondary)"
       >
-        <c-button size="small" @click="changeMonth('lastMonth')">‹ 上月</c-button>
-        <c-button size="small" @click="changeMonth('nextMonth')">下月 ›</c-button>
-        <c-button size="small" type="primary" @click="setDate(new Date().toISOString().slice(0, 10))">今天</c-button>
+        <c-button size="sm" @click="changeMonth('lastMonth')"
+          ><template #icon><c-icon name="ChevronLeft" /></template>上月</c-button
+        >
+        <c-button size="sm" icon-position="end" @click="changeMonth('nextMonth')"
+          >下月<template #icon><c-icon name="ChevronRight" /></template
+        ></c-button>
+        <c-button size="sm" type="primary" @click="setDate(new Date().toISOString().slice(0, 10))">今天</c-button>
         <span style="margin-inline-start: auto; color: var(--ccui-color-text-secondary)"
           >当前月：{{ currentMonth }}</span
         >
@@ -115,14 +114,14 @@ const date = ref(new Date().toISOString().slice(0, 10))
 
 :::
 
-## 自定义日期 cell
+## 自定义日期单元格
 
 `#dateCell` 插槽接收 `{ isSelected, date, day }`，可在每一天上叠加业务标记。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date().toISOString().slice(0, 10))
@@ -137,7 +136,7 @@ const events = {
 
 <template>
   <c-calendar v-model="date">
-    <template #dateCell="{ isSelected, day }">
+    <template #dateCell="{ day }">
       <div :style="{ position: 'relative', height: '100%' }">
         <span>{{ day }}</span>
         <span
@@ -146,7 +145,7 @@ const events = {
             position: 'absolute',
             inset: 'auto 0 0 0',
             fontSize: '11px',
-            color: isSelected ? 'var(--ccui-color-text-light-solid)' : 'var(--ccui-color-primary)',
+            color: 'var(--ccui-primary)',
           }"
         >
           • {{ events[day] }}
@@ -166,7 +165,8 @@ const events = {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
+import { Check } from '@vaebe/ccui-icons/icons/check'
 import { ref } from 'vue'
 
 const date = ref('2026-03-15')
@@ -175,7 +175,7 @@ const date = ref('2026-03-15')
 <template>
   <c-calendar v-model="date">
     <template #dateCell="{ isSelected, day }">
-      <c-icon v-if="isSelected" name="mdi:check" />
+      <Check v-if="isSelected" />
       <template v-else>{{ day }}</template>
     </template>
   </c-calendar>
@@ -184,14 +184,14 @@ const date = ref('2026-03-15')
 
 :::
 
-## valueFormat='string'（默认）
+## 日期字符串
 
 字符串协议，便于 JSON 序列化和路由参数透传。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref('2026-03-15')
@@ -205,14 +205,14 @@ const date = ref('2026-03-15')
 
 :::
 
-## valueFormat='date'
+## 日期对象
 
 输出原生 `Date`，便于与既有日期 API 互操作。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(new Date(2026, 2, 15))
@@ -226,14 +226,14 @@ const date = ref(new Date(2026, 2, 15))
 
 :::
 
-## valueFormat='number' timestamp
+## 毫秒时间戳
 
 毫秒级 timestamp，便于直接落库。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const ts = ref(Date.now())
@@ -248,14 +248,14 @@ const ts = ref(Date.now())
 
 :::
 
-## 自定义 format
+## 自定义日期格式
 
 `format` 同时控制输入解析与字符串输出。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref('2026/03/15')
@@ -269,14 +269,14 @@ const date = ref('2026/03/15')
 
 :::
 
-## Dayjs 实例输入
+## 传入 Dayjs 实例
 
 直接传 `dayjs()` 实例做初始化，组件内部统一转 dayjs 处理。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import dayjs from 'dayjs'
 
@@ -298,7 +298,7 @@ const date = ref(dayjs().add(7, 'day').format('YYYY-MM-DD'))
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const date = ref(null)
@@ -319,7 +319,7 @@ const date = ref(null)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import dayjs from 'dayjs'
 
@@ -343,54 +343,31 @@ function isWeekend(d) {
 
 :::
 
-## 双月对照
-
-并列两个 Calendar 浏览跨月范围。
-
-:::demo
-
-```vue
-<script setup>
-import { ref } from 'vue'
-import dayjs from 'dayjs'
-
-const left = ref(dayjs().format('YYYY-MM-DD'))
-const right = ref(dayjs().add(1, 'month').format('YYYY-MM-DD'))
-</script>
-
-<template>
-  <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-    <c-calendar v-model="left" style="flex: 1; min-width: 280px;" />
-    <c-calendar v-model="right" style="flex: 1; min-width: 280px;" />
-  </div>
-</template>
-```
-
-:::
-
 ## API
 
 ### Props
 
-| 参数         | 类型                                        | 默认值         | 说明                                                                           |
-| ------------ | ------------------------------------------- | -------------- | ------------------------------------------------------------------------------ |
-| modelValue   | `string \| number \| Date \| Dayjs \| null` | --             | 选中日期（v-model）；`null` 回退到今天                                         |
-| format       | string                                      | `'YYYY-MM-DD'` | 字符串输入解析模板 + `valueFormat='string'` 时的输出模板（dayjs format token） |
-| valueFormat  | `'string' \| 'date' \| 'number'`            | `'string'`     | v-model 输出协议：字符串 / 原生 `Date` / 毫秒级 timestamp                      |
-| readOnly     | boolean                                     | `false`        | 只读模式                                                                       |
-| disabledDate | `(current: Dayjs) => boolean`               | --             | 返回 `true` 时该日期不可选择                                                   |
-| classNames   | `{ root?, header?, body?, cell? }`          | --             | 语义化 DOM className 注入                                                      |
-| styles       | `{ root?, header?, body?, cell? }`          | --             | 语义化 DOM style 注入                                                          |
+| 属性名       | 说明                                                                           | 类型                                        | 默认值         |
+| ------------ | ------------------------------------------------------------------------------ | ------------------------------------------- | -------------- |
+| modelValue   | 选中日期（v-model）；`null` 回退到今天                                         | `string \| number \| Date \| Dayjs \| null` | —              |
+| format       | 字符串输入解析模板 + `valueFormat='string'` 时的输出模板（dayjs format token） | `string`                                    | `'YYYY-MM-DD'` |
+| valueFormat  | v-model 输出协议：字符串 / 原生 `Date` / 毫秒级 timestamp                      | `'string' \| 'date' \| 'number'`            | `'string'`     |
+| readOnly     | 只读模式                                                                       | `boolean`                                   | `false`        |
+| disabledDate | 返回 `true` 时该日期不可选择                                                   | `(current: Dayjs) => boolean`               | —              |
+| classNames   | 为指定区域添加类名                                                             | `{ root?, header?, body?, cell? }`          | —              |
+| styles       | 设置指定区域的内联样式                                                         | `{ root?, header?, body?, cell? }`          | —              |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`header`、`body`、`cell`                | `Partial<Record<区域名, string>>`           | —              |
+| unstyled     | 是否移除默认外观                                                               | `boolean`                                   | `false`        |
 
 ### Events
 
-| 事件   | 回调签名                                    | 说明                               |
-| ------ | ------------------------------------------- | ---------------------------------- |
-| change | `(value: string \| Date \| number \| null)` | 选中日期变化；类型随 `valueFormat` |
+| 事件名 | 说明                               | 回调参数                                    |
+| ------ | ---------------------------------- | ------------------------------------------- |
+| change | 选中日期变化；类型随 `valueFormat` | `(value: string \| Date \| number \| null)` |
 
 ### Slots
 
-| 名称     | 说明                                                                                    |
-| -------- | --------------------------------------------------------------------------------------- |
-| header   | 自定义日历头部，作用域 `{ value, currentMonth, setDate, changeMonth }`（详见上方 demo） |
-| dateCell | 自定义日期 cell，参数 `{ isSelected, date, day }`：是否选中 / 完整日期串 / 单元日号     |
+| 插槽名   | 说明             | 作用域参数                                      |
+| -------- | ---------------- | ----------------------------------------------- |
+| header   | 自定义日历头部   | `{ value, currentMonth, setDate, changeMonth }` |
+| dateCell | 自定义日期单元格 | `{ isSelected, date, day }`                     |

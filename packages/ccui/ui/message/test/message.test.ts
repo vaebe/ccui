@@ -301,3 +301,16 @@ describe('message', () => {
     })
   })
 })
+
+it('updates a pending message in place and closes the same handle', async () => {
+  const handle = message.loading('Saving', 0)
+  await nextTick()
+  await nextTick()
+  handle.update({ type: 'success', content: 'Saved', ui: { content: 'confirmation' } })
+  await nextTick()
+  expect(document.querySelector('.confirmation')?.textContent).toBe('Saved')
+  expect(document.body.textContent).not.toContain('Saving')
+  handle.close()
+  await nextTick()
+  expect(document.querySelector('.confirmation')).toBeNull()
+})

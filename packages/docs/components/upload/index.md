@@ -6,6 +6,8 @@
 
 `v-model:fileList` 绑定文件列表，点击按钮选择文件。
 
+`percent` 以百分比文字显示进度。需要分片上传或断点续传时，请在 `customRequest` 中处理。文件选择框不支持选择整个目录。
+
 :::demo
 
 ```vue
@@ -42,31 +44,48 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 
 :::
 
-## 照片墙 listType="picture-card"
+## 照片墙
 
-`listType="picture-card"` 把列表渲染成网格卡片（104×104），适合相册 / 头像批量上传 / 产品图等场景。有 `url` 字段时渲染缩略图，否则渲染占位图标；hover 卡片右上角显示删除按钮，点缩略图触发 `preview` 事件。
+`listType="picture-card"` 把列表渲染成网格卡片（104×104），适合相册 / 头像批量上传 / 产品图等场景。有 `url` 字段时渲染缩略图，否则渲染占位图标；点击卡片或按 Enter 触发 `preview`，点击右上角的关闭按钮移除。示例只使用本地文件，关闭预览后会释放临时地址。
 
 :::demo
 
 ```vue
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onBeforeUnmount, watch } from 'vue'
 
-const list = ref([
-  { uid: '1', name: 'cover.jpg', status: 'done', url: 'https://picsum.photos/seed/cover/200' },
-  { uid: '2', name: 'banner.png', status: 'done', url: 'https://picsum.photos/seed/banner/200' },
-  { uid: '3', name: 'logo.svg', status: 'done' },
-])
+const localUrl = ref('')
+const previewState = ref({ visible: false, current: 0 })
+function clearPhoto() {
+  if (localUrl.value) URL.revokeObjectURL(localUrl.value)
+  localUrl.value = ''
+}
+function previewPhoto(file: { raw?: File }) {
+  clearPhoto()
+  if (file.raw) localUrl.value = URL.createObjectURL(file.raw)
+  previewState.value = { visible: true, current: 0 }
+}
+onBeforeUnmount(clearPhoto)
+watch(
+  () => previewState.value.visible,
+  (visible) => {
+    if (!visible) clearPhoto()
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
-  <c-upload v-model:fileList="list" list-type="picture-card" multiple accept="image/*" trigger-text="+ 上传" />
+  <c-upload list-type="picture-card" multiple accept="image/*" trigger-text="选择照片" @preview="previewPhoto" />
+  <c-image-preview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]">
+    <span />
+  </c-image-preview>
 </template>
 ```
 
 :::
 
-## 多选 + 类型限制
+## 多选与文件类型限制
 
 `multiple` 允许多选；`accept` 会传给 native `<input>`，拖放文件也会按相同的扩展名或 MIME 规则过滤。
 
@@ -167,7 +186,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 
 <template>
   <c-upload v-model:fileList="list">
-    <c-button type="primary">📤 上传文件</c-button>
+    <c-button type="primary">上传文件</c-button>
   </c-upload>
 </template>
 ```
@@ -192,7 +211,7 @@ const list = ref<Array<{ uid: string; name: string }>>([])
       <li
         style="display:flex;align-items:center;gap:8px;padding:6px;background:var(--ccui-color-bg-container);border:1px solid var(--ccui-color-border-secondary);border-radius:4px;margin-top:6px"
       >
-        <span>📄</span>
+        <c-icon name="FileText" :size="16" />
         <span style="flex:1">{{ item.name }}</span>
         <c-button size="small" @click="remove">移除</c-button>
       </li>
@@ -203,9 +222,9 @@ const list = ref<Array<{ uid: string; name: string }>>([])
 
 :::
 
-## 禁用
+## 禁用状态
 
-`disabled` 关掉点击 / 拖拽 / 列表项的 ✕ 按钮。
+`disabled` 关掉点击 / 拖拽 / 列表项的移除按钮。
 
 :::demo
 
@@ -226,62 +245,60 @@ const list = ref([{ uid: '1', name: 'preset.txt', status: 'done' }])
 
 ### Props
 
-| 参数            | 类型                                                                                                     | 默认值                       | 说明                                                                       |
-| --------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------------------------------------------------------- |
-| fileList        | `UploadFile[]`                                                                                           | --                           | 受控文件列表，支持 `v-model:fileList`                                      |
-| defaultFileList | `UploadFile[]`                                                                                           | `[]`                         | 非受控初始列表                                                             |
-| accept          | string                                                                                                   | `''`                         | 接受的文件类型（传给 native input.accept）                                 |
-| name            | string                                                                                                   | --                           | 原生文件输入的表单字段名                                                   |
-| capture         | `'user' \| 'environment'`                                                                                | --                           | 移动端原生文件输入的采集来源提示                                           |
-| multiple        | boolean                                                                                                  | `false`                      | 是否允许多选                                                               |
-| disabled        | boolean                                                                                                  | `false`                      | 是否禁用                                                                   |
-| maxCount        | number                                                                                                   | `0`                          | 最大文件数；`0` 表示不限                                                   |
-| maxSize         | number                                                                                                   | `0`                          | 单文件最大字节数；`0` 表示不限                                             |
-| beforeUpload    | `(file: File, fileList: File[]) => boolean \| Promise<boolean>`                                          | --                           | 过滤函数（同步/异步）；返回 false 拒收                                     |
-| drag            | boolean                                                                                                  | `false`                      | 是否渲染拖拽区域代替按钮                                                   |
-| showUploadList  | boolean                                                                                                  | `true`                       | 是否渲染文件列表                                                           |
-| listType        | `'text' \| 'picture' \| 'picture-card'`                                                                  | `'text'`                     | 列表展示形态；`picture` 行内显示缩略图；`picture-card` 网格卡片（104×104） |
-| defaultStatus   | `'uploading' \| 'done' \| 'error'`                                                                       | `'done'`                     | 新加文件的初始 status；业务可改为 'uploading' 让组件持续显示加载态         |
-| triggerText     | string                                                                                                   | `点击上传`                   | 默认按钮文案                                                               |
-| dragText        | string                                                                                                   | `点击或拖拽文件到此区域上传` | 拖拽区文案                                                                 |
-| removeText      | string                                                                                                   | `删除`                       | 列表项删除按钮的 aria-label 前缀                                           |
-| customRequest   | `(options: CustomRequestOptions) => void \| UploadRequestHandle \| Promise<void \| UploadRequestHandle>` | --                           | 自定义上传函数；可返回取消句柄，异常会转为 `error` 状态                    |
-| action          | string                                                                                                   | `''`                         | 上传地址；未传 customRequest 时用默认 XHR POST                             |
-
-### UploadFile
-
-| 字段     | 类型                                            | 说明                         |
-| -------- | ----------------------------------------------- | ---------------------------- |
-| uid      | string                                          | 唯一标识；组件生成时自动给   |
-| name     | string                                          | 文件名                       |
-| size     | number                                          | 字节数                       |
-| type     | string                                          | MIME                         |
-| status   | `'uploading' \| 'done' \| 'error' \| 'removed'` | 状态                         |
-| percent  | number                                          | 上传进度（0-100）            |
-| url      | string                                          | 已上传的远端 URL（业务回写） |
-| response | unknown                                         | 后端响应（业务回写）         |
-| raw      | File                                            | 原始 File 对象               |
+| 属性名          | 说明                                                                                  | 类型                                                                                                     | 默认值                       |
+| --------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| fileList        | 受控文件列表，支持 `v-model:fileList`                                                 | `UploadFile[]`                                                                                           | —                            |
+| defaultFileList | 非受控初始列表                                                                        | `UploadFile[]`                                                                                           | `[]`                         |
+| accept          | 接受的文件类型（传给 native input.accept）                                            | `string`                                                                                                 | `''`                         |
+| name            | 原生文件输入的表单字段名                                                              | `string`                                                                                                 | —                            |
+| capture         | 移动端原生文件输入的采集来源提示                                                      | `'user' \| 'environment'`                                                                                | —                            |
+| multiple        | 是否允许多选                                                                          | `boolean`                                                                                                | `false`                      |
+| disabled        | 是否禁用                                                                              | `boolean`                                                                                                | `false`                      |
+| maxCount        | 最大文件数；`0` 表示不限                                                              | `number`                                                                                                 | `0`                          |
+| maxSize         | 单文件最大字节数；`0` 表示不限                                                        | `number`                                                                                                 | `0`                          |
+| beforeUpload    | 过滤函数（同步/异步）；返回 false 拒收                                                | `(file: File, fileList: File[]) => boolean \| Promise<boolean>`                                          | —                            |
+| drag            | 是否渲染拖拽区域代替按钮                                                              | `boolean`                                                                                                | `false`                      |
+| showUploadList  | 是否渲染文件列表                                                                      | `boolean`                                                                                                | `true`                       |
+| listType        | 列表展示形态；`picture` 行内显示缩略图；`picture-card` 网格卡片（104×104）            | `'text' \| 'picture' \| 'picture-card'`                                                                  | `'text'`                     |
+| defaultStatus   | 新加文件的初始 status；业务可改为 'uploading' 让组件持续显示加载态                    | `'uploading' \| 'done' \| 'error'`                                                                       | `'done'`                     |
+| triggerText     | 默认按钮文案                                                                          | `string`                                                                                                 | `点击上传`                   |
+| dragText        | 拖拽区文案                                                                            | `string`                                                                                                 | `点击或拖拽文件到此区域上传` |
+| removeText      | 列表项删除按钮的 aria-label 前缀                                                      | `string`                                                                                                 | `删除`                       |
+| customRequest   | 自定义上传函数；可返回取消句柄，异常会转为 `error` 状态                               | `(options: CustomRequestOptions) => void \| UploadRequestHandle \| Promise<void \| UploadRequestHandle>` | —                            |
+| action          | 上传地址；未传 customRequest 时用默认 XHR POST                                        | `string`                                                                                                 | `''`                         |
+| ui              | 为指定区域添加类名，可用区域为 `root`、`trigger`、`list`、`item`、`preview`、`remove` | `Partial<Record<区域名, string>>`                                                                        | —                            |
+| unstyled        | 是否移除默认外观                                                                      | `boolean`                                                                                                | `false`                      |
 
 ### Events
 
-| 事件名          | 回调签名                                                                                    | 触发时机                   |
-| --------------- | ------------------------------------------------------------------------------------------- | -------------------------- |
-| update:fileList | `(list: UploadFile[])`                                                                      | 列表变化                   |
-| change          | `(file: UploadFile, list: UploadFile[])`                                                    | 单文件添加 / 移除时        |
-| remove          | `(file: UploadFile)`                                                                        | 用户点 × 移除              |
-| reject          | `(file: File, reason: 'accept' \| 'beforeUpload' \| 'maxCount' \| 'maxSize' \| 'multiple')` | 文件被拒收                 |
-| drop            | `(e: DragEvent)`                                                                            | 拖拽放下（仅 `drag=true`） |
-| preview         | `(file: UploadFile)`                                                                        | 点击文件名时触发           |
+| 事件名          | 说明                       | 回调参数                                                                                    |
+| --------------- | -------------------------- | ------------------------------------------------------------------------------------------- |
+| update:fileList | 列表变化                   | `(list: UploadFile[])`                                                                      |
+| change          | 单文件添加 / 移除时        | `(file: UploadFile, list: UploadFile[])`                                                    |
+| remove          | 用户点击移除按钮           | `(file: UploadFile)`                                                                        |
+| reject          | 文件被拒收                 | `(file: File, reason: 'accept' \| 'beforeUpload' \| 'maxCount' \| 'maxSize' \| 'multiple')` |
+| drop            | 拖拽放下（仅 `drag=true`） | `(e: DragEvent)`                                                                            |
+| preview         | 点击文件名或照片卡片时触发 | `(file: UploadFile)`                                                                        |
 
 ### Slots
 
-| 名称       | 参数                                       | 说明                               |
-| ---------- | ------------------------------------------ | ---------------------------------- |
-| default    | --                                         | 自定义触发器（drag=true 时不生效） |
-| itemRender | `{ item: UploadFile, remove: () => void }` | 自定义单项渲染                     |
+| 插槽名     | 说明                               | 作用域参数                                 |
+| ---------- | ---------------------------------- | ------------------------------------------ |
+| default    | 自定义触发器（drag=true 时不生效） | —                                          |
+| itemRender | 自定义单项渲染                     | `{ item: UploadFile, remove: () => void }` |
 
-## 已知限制（未交付）
+### Types
 
-- **进度条**：`percent` 字段已支持渲染百分比文字，但没有彩色进度条 UI；后续接入 `c-progress`。
-- **chunk 分片上传 / 断点续传**：复杂场景，留长尾。
-- **directory 目录选择**：input.webkitdirectory 暂未透传。
+#### UploadFile
+
+| 字段     | 说明                         | 类型                                            |
+| -------- | ---------------------------- | ----------------------------------------------- |
+| uid      | 唯一标识；组件生成时自动给   | `string`                                        |
+| name     | 文件名                       | `string`                                        |
+| size     | 字节数                       | `number`                                        |
+| type     | MIME                         | `string`                                        |
+| status   | 状态                         | `'uploading' \| 'done' \| 'error' \| 'removed'` |
+| percent  | 上传进度（0-100）            | `number`                                        |
+| url      | 已上传的远端 URL（业务回写） | `string`                                        |
+| response | 后端响应（业务回写）         | `unknown`                                       |
+| raw      | 原始 File 对象               | `File`                                          |

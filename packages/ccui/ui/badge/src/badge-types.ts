@@ -1,9 +1,11 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
+import { uiProps } from '../../shared/ui'
 
 export type BadgeStatus = 'success' | 'processing' | 'default' | 'error' | 'warning'
 
 export const badgeProps = {
+  ...uiProps<'dot' | 'count' | 'text'>(),
   count: {
     type: [Number, String] as PropType<number | string>,
     default: undefined,

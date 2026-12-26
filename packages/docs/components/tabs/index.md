@@ -1,312 +1,217 @@
 # Tabs 选项卡
 
-选项卡切换组件。
+通过标签切换同一区域内的不同内容。
 
-## 何时使用
+## 基本使用
 
-用户需要通过平级的区域将大块内容进行收纳和展现，保持界面整洁。
-
-## Tabs基本使用
+使用 `v-model` 绑定当前标签的 `name`，每个标签的名称应唯一。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const activeTab = ref('1')
-    return {
-      activeTab,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const activeTab = ref('1')
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" class="my-tabs">
-    <c-tab label="周一" name="1">
-      我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
-      人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3"> V我50 </c-tab>
+  <c-tabs v-model="activeTab">
+    <c-tab label="日程" name="1">上午 10 点参加产品评审。</c-tab>
+    <c-tab label="待办" name="2">整理本周的用户反馈。</c-tab>
+    <c-tab label="记录" name="3">查看上次会议纪要。</c-tab>
   </c-tabs>
 </template>
-
-<style lang="scss">
-.my-tabs {
-  .okUi-tab {
-    padding: 20px;
-    font-size: 30px;
-    font-weight: bold;
-  }
-}
-</style>
 ```
 
 :::
 
-## Tabs卡片风格的标签
+## 卡片式标签
+
+将 `type` 设为 `card`，使用卡片式标签。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const activeTab = ref('1')
-    return {
-      activeTab,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const activeTab = ref('1')
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" type="card" class="my-tabs">
-    <c-tab label="周一" name="1">
-      我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
-      人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3"> V我100别问为什么，问就是有中间商 </c-tab>
+  <c-tabs v-model="activeTab" type="card">
+    <c-tab label="日程" name="1">上午 10 点参加产品评审。</c-tab>
+    <c-tab label="待办" name="2">整理本周的用户反馈。</c-tab>
+    <c-tab label="记录" name="3">查看上次会议纪要。</c-tab>
   </c-tabs>
 </template>
-
-<style lang="scss">
-.my-tabs {
-  .okUi-tab {
-    padding: 20px;
-    font-size: 30px;
-    font-weight: bold;
-  }
-}
-</style>
 ```
 
 :::
 
-## Tabs带有边框的卡片风格
+## 带边框的卡片
+
+将 `type` 设为 `border-card`，为标签与内容区添加外框。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const activeTab = ref('1')
-    return {
-      activeTab,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const activeTab = ref('1')
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" type="border-card" class="my-tabs">
-    <c-tab label="周一" name="1">
-      我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
-      人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3">
-      工厂模式其实就是将创建对象的过程单独封装：比如说点一份西红柿炒蛋，我们不用关心西红柿怎么切、怎么打鸡蛋这些菜品制作过程中的问题，我们只关心摆上桌那道菜。在工厂模式里，我传参这个过程就是点菜，工厂函数里面运转的逻辑就相当于炒菜的厨师和上桌的服务员做掉的那部分工作——这部分工作我们同样不用关心，我们只要能拿到工厂交付给我们的实例结果就行了。
-    </c-tab>
+  <c-tabs v-model="activeTab" type="border-card">
+    <c-tab label="日程" name="1">上午 10 点参加产品评审。</c-tab>
+    <c-tab label="待办" name="2">整理本周的用户反馈。</c-tab>
+    <c-tab label="记录" name="3">查看上次会议纪要。</c-tab>
   </c-tabs>
 </template>
-
-<style lang="scss">
-.my-tabs {
-  .okUi-tab {
-    padding: 20px;
-    font-size: 30px;
-    font-weight: bold;
-  }
-}
-</style>
 ```
 
 :::
 
-## Tabs自定义标签页标题
+## 自定义标签
+
+使用 `title` 插槽替换默认标签文字。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const activeTab = ref('1')
-    return {
-      activeTab,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const activeTab = ref('1')
 </script>
 
 <template>
-  <c-tabs v-model="activeTab" class="my-tabs">
-    <c-tab label="周一" name="1">
-      <template #title> 周一 </template>
-      我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
-    </c-tab>
-    <c-tab label="周二" name="2">
-      人生就是一辆开往坟墓的列车，路途上会有很多站，很难有人可以自始至终地陪你走完。当陪你的人要下车时，即使不舍也该心存感激，然后挥手道别。人生就是如此，没有谁会一直陪伴谁，我们应该怀着感恩之心，和过去的好友告别。毕竟曾经在我们人生某一个艰难的时刻，她们的确给过我们温暖。
-    </c-tab>
-    <c-tab label="疯狂星期四" name="3">
-      保证一个类仅有一个实例，并提供一个访问它的全局访问点，这样的模式就叫做单例模式。
-    </c-tab>
+  <c-tabs v-model="activeTab">
+    <c-tab label="日程" name="1">
+      <template #title
+        ><c-space :size="4"><c-icon name="Calendar" />日程</c-space></template
+      >
+      上午 10 点参加产品评审。</c-tab
+    >
+    <c-tab label="待办" name="2">整理本周的用户反馈。</c-tab>
+    <c-tab label="记录" name="3">查看上次会议纪要。</c-tab>
   </c-tabs>
 </template>
-
-<style lang="scss">
-.my-tabs {
-  .okUi-tab {
-    padding: 20px;
-    font-size: 30px;
-    font-weight: bold;
-  }
-}
-</style>
 ```
 
 :::
 
-## Tabs标签位置的设置
+## 标签位置
+
+通过 `tab-position` 将标签放在内容区的上方、下方或两侧。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const activeTab = ref('1')
-
-    const checkedRadio = ref('top')
-    return {
-      activeTab,
-      checkedRadio,
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const activeTab = ref('1')
+const checkedRadio = ref('top')
 </script>
 
 <template>
-  <c-radio-group v-model="checkedRadio" direction="row">
-    <c-radio label="top"> top </c-radio>
-    <c-radio label="right"> right </c-radio>
-    <c-radio label="bottom"> bottom </c-radio>
-    <c-radio label="left"> left </c-radio>
-  </c-radio-group>
+  <c-flex vertical :gap="12">
+    <c-radio-group v-model="checkedRadio" direction="row">
+      <c-radio label="top"> top </c-radio>
+      <c-radio label="right"> right </c-radio>
+      <c-radio label="bottom"> bottom </c-radio>
+      <c-radio label="left"> left </c-radio>
+    </c-radio-group>
 
-  <c-tabs v-model="activeTab" class="my-tabs" :tab-position="checkedRadio">
-    <c-tab label="周一" name="1"> 疲惫的一天 </c-tab>
-    <c-tab label="周二" name="2"> 开心 </c-tab>
-    <c-tab label="疯狂星期四" name="3"> 狂吃 </c-tab>
-  </c-tabs>
+    <c-tabs v-model="activeTab" :tab-position="checkedRadio">
+      <c-tab label="日程" name="1">上午 10 点参加产品评审。</c-tab>
+      <c-tab label="待办" name="2">整理本周的用户反馈。</c-tab>
+      <c-tab label="记录" name="3">查看上次会议纪要。</c-tab>
+    </c-tabs>
+  </c-flex>
 </template>
-
-<style lang="scss">
-.my-tabs {
-  height: 200px;
-
-  .okUi-tab {
-    padding: 20px;
-    font-size: 30px;
-    font-weight: bold;
-  }
-}
-</style>
 ```
 
 :::
 
-## Tabs参数
+## API
 
-| 参数          | 类型                                  | 默认 | 说明                                |
-| ------------- | ------------------------------------- | ---- | ----------------------------------- |
-| v-model       | [ModelValueType](#modelvaluetype)     | null | 绑定值，选中选项卡的 name           |
-| type          | [ITabsType](#itabstype)               | `''` | 风格类型                            |
-| custom-width  | string                                | `''` | Tabs 根节点宽度，接受任意 CSS width |
-| css-class     | string                                | `''` | Tabs 根节点附加 class               |
-| before-change | [BeforeChangeType](#beforechangetype) | null | 切换前守卫；返回 `false` 时阻止切换 |
-| tab-position  | [ITabPositionType](#itabpositiontype) | top  | 选项卡所在位置                      |
+### Tabs Props
 
-## Tabs事件
+| 属性名       | 说明                                                | 类型                                  | 默认值  |
+| ------------ | --------------------------------------------------- | ------------------------------------- | ------- |
+| modelValue   | 绑定值，选中选项卡的 name                           | [ModelValueType](#modelvaluetype)     | `null`  |
+| type         | 风格类型                                            | [ITabsType](#itabstype)               | `''`    |
+| customWidth  | Tabs 根节点宽度，接受任意 CSS width                 | `string`                              | `''`    |
+| cssClass     | Tabs 根节点附加 class                               | `string`                              | `''`    |
+| beforeChange | 切换前守卫；返回 `false` 时阻止切换                 | [BeforeChangeType](#beforechangetype) | `null`  |
+| tabPosition  | 选项卡所在位置                                      | [ITabPositionType](#itabpositiontype) | `top`   |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`nav`、`tab` | `Partial<Record<区域名, string>>`     | —       |
+| unstyled     | 是否移除默认外观                                    | `boolean`                             | `false` |
 
-| 事件   | 类型                                     | 说明                  |
-| ------ | ---------------------------------------- | --------------------- |
-| change | `(activeName: string \| number) => void` | activeName 改变时触发 |
+### Tabs Events
 
-## tabs类型定义
+| 事件名            | 说明                 | 回调参数                                 |
+| ----------------- | -------------------- | ---------------------------------------- |
+| update:modelValue | 更新当前标签的绑定值 | `(name: string \| number)`               |
+| change            | 切换标签时触发       | `(activeName: string \| number) => void` |
 
-### ModelValueType
+### Tabs Slots
+
+| 插槽名  | 说明          | 作用域参数 |
+| ------- | ------------- | ---------- |
+| default | 放置 Tab 组件 | —          |
+
+### Tab Props
+
+| 属性名   | 说明                                              | 类型                              | 默认值  |
+| -------- | ------------------------------------------------- | --------------------------------- | ------- |
+| label    | 选项卡标题                                        | [LabelType](#labeltype)           | —       |
+| name     | 与选项卡绑定值 value 对应的标识符，表示选项卡别名 | [NameType](#nametype)             | —       |
+| disabled | 是否禁用该选项卡                                  | `boolean`                         | `false` |
+| ui       | 为指定区域添加类名，可用区域为 `root`             | `Partial<Record<区域名, string>>` | —       |
+| unstyled | 是否移除默认外观                                  | `boolean`                         | `false` |
+
+### Tab Slots
+
+| 插槽名  | 说明       | 作用域参数 |
+| ------- | ---------- | ---------- |
+| title   | 标签页标题 | —          |
+| default | 标签页内容 | —          |
+
+### Types
+
+#### ModelValueType
 
 ```ts
 export type ModelValueType = string | number | null
 ```
 
-### ITabsType
+#### ITabsType
 
 ```ts
 export type ITabsType = '' | 'card' | 'border-card'
 ```
 
-### ITabPositionType
+#### ITabPositionType
 
 ```ts
 export type ITabPositionType = 'top' | 'right' | 'bottom' | 'left'
 ```
 
-### BeforeChangeType
+#### BeforeChangeType
 
 ```ts
 export type Active = string | number | null
 export type BeforeChangeType = (id: Active) => boolean
 ```
 
-## Tabs插槽
-
-默认插槽
-
-## Tab参数
-
-| 参数     | 类型                    | 默认  | 说明                                              |
-| -------- | ----------------------- | ----- | ------------------------------------------------- |
-| label    | [LabelType](#labeltype) | -     | 选项卡标题                                        |
-| name     | [NameType](#nametype)   | -     | 与选项卡绑定值 value 对应的标识符，表示选项卡别名 |
-| disabled | boolean                 | false | 是否禁用该选项卡                                  |
-
-## tab类型定义
-
-### LabelType
+#### LabelType
 
 ```ts
 export type LabelType = string | number
 ```
 
-### NameType
+#### NameType
 
 ```ts
 export type NameType = string | number
 ```
-
-## Tab插槽
-
-| 插槽名 | 说明       |
-| ------ | ---------- |
-| title  | 标签页标题 |
-| -      | 默认插槽   |

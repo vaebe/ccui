@@ -1,7 +1,9 @@
+import { textComposition } from '../../input/src/text-composition'
 import type { VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { InputSearchProps } from './input-search-types'
-import { Icon as IconifyIcon } from '@iconify/vue'
+import { Search } from '@vaebe/ccui-icons/icons/search'
+import { Loading } from '@vaebe/ccui-icons/icons/loading'
 import {
   computed,
   defineComponent,
@@ -16,7 +18,7 @@ import {
   watch,
 } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { inputSearchProps } from './input-search-types'
 import './input-search.scss'
@@ -46,8 +48,6 @@ export default defineComponent({
     let modelValueWasProvided = hasModelValue()
     const initial = modelValueWasProvided ? props.modelValue : (props.defaultValue ?? '')
     const innerValue = ref(initial)
-    const isComposing = ref(false)
-    let compositionValueToIgnore: string | null = null
     let focusWithin = false
     let focusedElement: EventTarget | null = null
 
@@ -84,33 +84,7 @@ export default defineComponent({
       void formItem?.validate('change')
     }
 
-    const handleInput = (e: Event) => {
-      const target = e.target as HTMLInputElement
-      if (props.disabled || props.readonly || isComposing.value) return
-      if (compositionValueToIgnore === target.value) {
-        compositionValueToIgnore = null
-        return
-      }
-      updateValue(target.value)
-    }
-
-    const handleCompositionStart = () => {
-      if (props.disabled || props.readonly) return
-      isComposing.value = true
-      compositionValueToIgnore = null
-    }
-
-    const handleCompositionEnd = (e: CompositionEvent) => {
-      if (!isComposing.value) return
-      isComposing.value = false
-      if (props.disabled || props.readonly) return
-      const target = e.target as HTMLInputElement
-      compositionValueToIgnore = target.value
-      queueMicrotask(() => {
-        compositionValueToIgnore = null
-      })
-      updateValue(target.value)
-    }
+    const composition = textComposition(() => props.disabled || props.readonly, updateValue)
 
     const handleChange = (e: Event) => {
       const target = e.target as HTMLInputElement
@@ -149,7 +123,7 @@ export default defineComponent({
     })
 
     const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && !isComposing.value && !e.isComposing && e.keyCode !== 229) {
+      if (e.key === 'Enter' && !composition.isComposing(e)) {
         emit('press-enter', e)
         triggerSearch(e)
       }
@@ -163,8 +137,8 @@ export default defineComponent({
       inputRef.value?.focus()
     }
 
-    const renderLoadingIcon = () => h('i', { class: ns.e('loading-icon'), 'aria-hidden': 'true' })
-    const renderSearchIcon = () => h(IconifyIcon, { icon: 'mdi:magnify', class: ns.e('search-icon') })
+    const renderLoadingIcon = () => h(Loading, { class: ns.e('loading-icon') })
+    const renderSearchIcon = () => h(Search, { class: ns.e('search-icon') })
 
     const renderClear = () => {
       const isInteractive = !props.disabled && !props.readonly
@@ -173,7 +147,7 @@ export default defineComponent({
       return h(
         'span',
         {
-          class: ns.e('clear'),
+          class: [ns.e('clear'), props.ui?.clear],
           role: 'button',
           tabindex: 0,
           onMousedown: (e: MouseEvent) => e.preventDefault(),
@@ -188,7 +162,7 @@ export default defineComponent({
           },
           'aria-label': '清除输入',
         },
-        [renderIconNode('mdi:close-circle')],
+        [h(CloseCircle)],
       )
     }
 
@@ -214,6 +188,7 @@ export default defineComponent({
           type: 'button',
           class: [
             ns.e('button'),
+            props.ui?.button,
             {
               [ns.em('button', 'icon-only')]: isIconOnly,
               [ns.em('button', 'disabled')]: props.disabled || props.loading,
@@ -233,7 +208,7 @@ export default defineComponent({
 
     const renderSuffix = () => {
       if (hasEnterButton.value) {
-        return h('span', { class: ns.e('suffix') }, [renderClear(), slots.suffix?.()])
+        return h('span', { class: [ns.e('suffix'), props.ui?.suffix] }, [renderClear(), slots.suffix?.()])
       }
       const tail = props.loading
         ? renderLoadingIcon()
@@ -258,7 +233,7 @@ export default defineComponent({
             },
             renderSearchIcon(),
           )
-      return h('span', { class: ns.e('suffix') }, [renderClear(), slots.suffix?.(), tail])
+      return h('span', { class: [ns.e('suffix'), props.ui?.suffix] }, [renderClear(), slots.suffix?.(), tail])
     }
 
     const wrapperCls = computed(() => ({
@@ -278,7 +253,7 @@ export default defineComponent({
       return {
         ...nativeAttrs,
         ref: inputRef,
-        class: [ns.e('inner'), props.classNames?.input],
+        class: [ns.e('inner'), props.classNames?.input, props.ui?.input],
         style: props.styles?.input,
         type: props.type === 'password' ? 'password' : 'text',
         placeholder: props.placeholder,
@@ -290,13 +265,11 @@ export default defineComponent({
         'aria-describedby': [...new Set(descriptionIds)].join(' ') || undefined,
         'aria-disabled': props.disabled ? 'true' : undefined,
         'aria-readonly': props.readonly ? 'true' : undefined,
-        onInput: handleInput,
+        ...composition.events,
         onChange: handleChange,
         onFocus: handleFocus,
         onBlur: handleBlur,
         onKeydown: handleKeydown,
-        onCompositionstart: handleCompositionStart,
-        onCompositionend: handleCompositionEnd,
       }
     }
 
@@ -305,15 +278,20 @@ export default defineComponent({
         'div',
         {
           ref: rootRef,
-          class: [wrapperCls.value, props.classNames?.root, attrs.class],
+          'data-unstyled': props.unstyled || undefined,
+          class: [wrapperCls.value, props.classNames?.root, props.ui?.root, attrs.class],
           style: [props.styles?.root, attrs.style],
         },
         [
-          h('div', { class: [ns.e('input-wrap'), props.classNames?.wrapper], style: props.styles?.wrapper }, [
-            slots.prefix ? h('span', { class: ns.e('prefix') }, slots.prefix()) : null,
-            h('input', getInputAttrs()),
-            renderSuffix(),
-          ]),
+          h(
+            'div',
+            { class: [ns.e('input-wrap'), props.classNames?.wrapper, props.ui?.wrapper], style: props.styles?.wrapper },
+            [
+              slots.prefix ? h('span', { class: [ns.e('prefix'), props.ui?.prefix] }, slots.prefix()) : null,
+              h('input', getInputAttrs()),
+              renderSuffix(),
+            ],
+          ),
           renderEnterButton(),
         ],
       )

@@ -35,6 +35,14 @@ export default defineComponent({
     })
 
     return () =>
-      h(props.component || 'div', mergeProps(attrs, { class: ns.b(), style: style.value }), slots.default?.())
+      h(
+        props.component || 'div',
+        mergeProps(attrs, {
+          class: [ns.b(), props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
+          style: style.value,
+        }),
+        slots.default?.(),
+      )
   },
 })

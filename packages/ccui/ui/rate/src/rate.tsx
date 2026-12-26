@@ -1,7 +1,7 @@
 import type { RateProps } from './rate-types'
 import { computed, defineComponent, nextTick, ref, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import iconDefault from './components/icon-default'
+import { StarFilled } from '@vaebe/ccui-icons/icons/star-filled'
 import { rateProps } from './rate-types'
 
 import './rate.scss'
@@ -37,6 +37,14 @@ export default defineComponent({
 
     setIconState(selectedQuantity.value)
 
+    watch(
+      () => props.count,
+      (length) => {
+        iconStateList.value = Array.from({ length }, () => ({ width: '0%' }))
+        setIconState(selectedQuantity.value)
+      },
+    )
+
     // 监听外部 modelValue 变化（受控更新 / 编程式重置），同步内部选中状态与图标宽度
     watch(
       () => props.modelValue,
@@ -55,7 +63,7 @@ export default defineComponent({
     }
 
     const handleMouseInteraction = (e: MouseEvent, index: number, isClick = false) => {
-      if (props.readOnly) return
+      if (props.disabled || props.readOnly) return
 
       const newIndex = isSemiSelected(e) ? index + 0.5 : index + 1
       setIconState(newIndex)
@@ -76,7 +84,7 @@ export default defineComponent({
     }
 
     const handleKeyInteraction = async (e: KeyboardEvent, index: number) => {
-      if (props.readOnly) return
+      if (props.disabled || props.readOnly) return
       const key = e.key
       const delta = key === 'ArrowRight' || key === 'ArrowUp' ? 1 : key === 'ArrowLeft' || key === 'ArrowDown' ? -1 : 0
       const target =
@@ -97,7 +105,7 @@ export default defineComponent({
       await focusRateItem((e.currentTarget as HTMLElement).parentElement, next - 1)
     }
 
-    const rateItem = computed(() => (slots.default ? slots.default() : iconDefault()))
+    const rateItem = computed(() => (slots.default ? slots.default() : <StarFilled />))
 
     const iconList = () =>
       iconStateList.value.map((item, index) => {
@@ -107,14 +115,14 @@ export default defineComponent({
         const isCurrentRating = selectedQuantity.value > 0 && index === activeIndex
         return (
           <div
-            class={ns.e('icon')}
+            class={[ns.e('icon'), props.ui?.icon]}
             role="radio"
             aria-checked={isCurrentRating}
             aria-label={`${rank} stars`}
-            aria-disabled={props.readOnly ? true : undefined}
+            aria-disabled={props.disabled || props.readOnly ? true : undefined}
             aria-setsize={props.count}
             aria-posinset={rank}
-            tabindex={!props.readOnly && index === activeIndex ? 0 : -1}
+            tabindex={!props.disabled && !props.readOnly && index === activeIndex ? 0 : -1}
             onMousemove={(e: MouseEvent) => handleMouseInteraction(e, index)}
             onClick={(e: MouseEvent) => handleMouseInteraction(e, index, true)}
             onKeydown={(e: KeyboardEvent) => handleKeyInteraction(e, index)}
@@ -129,20 +137,22 @@ export default defineComponent({
 
     const rateCls = computed(() => ({
       [ns.b()]: true,
-      [ns.m('read-only')]: props.readOnly,
+      [ns.m('read-only')]: props.disabled || props.readOnly,
     }))
 
     return () => (
       <div
-        class={rateCls.value}
+        class={[rateCls.value, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
         role="radiogroup"
         aria-label="rate"
         aria-readonly={props.readOnly ? true : undefined}
-        tabindex={props.readOnly ? 0 : undefined}
+        aria-disabled={props.disabled || undefined}
+        tabindex={!props.disabled && props.readOnly ? 0 : undefined}
         onMouseleave={() => setIconState(selectedQuantity.value)}
       >
         {iconList()}
-        {slots.info && <div class={ns.e('info')}>{slots.info(selectedQuantity.value)}</div>}
+        {slots.info && <div class={[ns.e('info'), props.ui?.info]}>{slots.info(selectedQuantity.value)}</div>}
       </div>
     )
   },

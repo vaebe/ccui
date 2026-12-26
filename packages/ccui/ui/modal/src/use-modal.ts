@@ -1,6 +1,6 @@
 import type { Component } from 'vue'
 import type { ModalFuncOptions, ModalFuncReturn } from './confirm-types'
-import { defineComponent, getCurrentInstance } from 'vue'
+import { defineComponent, getCurrentInstance, onBeforeUnmount } from 'vue'
 import { modalFunc } from './confirm'
 
 export interface UseModalReturn {
@@ -45,14 +45,21 @@ export function useModal(): UseModalReturn {
     | (NonNullable<ReturnType<typeof getCurrentInstance>> & { provides?: Record<string | symbol, unknown> })
     | null
 
-  const callWithCtx = (options: ModalFuncOptions, type?: ModalFuncOptions['type']) =>
-    modalFunc(
-      { ...(type ? { type } : {}), ...options },
+  const owned = new Set<() => void>()
+  if (inst)
+    onBeforeUnmount(() => {
+      for (const dispose of owned) dispose()
+    })
+  const callWithCtx = (options: ModalFuncOptions, type: ModalFuncOptions['type']) => {
+    return modalFunc(
+      { type, ...options },
       {
         provides: inst?.provides,
+        owned,
         appContext: inst?.appContext,
       },
     )
+  }
 
   const modal = {
     confirm: (options: ModalFuncOptions = {}) => callWithCtx(options, 'confirm'),

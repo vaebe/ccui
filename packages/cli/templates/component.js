@@ -1,5 +1,5 @@
 import { camelCase } from 'lodash-es'
-import { UI_NAMESPACE, CSS_CLASS_PREFIX } from '../shared/constant.js'
+import { UI_NAMESPACE, CSS_CLASS_PREFIX, publicName } from '../shared/constant.js'
 import { bigCamelCase } from '../shared/utils.js'
 
 // 创建组件模板
@@ -9,7 +9,7 @@ import { ${camelCase(componentName)}Props, ${bigCamelCase(componentName)}Props }
 import './${styleName}.scss'
 
 export default defineComponent({
-  name: '${bigCamelCase(UI_NAMESPACE)}${bigCamelCase(componentName)}',
+  name: '${publicName(bigCamelCase(componentName))}',
   props: ${camelCase(componentName)}Props,
   emits: [],
   setup(props: ${bigCamelCase(componentName)}Props, ctx) {
@@ -85,7 +85,7 @@ export const createIndexTemplate = ({
     parts.push({
       symbol: Comp,
       file: componentName,
-      install: `app.component(${Comp}.name, ${Comp})`,
+      install: `app.component(${Comp}.name!, ${Comp})`,
     })
   }
   if (hasDirective) {
@@ -109,7 +109,7 @@ export const createIndexTemplate = ({
 
   // hasComponent 时给组件类挂一个独立 install 函数（兼容直接 import 单个组件 + app.use 的用法）
   const componentInstallSection = hasComponent
-    ? `${Comp}.install = function(app: App): void {\n  app.component(${Comp}.name, ${Comp})\n}\n\n`
+    ? `${Comp}.install = function(app: App): void {\n  app.component(${Comp}.name!, ${Comp})\n}\n\n`
     : ''
 
   return `\
@@ -139,8 +139,7 @@ export const createTestsTemplate = ({
   hasService,
 }) => `\
 import { shallowMount } from '@vue/test-utils';
-import { expect, test, it } from 'vitest';
-import { useNamespace } from '../../shared/hooks/use-namespace';
+import { expect, test } from 'vitest';
 
 import { ${[
   hasComponent ? bigCamelCase(componentName) : null,
@@ -155,9 +154,7 @@ test('${componentName} test', () => {
     props: {}
   });
 
-  it('${componentName} demo has created successfully', async () => {
-    expect(wrapper).toBeTruthy();
-  });
+  expect(wrapper.exists()).toBe(true);
 });
 `
 
@@ -165,65 +162,29 @@ test('${componentName} test', () => {
 export const createDocumentTemplate = ({ componentName, title }) => `\
 # ${bigCamelCase(componentName)} ${title}
 
-// todo 组件描述
+<!-- 用一两句话说明组件用途。 -->
 
-### 何时使用
+## 基本使用
 
-// todo 使用时机描述
+<!-- 说明示例中的关键属性和操作结果。 -->
 
-
-### 基本用法
-// todo 用法描述
 :::demo
 
 \`\`\`vue
 <template>
-  <div>{{ msg }}</div>
+  <${UI_NAMESPACE}-${componentName} />
 </template>
-
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      msg: '${bigCamelCase(componentName)} ${title} 组件文档示例'
-    }
-  }
-})
-</script>
-
-<style>
-
-</style>
 \`\`\`
 
 :::
 
-### ${UI_NAMESPACE}-${componentName}
+<!-- 按功能添加二级标题，每个示例只演示一个新用法。 -->
 
-${UI_NAMESPACE}-${componentName} 参数
+## API
 
-| 参数 | 类型 | 默认 | 说明 |
-| ---- | ---- | ---- | ---- |
-|      |      |      |      |
-|      |      |      |      |
-|      |      |      |      |
+### 公开接口
 
-${UI_NAMESPACE}-${componentName} 事件
+暂无自定义属性、事件、插槽或方法。
 
-| 事件 | 类型 | 说明 |
-| ---- | ---- | ---- |
-|      |      |      |
-|      |      |      |
-|      |      |      |
-
-${UI_NAMESPACE}-${componentName} 插槽
-
-| 插槽名 | 说明 |
-| ---- | ---- |
-|      |      |
-|      |      |
-|      |      |
-
+<!-- 添加接口后，将本节替换为对应的 Props、Events、Slots 或 Methods 表格。 -->
 `

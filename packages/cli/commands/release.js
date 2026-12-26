@@ -11,6 +11,7 @@ import { promises as fsp, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { outputFile } from '../shared/fs.js'
 import { discoverComponents } from '../shared/discover-components.js'
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import packageJson from '../../ccui/package.json' with { type: 'json' }
 import iconsPackageJson from '../../icons/package.json' with { type: 'json' }
 
@@ -95,6 +96,12 @@ function buildExportsMap(components) {
       : { import: entry.import, require: entry.require }
     if (hasStyle) exportsMap[`./${name}/style.css`] = `./${name}/style.css`
   }
+  for (const entry of Object.values(manifest.packages['@vaebe/ccui'])) {
+    if (entry.hasStyle === false || entry.imperative || entry.globalOnly) continue
+    const dir = entry.styleDir ?? entry.dir
+    const style = `./ui/${dir}/src/${dir}.scss`
+    exportsMap[style] = style
+  }
   return exportsMap
 }
 
@@ -112,6 +119,9 @@ function buildFilesField(components) {
     '*-*.js',
     'style.css',
     'index.d.ts',
+    'shared/**/*.d.ts',
+    'locale/**/*.d.ts',
+    'ui/**/*.scss',
     'theme',
     'README.md',
     'LICENSE',
@@ -147,6 +157,13 @@ async function copyAssets() {
     fsp.cp(path.resolve(themeDir, 'theme.scss'), path.resolve(outputDir, 'theme/theme.scss')),
     fsp.cp(path.resolve(themeDir, 'darkTheme.css'), path.resolve(outputDir, 'theme/darkTheme.css')),
   ])
+  // 按需 SCSS 保留相对目录；主题改用同一归档中的副本。
+  for (const file of await fsp.readdir(entryDir, { recursive: true })) {
+    if (!file.endsWith('.scss')) continue
+    const source = await fsp.readFile(path.resolve(entryDir, file), 'utf8')
+    const theme = path.relative(path.dirname(file), '../theme/theme').replaceAll('\\', '/')
+    await outputFile(path.resolve(outputDir, 'ui', file), source.replaceAll('@vaebe/ccui-theme/theme', theme))
+  }
   // LICENSE：仓库根 → build 根
   const repoLicense = path.resolve(__dirname, '../../../LICENSE')
   await fsp.cp(repoLicense, path.resolve(outputDir, 'LICENSE')).catch(() => {})

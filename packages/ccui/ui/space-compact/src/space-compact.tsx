@@ -26,7 +26,11 @@ export default defineComponent({
         if (typeof child.type === 'string') return child
         return cloneVNode(child, mergeProps({ size: props.size }, child.props ?? {}))
       })
-      return <div class={cls.value}>{sizedChildren}</div>
+      return (
+        <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+          {sizedChildren}
+        </div>
+      )
     }
   },
 })

@@ -283,8 +283,8 @@ describe('splitter', () => {
     await btn.trigger('click')
     await nextTick()
     expect(wrapper.findAll(pNs.b())[0].attributes('style')).toContain('flex: 0 0 0')
-    // 折叠后箭头朝 end（horizontal → ▶）
-    expect(btn.text()).toBe('▶')
+    expect(btn.attributes('aria-label')).toBe('Expand panel')
+    expect(btn.find('svg').exists()).toBe(true)
     // 再点击恢复
     await btn.trigger('click')
     await nextTick()
@@ -301,4 +301,15 @@ describe('splitter', () => {
     })
     expect(wrapper.find(pNs.e('collapse-btn')).exists()).toBe(true)
   })
+})
+
+it('updates panel width when the size prop changes from 40% to 240px', async () => {
+  const wrapper = mount({
+    components: { Splitter, Panel },
+    data: () => ({ size: '40%' as string | number }),
+    template: '<Splitter><Panel :size="size">A</Panel><Panel>B</Panel></Splitter>',
+  })
+  expect(wrapper.get(pNs.b()).attributes('style')).toContain('width: 40%')
+  await wrapper.setData({ size: 240 })
+  expect(wrapper.get(pNs.b()).attributes('style')).toContain('width: 240px')
 })

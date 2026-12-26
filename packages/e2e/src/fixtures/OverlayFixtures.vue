@@ -4,9 +4,9 @@ import { Button } from '@ccui/button'
 import { ConfigProvider } from '@ccui/config-provider'
 import { Drawer } from '@ccui/drawer'
 import { Dropdown } from '@ccui/dropdown'
-import { message } from '@ccui/message'
+import { Message } from '@ccui/message'
 import { Modal } from '@ccui/modal'
-import { notification } from '@ccui/notification'
+import { Notification } from '@ccui/notification'
 import { Popconfirm } from '@ccui/popconfirm'
 import { Popover } from '@ccui/popover'
 import { Tooltip } from '@ccui/tooltip'
@@ -18,6 +18,7 @@ const persistentDropdownSelection = ref('none')
 const confirmation = ref('pending')
 const focusConfirmation = ref('pending')
 const manualPopover = ref(false)
+const darkInside = ref(true)
 const manualTooltip = ref(false)
 
 const modalVisible = ref(false)
@@ -56,23 +57,23 @@ const dropdownItems = [
 ]
 
 function showMessage(type: 'info' | 'success' | 'warning' | 'error' | 'loading') {
-  message[type](`E2E ${type} message`, 0)
+  Message[type](`E2E ${type} message`, 0)
 }
 
 function showMessagePlacements() {
-  message.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
-  message.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
+  Message.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
+  Message.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
 }
 
 function showMessageMaxCount() {
-  message.config({ maxCount: 2 })
-  message.info('Message oldest', 0)
-  message.info('Message middle', 0)
-  message.info('Message newest', 0)
+  Message.config({ maxCount: 2 })
+  Message.info('Message oldest', 0)
+  Message.info('Message middle', 0)
+  Message.info('Message newest', 0)
 }
 
 function showClosableMessage() {
-  message.open({
+  Message.open({
     content: 'Closable message',
     duration: 0,
     showClose: true,
@@ -81,15 +82,15 @@ function showClosableMessage() {
 }
 
 function showStatusMessage() {
-  message.open({ content: 'Polite message', duration: 0, role: 'status' })
+  Message.open({ content: 'Polite message', duration: 0, role: 'status' })
 }
 
 function showSavedMessage() {
-  savedMessage = message.info('Saved handle message', 0)
+  savedMessage = Message.info('Saved handle message', 0)
 }
 
 function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
-  notification[type]({
+  Notification[type]({
     title: `E2E ${type} notification`,
     description: `${type} notification body`,
     duration: 0,
@@ -97,19 +98,19 @@ function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
 }
 
 function showNotificationPlacements() {
-  notification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
-  notification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
+  Notification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
+  Notification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
 }
 
 function showNotificationMaxCount() {
-  notification.config({ maxCount: 2 })
-  notification.info({ title: 'Notification oldest', duration: 0 })
-  notification.info({ title: 'Notification middle', duration: 0 })
-  notification.info({ title: 'Notification newest', duration: 0 })
+  Notification.config({ maxCount: 2 })
+  Notification.info({ title: 'Notification oldest', duration: 0 })
+  Notification.info({ title: 'Notification middle', duration: 0 })
+  Notification.info({ title: 'Notification newest', duration: 0 })
 }
 
 function showClosableNotification() {
-  notification.info({
+  Notification.info({
     title: 'Closable notification',
     duration: 0,
     onClose: () => (notificationCloseResult.value = 'closed'),
@@ -117,11 +118,11 @@ function showClosableNotification() {
 }
 
 function showStatusNotification() {
-  notification.open({ title: 'Polite notification', duration: 0, role: 'status' })
+  Notification.open({ title: 'Polite notification', duration: 0, role: 'status' })
 }
 
 function showSavedNotification() {
-  savedNotification = notification.info({ title: 'Saved handle notification', duration: 0 })
+  savedNotification = Notification.info({ title: 'Saved handle notification', duration: 0 })
 }
 
 function requestHandle() {
@@ -170,6 +171,22 @@ function uploadState(file?: UploadFile) {
   <section class="fixture overlay-components-fixture" data-testid="overlay-components-fixture">
     <h2>Overlay and provider components</h2>
 
+    <ConfigProvider unstyled :theme="{ mode: 'light' }" data-testid="outer-scope">
+      <ConfigProvider unstyled :theme="{ palette: 'clay', mode: darkInside ? 'dark' : 'light' }" :motion="false">
+        <button data-testid="switch-scope" @click="darkInside = !darkInside">Switch theme</button>
+        <Tooltip content="Local tip" :ui="{ popper: 'local-tip' }"><button>Local hint</button></Tooltip>
+        <Popover placement="right" :ui="{ popper: 'local-layer' }">
+          <button>Local popup</button>
+          <template #content><button>Inside popup</button></template>
+        </Popover>
+      </ConfigProvider>
+    </ConfigProvider>
+    <ConfigProvider unstyled :theme="{ mode: 'dark' }" data-testid="outer-dark">
+      <ConfigProvider unstyled :theme="{ mode: darkInside ? 'light' : 'dark' }">
+        <Dropdown :items="dropdownItems" :ui="{ popper: 'local-menu' }"><button>Local choices</button></Dropdown>
+        <Popconfirm title="Local confirm" :ui="{ popper: 'local-confirm' }"><button>Local delete</button></Popconfirm>
+      </ConfigProvider>
+    </ConfigProvider>
     <ConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
       <Button data-testid="configured-button">Configured button</Button>
     </ConfigProvider>
@@ -187,20 +204,42 @@ function uploadState(file?: UploadFile) {
       <Button data-testid="open-parent-modal" native-type="button" @click="parentModalVisible = true">
         Open parent modal
       </Button>
+      <Button
+        data-testid="confirm-short"
+        @click="
+          Modal.confirm({
+            title: 'Continue?',
+            content: 'OK?',
+            cancelText: 'Go back',
+            okText: 'Continue now',
+            onOk: () => {
+              modalResult = 'confirmed'
+            },
+            onCancel: () => {
+              modalResult = 'cancelled'
+            },
+          })
+        "
+        >Confirm</Button
+      >
       <output data-testid="modal-visible">{{ modalVisible }}</output>
       <output data-testid="modal-result">{{ modalResult }}</output>
 
-      <Modal
-        v-model:visible="modalVisible"
-        title="Basic modal"
-        ok-text="Save modal"
-        cancel-text="Cancel modal"
-        @ok="modalResult = 'ok'"
-        @cancel="modalResult = 'cancel'"
-      >
-        <Button native-type="button">Modal first action</Button>
-        <Button native-type="button">Modal last action</Button>
-      </Modal>
+      <ConfigProvider unstyled :theme="{ mode: 'dark', palette: 'clay' }">
+        <Modal
+          class="sample-modal"
+          :ui="{ footer: 'actions' }"
+          v-model:visible="modalVisible"
+          title="Basic modal"
+          ok-text="Save modal"
+          cancel-text="Cancel modal"
+          @ok="modalResult = 'ok'"
+          @cancel="modalResult = 'cancel'"
+        >
+          <Button native-type="button">Modal first action</Button>
+          <Button native-type="button">Modal last action</Button>
+        </Modal>
+      </ConfigProvider>
       <Modal
         v-model:visible="strictModalVisible"
         title="Strict modal"
@@ -240,9 +279,11 @@ function uploadState(file?: UploadFile) {
       <output data-testid="drawer-visible">{{ drawerVisible }}</output>
       <output data-testid="drawer-result">{{ drawerResult }}</output>
 
-      <Drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
-        <Button native-type="button" @click="drawerResult = 'action'">Drawer action</Button>
-      </Drawer>
+      <ConfigProvider unstyled :theme="{ mode: 'light', palette: 'graphite' }">
+        <Drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
+          <Button native-type="button" @click="drawerResult = 'action'">Drawer action</Button>
+        </Drawer>
+      </ConfigProvider>
       <Drawer
         v-model:visible="strictDrawerVisible"
         title="Strict drawer"
@@ -359,7 +400,7 @@ function uploadState(file?: UploadFile) {
       <Button native-type="button" @click="showStatusMessage">Show status message</Button>
       <Button native-type="button" @click="showSavedMessage">Show saved message</Button>
       <Button native-type="button" @click="savedMessage?.close()">Close saved message</Button>
-      <Button native-type="button" @click="message.destroy()">Destroy messages</Button>
+      <Button native-type="button" @click="Message.destroy()">Destroy messages</Button>
       <output data-testid="message-close-result">{{ messageCloseResult }}</output>
     </div>
 
@@ -378,7 +419,7 @@ function uploadState(file?: UploadFile) {
       <Button native-type="button" @click="showStatusNotification">Show status notification</Button>
       <Button native-type="button" @click="showSavedNotification">Show saved notification</Button>
       <Button native-type="button" @click="savedNotification?.close()">Close saved notification</Button>
-      <Button native-type="button" @click="notification.destroy()">Destroy notifications</Button>
+      <Button native-type="button" @click="Notification.destroy()">Destroy notifications</Button>
       <output data-testid="notification-close-result">{{ notificationCloseResult }}</output>
     </div>
 

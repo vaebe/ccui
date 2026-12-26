@@ -102,6 +102,12 @@ export const generateDts = async () => {
       movedCount += 1
     }
 
+    // 根入口引用 locale，组件 props 还引用 shared 中的公共类型。
+    const supportDirs = ['shared', 'locale']
+    for (const dir of supportDirs) {
+      await moveDir(path.resolve(typesDir, 'ui', dir), path.resolve(outputDir, dir))
+    }
+
     // 4) post-process：去掉 d.ts 里对 .scss/.css 的副作用 import —— 下游 TS 项目
     //    通常没声明 *.scss / *.css ambient module，会报 "Cannot find module './x.scss'"。
     //    这些副作用 import 在类型上零意义，只是 vue-tsc 把源码里 `import './x.scss'`
@@ -117,7 +123,7 @@ export const generateDts = async () => {
     }
     // 根 index.d.ts 也要剥（vue-ccui.ts 顶部有 `import './shared/styles/base.scss'`）
     await stripFile(path.resolve(outputDir, 'index.d.ts'))
-    for (const name of components) {
+    for (const name of [...components, ...supportDirs]) {
       const dir = path.resolve(outputDir, name)
       const stripFromDir = async (d) => {
         let entries

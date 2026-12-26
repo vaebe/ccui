@@ -2,40 +2,45 @@
 
 .#{$cls-prefix}-card {
   position: relative;
-  overflow: hidden;
-  color: $ccui-color-text;
-  background: $ccui-color-bg-container;
-  border: 1px solid $ccui-color-border-secondary;
-  border-radius: $ccui-border-radius-lg;
-  font-size: $ccui-font-size;
-  line-height: $ccui-line-height-base;
-  transition:
-    box-shadow $ccui-motion-duration-mid,
-    border-color $ccui-motion-duration-mid;
+  &:where(:not([data-unstyled])) {
+    overflow: hidden;
+    color: $ccui-color-text;
+    background: $ccui-color-bg-container;
+    border: 1px solid $ccui-color-border-secondary;
+    border-radius: $ccui-border-radius-lg;
+    font-size: $ccui-font-size;
+    line-height: $ccui-line-height-base;
+    transition:
+      box-shadow $ccui-motion-duration-mid,
+      border-color $ccui-motion-duration-mid;
 
-  &__header {
-    box-sizing: border-box;
-    padding: 0 24px;
-    min-height: 56px;
-    display: flex;
-    align-items: center;
-    color: $ccui-color-text-heading;
-    font-weight: 600;
-    font-size: $ccui-font-size-lg;
-    border-bottom: 1px solid $ccui-color-border-secondary;
+    > .ccui-card__body {
+      padding: 20px;
+    }
+    > .ccui-card__header {
+      box-sizing: border-box;
+      padding: 0 24px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      color: $ccui-color-text-heading;
+      font-weight: 600;
+      font-size: $ccui-font-size-lg;
+      border-bottom: 1px solid $ccui-color-border-secondary;
+    }
   }
 }
 
-.#{$cls-prefix}-card--always-shadow {
+.#{$cls-prefix}-card--always-shadow:where(:not([data-unstyled])) {
   box-shadow: $ccui-box-shadow-tertiary;
 }
 
-.#{$cls-prefix}-card--hover-shadow {
+.#{$cls-prefix}-card--hover-shadow:where(:not([data-unstyled])) {
   &:hover {
     box-shadow: $ccui-box-shadow;
   }
 }
 
-.#{$cls-prefix}-card--never-shadow {
+.#{$cls-prefix}-card--never-shadow:where(:not([data-unstyled])) {
   box-shadow: none;
 }

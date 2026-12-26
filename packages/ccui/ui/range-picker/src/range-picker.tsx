@@ -1,3 +1,9 @@
+import { LastPage } from '@vaebe/ccui-icons/icons/last-page'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { FirstPage } from '@vaebe/ccui-icons/icons/first-page'
+import { Calendar } from '@vaebe/ccui-icons/icons/calendar'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Placement } from '@floating-ui/vue'
 import type { Dayjs } from 'dayjs'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
@@ -12,6 +18,7 @@ import type {
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
 import dayjs from 'dayjs'
 import {
+  mergeProps,
   computed,
   defineComponent,
   getCurrentInstance,
@@ -28,7 +35,7 @@ import {
 } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconWithFallback } from '../../shared/hooks/use-icon'
+import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { buildTimeColumnValues, emitValue, generateMonthGrid, isSameDay, toDayjs } from '../../shared/utils/date'
 import { RANGE_DEFAULT_TIME_FORMAT, rangePickerProps } from './range-picker-types'
@@ -519,7 +526,7 @@ export default defineComponent({
                 aria-label={locale.value.prevYearLabel || '前一年'}
                 onClick={prevYear}
               >
-                «
+                <FirstPage size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -527,7 +534,7 @@ export default defineComponent({
                 aria-label={locale.value.prevMonthLabel || '上个月'}
                 onClick={prevMonth}
               >
-                ‹
+                <ChevronLeft size={16} aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -542,7 +549,7 @@ export default defineComponent({
                 aria-label={locale.value.nextMonthLabel || '下个月'}
                 onClick={nextMonth}
               >
-                ›
+                <ChevronRight size={16} aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -550,7 +557,7 @@ export default defineComponent({
                 aria-label={locale.value.nextYearLabel || '后一年'}
                 onClick={nextYear}
               >
-                »
+                <LastPage size={16} aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -737,14 +744,15 @@ export default defineComponent({
       const children = showTimeActive.value ? [body, renderFooter()] : [body]
       return h(
         'div',
-        {
+        mergeProps(cfg.scopeAttrs, {
+          'data-unstyled': props.unstyled || undefined,
           ref: popupRef,
-          class: [popupCls, props.classNames?.popup],
+          class: ['ccui-picker-panel', popupCls, props.classNames?.popup, props.ui?.popup],
           style: [floatingStyles.value, props.styles?.popup] as any,
           role: 'dialog',
           id: popupId,
           'aria-label': locale.value.rangePlaceholder?.join(' - ') || '选择日期范围',
-        },
+        }),
         children,
       )
     }
@@ -772,8 +780,13 @@ export default defineComponent({
     ])
 
     return () => (
-      <div ref={rootRef} class={[rootCls.value, props.classNames?.root]} style={props.styles?.root}>
-        <div class={[ns.e('input-wrap'), props.classNames?.input]} style={props.styles?.input}>
+      <div
+        ref={rootRef}
+        class={[rootCls.value, props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={props.styles?.root}
+      >
+        <div class={[ns.e('input-wrap'), props.classNames?.input, props.ui?.input]} style={props.styles?.input}>
           <input
             ref={startInputRef}
             class={[ns.e('input'), ns.em('input', 'start')]}
@@ -832,12 +845,17 @@ export default defineComponent({
             }}
           />
           {showClear.value ? (
-            <span class={ns.e('clear')} role="button" aria-label={locale.value.clearLabel || '清除'} onClick={clear}>
-              {renderIconWithFallback(slots.clearIcon, props.clearIcon, 'mdi:close-circle')}
-            </span>
+            <button
+              type="button"
+              class={[ns.e('clear'), props.ui?.clear]}
+              aria-label={locale.value.clearLabel || '清除'}
+              onClick={clear}
+            >
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? <CloseCircle />)}
+            </button>
           ) : (
-            <span class={ns.e('suffix')} aria-hidden="true">
-              {renderIconWithFallback(slots.suffixIcon, props.suffixIcon, 'mdi:calendar-outline')}
+            <span class={[ns.e('suffix'), props.ui?.suffix]} aria-hidden="true">
+              {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? <Calendar />)}
             </span>
           )}
         </div>

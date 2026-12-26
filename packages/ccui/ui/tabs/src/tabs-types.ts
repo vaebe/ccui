@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ComputedRef, ExtractPropTypes, InjectionKey, PropType } from 'vue'
 import type { TabProps } from './components/tab/tab-types'
 
@@ -12,11 +13,13 @@ export type BeforeChangeType = (id: Active) => boolean
 
 export interface TabsState {
   data?: TabProps[]
+  readonly unstyled: boolean
   active: ModelValueType
   slots: any[]
 }
 
 export const tabsProps = {
+  ...uiProps<'nav' | 'tab'>(),
   modelValue: {
     type: [String, Number] as PropType<ModelValueType>,
     default: null,

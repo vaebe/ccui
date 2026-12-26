@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Popconfirm from './src/popconfirm'
 
 Popconfirm.install = function (app: App): void {
-  app.component(Popconfirm.name!, Popconfirm)
+  register(app, Popconfirm)
 }
 
 export { Popconfirm }
@@ -12,6 +13,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Popconfirm.name!, Popconfirm)
+    register(app, Popconfirm)
   },
 }

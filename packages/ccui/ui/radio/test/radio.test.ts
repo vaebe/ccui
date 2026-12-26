@@ -86,7 +86,7 @@ describe('radio', () => {
     expect(wrapper.emitted('update:modelValue')).toBeFalsy()
   })
 
-  it('shows IconActive when checked', () => {
+  it('exposes indicator state when checked', () => {
     const wrapper = mount(Radio, {
       props: {
         modelValue: 'test',
@@ -94,10 +94,11 @@ describe('radio', () => {
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconActive' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(true)
   })
 
-  it('shows IconCircle when not checked', () => {
+  it('exposes indicator state when not checked', () => {
     const wrapper = mount(Radio, {
       props: {
         modelValue: 'other',
@@ -105,7 +106,8 @@ describe('radio', () => {
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconCircle' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(false)
   })
 
   it('calls beforeChange function when provided', async () => {

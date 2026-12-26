@@ -1,22 +1,16 @@
 # ConfigProvider 全局配置
 
-为内部所有 ccui 组件提供统一的全局配置：尺寸、方向、品牌色、语言、类名前缀。
+为子组件统一设置主题、尺寸、文字方向和语言。
 
-## 何时使用
+## 基本使用
 
-- 应用根部统一覆盖：默认尺寸、文字方向、品牌色 token。
-- 多语言场景下注入语言包。
-- 与外部库共存时需要换 `prefixCls` 避免类名冲突。
-
-## 自定义品牌色
-
-`theme.token` 接收 camelCase 形式的 token（如 `colorPrimary`），ConfigProvider 会把它映射为对应 CSS 变量并下传到子组件。
+`theme.token` 接收 camelCase 形式的 token（如 `primary`），ConfigProvider 会把它映射为对应 CSS 变量并下传到子组件。
 
 :::demo
 
 ```vue
 <template>
-  <c-config-provider :theme="{ token: { colorPrimary: '#52c41a' } }">
+  <c-config-provider :theme="{ token: { primary: '#196641', onPrimary: '#fff' } }">
     <c-button type="primary">绿色主题主按钮</c-button>
   </c-config-provider>
 </template>
@@ -24,9 +18,9 @@
 
 :::
 
-## 同时调多个 token
+## 覆盖多个主题变量
 
-`colorPrimary` / `borderRadius` / `colorError` 等都可以一起传。
+`primary` / `radiusControl` / `error` 等都可以一起传。
 
 :::demo
 
@@ -35,14 +29,15 @@
   <c-config-provider
     :theme="{
       token: {
-        colorPrimary: '#722ed1',
-        borderRadius: 16,
-        colorError: '#ff7875',
+        primary: '#6831b8',
+        onPrimary: '#fff',
+        radiusControl: '16px',
+        error: '#b82e39',
       },
     }"
   >
     <c-button type="primary">紫色 + 大圆角</c-button>
-    <c-button type="danger" style="margin-inline-start: 8px">浅红 danger</c-button>
+    <c-button type="danger" style="margin-inline-start: 8px">危险操作</c-button>
   </c-config-provider>
 </template>
 ```
@@ -89,17 +84,17 @@
 
 :::
 
-## 多个 ConfigProvider 嵌套
+## 嵌套配置
 
-后代的 ConfigProvider 会覆盖外层配置；这样可以在页面局部使用不同主题。
+未指定的配置继承外层值，内层只覆盖传入的字段。主题变量按键合并。参见[预设配色与跟随系统示例](../theme/)。
 
 :::demo
 
 ```vue
 <template>
-  <c-config-provider :theme="{ token: { colorPrimary: '#1677ff' } }">
+  <c-config-provider :theme="{ token: { primary: '#275da0', onPrimary: '#fff' } }">
     <c-button type="primary">外层蓝</c-button>
-    <c-config-provider :theme="{ token: { colorPrimary: '#fa541c' } }">
+    <c-config-provider :theme="{ token: { primary: '#ac411a', onPrimary: '#fff' } }">
       <c-button type="primary" style="margin-inline-start: 8px">局部橙</c-button>
     </c-config-provider>
     <c-button type="primary" style="margin-inline-start: 8px">外层蓝</c-button>
@@ -111,7 +106,7 @@
 
 ## 切换语言
 
-传入 `locale` 把内部组件的默认文案换成对应语言。ccui 内置 `zhCN` / `enUS` / `jaJP` / `koKR` 四个语言包，可从 `@vaebe/ccui` 直接导出；未覆盖的 namespace 会自动回退到 `zhCN`。切换 locale 时全局 `dayjs.locale()` 也会同步切换。
+传入 `locale` 把内部组件的默认文案换成对应语言。ccui 内置 `zhCN` / `enUS` / `jaJP` / `koKR` 四个语言包，可从 `@vaebe/ccui` 直接导出；未覆盖的 namespace 会自动回退到 `zhCN`。显式指定的文字优先，缺少的字段回退简体中文。切换语言不会改写插槽和输入内容。根配置同步全局 `dayjs.locale()`。
 
 下面用 Pagination 演示四语言切换：
 
@@ -134,7 +129,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 import { enUS, jaJP, koKR, zhCN } from '@vaebe/ccui'
 
@@ -157,7 +152,7 @@ DatePicker / TimePicker / RangePicker / Calendar 的 placeholder、周名、面�
   </c-config-provider>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { enUS } from '@vaebe/ccui'
 </script>
 ```
@@ -175,19 +170,37 @@ const cfg = useConfig()
 // cfg.componentSize / cfg.direction / cfg.locale / cfg.theme / cfg.prefixCls
 ```
 
+## 跨层浮窗
+
+在提供者的子组件内调用 `useConfig()`。将 `scopeAttrs` 绑定到传送后的根节点，使其跟随配色、明暗模式、自定义变量、动效、语言和方向。渲染时读取该属性以跟随变化。
+
+```vue
+<script setup lang="ts">
+import { useConfig } from '@vaebe/ccui'
+const config = useConfig()
+</script>
+
+<template>
+  <Teleport to="body">
+    <aside v-bind="config.scopeAttrs">
+      <slot />
+    </aside>
+  </Teleport>
+</template>
+```
+
 ## API
 
 ### Props
 
-| 参数          | 类型                             | 默认值        | 说明                                                                                        |
-| ------------- | -------------------------------- | ------------- | ------------------------------------------------------------------------------------------- |
-| prefixCls     | string                           | `'ccui'`      | 类名前缀                                                                                    |
-| componentSize | `'small' \| 'middle' \| 'large'` | `'middle'`    | 默认组件尺寸                                                                                |
-| direction     | `'ltr' \| 'rtl'`                 | `'ltr'`       | 文字方向                                                                                    |
-| locale        | `Locale`                         | —             | 语言包                                                                                      |
-| theme         | `{ token, algorithm }`           | —             | 主题配置：`token` 用 camelCase（colorPrimary / borderRadius 等），自动映射为 CSS 变量并下传 |
-| iconPrefixCls | string                           | `'ccui-icon'` | 图标类名前缀                                                                                |
-
-### useConfig
-
-返回当前生效的 `ConfigContext`：`{ prefixCls, componentSize, direction, locale, theme, iconPrefixCls }`。
+| 属性名        | 说明                                                                                                               | 类型                             | 默认值        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------- | ------------- |
+| prefixCls     | 类名前缀                                                                                                           | `string`                         | `'ccui'`      |
+| componentSize | 默认组件尺寸                                                                                                       | `'small' \| 'middle' \| 'large'` | `'middle'`    |
+| direction     | 文字方向                                                                                                           | `'ltr' \| 'rtl'`                 | `'ltr'`       |
+| locale        | 语言包                                                                                                             | `Locale`                         | —             |
+| theme         | `palette` 选 graphite 或 clay，`mode` 选 light、dark 或 system。用 `token` 覆盖变量，`mode` 优先于旧版 `algorithm` | `ThemeConfig`                    | 石墨亮色      |
+| motion        | 设为 false 关闭子树动效，系统减少动效时也会停用                                                                    | `boolean`                        | `true`        |
+| ui            | 给根节点附加类名，可与 class 同时使用                                                                              | `{ root?: string }`              | —             |
+| unstyled      | 移除提供者根节点的组件类，保留主题和用户样式                                                                       | `boolean`                        | `false`       |
+| iconPrefixCls | 图标类名前缀                                                                                                       | `string`                         | `'ccui-icon'` |

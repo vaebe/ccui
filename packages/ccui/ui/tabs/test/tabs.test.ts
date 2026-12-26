@@ -48,27 +48,21 @@ describe('tabs', () => {
     expect(wrapper.find(baseClass).exists()).toBeTruthy()
   })
 
-  it('applies correct classes based on tab position', async () => {
+  it('updates the layout and navigation orientation without losing the selected tab', async () => {
     const wrapper = mount(Tabs, {
-      props: {
-        tabPosition: 'bottom',
-      },
-      slots: {
-        default: `
-          <CTab name="tab1" label="Tab 1">
-            <div>Content 1</div>
-          </CTab>
-        `,
-      },
-      global: {
-        components: {
-          CTab: Tab,
-        },
-      },
+      props: { modelValue: 'tab1' },
+      slots: { default: () => h(Tab, { name: 'tab1', label: 'Tab 1' }, () => 'Content') },
     })
 
-    // 验证tabs容器类名
-    expect(wrapper.find(baseClass).classes()).toContain('ccui-tabs')
+    for (const tabPosition of ['left', 'right', 'bottom', 'top'] as const) {
+      await wrapper.setProps({ tabPosition })
+      expect(wrapper.attributes('data-position')).toBe(tabPosition)
+      const vertical = tabPosition === 'left' || tabPosition === 'right'
+      expect(wrapper.get('[role="tablist"]').attributes('aria-orientation')).toBe(vertical ? 'vertical' : 'horizontal')
+      expect(wrapper.get('[aria-selected="true"]').text()).toBe('Tab 1')
+      expect(wrapper.get('[role="tabpanel"]').text()).toBe('Content')
+    }
+    wrapper.unmount()
   })
 
   it('applies the legacy cssClass and customWidth props to the root', () => {
@@ -252,4 +246,21 @@ describe('tabs', () => {
     expect(wrapper.find('.ccui-tabs-nav-card--left').exists()).toBe(true)
     expect(wrapper.find('.title-slot').text()).toBe('Custom')
   })
+})
+
+it('无样式标签仍可由键盘进入，导航和面板可单独定制', async () => {
+  const wrapper = mount(Tabs, {
+    props: { unstyled: true, ui: { root: 'custom-tabs', nav: 'custom-nav', tab: 'custom-tab' } },
+    slots: {
+      default: () => [h(Tab, { name: 'a', disabled: true }), h(Tab, { name: 'b', ui: { root: 'custom-panel' } })],
+    },
+  })
+  await nextTick()
+  expect(wrapper.classes()).toContain('custom-tabs')
+  expect(wrapper.get('.custom-nav .custom-tab[tabindex="0"]').attributes('aria-disabled')).toBeUndefined()
+  await wrapper.get('.custom-tab[tabindex="0"]').trigger('keydown', { key: 'Enter' })
+  expect(wrapper.emitted('change')?.[0]).toEqual(['b'])
+  await wrapper.setProps({ modelValue: 'b' })
+  expect(wrapper.get('.custom-panel').attributes('data-unstyled')).toBeDefined()
+  wrapper.unmount()
 })

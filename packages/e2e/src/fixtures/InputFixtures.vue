@@ -5,9 +5,10 @@ import { Button } from '@ccui/button'
 import { Cascader } from '@ccui/cascader'
 import { CheckBox } from '@ccui/check-box'
 import { CheckableTag, CheckableTagGroup } from '@ccui/checkable-tag'
+import { ConfigProvider } from '@ccui/config-provider'
 import { ColorPicker } from '@ccui/color-picker'
 import { DatePicker } from '@ccui/date-picker'
-import { Form, FormItem, FormList, FormProvider } from '@ccui/form'
+import { type FormFinishInfo, Form, FormItem, FormList, FormProvider } from '@ccui/form'
 import { Input } from '@ccui/input'
 import { InputNumber } from '@ccui/input-number'
 import { InputOtp } from '@ccui/input-otp'
@@ -30,6 +31,9 @@ const autoCompleteValue = ref('')
 const cascaderValue = ref<Array<string | number> | null>(['asia', 'china', 'shanghai'])
 const disabledCascaderValue = ref<Array<string | number> | null>(null)
 const disabledCascaderChanges = ref(0)
+const checkedItems = ref([1])
+const checkedChanges = ref(0)
+const darkChoices = ref(false)
 const checkboxValue = ref(false)
 const disabledCheckboxValue = ref(false)
 const disabledCheckboxChanges = ref(0)
@@ -52,6 +56,7 @@ const selectValue = ref<string | number | null>(null)
 const searchableSelectValue = ref<string | number | null>(null)
 const multipleSelectValue = ref<Array<string | number>>([])
 const sliderValue = ref(20)
+const switchChanges = ref(0)
 const switchValue = ref(false)
 const timeValue = ref<string | null>('09:30:00')
 const timeRangeValue = ref<[string, string] | null>(['09:00:00', '18:00:00'])
@@ -62,6 +67,7 @@ const disabledTransferSelectedKeys = ref<string[]>([])
 const disabledTransferChanges = ref(0)
 const disabledTransferSelectChanges = ref(0)
 const treeValue = ref<string | null>('leaf-a')
+const draftModel = reactive({ draft: 'Original' })
 const providerModel = reactive({ name: 'Ready' })
 const providerResult = ref('not-submitted')
 const providerChange = ref('not-changed')
@@ -174,7 +180,8 @@ const FormListHarness = defineComponent({
   },
 })
 
-function onProviderFinish(name: string, info: { values: Record<string, unknown> }) {
+function onProviderFinish(name: string, info: FormFinishInfo) {
+  info.forms.draft.resetFields()
   providerResult.value = `${name}:${JSON.stringify(info.values)}`
 }
 
@@ -187,6 +194,14 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
   <div class="input-fixtures" data-testid="input-fixtures">
     <section data-testid="auto-complete-fixture">
       <h2>AutoComplete</h2>
+      <ConfigProvider :theme="{ palette: 'clay', mode: 'dark', token: { overlay: '#433222' } }">
+        <AutoComplete
+          :options="['Pear']"
+          popup-append-to-body
+          placeholder="Scoped fruit"
+          :ui="{ popup: 'fruit-popup' }"
+        />
+      </ConfigProvider>
       <AutoComplete v-model="autoCompleteValue" :options="['Apple', 'Banana', 'Cherry']" placeholder="Find fruit" />
       <AutoComplete :options="['Disabled']" placeholder="Disabled fruit" disabled />
       <Button data-testid="auto-complete-external" native-type="button" @click="autoCompleteValue = 'Cherry'">
@@ -229,6 +244,17 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
       <Button data-testid="checkbox-external" native-type="button" @click="checkboxValue = true"
         >Check externally</Button
       >
+      <ConfigProvider :theme="{ palette: 'clay', mode: darkChoices ? 'dark' : 'light' }">
+        <c-check-box-group v-model="checkedItems" aria-label="Tools" :ui="{ item: 'tool' }" @change="checkedChanges++">
+          <CheckBox :label="1" :ui="{ icon: 'tool-mark' }">Search</CheckBox>
+          <CheckBox :label="0">Files</CheckBox>
+          <CheckBox :label="2" disabled>Locked</CheckBox>
+        </c-check-box-group>
+        <button type="button" @click="checkedItems = [0]">Restore files</button>
+        <button type="button" @click="darkChoices = !darkChoices">Toggle tools theme</button>
+        <output data-testid="checked-items">{{ JSON.stringify(checkedItems) }}</output>
+        <output data-testid="checked-changes">{{ checkedChanges }}</output>
+      </ConfigProvider>
       <output data-testid="checkbox-value">{{ checkboxValue }}</output>
       <output data-testid="disabled-checkbox-value">{{ disabledCheckboxValue }}</output>
       <output data-testid="disabled-checkbox-changes">{{ disabledCheckboxChanges }}</output>
@@ -289,6 +315,11 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
             <Input id="provider-name" v-model="providerModel.name" />
           </FormItem>
           <Button native-type="submit">Submit provider form</Button>
+        </Form>
+        <Form name="draft" :model="draftModel">
+          <FormItem name="draft" label="Sibling draft" html-for="provider-draft">
+            <Input id="provider-draft" v-model="draftModel.draft" />
+          </FormItem>
         </Form>
       </FormProvider>
       <Button data-testid="provider-clear" native-type="button" @click="providerModel.name = ''"
@@ -376,8 +407,9 @@ function onProviderChange(name: string, info: { changedFields: Array<{ name: str
           multiple
         />
       </div>
-      <Slider v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
-      <Switch v-model="switchValue" />
+      <Slider show-input v-model="sliderValue" :min="0" :max="100" :step="10" aria-label="Volume" />
+      <Switch v-model="switchValue" @change="switchChanges++" />
+      <output data-testid="switch-changes">{{ switchChanges }}</output>
       <Select :options="[{ label: 'Never', value: 'never' }]" placeholder="Disabled select" disabled />
       <Slider :model-value="50" disabled aria-label="Disabled slider" />
       <Switch disabled />

@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
-import { h, ref } from 'vue'
+import { h, nextTick, ref } from 'vue'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { CheckableTag, CheckableTagGroup } from '../index'
@@ -54,6 +54,16 @@ describe('checkable-tag', () => {
       expect(wrapper.emitted('update:checked')?.[0]).toEqual([true])
       await wrapper.find(ns.b()).trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('update:checked')?.[1]).toEqual([false])
+    })
+
+    it('长按 Enter 只提交一次，释放后可继续切换', async () => {
+      const tag = mount(CheckableTag)
+      await tag.trigger('keydown', { key: 'Enter' })
+      await tag.trigger('keydown', { key: 'Enter', repeat: true })
+      expect(tag.emitted('update:checked')).toEqual([[true]])
+      await tag.trigger('keyup', { key: 'Enter' })
+      await tag.trigger('keydown', { key: 'Enter' })
+      expect(tag.emitted('change')).toEqual([[true], [false]])
     })
 
     it('role=checkbox + tabindex=0', () => {
@@ -217,4 +227,21 @@ describe('checkable-tag', () => {
       expect(wrapper.find(ns.b()).classes()).toContain(cls.m('large'))
     })
   })
+})
+
+it('组样式作用到选项，原地回填数组也会同步勾选状态', async () => {
+  const values = ref<number[]>([])
+  const wrapper = mount(() =>
+    h(CheckableTagGroup, {
+      class: 'filters',
+      ui: { root: 'topics', item: 'topic' },
+      unstyled: true,
+      modelValue: values.value,
+      options: [{ label: 'Vue', value: 0 }],
+    }),
+  )
+  values.value.push(0)
+  await nextTick()
+  expect(wrapper.get('[role=checkbox]').attributes('aria-checked')).toBe('true')
+  expect(wrapper.get('.filters.topics .topic').attributes('data-unstyled')).toBeDefined()
 })

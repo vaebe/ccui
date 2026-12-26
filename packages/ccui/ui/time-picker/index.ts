@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import TimePicker from './src/time-picker'
 
 TimePicker.install = function (app: App): void {
-  app.component(TimePicker.name!, TimePicker)
+  register(app, TimePicker)
 }
 
 export { TimePicker }
@@ -12,6 +13,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(TimePicker.name!, TimePicker)
+    register(app, TimePicker)
   },
 }

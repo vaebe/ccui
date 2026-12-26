@@ -85,11 +85,11 @@ describe('input', () => {
   })
 
   it('clearable', async () => {
-    const wrapper = createShallowWrapper({ clearable: true, modelValue: 'test' })
+    const wrapper = createWrapper({ clearable: true, modelValue: 'test' })
     expect(wrapper.find(ns.e('clear')).exists()).toBeTruthy()
     expect(wrapper.find(ns.e('clear')).element.tagName).toBe('BUTTON')
     expect(wrapper.find(ns.e('clear')).attributes('aria-label')).toBe('清除输入')
-    expect(wrapper.find(ns.e('clear')).text()).toBe('×')
+    expect(wrapper.get(ns.e('clear')).find('svg').exists()).toBe(true)
     expect(wrapper.find(`${ns.e('clear')} [aria-hidden="true"]`).exists()).toBe(true)
   })
 
@@ -433,4 +433,29 @@ describe('input', () => {
       w.unmount()
     })
   })
+})
+
+it('候选词确认前不提交草稿，确认键不触发提交', async () => {
+  const wrapper = mount(Input)
+  const field = wrapper.get('input')
+  await field.trigger('compositionstart')
+  field.element.value = 'han'
+  await field.trigger('input')
+  await field.trigger('keydown', { key: 'Enter' })
+  expect(wrapper.emitted('press-enter')).toBeUndefined()
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  field.element.value = '汉'
+  await field.trigger('compositionend')
+  await field.trigger('input')
+  expect(wrapper.emitted('update:modelValue')).toEqual([['汉']])
+})
+
+it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
+  const wrapper = mount(Input, {
+    attrs: { class: 'custom' },
+    props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
+  })
+  expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'shell']))
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.find('input.editor').exists()).toBe(true)
 })

@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import InputOtp from './src/input-otp'
 
 InputOtp.install = function (app: App): void {
-  app.component(InputOtp.name!, InputOtp)
+  register(app, InputOtp)
 }
 
 export { InputOtp }
@@ -20,6 +21,6 @@ export default {
   category: '数据录入',
   status: '85%',
   install(app: App): void {
-    app.component(InputOtp.name!, InputOtp)
+    register(app, InputOtp)
   },
 }

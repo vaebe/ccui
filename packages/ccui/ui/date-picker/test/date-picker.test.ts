@@ -1417,3 +1417,40 @@ describe('XL-4 ARIA dialog', () => {
     expect(document.querySelectorAll(`#${activeId}`).length).toBe(1)
   })
 })
+
+it('updates a themed detached panel in place when language changes and preserves the date', async () => {
+  const english = ref(false)
+  const wrapper = mount(
+    defineComponent({
+      setup: () => () =>
+        h(
+          ConfigProvider,
+          {
+            theme: { palette: 'clay', mode: 'dark' },
+            locale: english.value ? enUS : undefined,
+          },
+          {
+            default: () =>
+              h(DatePicker, {
+                modelValue: '2026-05-09',
+                popupAppendToBody: true,
+                ui: { input: 'appointment', popup: 'schedule' },
+                unstyled: true,
+              }),
+          },
+        ),
+    }),
+    { attachTo: document.body },
+  )
+  wrappers.push(wrapper)
+  await openPanel(wrapper)
+  const panel = document.querySelector('.schedule')
+  expect(panel?.getAttribute('data-palette')).toBe('clay')
+  expect(panel?.getAttribute('data-mode')).toBe('dark')
+  expect(panel?.hasAttribute('data-unstyled')).toBe(true)
+  expect(panel?.textContent).toContain('日')
+  english.value = true
+  await nextTick()
+  expect(panel?.textContent).toContain('Su')
+  expect(wrapper.get<HTMLInputElement>('input.appointment').element.value).toBe('2026-05-09')
+})

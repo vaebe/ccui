@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import TableColumnGroup from './src/table-column-group'
 
 TableColumnGroup.install = function (app: App): void {
-  app.component(TableColumnGroup.name!, TableColumnGroup)
+  register(app, TableColumnGroup)
 }
 
 export { TableColumnGroup }
@@ -14,6 +15,6 @@ export default {
   category: '数据展示',
   status: '90%',
   install(app: App): void {
-    app.component(TableColumnGroup.name!, TableColumnGroup)
+    register(app, TableColumnGroup)
   },
 }

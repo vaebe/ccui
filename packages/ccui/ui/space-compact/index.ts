@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import SpaceCompact from './src/space-compact'
 
 SpaceCompact.install = function (app: App): void {
-  app.component(SpaceCompact.name!, SpaceCompact)
+  register(app, SpaceCompact)
 }
 
 export { SpaceCompact }
@@ -14,6 +15,6 @@ export default {
   category: '布局',
   status: '90%',
   install(app: App): void {
-    app.component(SpaceCompact.name!, SpaceCompact)
+    register(app, SpaceCompact)
   },
 }

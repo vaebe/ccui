@@ -1,3 +1,4 @@
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { TagProps } from './tag-types'
 import { computed, defineComponent, mergeProps } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -39,18 +40,22 @@ export default defineComponent({
     }
 
     return () => (
-      <span {...mergeProps(attrs, { class: cls.value, style: style.value })}>
+      <span
+        {...mergeProps(attrs, {
+          'data-unstyled': props.unstyled || undefined,
+          class: [cls.value, props.ui?.root],
+          style: style.value,
+        })}
+      >
         {slots.icon ? (
-          <span class={ns.e('icon')}>{slots.icon()}</span>
+          <span class={[ns.e('icon'), props.ui?.icon]}>{slots.icon()}</span>
         ) : (
-          props.icon && <i class={[ns.e('icon'), props.icon]} />
+          props.icon && <i class={[ns.e('icon'), props.ui?.icon, props.icon]} />
         )}
-        <span class={ns.e('content')}>{slots.default?.()}</span>
+        <span class={[ns.e('content'), props.ui?.content]}>{slots.default?.()}</span>
         {props.closable && (
-          <button type="button" class={ns.e('close')} aria-label="关闭标签" onClick={onClose}>
-            <svg viewBox="64 64 896 896" width="1em" height="1em" fill="currentColor" aria-hidden="true">
-              <path d="M563.8 512l262.5-312.9c4.4-5.2.7-13.1-6.1-13.1h-79.8c-4.7 0-9.2 2.1-12.3 5.7L511.6 449.8 295.1 191.7c-3-3.6-7.5-5.7-12.3-5.7H203c-6.8 0-10.5 7.9-6.1 13.1L459.4 512 196.9 824.9A7.95 7.95 0 0 0 203 838h79.8c4.7 0 9.2-2.1 12.3-5.7l216.5-258.1 216.5 258.1c3 3.6 7.5 5.7 12.3 5.7h79.8c6.8 0 10.5-7.9 6.1-13.1L563.8 512z" />
-            </svg>
+          <button type="button" class={[ns.e('close'), props.ui?.close]} aria-label="关闭标签" onClick={onClose}>
+            <Close aria-hidden="true" />
           </button>
         )}
       </span>

@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 /**
@@ -6,6 +7,7 @@ import type { ExtractPropTypes, PropType } from 'vue'
  * default slot 内放任意 VNode，最常见是一个 Icon；本组件提供动画背景 + 居中布局。
  */
 export const skeletonNodeProps = {
+  ...uiProps(),
   active: {
     type: Boolean,
     default: false,

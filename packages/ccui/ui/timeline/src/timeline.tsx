@@ -15,7 +15,11 @@ export default defineComponent({
 
     return () => {
       // Keep consumer attributes on the semantic list root for labels and test hooks.
-      return <ul {...mergeProps(attrs, { class: ns.b() })}>{slots.default && slots.default()}</ul>
+      return (
+        <ul {...mergeProps(attrs, { 'data-unstyled': props.unstyled || undefined, class: [ns.b(), props.ui?.root] })}>
+          {slots.default && slots.default()}
+        </ul>
+      )
     }
   },
 })

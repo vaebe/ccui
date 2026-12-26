@@ -1,6 +1,5 @@
-import type { CSSProperties } from 'vue'
-import type { ConfigContext, ConfigProviderProps, Locale } from './config-provider-types'
-import { computed, defineComponent, inject, provide, reactive, watch, watchEffect } from 'vue'
+import type { EffectiveConfig, ThemeConfig, ConfigProviderProps, Locale } from './config-provider-types'
+import { computed, defineComponent, inject, provide, ref, watch, onMounted } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { setDayjsLocale } from '../../shared/utils/dayjs-locale'
 import defaultLocale from '../../locale/zh-CN'
@@ -41,21 +40,48 @@ function mergeLocale(user?: Locale): Locale {
   const merged: Locale = { ...defaultLocale, ...user }
   for (const ns of Object.keys(defaultLocale) as (keyof Locale)[]) {
     if (typeof defaultLocale[ns] === 'object' && defaultLocale[ns] !== null) {
-      merged[ns] = { ...(defaultLocale[ns] as object), ...(user[ns] as object) }
+      const values = Object.entries(user[ns] ?? {}).filter(([, value]) => value != null)
+      merged[ns] = { ...defaultLocale[ns], ...Object.fromEntries(values) }
     }
   }
   return merged
 }
 
-export function useConfig(): ConfigContext {
-  return inject<ConfigContext>(CONFIG_INJECT_KEY, {
+export function useConfig(): EffectiveConfig {
+  return inject<EffectiveConfig>(CONFIG_INJECT_KEY, {
     prefixCls: 'ccui',
     componentSize: 'middle',
     locale: defaultLocale,
     direction: 'ltr',
     theme: undefined,
     iconPrefixCls: 'ccui-icon',
+    scopeAttrs: {},
   })
+}
+
+// Normalize both spellings before merging scopes so a child can override either.
+function normalizeTokens(tokens: ThemeConfig['token']) {
+  const result: NonNullable<ThemeConfig['token']> = {}
+  for (const [key, value] of Object.entries(tokens ?? {})) {
+    if (/^color(Primary|Success|Warning|Error|Info|Text|Border)$/.test(key)) {
+      result[key[5].toLowerCase() + key.slice(6)] = value
+    } else {
+      result[key] = value
+    }
+  }
+  return result
+}
+
+function tokenStyle(theme: ThemeConfig, prefix: string) {
+  const style: Record<string, string> = theme.algorithm === 'compact' ? { ...COMPACT_TOKENS } : {}
+  for (const [key, value] of Object.entries(theme.token ?? {})) {
+    const name = key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)
+    style[`--${prefix}-${name}`] = String(value)
+    if (/^(primary|success|warning|error|info|text|border)$/.test(name)) {
+      style[`--${prefix}-color-${name}`] = String(value)
+    }
+  }
+  return style
 }
 
 export const ConfigProvider = defineComponent({
@@ -63,72 +89,93 @@ export const ConfigProvider = defineComponent({
   props: configProviderProps,
   setup(props: ConfigProviderProps, { slots }) {
     const ns = useNamespace('config-provider')
-
-    // Keep one reactive context object so descendants that call useConfig() once
-    // still observe prop changes without needing to re-inject a new value.
-    const ctx = reactive<ConfigContext>({
-      prefixCls: props.prefixCls,
-      componentSize: props.componentSize,
-      locale: mergeLocale(props.locale),
-      direction: props.direction,
-      theme: props.theme,
-      iconPrefixCls: props.iconPrefixCls,
+    const parent = useConfig()
+    const locale = computed(() => (props.locale ? mergeLocale(props.locale) : parent.locale))
+    const theme = computed<ThemeConfig>(() => {
+      const local = props.theme
+      const mode =
+        local?.mode ??
+        (local?.algorithm === 'dark' ? 'dark' : local?.algorithm === 'default' ? 'light' : parent.theme?.mode)
+      return {
+        ...parent.theme,
+        ...local,
+        mode: mode ?? 'light',
+        palette: local?.palette ?? parent.theme?.palette ?? 'graphite',
+        token: { ...parent.theme?.token, ...normalizeTokens(local?.token) },
+      }
     })
-    provide<ConfigContext>(CONFIG_INJECT_KEY, ctx)
-
-    watchEffect(() => {
-      Object.assign(ctx, {
-        prefixCls: props.prefixCls,
-        componentSize: props.componentSize,
-        locale: mergeLocale(props.locale),
-        direction: props.direction,
-        theme: props.theme,
-        iconPrefixCls: props.iconPrefixCls,
-      })
+    const systemDark = ref(false)
+    onMounted(() => {
+      watch(
+        () => props.theme?.mode,
+        (mode, _, cleanup) => {
+          if (mode !== 'system' || !window.matchMedia) return
+          const media = window.matchMedia('(prefers-color-scheme: dark)')
+          const sync = () => {
+            systemDark.value = media.matches
+          }
+          sync()
+          media.addEventListener('change', sync)
+          cleanup(() => media.removeEventListener('change', sync))
+        },
+        { immediate: true },
+      )
     })
 
-    // locale 变更时切全局 dayjs locale。ConfigProvider locale.locale 用 'zh-CN' / 'en-US' /
-    // 'ja-JP' / 'ko-KR' 命名，dayjs 用小写的 'zh-cn' / 'en' / 'ja' / 'ko'，做一次映射。
-    watch(
-      () => mergeLocale(props.locale).locale,
-      (name) => {
-        if (!name) return
-        void setDayjsLocale(name)
+    const scope = computed<EffectiveConfig['scopeAttrs']>(() => {
+      const mode =
+        theme.value.mode === 'system'
+          ? props.theme?.mode === 'system'
+            ? systemDark.value
+              ? 'dark'
+              : 'light'
+            : parent.scopeAttrs['data-mode']
+          : theme.value.mode
+      return {
+        class: mode === 'dark' ? 'ccui-theme dark' : 'ccui-theme',
+        'data-mode': mode,
+        'data-motion': props.motion ? parent.scopeAttrs['data-motion'] : 'off',
+        'data-palette': theme.value.palette,
+        style: tokenStyle(theme.value, ctx.prefixCls),
+        dir: ctx.direction,
+        lang: locale.value?.locale,
+      }
+    })
+    const ctx: EffectiveConfig = {
+      get prefixCls() {
+        return props.prefixCls ?? parent.prefixCls
       },
-      { immediate: true },
-    )
-
-    const tokenStyle = computed<CSSProperties>(() => {
-      const style: Record<string, string> = {}
-
-      // algorithm: compact 时先注入紧凑尺寸 token，再被用户 token 覆盖
-      if (props.theme?.algorithm === 'compact') {
-        Object.assign(style, COMPACT_TOKENS)
-      }
-
-      const tokens = props.theme?.token
-      if (tokens) {
-        for (const k in tokens) {
-          // 把 colorPrimary 等 camelCase token 名称映射到 --ccui-color-primary
-          const cssVarName = `--${props.prefixCls}-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`
-          style[cssVarName] = String(tokens[k])
-        }
-      }
-      return style as CSSProperties
-    })
-
-    // algorithm: dark 把全局 .dark 类加到 wrapper 上，触发 darkTheme.css 中
-    // .dark { ... } 选择器内的 CSS 变量覆盖（颜色 + 非颜色 token）。
-    const wrapperClass = computed(() => {
-      const cls: (string | false)[] = [ns.b()]
-      if (props.theme?.algorithm === 'dark') {
-        cls.push('dark')
-      }
-      return cls.filter(Boolean) as string[]
-    })
-
+      get componentSize() {
+        return props.componentSize ?? parent.componentSize
+      },
+      get locale() {
+        return locale.value
+      },
+      get direction() {
+        return props.direction ?? parent.direction
+      },
+      get theme() {
+        return theme.value
+      },
+      get iconPrefixCls() {
+        return props.iconPrefixCls ?? parent.iconPrefixCls
+      },
+      get scopeAttrs() {
+        return scope.value
+      },
+    }
+    provide(CONFIG_INJECT_KEY, ctx)
+    if (!parent.theme) {
+      watch(
+        () => locale.value?.locale,
+        (name) => {
+          if (name) void setDayjsLocale(name)
+        },
+        { immediate: true },
+      )
+    }
     return () => (
-      <div class={wrapperClass.value} style={tokenStyle.value} dir={props.direction}>
+      <div {...ctx.scopeAttrs} class={[!props.unstyled && ns.b(), props.ui?.root]}>
         {slots.default?.()}
       </div>
     )

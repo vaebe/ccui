@@ -1,9 +1,11 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type FloatButtonShape = 'circle' | 'square'
 export type FloatButtonType = 'default' | 'primary'
 
 export const floatButtonProps = {
+  ...uiProps<'body' | 'content' | 'icon' | 'description' | 'badge'>(),
   shape: {
     type: String as PropType<FloatButtonShape>,
     default: 'circle' as FloatButtonShape,
@@ -41,6 +43,7 @@ export const floatButtonProps = {
 export type FloatButtonProps = ExtractPropTypes<typeof floatButtonProps>
 
 export const backTopProps = {
+  ...uiProps<'body' | 'content' | 'icon'>(),
   visibilityHeight: {
     type: Number,
     default: 400,

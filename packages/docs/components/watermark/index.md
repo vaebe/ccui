@@ -1,6 +1,6 @@
 # Watermark 水印
 
-为页面或局部容器盖上重复的、平铺的水印。常用于"版权提示 / 数据保密 / 防截图泄露"等场景。
+在页面或局部区域重复显示文字或图片水印。
 
 ## 基本使用
 
@@ -11,7 +11,7 @@
 ```vue
 <template>
   <c-watermark content="@vaebe/ccui">
-    <div style="height: 200px; background: var(--ccui-area); padding: 16px">水印保护区域，文字会随宽高密铺。</div>
+    <div style="height: 200px; background: var(--ccui-surface); padding: 16px">水印保护区域，文字会随宽高密铺。</div>
   </c-watermark>
 </template>
 ```
@@ -46,12 +46,14 @@
 
 ```vue
 <template>
-  <c-watermark content="ROTATE 0" :rotate="0">
-    <div style="height: 100px; background: var(--ccui-area); padding: 12px">rotate=0</div>
-  </c-watermark>
-  <c-watermark content="ROTATE -45" :rotate="-45" style="margin-top: 12px">
-    <div style="height: 100px; background: var(--ccui-area); padding: 12px">rotate=-45</div>
-  </c-watermark>
+  <c-flex vertical :gap="12">
+    <c-watermark content="ROTATE 0" :rotate="0">
+      <div style="height: 100px; background: var(--ccui-surface); padding: 12px">rotate=0</div>
+    </c-watermark>
+    <c-watermark content="ROTATE -45" :rotate="-45">
+      <div style="height: 100px; background: var(--ccui-surface); padding: 12px">rotate=-45</div>
+    </c-watermark>
+  </c-flex>
 </template>
 ```
 
@@ -85,12 +87,14 @@
 
 ```vue
 <template>
-  <c-watermark content="dense" :gap="[40, 40]" :width="80" :height="40">
-    <div style="height: 160px; background: var(--ccui-area); padding: 12px">高密度</div>
-  </c-watermark>
-  <c-watermark content="sparse" :gap="[180, 120]" style="margin-top: 12px">
-    <div style="height: 160px; background: var(--ccui-area); padding: 12px">低密度</div>
-  </c-watermark>
+  <c-flex vertical :gap="12">
+    <c-watermark content="dense" :gap="[40, 40]" :width="80" :height="40">
+      <div style="height: 160px; background: var(--ccui-surface); padding: 12px">高密度</div>
+    </c-watermark>
+    <c-watermark content="sparse" :gap="[180, 120]">
+      <div style="height: 160px; background: var(--ccui-surface); padding: 12px">低密度</div>
+    </c-watermark>
+  </c-flex>
 </template>
 ```
 
@@ -124,14 +128,16 @@
 
 ### Props
 
-| 参数    | 类型                 | 默认值       | 说明                                         |
-| ------- | -------------------- | ------------ | -------------------------------------------- |
-| content | `string \| string[]` | `''`         | 文字水印（数组按多行排列）                   |
-| image   | string               | `''`         | 图片水印地址（优先于 `content`）             |
-| width   | number               | `120`        | 单个水印块的宽度（px）                       |
-| height  | number               | `64`         | 单个水印块的高度（px）                       |
-| rotate  | number               | `-22`        | 旋转角度（度）                               |
-| zIndex  | number               | `9`          | 水印层 `z-index`                             |
-| gap     | `[number, number]`   | `[100, 100]` | 水印间距 `[水平, 垂直]`                      |
-| offset  | `[number, number]`   | `undefined`  | 偏移量，控制起点位置                         |
-| font    | `WatermarkFont`      | `{}`         | 字体样式（color / fontSize / fontWeight 等） |
+| 属性名   | 说明                                             | 类型                              | 默认值       |
+| -------- | ------------------------------------------------ | --------------------------------- | ------------ |
+| content  | 文字水印（数组按多行排列）                       | `string \| string[]`              | `''`         |
+| image    | 图片水印地址（优先于 `content`）                 | `string`                          | `''`         |
+| width    | 单个水印块的宽度（px）                           | `number`                          | `120`        |
+| height   | 单个水印块的高度（px）                           | `number`                          | `64`         |
+| rotate   | 旋转角度（度）                                   | `number`                          | `-22`        |
+| zIndex   | 水印层 `z-index`                                 | `number`                          | `9`          |
+| gap      | 水印间距 `[水平, 垂直]`                          | `[number, number]`                | `[100, 100]` |
+| offset   | 偏移量，控制起点位置                             | `[number, number]`                | `undefined`  |
+| font     | 字体样式（color / fontSize / fontWeight 等）     | `WatermarkFont`                   | `{}`         |
+| ui       | 为指定区域添加类名，可用区域为 `root`、`overlay` | `Partial<Record<区域名, string>>` | —            |
+| unstyled | 是否移除默认外观                                 | `boolean`                         | `false`      |

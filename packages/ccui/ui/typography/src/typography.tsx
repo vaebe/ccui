@@ -8,7 +8,10 @@ import type {
   TitleProps,
 } from './typography-types'
 import { computed, defineComponent, h, mergeProps, nextTick, onBeforeUnmount, ref, useAttrs, watch } from 'vue'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { uiProps } from '../../shared/ui'
+import { Check } from '@vaebe/ccui-icons/icons/check'
+import { Copy } from '@vaebe/ccui-icons/icons/copy'
+import { Edit } from '@vaebe/ccui-icons/icons/edit'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { linkProps, paragraphProps, textProps, titleProps } from './typography-types'
 import './typography.scss'
@@ -83,20 +86,19 @@ function getSlotText(slots: Slots): string {
 
 // L-3.7：通用 Typography setup 工厂，复用 copy / edit / ellipsis 全部逻辑
 // eslint-disable-next-line ts/explicit-function-return-type
-function createTypographyComponent(
+function createTypographyComponent<Props extends typeof textProps>(
   name: string,
-  propsDef: Record<string, unknown>,
+  propsDef: Props,
   tag: (props: TextProps) => string,
   extraClass?: (props: TextProps) => Record<string, boolean>,
 ) {
   return defineComponent({
     name,
-    // eslint-disable-next-line ts/no-explicit-any
-    props: propsDef as any,
+    inheritAttrs: false,
+    props: propsDef,
     emits: ['update:editable-text'],
-    // eslint-disable-next-line ts/no-explicit-any
-    setup(rawProps: any, { slots, emit }: any) {
-      const props = rawProps as TextProps
+    setup(rawProps, { slots, emit }) {
+      const props = rawProps as unknown as TextProps
       // 显式 h 渲染不会自动继承 attrs；统一合并到根节点，保证 class、ARIA 和 data-* 可透传。
       const attrs = useAttrs()
       // copyable
@@ -225,7 +227,7 @@ function createTypographyComponent(
         if (slots['copy-icon']) {
           return (
             <span
-              class={[ns.e('copy'), copied.value && ns.is('copied')]}
+              class={[ns.e('copy'), props.ui?.copy, copied.value && ns.is('copied')]}
               role="button"
               tabindex={0}
               title={titleAttr}
@@ -239,7 +241,7 @@ function createTypographyComponent(
         }
         return (
           <span
-            class={[ns.e('copy'), copied.value && ns.is('copied')]}
+            class={[ns.e('copy'), props.ui?.copy, copied.value && ns.is('copied')]}
             role="button"
             tabindex={0}
             title={titleAttr}
@@ -247,7 +249,7 @@ function createTypographyComponent(
             onClick={triggerCopy}
             onKeydown={onActivate(triggerCopy)}
           >
-            {copied.value ? renderIconNode('mdi:check') : renderIconNode('mdi:content-copy')}
+            {copied.value ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           </span>
         )
       }
@@ -260,7 +262,7 @@ function createTypographyComponent(
         if (slots['edit-icon']) {
           return (
             <span
-              class={ns.e('edit')}
+              class={[ns.e('edit'), props.ui?.edit]}
               role="button"
               tabindex={0}
               title={cfg.tooltip || undefined}
@@ -274,7 +276,7 @@ function createTypographyComponent(
         }
         return (
           <span
-            class={ns.e('edit')}
+            class={[ns.e('edit'), props.ui?.edit]}
             role="button"
             tabindex={0}
             title={cfg.tooltip || undefined}
@@ -282,7 +284,7 @@ function createTypographyComponent(
             onClick={startEdit}
             onKeydown={onActivate(startEdit)}
           >
-            ✎
+            <Edit aria-hidden="true" />
           </span>
         )
       }
@@ -292,7 +294,7 @@ function createTypographyComponent(
         if (expanded.value) {
           return (
             <span
-              class={ns.e('collapse')}
+              class={[ns.e('collapse'), props.ui?.collapse]}
               role="button"
               tabindex={0}
               onClick={toggleExpand}
@@ -304,7 +306,7 @@ function createTypographyComponent(
         }
         return (
           <span
-            class={ns.e('expand')}
+            class={[ns.e('expand'), props.ui?.expand]}
             role="button"
             tabindex={0}
             onClick={toggleExpand}
@@ -319,10 +321,8 @@ function createTypographyComponent(
         const cfg = editConfig.value!
         return (
           <textarea
-            ref={(el: Element | null) => {
-              textareaRef.value = el as HTMLTextAreaElement | null
-            }}
-            class={ns.e('edit-input')}
+            ref={textareaRef}
+            class={[ns.e('edit-input'), props.ui?.editor]}
             value={editValue.value}
             maxlength={cfg.maxLength}
             onInput={onTextareaInput}
@@ -346,20 +346,26 @@ function createTypographyComponent(
           return typeof cfg.tooltip === 'string' ? cfg.tooltip : getSlotText(slots)
         })()
 
-        if (editing.value) {
-          return h(tagName, mergeProps(attrs, { class: cls.value }), [renderEditingInput()])
+        if (editing.value && !props.disabled) {
+          return h(
+            tagName,
+            mergeProps(attrs, { class: [cls.value, props.ui?.root], 'data-unstyled': props.unstyled || undefined }),
+            [renderEditingInput()],
+          )
         }
 
         const tagAttrs: Record<string, unknown> = {
-          class: cls.value,
+          class: [cls.value, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           'data-ellipsis-rows': ellipsisConfig.value ? ellipsisRows.value : undefined,
         }
         // 只有启用省略提示时才覆盖 title，避免 undefined 抹掉调用方的原生提示。
         if (ellipsisTitle !== undefined) tagAttrs.title = ellipsisTitle
-        if (editConfig.value && (editConfig.value.triggerType ?? ['icon']).includes('text')) {
+        if (!props.disabled && editConfig.value && (editConfig.value.triggerType ?? ['icon']).includes('text')) {
           tagAttrs.onClick = onTextClick
         }
-        if (tagName === 'a') {
+        if (props.disabled) tagAttrs['aria-disabled'] = 'true'
+        if (!props.disabled && tagName === 'a') {
           const { href, target } = props as unknown as LinkProps
           // 未传组件 prop 时保留 attrs 中的值；显式 prop 仍由 Vue props 优先提供。
           if (href !== undefined) tagAttrs.href = href
@@ -368,12 +374,13 @@ function createTypographyComponent(
 
         const children: (VNode | string)[] = []
         const inner = renderInner(slots, props as TextProps)
-        if (Array.isArray(inner)) children.push(...inner)
+        if (ellipsisConfig.value && !expanded.value) children.push(h('span', { class: ns.e('clipped') }, [inner]))
+        else if (Array.isArray(inner)) children.push(...inner)
         else children.push(inner)
 
-        const editBtn = renderEditBtn()
-        const copyBtn = renderCopyBtn()
-        const expandBtn = renderExpandBtn()
+        const editBtn = !props.disabled && renderEditBtn()
+        const copyBtn = !props.disabled && renderCopyBtn()
+        const expandBtn = !props.disabled && renderExpandBtn()
         if (expandBtn) children.push(expandBtn)
         if (editBtn) children.push(editBtn)
         if (copyBtn) children.push(copyBtn)
@@ -386,21 +393,21 @@ function createTypographyComponent(
 
 export const Text = createTypographyComponent(
   'CTypographyText',
-  textProps as unknown as Record<string, unknown>,
+  textProps,
   () => 'span',
   () => ({ [ns.m('text')]: true }),
 )
 
 export const Paragraph = createTypographyComponent(
   'CTypographyParagraph',
-  paragraphProps as unknown as Record<string, unknown>,
+  paragraphProps,
   () => 'div',
   () => ({ [ns.m('paragraph')]: true }),
 )
 
 export const Title = createTypographyComponent(
   'CTypographyTitle',
-  titleProps as unknown as Record<string, unknown>,
+  titleProps,
   (props) => `h${(props as unknown as TitleProps).level}`,
   (props) => ({
     [ns.m('title')]: true,
@@ -410,15 +417,22 @@ export const Title = createTypographyComponent(
 
 export const Link = createTypographyComponent(
   'CTypographyLink',
-  linkProps as unknown as Record<string, unknown>,
+  linkProps,
   () => 'a',
   () => ({ [ns.m('link')]: true }),
 )
 
 export const Typography = defineComponent({
   name: 'CTypography',
-  setup(_, { slots }) {
+  props: uiProps(),
+  inheritAttrs: false,
+  setup(props, { slots }) {
     const attrs = useAttrs()
-    return () => h('article', mergeProps(attrs, { class: ns.b() }), slots.default?.())
+    return () =>
+      h(
+        'article',
+        mergeProps(attrs, { class: [ns.b(), props.ui?.root], 'data-unstyled': props.unstyled || undefined }),
+        slots.default?.(),
+      )
   },
 })

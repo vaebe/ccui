@@ -1,10 +1,12 @@
 # AutoComplete 自动完成
 
-输入框 + 浮层下拉建议项。区别于 Select：值可以是任意字符串（不限于选项），适合做地址、邮箱、商品名、关键词等"补全"场景。
+根据输入内容提供候选项。用户可以选择建议，也可以保留自己输入的文字。
 
 ## 基本使用
 
 `v-model` 绑定输入值，`options` 提供候选项。`options` 可以是 `string[]` 或 `{ value, label, disabled? }[]`。
+
+候选列表不支持虚拟滚动，数据量较大时建议先筛选再展示。
 
 :::demo
 
@@ -17,7 +19,7 @@ const options = ['张三', '李四', '王五', '赵六']
 </script>
 
 <template>
-  <c-auto-complete v-model="value" :options="options" placeholder="输入名字" />
+  <c-auto-complete size="md" :ui="{ popup: 'suggestions' }" v-model="value" :options="options" placeholder="输入名字" />
   <div style="margin-top: 8px; color: var(--ccui-color-text-tertiary)">value: {{ value }}</div>
 </template>
 ```
@@ -75,9 +77,11 @@ function startsWith(input: string, option: { value: string }) {
 </script>
 
 <template>
-  <c-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
-  <c-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
-  <c-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-auto-complete v-model="v1" :options="fruits" placeholder="默认 includes" />
+    <c-auto-complete v-model="v2" :options="fruits" :filter-option="false" placeholder="不过滤" />
+    <c-auto-complete v-model="v3" :options="fruits" :filter-option="startsWith" placeholder="startsWith 自定义" />
+  </c-flex>
 </template>
 ```
 
@@ -103,16 +107,9 @@ const value = ref('')
 
 :::
 
-## 键盘导航
+## 不同尺寸
 
-打开浮层后：
-
-- `↑` `↓` 在候选项间移动焦点（自动跳过 disabled 项，到末尾循环回首项）
-- `Enter` 选中当前焦点项
-- `Esc` 关闭浮层
-- 输入字符任意时刻打开浮层
-
-## 三种尺寸
+使用 `size` 调整组件尺寸。
 
 :::demo
 
@@ -124,9 +121,11 @@ const opts = ['Apple', 'Banana', 'Cherry']
 </script>
 
 <template>
-  <c-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
-  <c-auto-complete v-model="v" :options="opts" placeholder="default" />
-  <c-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
+  <c-flex vertical align="flex-start" :gap="12">
+    <c-auto-complete v-model="v" :options="opts" size="small" placeholder="small" />
+    <c-auto-complete v-model="v" :options="opts" placeholder="default" />
+    <c-auto-complete v-model="v" :options="opts" size="large" placeholder="large" />
+  </c-flex>
 </template>
 ```
 
@@ -152,9 +151,9 @@ const rules = { keyword: [{ required: true, message: '请输入关键词', trigg
     <c-form-item name="keyword" label="关键词" prop="keyword">
       <c-auto-complete v-model="form.keyword" :options="['vue', 'react', 'svelte']" allow-clear />
     </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
+    <c-flex justify="flex-end">
       <c-button type="primary" @click="formRef?.validate()">校验</c-button>
-    </c-form-item>
+    </c-flex>
   </c-form>
 </template>
 ```
@@ -180,7 +179,7 @@ const v = ref('')
 
 :::
 
-## Variants
+## 外观变体
 
 录入组件统一 `variant` 形态。四档：`outlined`（默认）/ `filled` / `borderless` / `underlined`。
 
@@ -194,7 +193,7 @@ const v = ref('')
   <c-auto-complete v-model="value" :variant="variant" :options="opts" placeholder="输入查看补全" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const variant = ref('outlined')
 const value = ref('')
@@ -208,54 +207,52 @@ const opts = ['gmail.com', 'qq.com', '163.com']
 
 ### Props
 
-| 参数                     | 类型                                                       | 默认值                    | 说明                                             |
-| ------------------------ | ---------------------------------------------------------- | ------------------------- | ------------------------------------------------ |
-| modelValue               | string \| number \| null                                   | --                        | 当前输入值，支持 `v-model`                       |
-| defaultValue             | string \| number                                           | `''`                      | 非受控初始值                                     |
-| options                  | `(string \| number \| { value, label?, disabled? })[]`     | `[]`                      | 候选项；string/number 形态的 label = value       |
-| placeholder              | string                                                     | --                        | 占位文案                                         |
-| disabled                 | boolean                                                    | `false`                   | 是否禁用                                         |
-| readonly                 | boolean                                                    | `false`                   | 是否只读；只读时不打开候选浮层                   |
-| allowClear               | boolean                                                    | `false`                   | 显示一键清空按钮                                 |
-| clearIcon                | `string \| VNode`                                          | --                        | 自定义清除图标，也可使用 `clearIcon` 插槽        |
-| size                     | `'small' \| 'default' \| 'large'`                          | `'default'`               | 输入框尺寸                                       |
-| status                   | `'' \| 'error' \| 'warning' \| 'success' \| 'validating'`  | `''`                      | 校验状态；置于 `FormItem` 时自动继承             |
-| filterOption             | `boolean \| (input, option) => boolean`                    | `true`                    | 过滤逻辑                                         |
-| caseSensitive            | boolean                                                    | `false`                   | 是否区分大小写（仅默认 includes 过滤生效）       |
-| notFoundContent          | string                                                     | `暂无数据`                | 空数据占位                                       |
-| placement                | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`            | 浮层方位                                         |
-| popupClassName           | string                                                     | --                        | 浮层根元素自定义 class                           |
-| popupAppendToBody        | boolean                                                    | `false`                   | Teleport 到 `document.body`                      |
-| getPopupContainer        | `(trigger: HTMLElement \| null) => HTMLElement \| null`    | --                        | 自定义浮层挂载点，优先级高于 `popupAppendToBody` |
-| transitionName           | string                                                     | `ccui-auto-complete-fade` | 浮层过渡名                                       |
-| popupMaxHeight           | number                                                     | `256`                     | 浮层最大高度（px）                               |
-| defaultActiveFirstOption | boolean                                                    | `false`                   | 打开浮层时是否默认高亮第一项                     |
-| backfill                 | boolean                                                    | `false`                   | 键盘导航时是否把高亮项 label 写回 input          |
-| searchDebounce           | number                                                     | `0`                       | 搜索防抖延迟（毫秒），`0` 不防抖                 |
-| variant                  | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'`   | `'outlined'`              | 输入框形态                                       |
-| classNames               | `{ root?, input?, popup? }`                                | --                        | 语义化 DOM className 注入                        |
-| styles                   | `{ root?, input?, popup? }`                                | --                        | 语义化 DOM style 注入                            |
+| 属性名                   | 说明                                                              | 类型                                                       | 默认值                    |
+| ------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------- |
+| modelValue               | 当前输入值，支持 `v-model`                                        | `string \| number \| null`                                 | —                         |
+| defaultValue             | 非受控初始值                                                      | `string \| number`                                         | `''`                      |
+| options                  | 候选项；string/number 形态的 label = value                        | `(string \| number \| { value, label?, disabled? })[]`     | `[]`                      |
+| placeholder              | 占位文案                                                          | `string`                                                   | —                         |
+| disabled                 | 是否禁用                                                          | `boolean`                                                  | `false`                   |
+| readonly                 | 是否只读；只读时不打开候选浮层                                    | `boolean`                                                  | `false`                   |
+| allowClear               | 显示一键清空按钮                                                  | `boolean`                                                  | `false`                   |
+| clearIcon                | 自定义清除图标，也可使用 `clearIcon` 插槽                         | `string \| VNode`                                          | —                         |
+| size                     | 输入框尺寸                                                        | `xs / sm / md / lg / xl`                                   | `'default'`               |
+| status                   | 校验状态；置于 `FormItem` 时自动继承                              | `'' \| 'error' \| 'warning' \| 'success' \| 'validating'`  | `''`                      |
+| filterOption             | 过滤逻辑                                                          | `boolean \| (input, option) => boolean`                    | `true`                    |
+| caseSensitive            | 是否区分大小写（仅默认 includes 过滤生效）                        | `boolean`                                                  | `false`                   |
+| notFoundContent          | 空数据占位                                                        | `string`                                                   | `暂无数据`                |
+| placement                | 浮层方位                                                          | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`            |
+| popupClassName           | 浮层根元素自定义 class                                            | `string`                                                   | —                         |
+| popupAppendToBody        | Teleport 到 `document.body`                                       | `boolean`                                                  | `false`                   |
+| getPopupContainer        | 自定义浮层挂载点，优先级高于 `popupAppendToBody`                  | `(trigger: HTMLElement \| null) => HTMLElement \| null`    | —                         |
+| transitionName           | 浮层过渡名                                                        | `string`                                                   | `ccui-auto-complete-fade` |
+| popupMaxHeight           | 浮层最大高度（px）                                                | `number`                                                   | `256`                     |
+| defaultActiveFirstOption | 打开浮层时是否默认高亮第一项                                      | `boolean`                                                  | `false`                   |
+| backfill                 | 键盘导航时是否把高亮项 label 写回 input                           | `boolean`                                                  | `false`                   |
+| searchDebounce           | 搜索防抖延迟（毫秒），`0` 不防抖                                  | `number`                                                   | `0`                       |
+| variant                  | 输入框形态                                                        | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'`   | `'outlined'`              |
+| classNames               | 为指定区域添加类名                                                | `{ root?, input?, popup? }`                                | —                         |
+| styles                   | 设置指定区域的内联样式                                            | `{ root?, input?, popup? }`                                | —                         |
+| ui                       | 为指定区域添加类名，可用区域为 `root`、`input`、`popup`、`option` | `Partial<Record<区域名, string>>`                          | —                         |
+| unstyled                 | 是否移除默认外观                                                  | `boolean`                                                  | `false`                   |
 
 ### Events
 
-| 事件名            | 回调签名                                                | 触发时机                                       |
-| ----------------- | ------------------------------------------------------- | ---------------------------------------------- |
-| update:modelValue | `(value: string \| number)`                             | 输入或选中时                                   |
-| change            | `(value: string \| number)`                             | 同 update:modelValue                           |
-| search            | `(keyword: string)`                                     | 输入、选择或清除后触发；输入法组合结束后才触发 |
-| select            | `(value: string \| number, option: AutoCompleteOption)` | 选中候选项时                                   |
-| open-change       | `(open: boolean)`                                       | 浮层打开 / 关闭时                              |
-| focus             | `(e: FocusEvent)`                                       | 输入框聚焦                                     |
-| blur              | `(e: FocusEvent)`                                       | 输入框失焦                                     |
+| 事件名            | 说明                                           | 回调参数                                                |
+| ----------------- | ---------------------------------------------- | ------------------------------------------------------- |
+| update:modelValue | 输入或选中时                                   | `(value: string \| number)`                             |
+| change            | 同 update:modelValue                           | `(value: string \| number)`                             |
+| search            | 输入、选择或清除后触发；输入法组合结束后才触发 | `(keyword: string)`                                     |
+| select            | 选中候选项时                                   | `(value: string \| number, option: AutoCompleteOption)` |
+| open-change       | 浮层打开 / 关闭时                              | `(open: boolean)`                                       |
+| focus             | 输入框聚焦                                     | `(e: FocusEvent)`                                       |
+| blur              | 输入框失焦                                     | `(e: FocusEvent)`                                       |
 
 ### Slots
 
-| 名称      | 参数                                                                                                                    | 说明                                                                         |
-| --------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| option    | `{ option: AutoCompleteOption, index: number }`                                                                         | 自定义单项渲染                                                               |
-| trigger   | `{ value, onInput, onFocus, onBlur, onKeydown, onCompositionstart, onCompositionend, placeholder, disabled, readonly }` | 自定义输入框（如 textarea）；需透传只读与 composition 事件以保持完整输入行为 |
-| clearIcon | —                                                                                                                       | 自定义清除图标                                                               |
-
-## 已知限制（未交付）
-
-- **virtual list（候选项虚拟滚动）**：选项 > 1000 时性能未优化，复用 Tree/Select 的 use-virtual-list 留后续。
+| 插槽名    | 说明                                                                         | 作用域参数                                                                                                              |
+| --------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| option    | 自定义单项渲染                                                               | `{ option: AutoCompleteOption, index: number }`                                                                         |
+| trigger   | 自定义输入框（如 textarea）；需透传只读与 composition 事件以保持完整输入行为 | `{ value, onInput, onFocus, onBlur, onKeydown, onCompositionstart, onCompositionend, placeholder, disabled, readonly }` |
+| clearIcon | 自定义清除图标                                                               | —                                                                                                                       |

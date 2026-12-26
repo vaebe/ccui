@@ -95,7 +95,7 @@ export const Row = defineComponent({
     })
 
     return () => (
-      <div class={cls.value} style={style.value}>
+      <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
         {slots.default?.()}
       </div>
     )
@@ -193,7 +193,7 @@ export const Col = defineComponent({
     })
 
     return () => (
-      <div class={cls.value} style={style.value}>
+      <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
         {slots.default?.()}
       </div>
     )

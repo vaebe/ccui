@@ -157,7 +157,9 @@ test('[ColorPicker] opens an accessible color dialog', async ({ page }) => {
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('dialog', { name: '选择颜色' })).toBeVisible()
+  const dialog = page.getByRole('dialog', { name: '选择颜色' })
+  await expect(dialog).toBeVisible()
+  expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
 })
 
 test('[ColorPicker] changes hue with an arrow key', async ({ page }) => {
@@ -288,6 +290,20 @@ test('[FormList] moves a row without losing its value', async ({ page }) => {
   await fixture.getByTestId('form-list-add').click()
   await fixture.getByTestId('form-list-move').click()
   await expect(fixture.getByTestId('form-list-value')).toHaveText('[{"value":"new"},{"value":"first"}]')
+})
+
+test('[FormProvider] only resets the sibling form after successful submission', async ({ page }) => {
+  const fixture = page.getByTestId('form-provider-fixture')
+  const draft = fixture.getByLabel('Sibling draft')
+  await draft.fill('Pending')
+  await fixture.getByTestId('provider-clear').click()
+  const submit = fixture.getByRole('button', { name: 'Submit provider form' })
+  await submit.click()
+  await expect(fixture.getByRole('alert')).toHaveText('Provider name required')
+  await expect(draft).toHaveValue('Pending')
+  await fixture.getByLabel('Provider name').fill('Ready')
+  await submit.click()
+  await expect(draft).toHaveValue('Original')
 })
 
 test('[FormProvider] receives a named form finish', async ({ page }) => {
@@ -1124,4 +1140,106 @@ test('[TimeRangePicker] selects a new start time and commits both endpoints', as
   await expect(range.locator('.ccui-time-range-picker__start input')).toHaveValue('10:00:00')
   await expect(range.locator('.ccui-time-range-picker__end input')).toHaveValue('18:00:00')
   await expect(fixture.getByTestId('time-range-value')).toHaveText('["10:00:00","18:00:00"]')
+})
+
+test('[InputSearch] shows a single focus ring around the entire control', async ({ page }) => {
+  const root = page.locator('.ccui-input-search').first()
+  const input = root.getByRole('textbox')
+  await input.focus()
+  await expect(root).toHaveCSS('height', '36px')
+  await expect(root).toHaveCSS('outline-style', 'solid')
+  await expect(input).toHaveCSS('outline-style', 'none')
+  await input.press('Tab')
+  await expect(root.getByRole('button', { name: 'Search', exact: true })).toBeFocused()
+})
+
+test('[InputNumber,Textarea] highlights the shell without a second native outline', async ({ page }) => {
+  for (const root of [page.locator('.ccui-input-number').first(), page.locator('.ccui-textarea').first()]) {
+    const field = root.locator('input,textarea')
+    await field.focus()
+    await expect(field).toHaveCSS('outline-style', 'none')
+    await expect(root).toHaveCSS('outline-style', 'solid')
+  }
+})
+
+test('[Switch] held Enter commits one change', async ({ page }) => {
+  await page.getByRole('switch').first().focus()
+  await page.keyboard.down('Enter')
+  await page.keyboard.down('Enter')
+  await page.keyboard.up('Enter')
+  await expect(page.getByTestId('switch-changes')).toHaveText('1')
+})
+
+test('[Segmented] arrows skip disabled options and keep visible keyboard focus', async ({ page }) => {
+  const daily = page.getByRole('radio', { name: 'daily' })
+  await daily.press('ArrowLeft')
+  const weekly = page.getByRole('radio', { name: 'weekly' })
+  await expect(weekly).toBeFocused()
+  await expect(weekly).toBeChecked()
+  await expect(weekly.locator('..')).toHaveCSS('outline-style', 'solid')
+})
+
+test('[CheckBox] global CheckBoxGroup preserves typed values on Space and external updates', async ({ page }) => {
+  const tools = page.getByRole('group', { name: 'Tools' })
+  await tools.getByRole('checkbox', { name: 'Files' }).press('Space')
+  await expect(page.getByTestId('checked-items')).toHaveText('[1,0]')
+  await expect(tools.getByRole('checkbox', { name: 'Locked' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Restore files' }).click()
+  await expect(tools.getByRole('checkbox', { name: 'Search' })).not.toBeChecked()
+  await expect(tools.getByRole('checkbox', { name: 'Files' })).toBeChecked()
+  await expect(page.getByTestId('checked-changes')).toHaveText('1')
+})
+
+test('[CheckBox] scoped theme reaches the selection indicator through custom classes', async ({ page }) => {
+  const mark = page.locator('.tool .tool-mark')
+  const light = await mark.evaluate((node) => getComputedStyle(node).backgroundColor)
+  await page.getByRole('button', { name: 'Toggle tools theme' }).click()
+  await expect(mark).not.toHaveCSS('background-color', light)
+})
+
+test('[RadioGroup] arrows wrap around the disabled option', async ({ page }) => {
+  const fixture = page.getByTestId('choice-fixture')
+  await fixture.getByRole('radio', { name: 'Alpha' }).press('ArrowLeft')
+  await expect(fixture.getByRole('radio', { name: 'Beta' })).toBeChecked()
+  await expect(fixture.getByTestId('radio-value')).toHaveText('beta')
+})
+
+test('[AutoComplete] body popup inherits the scoped overlay and matches its trigger width', async ({ page }) => {
+  const input = page.getByPlaceholder('Scoped fruit')
+  await input.fill('Pe')
+  const popup = page.locator('body > .fruit-popup')
+  await expect(popup).toHaveCSS('background-color', 'rgb(67, 50, 34)')
+  await expect(popup).toHaveAttribute('data-mode', 'dark')
+  expect((await popup.boundingBox())!.width).toBeGreaterThanOrEqual((await input.boundingBox())!.width)
+  await input.press('Escape')
+  await expect(popup).toBeHidden()
+})
+
+test('[DatePicker] supports keyboard clearing from a standard sized field', async ({ page }) => {
+  const fixture = page.getByTestId('date-fixture')
+  const date = fixture.locator('.ccui-date-picker').first()
+  await expect(date).toHaveCSS('height', '36px')
+  const input = date.getByRole('textbox')
+  await input.focus()
+  await input.press('Tab')
+  await expect(date.getByRole('button', { name: '清除' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(fixture.getByTestId('date-value')).toHaveText('empty')
+})
+
+test('[Slider] syncs number input, keyboard changes and tooltip text', async ({ page }) => {
+  const fixture = page.getByTestId('choice-fixture')
+  const slider = fixture.getByRole('slider', { name: 'Volume' })
+  const input = fixture.locator('.ccui-slider input')
+  await input.fill('60')
+  await input.press('Enter')
+  await expect(slider).toHaveAttribute('aria-valuenow', '60')
+  await slider.hover()
+  await expect(page.getByRole('tooltip')).toHaveText('60')
+  await slider.press('ArrowRight')
+  await expect(input).toHaveValue('70')
+  await slider.hover()
+  await expect(page.getByRole('tooltip')).toHaveText('70')
+  await input.hover()
+  await expect(page.getByRole('tooltip')).toBeHidden()
 })

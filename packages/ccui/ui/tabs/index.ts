@@ -1,10 +1,11 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Tab from './src/components/tab/tab'
 import Tabs from './src/tabs'
 
 Tabs.install = function (app: App): void {
-  app.component(Tabs.name!, Tabs)
-  app.component(Tab.name!, Tab)
+  register(app, Tabs)
+  register(app, Tab)
 }
 
 export { Tab, Tabs }
@@ -14,7 +15,7 @@ export default {
   category: '导航',
   status: '100%',
   install(app: App): void {
-    app.component(Tabs.name!, Tabs)
-    app.component(Tab.name!, Tab)
+    register(app, Tabs)
+    register(app, Tab)
   },
 }

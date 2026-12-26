@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Textarea from './src/textarea'
 
 Textarea.install = function (app: App): void {
-  app.component(Textarea.name!, Textarea)
+  register(app, Textarea)
 }
 
 export { Textarea }
@@ -24,6 +25,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(Textarea.name!, Textarea)
+    register(app, Textarea)
   },
 }

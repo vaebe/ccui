@@ -1,7 +1,10 @@
+import { Retry } from '@vaebe/ccui-icons/icons/retry'
 import type { CSSProperties, VNode } from 'vue'
 import type { FlattenedTreeNode, TreeDropInfo, TreeDropPosition, TreeNodeKey, TreeProps } from './tree-types'
 import { computed, defineComponent, h, nextTick, onUnmounted, ref, shallowRef, toRef, watch } from 'vue'
-import CIcon from '../../icon/src/icon'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { Check } from '@vaebe/ccui-icons/icons/check'
+import { Loading } from '@vaebe/ccui-icons/icons/loading'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { useVirtualList } from '../../shared/hooks/use-virtual-list'
 import { computeNextCheckedKeys, useCheckedDerived } from './composables/use-tree-check'
@@ -355,7 +358,7 @@ export default defineComponent({
       const loading = loadingKeys.value.has(node.key)
       const failed = loadErrorKeys.value.has(node.key)
       if (loading) {
-        return h('span', { class: ns.e('switcher-loading') }, '○')
+        return h('span', { class: ns.e('switcher-loading') }, h(Loading))
       }
       if (failed) {
         return h(
@@ -378,7 +381,7 @@ export default defineComponent({
               }
             },
           },
-          '!',
+          h(Retry, { size: 14, 'aria-hidden': 'true' }),
         )
       }
       if (node.isLeaf && !node.hasChildren) {
@@ -387,10 +390,15 @@ export default defineComponent({
       return h(
         'span',
         {
-          class: [ns.e('switcher'), expanded && ns.em('switcher', 'open'), props.classNames?.switcher],
+          class: [
+            ns.e('switcher'),
+            expanded && ns.em('switcher', 'open'),
+            props.classNames?.switcher,
+            props.ui?.switcher,
+          ],
           style: props.styles?.switcher,
         },
-        h(CIcon, { name: 'mdi:menu-right', size: 12 }),
+        h(ChevronRight, { size: 16 }),
       )
     }
 
@@ -403,6 +411,7 @@ export default defineComponent({
         {
           class: [
             ns.e('checkbox'),
+            props.ui?.checkbox,
             isChecked && ns.em('checkbox', 'checked'),
             isHalf && ns.em('checkbox', 'indeterminate'),
             (node.disabled || node.disableCheckbox) && ns.em('checkbox', 'disabled'),
@@ -414,7 +423,7 @@ export default defineComponent({
             triggerCheck(node, event)
           },
         },
-        isChecked ? '✓' : isHalf ? '–' : '',
+        isChecked ? h(Check) : isHalf ? '–' : '',
       )
     }
 
@@ -497,6 +506,7 @@ export default defineComponent({
             props.blockNode && ns.em('node', 'block'),
             isHoverExpand && ns.em('node', 'hover-expand'),
             props.classNames?.node,
+            props.ui?.node,
           ],
           role: 'treeitem',
           tabindex: isFocused ? 0 : -1,
@@ -538,7 +548,7 @@ export default defineComponent({
           h(
             'span',
             {
-              class: [ns.e('content'), props.classNames?.label],
+              class: [ns.e('content'), props.classNames?.label, props.ui?.label],
               style: props.styles?.label,
               onClick: (event: MouseEvent) => {
                 triggerSelect(node, event)
@@ -680,6 +690,7 @@ export default defineComponent({
         props.showLine && ns.m('show-line'),
         props.draggable && ns.m('draggable'),
         props.classNames?.root,
+        props.ui?.root,
       ]
       const rootStyle = props.styles?.root
 
@@ -691,6 +702,7 @@ export default defineComponent({
           {
             ref: treeRootRef,
             class: cls,
+            'data-unstyled': props.unstyled || undefined,
             style: rootStyle,
             role: 'tree',
             'aria-multiselectable': ariaMulti || undefined,
@@ -716,6 +728,7 @@ export default defineComponent({
           {
             ref: treeRootRef,
             class: cls,
+            'data-unstyled': props.unstyled || undefined,
             style: rootStyle,
             role: 'tree',
             'aria-multiselectable': ariaMulti || undefined,
@@ -744,6 +757,7 @@ export default defineComponent({
         {
           ref: treeRootRef,
           class: cls,
+          'data-unstyled': props.unstyled || undefined,
           style: rootStyle,
           role: 'tree',
           'aria-multiselectable': ariaMulti || undefined,

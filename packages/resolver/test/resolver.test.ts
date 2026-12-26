@@ -40,6 +40,7 @@ describe('Vue3CCUIResolver — basics', () => {
   })
 
   it('returns undefined for names without the prefix', () => {
+    expect(call(Vue3CCUIResolver(), 'CcButton')).toBeUndefined()
     expect(call(Vue3CCUIResolver(), 'Button')).toBeUndefined()
     expect(call(Vue3CCUIResolver(), 'AButton')).toBeUndefined()
   })
@@ -69,7 +70,7 @@ describe('Vue3CCUIResolver — importStyle', () => {
     expect(call(r, 'CCol')?.sideEffects).toBe('@vaebe/ccui/ui/grid/src/grid.scss')
     expect(call(r, 'CRow')?.sideEffects).toBe('@vaebe/ccui/ui/grid/src/grid.scss')
     expect(call(r, 'CTypographyText')?.sideEffects).toBe('@vaebe/ccui/ui/typography/src/typography.scss')
-    // Table sub-components share the table dir (their own dirs ship no .scss).
+    // CTable sub-components share the table dir (their own dirs ship no .scss).
     expect(call(r, 'CTableColumn')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
     expect(call(r, 'CTableColumnGroup')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
     expect(call(r, 'CTableSummary')?.sideEffects).toBe('@vaebe/ccui/ui/table/src/table.scss')
@@ -153,10 +154,10 @@ describe('Vue3CCUIResolver — options', () => {
 describe('Vue3CCUIResolver — coverage of the component map', () => {
   it('component map and exported names stay in sync', () => {
     // 数字硬编码每次新增/删除 sub-component 都要同步改，太脆。改成做自一致性
-    // 校验 + 维护一个上下限，发现明显漂移再人工对账。
-    expect(componentNames.length).toBe(Object.keys(componentMap).length)
+    // 校验 + 维护一个下限，发现明显漂移再人工对账。
+    expect(componentNames).toEqual(Object.keys(componentMap))
     expect(componentNames.length).toBeGreaterThanOrEqual(80)
-    expect(componentNames.length).toBeLessThanOrEqual(120)
+    expect(new Set(componentNames).size).toBe(componentNames.length)
   })
 
   it('every entry resolves with default options', () => {
@@ -164,7 +165,7 @@ describe('Vue3CCUIResolver — coverage of the component map', () => {
     for (const name of componentNames) {
       const result = call(r, name)
       expect(result, `failed to resolve ${name}`).toBeDefined()
-      expect(result?.from).toBe('@vaebe/ccui')
+      expect(result?.from).toBe(componentMap[name]!.packageName)
       expect(result?.name).toBe(componentMap[name]!.exportName)
     }
   })
@@ -174,4 +175,16 @@ describe('Vue3CCUIResolver — coverage of the component map', () => {
       expect(entry.styleDir, `${name} styleDir`).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
     }
   })
+})
+
+it('resolves exact C names to the owning package and its styles', () => {
+  const r = Vue3CCUIResolver()
+  expect(call(r, 'CButton')).toEqual({ name: 'Button', from: '@vaebe/ccui', sideEffects: '@vaebe/ccui/style.css' })
+  expect(call(r, 'CBubble')).toBeUndefined()
+  expect(call(r, 'CSender')).toBeUndefined()
+  expect(call(Vue3CCUIResolver({ importStyle: 'scss' }), 'CLayoutHeader')?.sideEffects).toBe(
+    '@vaebe/ccui/ui/layout/src/layout.scss',
+  )
+  expect(call(r, 'CMessage')).toBeUndefined()
+  expect(call(r, 'CSenderExtra')).toBeUndefined()
 })

@@ -1,3 +1,5 @@
+import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { Placement } from '@floating-ui/vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { TreeFieldNames, TreeFilterPredicate, TreeNodeData, TreeNodeKey } from '../../tree/src/tree-types'
@@ -14,6 +16,7 @@ import {
   getCurrentInstance,
   h,
   inject,
+  mergeProps,
   nextTick,
   onMounted,
   onUnmounted,
@@ -316,6 +319,8 @@ export default defineComponent({
       const baseProps = {
         ref: treeRootRef,
         data: props.treeData,
+        unstyled: props.unstyled,
+        disabled: props.disabled,
         fieldNames: treeFieldNames.value,
         defaultExpandAll: props.treeDefaultExpandAll,
         defaultExpandedKeys: props.treeDefaultExpandedKeys,
@@ -342,7 +347,7 @@ export default defineComponent({
     function renderSearchBox() {
       if (!showSearchActive.value) return null
       return (
-        <div class={ns.e('search')}>
+        <div class={[ns.e('search'), props.ui?.search]}>
           <input
             ref={searchInputRef}
             class={ns.e('search-input')}
@@ -367,16 +372,17 @@ export default defineComponent({
       const isEmpty = !props.treeData || props.treeData.length === 0
       return h(
         'div',
-        {
+        mergeProps(teleported.value ? cfg.scopeAttrs : {}, {
+          'data-unstyled': props.unstyled || undefined,
           ref: popupRef,
           id: popupId,
-          class: [popupCls, props.classNames?.popup],
+          class: [popupCls, props.classNames?.popup, props.ui?.popup],
           style: [popupStyle, props.styles?.popup] as any,
           role: 'dialog',
           'aria-label': props.placeholder || '选择',
           onFocusin: props.multiple ? onComponentFocusin : undefined,
           onFocusout: props.multiple ? onComponentFocusout : undefined,
-        },
+        }),
         [
           renderSearchBox(),
           isEmpty ? (
@@ -491,7 +497,7 @@ export default defineComponent({
         return (
           <span class={ns.e('tags')}>
             {visibleTags.value.map((tag) => (
-              <span class={ns.e('tag')}>
+              <span class={[ns.e('tag'), props.ui?.tag]}>
                 <span class={ns.e('tag-label')}>{tag.label}</span>
                 {!props.disabled && (
                   <span
@@ -507,9 +513,7 @@ export default defineComponent({
                       }
                     }}
                   >
-                    {slots.removeIcon
-                      ? slots.removeIcon()
-                      : (renderIconNode(props.removeIcon) ?? renderIconNode('mdi:close'))}
+                    {slots.removeIcon ? slots.removeIcon() : (renderIconNode(props.removeIcon) ?? h(Close))}
                   </span>
                 )}
               </span>
@@ -547,10 +551,15 @@ export default defineComponent({
     }
 
     return () => (
-      <div ref={rootRef} class={[rootCls.value, props.classNames?.root]} style={props.styles?.root}>
+      <div
+        ref={rootRef}
+        data-unstyled={props.unstyled || undefined}
+        class={[rootCls.value, props.classNames?.root, props.ui?.root]}
+        style={props.styles?.root}
+      >
         <div
           ref={inputWrapRef}
-          class={[ns.e('input-wrap'), props.classNames?.inputWrap]}
+          class={[ns.e('input-wrap'), props.classNames?.inputWrap, props.ui?.inputWrap]}
           style={props.styles?.inputWrap}
           tabindex={props.multiple ? (props.disabled ? -1 : 0) : undefined}
           role={props.multiple ? 'combobox' : undefined}
@@ -578,13 +587,11 @@ export default defineComponent({
                 }
               }}
             >
-              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? renderIconNode('mdi:close'))}
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(Close))}
             </span>
           ) : (
             <span class={ns.e('suffix')} aria-hidden="true">
-              {slots.suffixIcon
-                ? slots.suffixIcon()
-                : (renderIconNode(props.suffixIcon) ?? renderIconNode('mdi:chevron-down'))}
+              {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? h(ChevronDown))}
             </span>
           )}
         </div>

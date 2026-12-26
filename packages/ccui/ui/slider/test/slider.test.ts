@@ -377,3 +377,10 @@ describe('slider', () => {
     })
   })
 })
+
+it('End reaches the maximum even when the last step is shorter', async () => {
+  const wrapper = mount(Slider, { props: { modelValue: 6, step: 3, max: 10 } })
+  await wrapper.get('[role="slider"]').trigger('keydown', { key: 'End' })
+  expect(wrapper.emitted('change')).toEqual([[10]])
+  wrapper.unmount()
+})

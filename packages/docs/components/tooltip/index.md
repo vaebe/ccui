@@ -1,12 +1,6 @@
 # Tooltip 文字提示
 
-常用于展示鼠标 hover 时的提示信息。
-
-## 何时使用
-
-- 鼠标移入则显示提示，移出消失，气泡浮层不承载复杂文本和操作
-- 可用来代替系统默认的 title 提示，提供一个更好的用户体验
-- 当某个页面元素需要解释或描述时
+鼠标悬停时显示简短的补充说明。
 
 ## 基本使用
 
@@ -24,14 +18,14 @@
 
 :::
 
-## 12 个出现位置
+## 弹出位置
 
 通过 `placement` 控制方位。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 const tops = ['top-start', 'top', 'top-end']
 const lefts = ['left-start', 'left', 'left-end']
 const rights = ['right-start', 'right', 'right-end']
@@ -114,7 +108,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 自定义背景色 color
+## 自定义背景色
 
 `color` 优先于 `effect`，接受任意 CSS color，常用于品牌色 / 警告色提示。
 
@@ -141,7 +135,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 显隐箭头 show-arrow
+## 显示箭头
 
 通过 `show-arrow` 控制箭头显示/隐藏。
 
@@ -162,7 +156,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 多行 / HTML 内容
+## 多行和富文本内容
 
 `#content` slot 支持任意 VNode；要把字符串当 HTML 渲染用 `rawContent`。
 
@@ -211,7 +205,7 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 延迟显示 / 隐藏
+## 延迟显示与隐藏
 
 通过 `show-after` / `hide-after` 控制显隐延迟（ms）。
 
@@ -232,14 +226,14 @@ const bottoms = ['bottom-start', 'bottom', 'bottom-end']
 
 :::
 
-## 禁用
+## 禁用状态
 
 `disabled=true` 时永远不触发显示。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const disabled = ref(false)
 </script>
@@ -256,14 +250,14 @@ const disabled = ref(false)
 
 :::
 
-## 受控显示 v-model:visible
+## 受控模式
 
 `visible` 配合 `v-model:visible` 双向同步。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const visible = ref(false)
 </script>
@@ -283,14 +277,14 @@ const visible = ref(false)
 
 :::
 
-## show / hide 事件追踪
+## 监听显示和隐藏
 
 `before-show` / `show` / `before-hide` / `hide` 四个事件覆盖完整生命周期，常用于埋点。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const logs = ref([])
 function log(type) {
@@ -320,7 +314,7 @@ function log(type) {
 
 :::
 
-## 业务场景：图标提示
+## 图标提示
 
 「图标 + Tooltip 文字解释」是后台管理表单 / 配置项最常见的辅助说明范式。
 
@@ -333,7 +327,7 @@ function log(type) {
       <span>邮箱地址</span>
       <c-tooltip content="用于接收账号通知与重置密码邮件" placement="right">
         <span
-          style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: var(--ccui-area); color: var(--ccui-color-text-secondary); align-items: center; justify-content: center; font-size: 11px; cursor: help"
+          style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: var(--ccui-surface); color: var(--ccui-color-text-secondary); align-items: center; justify-content: center; font-size: 11px; cursor: help"
         >
           ?
         </span>
@@ -343,7 +337,7 @@ function log(type) {
       <span>API 密钥</span>
       <c-tooltip content="密钥泄露后请立即重置；不要提交到代码仓库" color="#f5222d" placement="right">
         <span
-          style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: #fff1f0; color: #cf1322; align-items: center; justify-content: center; font-size: 11px; cursor: help"
+          style="display: inline-flex; width: 16px; height: 16px; border-radius: 50%; background: var(--ccui-color-error-bg); color: var(--ccui-error); align-items: center; justify-content: center; font-size: 11px; cursor: help"
         >
           !
         </span>
@@ -357,44 +351,47 @@ function log(type) {
 
 ## API
 
-### Tooltip Props
+### Props
 
-| 参数                      | 说明                                               | 类型                                         | 默认值 |
-| ------------------------- | -------------------------------------------------- | -------------------------------------------- | ------ |
-| content                   | 浮层显示文本。也可用同名 `content` slot 传入富文本 | string                                       | —      |
-| visible / v-model:visible | 受控显示状态                                       | boolean                                      | false  |
-| placement                 | 出现位置（12 种）                                  | `'top' \| 'top-start' \| ... \| 'right-end'` | bottom |
-| effect                    | 内置主题                                           | `'dark' \| 'light'`                          | dark   |
-| color                     | 自定义背景色（覆盖 `effect`）                      | string                                       | —      |
-| show-arrow                | 是否显示箭头                                       | boolean                                      | true   |
-| show-after                | 鼠标进入触发显示的延迟（ms）                       | number                                       | 0      |
-| hide-after                | 鼠标离开触发隐藏的延迟（ms）                       | number                                       | 200    |
-| popper-class              | 浮层根节点 class                                   | string                                       | —      |
-| trigger                   | 触发方式                                           | `'hover' \| 'focus' \| 'click' \| 'manual'`  | hover  |
-| disabled                  | 是否禁用                                           | boolean                                      | false  |
-| offset                    | 距触发器的偏移量（px）                             | number                                       | 6      |
-| enterable                 | 鼠标是否可进入到 tooltip 中                        | boolean                                      | true   |
-| raw-content               | 是否将 content 作为 HTML 字符串处理                | boolean                                      | false  |
-| fresh                     | 关闭后是否销毁内部内容                             | boolean                                      | false  |
-| destroyTooltipOnHide      | 隐藏时销毁 tooltip 节点                            | boolean                                      | false  |
-| autoAdjustOverflow        | 自动调整方向避免溢出（接 floating-ui flip）        | boolean                                      | true   |
-| align                     | floating-ui offset / flip 等微调参数               | object                                       | —      |
-| getPopupContainer         | 自定义弹层容器（返回 `null` 不 Teleport）          | `(trigger) => HTMLElement \| null`           | —      |
-| aria-label                | 屏幕阅读器标签                                     | string                                       | —      |
+| 属性名                   | 说明                                                                           | 类型                                         | 默认值   |
+| ------------------------ | ------------------------------------------------------------------------------ | -------------------------------------------- | -------- |
+| content                  | 浮层显示文本。也可用同名 `content` slot 传入富文本                             | `string`                                     | —        |
+| visible / vModel:visible | 受控显示状态                                                                   | `boolean`                                    | `false`  |
+| placement                | 出现位置（12 种）                                                              | `'top' \| 'top-start' \| ... \| 'right-end'` | `bottom` |
+| effect                   | 内置主题                                                                       | `'dark' \| 'light'`                          | `dark`   |
+| color                    | 自定义背景色（覆盖 `effect`）                                                  | `string`                                     | —        |
+| showArrow                | 是否显示箭头                                                                   | `boolean`                                    | `true`   |
+| showAfter                | 鼠标进入触发显示的延迟（ms）                                                   | `number`                                     | `0`      |
+| hideAfter                | 鼠标离开触发隐藏的延迟（ms）                                                   | `number`                                     | `200`    |
+| popperClass              | 浮层根节点 class                                                               | `string`                                     | —        |
+| trigger                  | 触发方式                                                                       | `'hover' \| 'focus' \| 'click' \| 'manual'`  | `hover`  |
+| disabled                 | 是否禁用                                                                       | `boolean`                                    | `false`  |
+| offset                   | 距触发器的偏移量（px）                                                         | `number`                                     | `6`      |
+| enterable                | 鼠标是否可进入到 tooltip 中                                                    | `boolean`                                    | `true`   |
+| rawContent               | 是否将 content 作为 HTML 字符串处理                                            | `boolean`                                    | `false`  |
+| fresh                    | 关闭后是否销毁内部内容                                                         | `boolean`                                    | `false`  |
+| destroyTooltipOnHide     | 隐藏时销毁 tooltip 节点                                                        | `boolean`                                    | `false`  |
+| autoAdjustOverflow       | 自动调整方向避免溢出（接 floating-ui flip）                                    | `boolean`                                    | `true`   |
+| align                    | floating-ui offset / flip 等微调参数                                           | `object`                                     | —        |
+| getPopupContainer        | 自定义弹层容器（返回 `null` 不 Teleport）                                      | `(trigger) => HTMLElement \| null`           | —        |
+| ariaLabel                | 屏幕阅读器标签                                                                 | `string`                                     | —        |
+| teleported               | 是否将浮层挂载到 `body`。浮层继承触发器所在区域的主题、方向和动效设置          | `boolean`                                    | `true`   |
+| ui                       | 为指定区域添加类名，可用区域为 `root`、`trigger`、`popper`、`arrow`、`content` | `Partial<Record<区域名, string>>`            | —        |
+| unstyled                 | 是否移除默认外观                                                               | `boolean`                                    | `false`  |
 
-### Tooltip Events
+### Events
 
-| 事件名         | 说明                 | 回调参数 |
-| -------------- | -------------------- | -------- |
-| before-show    | 显示前触发           | —        |
-| show           | 显示时触发           | —        |
-| before-hide    | 隐藏前触发           | —        |
-| hide           | 隐藏时触发           | —        |
-| update:visible | v-model:visible 同步 | visible  |
+| 事件名         | 说明                 | 回调参数  |
+| -------------- | -------------------- | --------- |
+| before-show    | 显示前触发           | —         |
+| show           | 显示时触发           | —         |
+| before-hide    | 隐藏前触发           | —         |
+| hide           | 隐藏时触发           | —         |
+| update:visible | v-model:visible 同步 | `visible` |
 
-### Tooltip Slots
+### Slots
 
-| 插槽名  | 说明                                    |
-| ------- | --------------------------------------- |
-| default | Tooltip 触发 & 引用的元素               |
-| content | 自定义浮层内容（优先于 `content` prop） |
+| 插槽名  | 说明                                    | 作用域参数 |
+| ------- | --------------------------------------- | ---------- |
+| default | Tooltip 触发 & 引用的元素               | —          |
+| content | 自定义浮层内容（优先于 `content` prop） | —          |

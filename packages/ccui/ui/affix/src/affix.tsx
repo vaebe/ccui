@@ -203,10 +203,15 @@ export default defineComponent({
     )
 
     return () => (
-      <div ref={wrapperRef} class={ns.b()} style={fixed.value ? placeholderStyle.value : undefined}>
+      <div
+        ref={wrapperRef}
+        class={[ns.b(), props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={fixed.value ? placeholderStyle.value : undefined}
+      >
         <div
           ref={innerRef}
-          class={[ns.e('inner'), fixed.value && ns.em('inner', 'fixed')]}
+          class={[ns.e('inner'), props.ui?.inner, fixed.value && ns.em('inner', 'fixed')]}
           style={fixed.value ? fixedStyle.value : undefined}
         >
           {slots.default?.()}

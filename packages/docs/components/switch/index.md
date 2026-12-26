@@ -1,11 +1,6 @@
 # Switch 开关
 
-开关选择器。
-
-## 何时使用
-
-- 需要表示开关状态/两种状态之间的切换时。
-- 与 Checkbox 的区别：切换 Switch 会直接触发状态改变。
+在开启和关闭两种状态之间切换。
 
 ## 基本使用
 
@@ -20,8 +15,10 @@ const v = ref(true)
 </script>
 
 <template>
-  <c-switch v-model="v" />
-  <span style="margin-left: 12px">{{ v }}</span>
+  <c-flex wrap align="center" :gap="12">
+    <c-switch v-model="v" />
+    <span>{{ v }}</span>
+  </c-flex>
 </template>
 ```
 
@@ -35,41 +32,46 @@ const v = ref(true)
 
 ```vue
 <template>
-  <c-switch checked-children="开" unchecked-children="关" :model-value="true" />
-  &nbsp;
-  <c-switch checked-children="ON" unchecked-children="OFF" :model-value="false" />
+  <c-space wrap>
+    <c-switch checked-children="开" unchecked-children="关" :model-value="true" />
+    <c-switch checked-children="ON" unchecked-children="OFF" :model-value="false" />
+  </c-space>
 </template>
 ```
 
 :::
 
-## 尺寸
+## 不同尺寸
+
+使用 `size` 调整组件尺寸。
 
 :::demo
 
 ```vue
 <template>
-  <c-switch :model-value="true" />
-  &nbsp;
-  <c-switch size="small" :model-value="true" />
+  <c-space wrap>
+    <c-switch :model-value="true" />
+    <c-switch size="sm" :model-value="true" />
+  </c-space>
 </template>
 ```
 
 :::
 
-## 禁用 / 加载
+## 禁用和加载状态
+
+使用 `disabled` 禁止切换，使用 `loading` 表示正在处理。
 
 :::demo
 
 ```vue
 <template>
-  <c-switch disabled :model-value="false" />
-  &nbsp;
-  <c-switch disabled :model-value="true" />
-  &nbsp;
-  <c-switch loading :model-value="true" />
-  &nbsp;
-  <c-switch loading :model-value="false" />
+  <c-space wrap>
+    <c-switch disabled :model-value="false" />
+    <c-switch disabled :model-value="true" />
+    <c-switch loading :model-value="true" />
+    <c-switch loading :model-value="false" />
+  </c-space>
 </template>
 ```
 
@@ -88,14 +90,16 @@ const status = ref('on')
 </script>
 
 <template>
-  <c-switch v-model="status" checked-value="on" unchecked-value="off" />
-  <span style="margin-left: 12px">当前状态：{{ status }}</span>
+  <c-flex wrap align="center" :gap="12">
+    <c-switch v-model="status" checked-value="on" unchecked-value="off" />
+    <span>当前状态：{{ status }}</span>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 监听 change 事件
+## 监听数值变化
 
 `change` 在状态改变时触发，回调里可发请求、做联动等。
 
@@ -115,7 +119,7 @@ function onChange(val: boolean) {
 
 <template>
   <c-switch v-model="enabled" @change="onChange" />
-  <ul style="margin-top: 12px; color: #888; font-size: 12px">
+  <ul style="margin-top: 12px; color: var(--ccui-text-secondary); font-size: 12px">
     <li v-for="(item, i) in log" :key="i">{{ item }}</li>
   </ul>
 </template>
@@ -127,25 +131,27 @@ function onChange(val: boolean) {
 
 ### Props
 
-| 参数              | 类型                                     | 默认值      | 说明                                   |
-| ----------------- | ---------------------------------------- | ----------- | -------------------------------------- |
-| modelValue        | `boolean \| string \| number`            | `false`     | v-model 绑定值                         |
-| checkedValue      | `boolean \| string \| number`            | `true`      | 选中时的值                             |
-| uncheckedValue    | `boolean \| string \| number`            | `false`     | 未选中时的值                           |
-| disabled          | boolean                                  | `false`     | 禁用                                   |
-| loading           | boolean                                  | `false`     | 加载状态                               |
-| beforeChange      | `(value) => boolean \| Promise<boolean>` | `--`        | 切换前守卫，返回或解析为 `true` 时提交 |
-| size              | `'default' \| 'medium' \| 'small'`       | `'default'` | 大小，`medium` 与 `default` 等价       |
-| checkedChildren   | string                                   | `--`        | 选中时显示的内容                       |
-| uncheckedChildren | string                                   | `--`        | 未选中时显示的内容                     |
-| autofocus         | boolean                                  | `false`     | 自动聚焦                               |
+| 属性名            | 说明                                                                | 类型                                                                       | 默认值      |
+| ----------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------- |
+| modelValue        | v-model 绑定值                                                      | `boolean \| string \| number`                                              | `false`     |
+| checkedValue      | 选中时的值                                                          | `boolean \| string \| number`                                              | `true`      |
+| uncheckedValue    | 未选中时的值                                                        | `boolean \| string \| number`                                              | `false`     |
+| disabled          | 禁用                                                                | `boolean`                                                                  | `false`     |
+| loading           | 加载状态                                                            | `boolean`                                                                  | `false`     |
+| beforeChange      | 切换前守卫，返回或解析为 `true` 时提交                              | `(value) => boolean \| Promise<boolean>`                                   | `--`        |
+| size              | 大小，`medium` 与 `default` 等价                                    | `xs` \| `sm` \| `md` \| `lg` \| `xl` \| `'default' \| 'medium' \| 'small'` | `'default'` |
+| checkedChildren   | 选中时显示的内容                                                    | `string`                                                                   | `--`        |
+| uncheckedChildren | 未选中时显示的内容                                                  | `string`                                                                   | `--`        |
+| autofocus         | 自动聚焦                                                            | `boolean`                                                                  | `false`     |
+| ui                | 为指定区域添加类名，可用区域为 `root`、`inner`、`handle`、`loading` | `Partial<Record<区域名, string>>`                                          | —           |
+| unstyled          | 是否移除默认外观                                                    | `boolean`                                                                  | `false`     |
 
 ### Events
 
-| 事件名 | 回调签名                 | 触发时机           |
-| ------ | ------------------------ | ------------------ |
-| change | `(value, e: MouseEvent)` | 状态改变时触发     |
-| click  | `(e: MouseEvent)`        | 点击切换成功时触发 |
-| blur   | `(e: FocusEvent)`        | 失去焦点时触发     |
+| 事件名 | 说明               | 回调参数                 |
+| ------ | ------------------ | ------------------------ |
+| change | 状态改变时触发     | `(value, e: MouseEvent)` |
+| click  | 点击切换成功时触发 | `(e: MouseEvent)`        |
+| blur   | 失去焦点时触发     | `(e: FocusEvent)`        |
 
 `beforeChange` 等待期间 Switch 保持不可切换；守卫抛错、Promise rejection 或返回 `false` 时不触发更新事件。

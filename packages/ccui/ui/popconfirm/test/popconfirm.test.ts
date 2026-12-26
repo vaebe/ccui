@@ -27,7 +27,7 @@ describe('popconfirm', () => {
     expect(document.body.innerHTML).toContain('Are you sure?')
     const buttons = document.body.querySelectorAll(`${ns.e('btn')}`)
     expect(buttons.length).toBe(2)
-    expect([...buttons].every((button) => button.getAttribute('type') === 'button')).toBe(true)
+    expect(Array.from(buttons).every((button) => button.getAttribute('type') === 'button')).toBe(true)
     wrapper.unmount()
   })
 

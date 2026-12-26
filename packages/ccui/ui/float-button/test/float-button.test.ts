@@ -9,8 +9,8 @@ import { BackTop, FloatButton } from '../index'
 
 const ns = useNamespace('float-button', true)
 // 编译真实 SCSS 后检查最终选择器，避免只比较源码片段而漏掉 Sass 嵌套展开结果。
-const floatButtonCss = compile(resolve(process.cwd(), 'ui/float-button/src/float-button.scss'), {
-  loadPaths: [resolve(process.cwd(), 'node_modules')],
+const floatButtonCss = compile(resolve(__dirname, '../src/float-button.scss'), {
+  loadPaths: [resolve(__dirname, '../../../node_modules')],
   quietDeps: true,
   logger: { debug: () => {}, warn: () => {} },
 }).css
@@ -123,7 +123,7 @@ describe('floatButton', () => {
     expect(floatButtonCss).toContain('inset-inline-end: 24px')
     expect(floatButtonCss).toContain('inset-block-end: 48px')
     expect(reducedStart).toBeGreaterThan(-1)
-    expect(reducedCss).toContain('.ccui-float-button:hover')
+    expect(reducedCss).toContain('.ccui-float-button:where(:not([data-unstyled])):hover')
     expect(reducedCss).toContain('transform: none')
     expect(reducedCss).toContain('.ccui-float-button-fade-enter-active')
     expect(reducedCss).toContain('transition: none')

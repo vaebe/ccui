@@ -1,9 +1,10 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Popover from './src/popover'
 export type { PopoverAlign, PopoverEffect, PopoverPlacement, PopoverProps, PopoverTrigger } from './src/popover-types'
 
 Popover.install = function (app: App): void {
-  app.component(Popover.name!, Popover)
+  register(app, Popover)
 }
 
 export { Popover }
@@ -13,6 +14,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Popover.name!, Popover)
+    register(app, Popover)
   },
 }

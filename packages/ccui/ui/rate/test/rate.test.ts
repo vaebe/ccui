@@ -157,3 +157,16 @@ describe('rate', () => {
     expect(wrapper.findAll(iconClass)[0].attributes('aria-posinset')).toBe('1')
   })
 })
+
+it('keeps disabled ratings inert and tracks a changed count when enabled', async () => {
+  const wrapper = mount(Rate, { props: { disabled: true, modelValue: 2 } })
+  const current = wrapper.get('[aria-checked="true"]')
+  await current.trigger('keydown', { key: 'End' })
+  await current.trigger('click')
+  expect(wrapper.emitted('change')).toBeUndefined()
+  await wrapper.setProps({ disabled: false, count: 3 })
+  await current.trigger('keydown', { key: 'End' })
+  expect(wrapper.get('[aria-checked="true"]').attributes('aria-posinset')).toBe('3')
+  expect(wrapper.findAll('[role="radio"]')).toHaveLength(3)
+  wrapper.unmount()
+})

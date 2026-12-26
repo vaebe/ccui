@@ -1,6 +1,9 @@
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { CSSProperties } from 'vue'
 import type { LayoutContext, SiderProps } from './layout-types'
 import { computed, defineComponent, inject, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { useConfig } from '../../config-provider/src/config-provider'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import {
   contentProps,
@@ -41,34 +44,50 @@ export const Layout = defineComponent({
       [ns.m('has-sider')]: props.hasSider !== undefined ? props.hasSider : siders.value.length > 0,
     }))
 
-    return () => <section class={cls.value}>{slots.default?.()}</section>
+    return () => (
+      <section class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+        {slots.default?.()}
+      </section>
+    )
   },
 })
 
 export const Header = defineComponent({
   name: 'CLayoutHeader',
   props: headerProps,
-  setup(_, { slots }) {
+  setup(props, { slots }) {
     const ns = useNamespace('layout-header')
-    return () => <header class={ns.b()}>{slots.default?.()}</header>
+    return () => (
+      <header class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+        {slots.default?.()}
+      </header>
+    )
   },
 })
 
 export const Footer = defineComponent({
   name: 'CLayoutFooter',
   props: footerProps,
-  setup(_, { slots }) {
+  setup(props, { slots }) {
     const ns = useNamespace('layout-footer')
-    return () => <footer class={ns.b()}>{slots.default?.()}</footer>
+    return () => (
+      <footer class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+        {slots.default?.()}
+      </footer>
+    )
   },
 })
 
 export const Content = defineComponent({
   name: 'CLayoutContent',
   props: contentProps,
-  setup(_, { slots }) {
+  setup(props, { slots }) {
     const ns = useNamespace('layout-content')
-    return () => <main class={ns.b()}>{slots.default?.()}</main>
+    return () => (
+      <main class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
+        {slots.default?.()}
+      </main>
+    )
   },
 })
 
@@ -77,6 +96,7 @@ export const Sider = defineComponent({
   props: siderProps,
   emits: ['update:collapsed', 'collapse', 'breakpoint'],
   setup(props: SiderProps, { slots, emit }) {
+    const cfg = useConfig()
     const ns = useNamespace('layout-sider')
     const id = ++siderId
     const ctx = inject<LayoutContext | null>(LAYOUT_INJECT_KEY, null)
@@ -173,10 +193,17 @@ export const Sider = defineComponent({
       const triggerCls = [ns.e('trigger'), isZeroWidthMode.value && ns.em('trigger', 'zero-width')]
       return (
         <div
-          class={triggerCls}
+          class={[triggerCls, props.ui?.trigger]}
           style={triggerStyle}
           role="button"
           tabindex={0}
+          aria-label={
+            slots.trigger
+              ? undefined
+              : isCollapsed.value
+                ? cfg.locale?.Layout?.expandSidebar
+                : cfg.locale?.Layout?.collapseSidebar
+          }
           aria-expanded={!isCollapsed.value}
           onClick={toggle}
           onKeydown={(e: KeyboardEvent) => {
@@ -187,14 +214,20 @@ export const Sider = defineComponent({
             }
           }}
         >
-          {slots.trigger ? slots.trigger() : <span class={ns.e('trigger-arrow')}>{arrow ? '›' : '‹'}</span>}
+          {slots.trigger ? (
+            slots.trigger()
+          ) : (
+            <span class={ns.e('trigger-arrow')}>
+              {arrow ? <ChevronRight aria-hidden="true" /> : <ChevronLeft aria-hidden="true" />}
+            </span>
+          )}
         </div>
       )
     }
 
     return () => (
-      <aside class={cls.value} style={style.value}>
-        <div class={ns.e('children')}>{slots.default?.()}</div>
+      <aside class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
+        <div class={[ns.e('children'), props.ui?.children]}>{slots.default?.()}</div>
         {renderTrigger()}
       </aside>
     )

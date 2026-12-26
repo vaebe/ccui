@@ -1,122 +1,72 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-switch {
+.ccui-switch {
+  @include control.reset-button;
   position: relative;
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  min-width: 44px;
-  height: 22px;
-  padding: 0;
-  color: #ffffff;
-  font-size: $ccui-font-size;
-  line-height: 22px;
   vertical-align: middle;
-  background: $ccui-color-text-tertiary;
-  border: 0;
-  border-radius: 100px;
-  cursor: pointer;
-  transition: all $ccui-motion-duration-mid;
   user-select: none;
 
-  &:focus-visible {
-    outline: 2px solid $ccui-color-primary-border;
-    outline-offset: 1px;
-  }
-
-  &__handle {
+  &__handle,
+  &__loading {
     position: absolute;
-    top: 2px;
     inset-inline-start: 2px;
-    width: 18px;
-    height: 18px;
-    background: #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2);
-    transition: all $ccui-motion-duration-mid ease-in-out;
+  }
+  &--checked &__handle,
+  &--checked &__loading {
+    inset-inline-start: calc(100% - var(--_track, 1em) + 2px);
   }
 
-  &__inner {
-    display: block;
-    margin: 0 7px 0 25px;
-    color: #ffffff;
-    font-size: $ccui-font-size-sm;
-    transition: margin $ccui-motion-duration-mid;
+  &:where(:not([data-unstyled])) {
+    @include control.sizes(ccui-switch);
+    --_track: var(--ccui-switch-height, calc(var(--_height) - 12px));
+    --_thumb: calc(var(--_track) - 4px);
+    min-width: calc(var(--_track) * 1.85);
+    height: var(--_track);
+    font-size: min(var(--_font), calc(var(--_track) - 4px));
+    background: var(--ccui-text-muted);
+    color: var(--ccui-bg);
+    border-radius: 100px;
 
-    span {
-      display: inline-block;
+    .ccui-switch__handle,
+    .ccui-switch__loading {
+      width: var(--_thumb);
+      height: var(--_thumb);
+      border-radius: 50%;
+      box-sizing: border-box;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: inset-inline-start 140ms;
+        [data-motion='off'] & {
+          transition: none;
+        }
+      }
+    }
+    .ccui-switch__handle {
+      background: currentColor;
+    }
+    .ccui-switch__loading {
+      @include control.spin;
+      z-index: 1;
+      border: 2px solid var(--ccui-primary);
+      border-top-color: transparent;
+      scale: 0.75;
+    }
+    .ccui-switch__inner {
+      margin-inline: calc(var(--_track) + 2px) 8px;
       line-height: 1;
     }
-  }
-
-  &--checked {
-    background: $ccui-color-primary;
-
-    .#{$cls-prefix}-switch__handle {
-      inset-inline-start: calc(100% - 20px);
-    }
-
-    .#{$cls-prefix}-switch__inner {
-      margin: 0 25px 0 7px;
-    }
-  }
-
-  &--disabled {
-    cursor: not-allowed;
-    opacity: 0.4;
-  }
-
-  &--loading {
-    cursor: default;
-
-    .#{$cls-prefix}-switch__loading {
-      position: absolute;
-      top: 4px;
-      inset-inline-start: 6px;
-      width: 14px;
-      height: 14px;
-      border: 2px solid $ccui-color-primary;
-      border-top-color: transparent;
-      border-radius: 50%;
-      animation: ccuiSwitchSpin 1s linear infinite;
-    }
-  }
-
-  &--checked.#{$cls-prefix}-switch--loading .#{$cls-prefix}-switch__loading {
-    inset-inline-start: calc(100% - 18px);
-    border-color: #ffffff;
-    border-top-color: transparent;
-  }
-
-  &--small {
-    min-width: 28px;
-    height: 16px;
-    line-height: 16px;
-
-    .#{$cls-prefix}-switch__handle {
-      width: 12px;
-      height: 12px;
-    }
-
-    .#{$cls-prefix}-switch__inner {
-      margin: 0 5px 0 18px;
-      font-size: 12px;
-    }
-
-    &.#{$cls-prefix}-switch--checked {
-      .#{$cls-prefix}-switch__handle {
-        inset-inline-start: calc(100% - 14px);
-      }
-
-      .#{$cls-prefix}-switch__inner {
-        margin: 0 18px 0 5px;
+    &[aria-checked='true'] {
+      background: var(--ccui-choice-accent, var(--ccui-primary));
+      color: var(--ccui-on-primary);
+      .ccui-switch__inner {
+        margin-inline: 8px calc(var(--_track) + 2px);
       }
     }
-  }
-}
-
-@keyframes ccuiSwitchSpin {
-  to {
-    transform: rotate(360deg);
+    &:disabled {
+      opacity: 0.45;
+    }
   }
 }

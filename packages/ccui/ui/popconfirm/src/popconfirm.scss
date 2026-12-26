@@ -1,105 +1,64 @@
-@use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-popconfirm {
-  &__inner {
-    min-width: 220px;
-    padding: 4px 0;
-  }
-
-  &__header {
+.ccui-popconfirm {
+  &__header,
+  &__actions {
     display: flex;
-    align-items: flex-start;
-    margin-bottom: 8px;
   }
-
-  &__icon {
-    flex: 0 0 auto;
-    margin-inline-end: 8px;
-    margin-top: 2px;
-    color: $ccui-color-warning;
-  }
-
-  &__warning {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    font-size: 12px;
-    font-weight: bold;
-    color: $ccui-color-white;
-    background: $ccui-color-warning;
-    border-radius: 50%;
-    line-height: 1;
-  }
-
   &__text {
     flex: 1;
     min-width: 0;
   }
-
-  &__title {
-    color: $ccui-color-text;
-    font-size: $ccui-font-size;
-    font-weight: 500;
-    line-height: $ccui-line-height-base;
-    word-break: break-word;
-  }
-
-  &__description {
-    margin-top: 4px;
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
-  }
-
   &__actions {
-    display: flex;
     justify-content: flex-end;
-    gap: 8px;
-    margin-top: 8px;
+    flex-wrap: wrap;
   }
-
   &__btn {
-    height: 24px;
-    padding: 0 12px;
-    font-size: $ccui-font-size-sm;
-    line-height: 22px;
-    color: $ccui-color-text;
-    background-color: $ccui-color-bg-container;
-    border: 1px solid $ccui-color-border;
-    border-radius: $ccui-border-radius-sm;
-    cursor: pointer;
-    transition: all $ccui-motion-duration-mid;
-
-    &:hover {
-      color: $ccui-color-primary;
-      border-color: $ccui-color-primary;
+    @include control.reset-button;
+  }
+  &:where(:not([data-unstyled])) & {
+    &__inner {
+      min-inline-size: min(220px, 100%);
     }
-
-    // --cancel / --default 继承基础按钮样式
-
-    &--primary {
-      color: $ccui-color-white;
-      background-color: $ccui-color-primary;
-      border-color: $ccui-color-primary;
-
+    &__header {
+      gap: 8px;
+    }
+    &__icon {
+      flex: none;
+      color: var(--ccui-warning);
+      margin-block-start: 2px;
+    }
+    &__title {
+      font-weight: 500;
+    }
+    &__description {
+      margin-block-start: 4px;
+      color: var(--ccui-text-secondary);
+    }
+    &__actions {
+      gap: 8px;
+      margin-block-start: 12px;
+    }
+    &__btn {
+      height: var(--ccui-height-sm);
+      font-size: var(--ccui-font-sm);
+      padding-inline: 12px;
+      border: 1px solid var(--ccui-border);
+      border-radius: var(--ccui-radius-small);
       &:hover {
-        color: $ccui-color-white;
-        background-color: $ccui-color-primary-hover;
-        border-color: $ccui-color-primary-hover;
+        background: var(--ccui-hover);
       }
-    }
-
-    &--danger {
-      color: $ccui-color-white;
-      background-color: $ccui-color-error;
-      border-color: $ccui-color-error;
-
-      &:hover {
-        color: $ccui-color-white;
-        background-color: $ccui-color-error-hover;
-        border-color: $ccui-color-error-hover;
+      &--primary,
+      &--danger {
+        background: var(--ccui-primary);
+        color: var(--ccui-on-primary);
+        border-color: transparent;
+        &:hover {
+          background: color-mix(in srgb, var(--ccui-primary) 87%, var(--ccui-bg));
+        }
+      }
+      &--danger {
+        --ccui-primary: var(--ccui-error);
       }
     }
   }

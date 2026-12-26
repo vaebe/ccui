@@ -265,3 +265,15 @@ describe('notification', () => {
     })
   })
 })
+
+it('notifies each caller once when closed manually or destroyed', async () => {
+  const onClose = vi.fn()
+  const first = notification.info({ title: 'First', duration: 0, onClose })
+  notification.info({ title: 'Second', duration: 0, onClose })
+  await nextTick()
+  first.close()
+  first.close()
+  expect(onClose).toHaveBeenCalledTimes(1)
+  notification.destroy()
+  expect(onClose).toHaveBeenCalledTimes(2)
+})

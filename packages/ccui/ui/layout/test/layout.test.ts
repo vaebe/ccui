@@ -150,3 +150,13 @@ describe('layout', () => {
     expect(style).not.toContain('position: fixed')
   })
 })
+
+it('allows styling the bare sidebar and its trigger independently', () => {
+  const sidebar = mount(Sider, {
+    props: { unstyled: true, collapsible: true, ui: { root: 'rail', trigger: 'toggle' } },
+    attrs: { class: 'navigation' },
+  })
+  expect(sidebar.classes()).toEqual(expect.arrayContaining(['rail', 'navigation']))
+  expect(sidebar.attributes()).toHaveProperty('data-unstyled')
+  expect(sidebar.get('[role="button"]').classes()).toContain('toggle')
+})

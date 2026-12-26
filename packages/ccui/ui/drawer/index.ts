@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Drawer from './src/drawer'
 
 Drawer.install = function (app: App): void {
-  app.component(Drawer.name!, Drawer)
+  register(app, Drawer)
 }
 
 export { Drawer }
@@ -12,6 +13,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Drawer.name!, Drawer)
+    register(app, Drawer)
   },
 }

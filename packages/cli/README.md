@@ -56,6 +56,12 @@ node ./index.js <subcommand> --help     # 查单条命令的 option
 node --inspect-brk ./index.js create -t component
 ```
 
+## 组件名称
+
+脚手架输入 `demo-widget` 或 `CDemoWidget`，生成 `DemoWidget` 导出和 `<c-demo-widget />` 示例，同时登记到[共享清单](../ccui/ui/shared/components.json)。子组件也需按公开名登记，`dir` 指向入口目录，`styleDir` 可指定共享样式目录。仅全局注册的组件用 `globalOnly` 指向类型来源，命令式入口标记 `imperative`。
+
+运行 `vp run build:lib` 生成并检查根入口、子路径和全量注册。组件内部入口和单测使用原名，例如 `import { Affix } from '../index'`。包根入口与子路径继续导出 `Affix`。Vue 注册名是 `CAffix`，对应模板标签为 `<c-affix>`。注册名无法通过加前缀得到时，在清单中填写 `exportName`。
+
 ## 设计取舍
 
 - **不再调 `process.exit` 在工具层**：`with-spinner.js` 失败重抛，由顶层 commander action 决定退出码——便于将来拆测试 / 嵌入 hooks。
@@ -70,7 +76,6 @@ commander  inquirer  chalk  ora
 vite  @vitejs/plugin-vue  @vitejs/plugin-vue-jsx
 @babel/parser  @babel/traverse
 lodash-es
-conventional-changelog-cli  # 发布流程使用
 ```
 
 文件操作走 `node:fs/promises`，子进程走 `node:child_process.spawnSync`，URL 处理走 `node:url`，无更多三方 fs / shell 包。

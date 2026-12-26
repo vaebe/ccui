@@ -1,10 +1,11 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Radio from './src/radio'
 import RadioGroup from './src/radio-group'
 
 Radio.install = function (app: App): void {
-  app.component(Radio.name!, Radio)
-  app.component(RadioGroup.name!, RadioGroup)
+  register(app, Radio)
+  register(app, RadioGroup)
 }
 
 export { Radio, RadioGroup }
@@ -14,7 +15,7 @@ export default {
   category: '数据录入',
   status: '100%',
   install(app: App): void {
-    app.component(Radio.name!, Radio)
-    app.component(RadioGroup.name!, RadioGroup)
+    register(app, Radio)
+    register(app, RadioGroup)
   },
 }

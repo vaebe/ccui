@@ -401,3 +401,13 @@ describe('input-search', () => {
     })
   })
 })
+
+it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
+  const wrapper = mount(InputSearch, {
+    attrs: { class: 'custom' },
+    props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
+  })
+  expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'shell']))
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.find('input.editor').exists()).toBe(true)
+})

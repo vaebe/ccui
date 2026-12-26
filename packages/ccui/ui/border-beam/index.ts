@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import BorderBeam from './src/border-beam'
 
 BorderBeam.install = function (app: App): void {
-  app.component(BorderBeam.name!, BorderBeam)
+  register(app, BorderBeam)
 }
 
 export { BorderBeam }
@@ -15,6 +16,6 @@ export default {
   category: '通用',
   status: '100%',
   install(app: App): void {
-    app.component(BorderBeam.name!, BorderBeam)
+    register(app, BorderBeam)
   },
 }

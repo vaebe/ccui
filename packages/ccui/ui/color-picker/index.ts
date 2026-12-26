@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import ColorPicker from './src/color-picker'
 
 ColorPicker.install = function (app: App): void {
-  app.component(ColorPicker.name!, ColorPicker)
+  register(app, ColorPicker)
 }
 
 export { ColorPicker }
@@ -12,6 +13,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(ColorPicker.name!, ColorPicker)
+    register(app, ColorPicker)
   },
 }

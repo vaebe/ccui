@@ -68,6 +68,6 @@ describe('result', () => {
 
     expect(wrapper.attributes('data-testid')).toBe('result')
     expect(wrapper.attributes('aria-live')).toBe('polite')
-    expect(wrapper.find('svg').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.get('svg').element.closest('[aria-hidden="true"]')).not.toBeNull()
   })
 })

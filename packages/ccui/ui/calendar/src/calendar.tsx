@@ -1,3 +1,6 @@
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { Button } from '../../button'
 import type { Ref } from 'vue'
 import type { CalendarProps, dateItem } from './calendar-types'
 import dayjs from 'dayjs'
@@ -198,10 +201,10 @@ export default defineComponent({
                 ;(rootRef.value?.querySelector('[role="gridcell"][tabindex="0"]') as HTMLElement | null)?.focus()
               })
             }}
-            class={[className, props.classNames?.cell]}
+            class={[className, props.classNames?.cell, props.ui?.cell]}
             style={props.styles?.cell}
           >
-            {slots.dateCell ? slots.dateCell(dateCellOpts) : dateCellOpts.day}
+            {slots.dateCell ? slots.dateCell(dateCellOpts) : <span class={ns.e('number')}>{dateCellOpts.day}</span>}
           </div>
         )
       })
@@ -228,40 +231,40 @@ export default defineComponent({
 
     const defaultHeader = () => {
       return (
-        <div class={[ns.e('header'), props.classNames?.header]} style={props.styles?.header}>
+        <div class={[ns.e('header'), props.classNames?.header, props.ui?.header]} style={props.styles?.header}>
           <div>{monthLabel.value}</div>
-          <div>
-            <c-button
-              type="primary"
-              plain={true}
-              disabled={props.readOnly}
-              onClick={() => {
-                changeMonth('lastMonth')
-              }}
-            >
-              {prevLabel.value}
-            </c-button>
-            <c-button
-              type="primary"
-              plain={true}
-              disabled={props.readOnly || !!props.disabledDate?.(dayjs())}
-              onClick={() => {
-                setCurrentDate(dayjs().format('YYYY-MM-DD'))
-              }}
-            >
-              {todayLabel.value}
-            </c-button>
-            <c-button
-              type="primary"
-              plain={true}
-              disabled={props.readOnly}
-              onClick={() => {
-                changeMonth('nextMonth')
-              }}
-            >
-              {nextLabel.value}
-            </c-button>
-          </div>
+          {!props.readOnly && (
+            <div class={ns.e('actions')}>
+              <Button
+                unstyled={props.unstyled}
+                type="text"
+                size="sm"
+                circle
+                aria-label={prevLabel.value}
+                onClick={() => changeMonth('lastMonth')}
+              >
+                <ChevronLeft aria-hidden="true" />
+              </Button>
+              <Button
+                unstyled={props.unstyled}
+                size="sm"
+                disabled={!!props.disabledDate?.(dayjs())}
+                onClick={() => setCurrentDate(dayjs().format('YYYY-MM-DD'))}
+              >
+                {todayLabel.value}
+              </Button>
+              <Button
+                unstyled={props.unstyled}
+                type="text"
+                size="sm"
+                circle
+                aria-label={nextLabel.value}
+                onClick={() => changeMonth('nextMonth')}
+              >
+                <ChevronRight aria-hidden="true" />
+              </Button>
+            </div>
+          )}
         </div>
       )
     }
@@ -277,13 +280,23 @@ export default defineComponent({
     }))
 
     return () => (
-      <div ref={rootRef} class={[ns.b(), props.classNames?.root]} style={props.styles?.root}>
+      <div
+        ref={rootRef}
+        class={[ns.b(), props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={props.styles?.root}
+      >
         {slots.header ? slots.header(headerScope.value) : defaultHeader()}
         <div
           role="grid"
           aria-readonly={props.readOnly}
           aria-label={monthLabel.value}
-          class={[ns.e('day-box'), props.classNames?.body]}
+          class={[
+            ns.e('day-box'),
+            slots.dateCell && ns.em('day-box', 'custom'),
+            props.classNames?.body,
+            props.ui?.body,
+          ]}
           style={props.styles?.body}
         >
           <div role="row" class={ns.e('week')}>

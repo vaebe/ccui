@@ -1,7 +1,11 @@
+import { Sider } from '../../layout'
+import { Select } from '../../select'
+import { Transfer } from '../../transfer'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
-import { jaJP, koKR } from '../../locale'
+import { Empty } from '../../empty'
+import { enUS, zhCN, jaJP, koKR } from '../../locale'
 import { ConfigProvider, useConfig } from '../index'
 
 const ConsumerComp = defineComponent({
@@ -166,4 +170,109 @@ describe('configProvider', () => {
     expect(txt).toContain('"okText":"확인"')
     expect(txt).toContain('"todayLabel":"오늘"')
   })
+})
+
+it('inherits language through a theme boundary and preserves explicit text and drafts', async () => {
+  const wrapper = mount(ConfigProvider, {
+    slots: {
+      default: () =>
+        h(ConfigProvider, { theme: { palette: 'clay' } }, () => [
+          h(Empty),
+          h(Empty, { description: 'My text' }),
+          h('input'),
+          'Original answer',
+        ]),
+    },
+  })
+  await wrapper.get('input').setValue('Unsent draft')
+  for (const [locale, description] of [
+    [zhCN, '暂无数据'],
+    [enUS, 'No data'],
+    [jaJP, 'データなし'],
+    [koKR, '데이터 없음'],
+    [{ locale: 'en-US', Empty: { description: undefined } }, '暂无数据'],
+  ] as const) {
+    await wrapper.setProps({ locale })
+    expect(wrapper.text()).toContain(description)
+    expect(wrapper.text()).toContain('My text')
+    expect(wrapper.text()).toContain('Original answer')
+    expect(wrapper.get('input').element.value).toBe('Unsent draft')
+  }
+})
+
+it('preserves nested root customization and forwards effective settings for portals', () => {
+  const wrapper = mount(ConfigProvider, {
+    props: {
+      motion: false,
+      theme: { mode: 'dark', token: { colorPrimary: '#123456' } },
+      locale: { locale: 'en-US', Modal: { cancelText: undefined } },
+      direction: 'rtl',
+    },
+    slots: {
+      default: () =>
+        h(
+          ConfigProvider,
+          { class: 'panel', ui: { root: 'workspace' }, theme: { mode: 'light', token: { primary: '#567890' } } },
+          () => h(ConsumerComp),
+        ),
+    },
+  })
+  const config = JSON.parse(wrapper.get('[data-testid=consumer]').text())
+  expect(config.locale.Modal.cancelText).toBe('取 消')
+  expect(config.scopeAttrs).toMatchObject({
+    dir: 'rtl',
+    'data-mode': 'light',
+    'data-motion': 'off',
+    style: { '--ccui-primary': '#567890' },
+  })
+  expect(config.scopeAttrs.style['--ccui-color-primary']).not.toBe('#123456')
+  expect(wrapper.get('.panel').classes()).toContain('workspace')
+})
+
+it('updates action labels and transfer text when locale changes, preserving explicit text', async () => {
+  const wrapper = mount(ConfigProvider, {
+    props: { locale: enUS },
+    slots: {
+      default: () => [
+        h(Sider, { collapsible: true }),
+        h(Select, { multiple: true, clearable: true, modelValue: ['a'], options: [{ label: 'A', value: 'a' }] }),
+        h(Transfer, {
+          showSearch: true,
+          pagination: 1,
+          dataSource: [{ key: 'a' }, { key: 'b' }],
+          locale: { itemsUnit: 'records' },
+        }),
+      ],
+    },
+  })
+  const labels = () => wrapper.findAll('button,[role=button]').map((button) => button.attributes('aria-label'))
+  expect(labels()).toEqual(
+    expect.arrayContaining([
+      'Collapse sidebar',
+      'Remove',
+      'Clear',
+      'Previous Page',
+      'Next Page',
+      'Move right',
+      'Move left',
+    ]),
+  )
+  expect(wrapper.text()).toContain('2 records')
+  expect(wrapper.text()).toContain('No data')
+  const search = wrapper.get('.ccui-transfer input[placeholder]')
+  expect(search.attributes('placeholder')).toBe('Search')
+  await search.setValue('a')
+  expect(wrapper.text()).toContain('1 item')
+  await search.setValue('')
+  await wrapper.get('[aria-expanded][role=button]').trigger('click')
+  await wrapper.setProps({ locale: jaJP })
+  expect(labels()).toEqual(expect.arrayContaining(['サイドバーを展開', '削除', 'クリア', '前のページ', '次のページ']))
+  expect(wrapper.text()).toContain('2 records')
+  expect(wrapper.text()).toContain('データなし')
+  expect(search.attributes('placeholder')).toBe('検索')
+  await wrapper.setProps({ locale: koKR })
+  expect(search.attributes('placeholder')).toBe('검색')
+  await wrapper.setProps({ locale: { locale: 'custom' } })
+  expect(search.attributes('placeholder')).toBe('请输入搜索内容')
+  expect(labels()).toEqual(expect.arrayContaining(['展开侧边栏', '移除', '清除', '上一页', '下一页']))
 })

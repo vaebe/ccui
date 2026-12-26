@@ -1,4 +1,5 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import type { ModalFuncOptions, ModalFuncReturn } from './src/confirm-types'
 import { createTypedFunc, modalDestroyAll, modalFunc } from './src/confirm'
 import ModalComp from './src/modal'
@@ -23,7 +24,7 @@ Modal.error = createTypedFunc('error')
 Modal.warning = createTypedFunc('warning')
 Modal.destroyAll = modalDestroyAll
 Modal.install = function (app: App): void {
-  app.component(ModalComp.name!, ModalComp)
+  register(app, ModalComp)
 }
 
 export { Modal, useModal }
@@ -35,6 +36,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(ModalComp.name!, ModalComp)
+    register(app, ModalComp)
   },
 }

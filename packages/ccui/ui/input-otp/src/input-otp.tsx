@@ -142,7 +142,7 @@ export default defineComponent({
         writeIdx++
       }
       // 回写 input 元素，避免显示多字符
-      target.value = cells.value[idx] ?? ''
+      target.value = cells.value[idx] && maskChar.value ? maskChar.value : (cells.value[idx] ?? '')
       if (cellsToString(cells.value) === previous) return
       commit(idx)
       // 焦点：跳到下一个未填的 / 最后一个
@@ -153,7 +153,7 @@ export default defineComponent({
     }
 
     const handleKeydown = (idx: number, e: KeyboardEvent) => {
-      if (props.disabled) return
+      if (props.disabled || composingCells.has(idx) || e.isComposing || e.keyCode === 229) return
       if (e.key === 'Backspace') {
         if (props.readOnly) return
         if (cells.value[idx]) {
@@ -294,7 +294,8 @@ export default defineComponent({
         {
           ...attrs,
           ref: groupRef,
-          class: [attrs.class, wrapperCls.value],
+          'data-unstyled': props.unstyled || undefined,
+          class: [attrs.class, wrapperCls.value, props.ui?.root],
           role: 'group',
           'aria-label': groupLabel.value,
           'aria-disabled': props.disabled ? true : undefined,
@@ -307,7 +308,7 @@ export default defineComponent({
           return h('input', {
             key: idx,
             ref: setCellRef(idx),
-            class: ns.e('cell'),
+            class: [ns.e('cell'), props.ui?.cell],
             type: 'text',
             inputmode: props.type === 'number' ? 'numeric' : 'text',
             maxlength: 1,

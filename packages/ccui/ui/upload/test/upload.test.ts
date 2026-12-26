@@ -844,3 +844,12 @@ describe('upload XL-4 ARIA', () => {
     expect(item.attributes('aria-label')).toBe('a.png')
   })
 })
+
+it('previews a selected local picture card before a remote URL exists', async () => {
+  const wrapper = mountU({ listType: 'picture-card' })
+  const file = makeFile('local.png', 10, 'image/png')
+  mockSelectFiles(wrapper, [file])
+  await nextTick()
+  await wrapper.get('button[aria-label="local.png"]').trigger('click')
+  expect(wrapper.emitted('preview')?.[0][0]).toMatchObject({ raw: file })
+})

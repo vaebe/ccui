@@ -1,8 +1,14 @@
+import { activateOverlay, lockBodyScroll, restoreOverlayFocus } from '../../shared/utils/overlay'
+import { Close } from '@vaebe/ccui-icons/icons/close'
+import { ZoomIn } from '@vaebe/ccui-icons/icons/zoom-in'
+import { ZoomOut } from '@vaebe/ccui-icons/icons/zoom-out'
+import { Refresh } from '@vaebe/ccui-icons/icons/refresh'
 import type { CSSProperties } from 'vue'
 import type { ImageProps } from './image-types'
 import {
   computed,
   defineComponent,
+  mergeProps,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -40,6 +46,9 @@ export default defineComponent({
     const showSrc = ref<string>(props.lazy ? '' : props.src)
     const wrapperRef = ref<HTMLElement>()
     const imageRef = ref<HTMLImageElement>()
+    const maskRef = ref<HTMLElement>()
+    let releaseOverlay: (() => void) | undefined
+    let releaseScroll: (() => void) | undefined
     const closeButtonRef = ref<HTMLButtonElement>()
 
     const previewVisible = ref(false)
@@ -84,11 +93,18 @@ export default defineComponent({
     const closePreview = () => {
       if (!previewVisible.value) return
       previewVisible.value = false
-      void nextTick(() => imageRef.value?.focus({ preventScroll: true }))
+      void nextTick(() => restoreOverlayFocus(imageRef.value ?? null))
     }
 
+    watch(
+      () => props.preview,
+      (enabled) => {
+        if (!enabled) closePreview()
+      },
+    )
+
     const onPreviewKeydown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || !previewVisible.value) return
+      if (event.defaultPrevented || event.key !== 'Escape' || !previewVisible.value) return
       event.preventDefault()
       closePreview()
     }
@@ -98,8 +114,15 @@ export default defineComponent({
       if (typeof window === 'undefined') return
       if (visible) {
         window.addEventListener('keydown', onPreviewKeydown)
-        void nextTick(() => closeButtonRef.value?.focus({ preventScroll: true }))
+        releaseScroll = lockBodyScroll()
+        void nextTick(() => {
+          if (!maskRef.value || !previewVisible.value) return
+          releaseOverlay = activateOverlay({ container: maskRef.value, closeOnEsc: true, onEscape: closePreview })
+          closeButtonRef.value?.focus({ preventScroll: true })
+        })
       } else {
+        releaseScroll?.()
+        releaseOverlay?.()
         window.removeEventListener('keydown', onPreviewKeydown)
       }
     })
@@ -150,6 +173,7 @@ export default defineComponent({
     watch(
       () => props.src,
       (val) => {
+        closePreview()
         status.value = 'loading'
         fallbackFailed.value = false
         showSrc.value = props.lazy ? '' : val
@@ -161,6 +185,8 @@ export default defineComponent({
 
     onBeforeUnmount(() => {
       observer?.disconnect()
+      releaseScroll?.()
+      releaseOverlay?.()
       if (typeof window !== 'undefined') window.removeEventListener('keydown', onPreviewKeydown)
     })
 
@@ -168,21 +194,22 @@ export default defineComponent({
       <div
         {...attrs}
         ref={wrapperRef}
-        class={[ns.b(), props.classNames?.root]}
+        data-unstyled={props.unstyled || undefined}
+        class={[ns.b(), props.ui?.root, props.classNames?.root]}
         style={[wrapperStyle.value, props.styles?.root] as any}
       >
         {status.value === 'loading' && (
-          <div class={ns.e('placeholder')}>
+          <div class={[ns.e('placeholder'), props.ui?.placeholder]}>
             {slots.placeholder ? slots.placeholder() : <span class={ns.e('loading')}>{loadingText.value}</span>}
           </div>
         )}
         {status.value === 'error' && (
-          <div class={ns.e('error')}>
+          <div class={[ns.e('error'), props.ui?.error]}>
             {slots.error ? (
               slots.error()
             ) : props.fallback && !fallbackFailed.value ? (
               <img
-                class={[ns.e('inner'), props.classNames?.image]}
+                class={[ns.e('inner'), props.classNames?.image, props.ui?.image]}
                 style={props.styles?.image}
                 src={props.fallback}
                 alt={props.alt}
@@ -197,7 +224,12 @@ export default defineComponent({
           <img
             ref={imageRef}
             v-show={status.value !== 'error'}
-            class={[ns.e('inner'), props.preview && ns.em('inner', 'preview'), props.classNames?.image]}
+            class={[
+              ns.e('inner'),
+              props.preview && ns.em('inner', 'preview'),
+              props.classNames?.image,
+              props.ui?.image,
+            ]}
             style={[imgStyle.value, props.styles?.image] as any}
             src={showSrc.value}
             alt={props.alt}
@@ -216,26 +248,36 @@ export default defineComponent({
             <Transition name={`${ns.b()}-preview-fade`}>
               {previewVisible.value && (
                 <div
-                  class={[ns.e('preview-mask'), props.classNames?.previewMask]}
-                  style={props.styles?.previewMask}
+                  ref={maskRef}
+                  {...mergeProps(cfg.scopeAttrs, {
+                    class: [ns.e('preview-mask'), props.classNames?.previewMask, props.ui?.previewMask],
+                    style: props.styles?.previewMask,
+                  })}
+                  data-unstyled={props.unstyled || undefined}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={props.alt || '预览图片'}
                   onClick={closePreview}
                 >
-                  <div class={ns.e('preview-toolbar')} onClick={(e: MouseEvent) => e.stopPropagation()}>
+                  <div
+                    class={[ns.e('preview-toolbar'), props.ui?.toolbar]}
+                    onClick={(e: MouseEvent) => e.stopPropagation()}
+                  >
                     <button type="button" onClick={zoomOut} aria-label="zoom out">
-                      −
+                      <ZoomOut />
                     </button>
                     <button type="button" onClick={reset} aria-label="reset">
-                      ⟳
+                      <Refresh />
                     </button>
                     <button type="button" onClick={zoomIn} aria-label="zoom in">
-                      +
+                      <ZoomIn />
                     </button>
                     <button ref={closeButtonRef} type="button" onClick={closePreview} aria-label="close">
-                      ×
+                      <Close />
                     </button>
                   </div>
                   <img
-                    class={ns.e('preview-img')}
+                    class={[ns.e('preview-img'), props.ui?.previewImage]}
                     src={props.src}
                     alt={props.alt}
                     style={{ transform: `scale(${scale.value})` }}

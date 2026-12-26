@@ -1,9 +1,10 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Empty from './src/empty'
 export type { EmptyProps } from './src/empty-types'
 
 Empty.install = function (app: App): void {
-  app.component(Empty.name!, Empty)
+  register(app, Empty)
 }
 
 export { Empty }
@@ -13,6 +14,6 @@ export default {
   category: '数据展示',
   status: '100%',
   install(app: App): void {
-    app.component(Empty.name!, Empty)
+    register(app, Empty)
   },
 }

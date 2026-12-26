@@ -13,6 +13,7 @@ export default defineComponent({
     const attrs = useAttrs()
 
     const dividerStyle = computed(() => {
+      if (props.unstyled) return { borderColor: props.color }
       const borderStyleObj =
         props.direction !== 'horizontal'
           ? { 'border-left-style': props.borderStyle }
@@ -41,14 +42,15 @@ export default defineComponent({
     return () => (
       <div
         {...mergeProps(attrs, {
-          class: dividerCls.value,
+          class: [dividerCls.value, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           style: dividerStyle.value,
           role: 'separator',
           'aria-orientation': props.direction,
         })}
       >
         {props.direction === 'horizontal' && slots.default ? (
-          <div class={dividerTextCls.value} style={dividerTextStyle.value}>
+          <div class={[dividerTextCls.value, props.ui?.text]} style={dividerTextStyle.value}>
             {slots.default()}
           </div>
         ) : null}

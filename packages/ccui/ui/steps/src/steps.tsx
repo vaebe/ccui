@@ -1,6 +1,7 @@
 import type { StepItem, StepsProps, StepStatus } from './steps-types'
 import { computed, defineComponent } from 'vue'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { Check } from '@vaebe/ccui-icons/icons/check'
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { stepsProps } from './steps-types'
 import './steps.scss'
@@ -50,16 +51,24 @@ export default defineComponent({
         return <i class={[ns.e('icon-custom'), item.icon]} />
       }
       if (status === 'finish') {
-        return <span class={ns.e('check')}>{renderIconNode('mdi:check')}</span>
+        return (
+          <span class={ns.e('check')}>
+            <Check aria-hidden="true" />
+          </span>
+        )
       }
       if (status === 'error') {
-        return <span class={ns.e('check')}>{renderIconNode('mdi:close')}</span>
+        return (
+          <span class={ns.e('check')}>
+            <Close aria-hidden="true" />
+          </span>
+        )
       }
       return <span class={ns.e('number')}>{index + 1}</span>
     }
 
     return () => (
-      <div class={cls.value} role="list">
+      <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} role="list">
         {props.items.map((item, index) => {
           const status = resolveStatus(index, props.current, props.status, item)
           const isLast = index === props.items.length - 1
@@ -74,7 +83,7 @@ export default defineComponent({
           return (
             <div
               key={index}
-              class={itemCls}
+              class={[itemCls, props.ui?.item]}
               role="listitem"
               tabindex={item.disabled ? -1 : 0}
               aria-current={isCurrent ? 'step' : undefined}
@@ -95,14 +104,14 @@ export default defineComponent({
                 <div class={ns.e('tail')}>
                   <i />
                 </div>
-                <div class={ns.e('icon')}>{renderIcon(status, index, item)}</div>
+                <div class={[ns.e('icon'), props.ui?.icon]}>{renderIcon(status, index, item)}</div>
                 <div class={ns.e('content')}>
-                  <div class={ns.e('title')}>
+                  <div class={[ns.e('title'), props.ui?.title]}>
                     {slots.title ? slots.title({ item, index, status }) : item.title}
                     {item.subTitle && <span class={ns.e('subtitle')}>{item.subTitle}</span>}
                   </div>
                   {(item.description || slots.description) && (
-                    <div class={ns.e('description')}>
+                    <div class={[ns.e('description'), props.ui?.description]}>
                       {slots.description ? slots.description({ item, index, status }) : item.description}
                     </div>
                   )}

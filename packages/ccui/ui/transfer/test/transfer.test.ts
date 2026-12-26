@@ -435,3 +435,18 @@ describe('transfer selectionsIcon', () => {
     expect(selected[0].text()).toContain('Banana')
   })
 })
+
+it('筛选后仅移动可见的可用项，并保留隐藏项的勾选', async () => {
+  const wrapper = mountT({
+    showSearch: true,
+    selectedKeys: ['1', '2', '3'],
+    unstyled: true,
+    ui: { search: 'query', operation: 'move' },
+  })
+  await wrapper.get('.query input').setValue('Apple')
+  await wrapper.get('.move').trigger('click')
+  expect(wrapper.emitted('update:targetKeys')).toEqual([[['1']]])
+  expect(wrapper.emitted('update:selectedKeys')).toEqual([[['2', '3']]])
+  await wrapper.get('.query input').setValue('Cherry')
+  expect(wrapper.get('input[type="checkbox"]').attributes('disabled')).toBeDefined()
+})

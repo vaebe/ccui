@@ -1,47 +1,38 @@
 # Alert 警告提示
 
-警告提示，展现需要关注的信息。
-
-## 何时使用
-
-- 当某个页面需要向用户显示警告的信息时。
-- 非浮层的静态展现形式，始终展现，不会自动消失，用户可以点击关闭。
+在页面内提示用户需要留意的信息，例如表单错误或系统公告。
 
 ## 基本使用
+
+使用 `message` 设置提示内容，通过 `type` 区分提示级别。
 
 :::demo
 
 ```vue
 <template>
-  <c-alert type="success" message="Success Tips" />
-  <br />
-  <c-alert type="info" message="Informational Notes" />
-  <br />
-  <c-alert type="warning" message="Warning" />
-  <br />
-  <c-alert type="error" message="Error" />
+  <c-flex vertical :gap="12">
+    <c-alert type="success" message="保存成功" />
+    <c-alert type="info" message="有新的版本可用" />
+    <c-alert type="warning" message="存储空间不足" />
+    <c-alert type="error" message="文件上传失败" />
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 含有辅助性文字介绍
+## 辅助说明
+
+通过 `description` 补充提示的原因或处理方式。
 
 :::demo
 
 ```vue
 <template>
-  <c-alert
-    type="success"
-    message="Success Tips"
-    description="Detailed description and advice about successful copywriting."
-  />
-  <br />
-  <c-alert
-    type="info"
-    message="Informational Notes"
-    description="Additional description and information about copywriting."
-  />
+  <c-flex vertical :gap="12">
+    <c-alert type="success" message="保存成功" description="所有修改已同步到云端。" />
+    <c-alert type="info" message="有新的版本可用" description="刷新页面即可使用新功能。" />
+  </c-flex>
 </template>
 ```
 
@@ -49,17 +40,18 @@
 
 ## 显示图标
 
+设置 `show-icon`，让图标随提示类型变化。
+
 :::demo
 
 ```vue
 <template>
-  <c-alert show-icon type="success" message="Success Tips" />
-  <br />
-  <c-alert show-icon type="info" message="Informational Notes" />
-  <br />
-  <c-alert show-icon type="warning" message="Warning" />
-  <br />
-  <c-alert show-icon type="error" message="Error" />
+  <c-flex vertical :gap="12">
+    <c-alert show-icon type="success" message="保存成功" />
+    <c-alert show-icon type="info" message="有新的版本可用" />
+    <c-alert show-icon type="warning" message="存储空间不足" />
+    <c-alert show-icon type="error" message="文件上传失败" />
+  </c-flex>
 </template>
 ```
 
@@ -67,27 +59,25 @@
 
 ## 可关闭
 
+设置 `closable` 显示关闭按钮，通过 `close` 监听关闭操作。
+
 :::demo
 
 ```vue
-<script>
-export default {
-  methods: {
-    onClose(e) {
-      console.log('alert closed', e)
-    },
-  },
+<script setup lang="ts">
+function onClose(event: MouseEvent) {
+  console.log('关闭提示', event)
 }
 </script>
 
 <template>
-  <c-alert closable type="warning" message="Warning Text" @close="onClose" />
+  <c-alert closable type="warning" message="当前处于预览模式" @close="onClose" />
 </template>
 ```
 
 :::
 
-## 顶部公告（banner）
+## 顶部公告
 
 `banner` 模式去边框、改背景，常用于页面顶部的全局提示。
 
@@ -95,11 +85,11 @@ export default {
 
 ```vue
 <template>
-  <c-alert banner type="info" message="系统将于本周日 02:00 - 04:00 进行升级维护，请合理安排时间。" />
-  <br />
-  <c-alert banner show-icon type="warning" message="您的浏览器版本过低，可能影响部分功能体验。建议升级到最新版。" />
-  <br />
-  <c-alert banner show-icon type="error" message="账号余额不足，请尽快充值以避免服务中断。" closable />
+  <c-flex vertical :gap="12">
+    <c-alert banner type="info" message="系统将于本周日 02:00 - 04:00 进行升级维护，请合理安排时间。" />
+    <c-alert banner show-icon type="warning" message="您的浏览器版本过低，可能影响部分功能体验。建议升级到最新版。" />
+    <c-alert banner show-icon type="error" message="账号余额不足，请尽快充值以避免服务中断。" closable />
+  </c-flex>
 </template>
 ```
 
@@ -107,50 +97,23 @@ export default {
 
 ## 自定义关闭文字
 
-`close-text` 替换默认的 × 按钮，常用于"知道了" / "我已了解"等业务文案。
+`close-text` 替换默认的关闭图标，常用于"知道了" / "我已了解"等业务文案。
 
 :::demo
 
 ```vue
 <template>
-  <c-alert
-    type="info"
-    message="新功能上线：支持批量导出 Excel"
-    description="您可以在「订单中心 → 批量操作」中找到该功能。"
-    show-icon
-    closable
-    close-text="知道了"
-  />
-  <br />
-  <c-alert type="warning" message="您正在测试环境" closable close-text="切换到生产" />
-</template>
-```
-
-:::
-
-## 图标 + 描述完整版
-
-`show-icon` + `description` + `closable` 三者组合是最饱满的提示形式。
-
-:::demo
-
-```vue
-<template>
-  <c-alert
-    show-icon
-    closable
-    type="success"
-    message="同步完成"
-    description="共同步 245 条数据，耗时 3.2 秒。详情可查看「同步记录」页。"
-  />
-  <br />
-  <c-alert
-    show-icon
-    closable
-    type="error"
-    message="支付失败"
-    description="您的银行卡余额不足，订单已暂存。请充值后在「待支付订单」中继续支付，30 分钟内有效。"
-  />
+  <c-flex vertical :gap="12">
+    <c-alert
+      type="info"
+      message="新功能上线：支持批量导出 Excel"
+      description="您可以在「订单中心 → 批量操作」中找到该功能。"
+      show-icon
+      closable
+      close-text="知道了"
+    />
+    <c-alert type="warning" message="您正在测试环境" closable close-text="切换到生产" />
+  </c-flex>
 </template>
 ```
 
@@ -177,86 +140,28 @@ export default {
 
 :::
 
-## 表单顶部错误汇总（业务场景）
+## API
 
-复杂表单提交失败时，把所有错误项放在顶部 Alert，便于用户快速定位。
+### Props
 
-:::demo
-
-```vue
-<script setup>
-import { ref } from 'vue'
-const errors = ref(['用户名不能为空', '密码长度至少 8 位', '手机号格式错误'])
-const dismissed = ref(false)
-
-function reset() {
-  dismissed.value = false
-}
-</script>
-
-<template>
-  <c-button @click="reset" style="margin-bottom: 12px">重置 alert</c-button>
-  <c-alert
-    v-if="!dismissed && errors.length > 0"
-    show-icon
-    closable
-    type="error"
-    :message="`表单有 ${errors.length} 项错误，请修正后重新提交`"
-    @close="dismissed = true"
-  >
-    <template #default>
-      <ul style="margin: 8px 0 0; padding-left: 20px">
-        <li v-for="e in errors" :key="e" style="color: var(--ccui-color-error)">{{ e }}</li>
-      </ul>
-    </template>
-  </c-alert>
-</template>
-```
-
-:::
-
-## 行内嵌入卡片
-
-Alert 嵌在卡片或表单内部，作为局部提示。
-
-:::demo
-
-```vue
-<template>
-  <div
-    style="border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px; padding: 16px; max-width: 480px"
-  >
-    <h3 style="margin: 0 0 12px">API 接入配置</h3>
-    <c-alert show-icon type="warning" message="生产环境密钥泄露将导致严重后果，请妥善保管。" />
-    <div style="margin-top: 12px; color: var(--ccui-color-text-secondary); font-size: 13px">
-      App Key：sk-prod-XXXXXXXXXXXX
-    </div>
-  </div>
-</template>
-```
-
-:::
-
-## Alert 参数
-
-| 参数        | 类型                                     | 默认值 | 说明               |
-| ----------- | ---------------------------------------- | ------ | ------------------ |
-| type        | 'success' / 'info' / 'warning' / 'error' | 'info' | 类型               |
-| message     | string                                   | --     | 警告主标题         |
-| description | string                                   | --     | 辅助性文字描述     |
-| showIcon    | boolean                                  | false  | 是否显示图标       |
-| closable    | boolean                                  | false  | 默认显示关闭按钮   |
-| closeText   | string                                   | --     | 自定义关闭按钮文本 |
-| banner      | boolean                                  | false  | 是否用作顶部公告   |
+| 属性名      | 说明                                                                                        | 类型                                       | 默认值   |
+| ----------- | ------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- |
+| type        | 类型                                                                                        | `'success' / 'info' / 'warning' / 'error'` | `'info'` |
+| message     | 警告主标题                                                                                  | `string`                                   | —        |
+| description | 辅助性文字描述                                                                              | `string`                                   | —        |
+| showIcon    | 是否显示图标                                                                                | `boolean`                                  | `false`  |
+| closable    | 是否显示关闭按钮                                                                            | `boolean`                                  | `false`  |
+| closeText   | 自定义关闭按钮文本                                                                          | `string`                                   | —        |
+| banner      | 是否用作顶部公告                                                                            | `boolean`                                  | `false`  |
+| ui          | 为指定区域添加类名，可用区域为 `root`、`message`、`description`、`icon`、`close`、`content` | `Partial<Record<区域名, string>>`          | —        |
+| unstyled    | 是否移除默认外观                                                                            | `boolean`                                  | `false`  |
+| classNames  | 为指定区域添加类名，可用区域为 `root`、`icon`、`message`、`description`                     | `Partial<Record<区域名, string>>`          | —        |
+| styles      | 设置与 `classNames` 相同区域的内联样式                                                      | `Partial<Record<区域名, CSSProperties>>`   | —        |
 
 除 `message` 和 `description` 外，默认插槽可放置错误明细等补充内容。关闭后组件会在内部移除；如需由外部重新展示，请配合 `v-if` 或 `@close` 管理状态。关闭按钮可通过 Tab 聚焦，并可用 Enter 或 Space 触发。
 
-## Alert 事件
+### Events
 
-| 事件名 | 参数       | 说明           |
-| ------ | ---------- | -------------- |
-| close  | MouseEvent | 关闭按钮被点击 |
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`icon`、`message`、`description`。
+| 事件名 | 说明           | 回调参数     |
+| ------ | -------------- | ------------ |
+| close  | 关闭按钮被点击 | `MouseEvent` |

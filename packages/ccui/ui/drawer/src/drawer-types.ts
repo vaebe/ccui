@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, InjectionKey, PropType, Ref, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -25,6 +26,7 @@ export interface DrawerPushObject {
 export type DrawerPush = boolean | DrawerPushObject
 
 export const drawerProps = {
+  ...uiProps<'mask' | 'wrap' | 'header' | 'body' | 'footer' | 'close' | 'extra'>(),
   /**
    * 显示抽屉。支持 `v-model:visible`。
    */

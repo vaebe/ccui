@@ -1,3 +1,5 @@
+import { Remove } from '@vaebe/ccui-icons/icons/remove'
+import { Add } from '@vaebe/ccui-icons/icons/add'
 import type { CSSProperties, Slot, VNode, VNodeChild } from 'vue'
 import type {
   TableCellRenderProps,
@@ -738,7 +740,7 @@ export default defineComponent({
                     toggleExpand(record, key)
                   },
                 },
-                expanded ? '−' : '+',
+                h(expanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
               )
             : null,
         ],
@@ -824,6 +826,7 @@ export default defineComponent({
             sortOrder && ns.em('th', sortOrder),
             column.fixed === 'left' && ns.em('cell', 'fixed-left'),
             column.fixed === 'right' && ns.em('cell', 'fixed-right'),
+            props.ui?.headerCell,
             headerCellProps.class,
           ],
           style: fixedCellStyle(orderedIndex, column, headerCellProps.style),
@@ -862,7 +865,7 @@ export default defineComponent({
       if (!hasColumnGroup.value) {
         return h(
           'thead',
-          { class: [ns.e('thead'), props.classNames?.header], style: props.styles?.header },
+          { class: [ns.e('thead'), props.ui?.header, props.classNames?.header], style: props.styles?.header },
           h('tr', null, [
             renderSelectionHeader(),
             renderExpandHeader(),
@@ -909,6 +912,7 @@ export default defineComponent({
                   column.align && ns.em('th', column.align),
                   column.fixed === 'left' && ns.em('cell', 'fixed-left'),
                   column.fixed === 'right' && ns.em('cell', 'fixed-right'),
+                  props.ui?.headerCell,
                   headerCellProps.class,
                 ],
                 scope: 'colgroup',
@@ -936,10 +940,11 @@ export default defineComponent({
         }
       })
 
-      return h('thead', { class: [ns.e('thead'), props.classNames?.header], style: props.styles?.header }, [
-        h('tr', null, topRow),
-        h('tr', null, bottomRow),
-      ])
+      return h(
+        'thead',
+        { class: [ns.e('thead'), props.ui?.header, props.classNames?.header], style: props.styles?.header },
+        [h('tr', null, topRow), h('tr', null, bottomRow)],
+      )
     }
 
     const totalColumnCount = computed(
@@ -951,7 +956,7 @@ export default defineComponent({
         h(
           'td',
           {
-            class: ns.e('empty'),
+            class: [ns.e('empty'), props.ui?.empty],
             colspan: Math.max(1, totalColumnCount.value),
           },
           slots.empty ? slots.empty() : 'No data',
@@ -1008,7 +1013,7 @@ export default defineComponent({
                               toggleExpand(record, key)
                             },
                           },
-                          isTreeExpanded ? '−' : '+',
+                          h(isTreeExpanded ? Remove : Add, { size: 12, 'aria-hidden': 'true' }),
                         )
                       : h('span', { style: { width: '14px', display: 'inline-block' } }),
                     cellContent,
@@ -1025,6 +1030,7 @@ export default defineComponent({
                 column.align && ns.em('td', column.align),
                 column.fixed === 'left' && ns.em('cell', 'fixed-left'),
                 column.fixed === 'right' && ns.em('cell', 'fixed-right'),
+                props.ui?.cell,
                 cellProps.class,
               ],
               style: fixedCellStyle(orderedIndex, column, cellProps.style),
@@ -1043,7 +1049,12 @@ export default defineComponent({
           'tr',
           {
             key,
-            class: [ns.e('tr'), selectedRowKeySet.value.has(key) && ns.em('tr', 'selected'), props.classNames?.row],
+            class: [
+              ns.e('tr'),
+              selectedRowKeySet.value.has(key) && ns.em('tr', 'selected'),
+              props.ui?.row,
+              props.classNames?.row,
+            ],
             style: props.styles?.row,
             onClick: trClickHandler,
           },
@@ -1102,7 +1113,12 @@ export default defineComponent({
         : undefined
       const tfootAttrs: Record<string, unknown> = {
         ...summary.attrs,
-        class: [ns.e('summary'), fixedPosition && ns.em('summary', `fixed-${fixedPosition}`), summary.attrs.class],
+        class: [
+          ns.e('summary'),
+          fixedPosition && ns.em('summary', `fixed-${fixedPosition}`),
+          props.ui?.summary,
+          summary.attrs.class,
+        ],
       }
       // 没有固定状态或用户样式时不生成空 style 属性，保持普通 tfoot 的原生输出。
       if (fixedStyle || summary.attrs.style !== undefined) {
@@ -1152,29 +1168,41 @@ export default defineComponent({
     return () => {
       const renderedSummary = renderSummary()
       const summaryAtTop = renderedSummary?.fixedPosition === 'top'
-      return h('div', { class: [cls.value, props.classNames?.root], style: props.styles?.root }, [
-        renderHiddenChildren(),
-        h('div', { class: ns.e('container'), style: containerStyle.value }, [
-          h('table', { class: ns.e('table'), style: tableStyle.value, 'aria-busy': props.loading }, [
-            renderHeader(),
-            // top Summary 紧随列标题成为第二个 header-group；表头先读、先滚出后，汇总才贴到容器顶部。
-            summaryAtTop ? renderedSummary.vnode : null,
+      return h(
+        'div',
+        {
+          'data-unstyled': props.unstyled || undefined,
+          class: [cls.value, props.ui?.root, props.classNames?.root],
+          style: props.styles?.root,
+        },
+        [
+          renderHiddenChildren(),
+          h('div', { class: [ns.e('container'), props.ui?.container], style: containerStyle.value }, [
             h(
-              'tbody',
-              { class: [ns.e('tbody'), props.classNames?.body], style: props.styles?.body },
-              sortedData.value.length
-                ? sortedData.value.flatMap((record, rowIndex) => renderRow(record, rowIndex))
-                : renderEmpty(),
+              'table',
+              { class: [ns.e('table'), props.ui?.table], style: tableStyle.value, 'aria-busy': props.loading },
+              [
+                renderHeader(),
+                // top Summary 紧随列标题成为第二个 header-group；表头先读、先滚出后，汇总才贴到容器顶部。
+                summaryAtTop ? renderedSummary.vnode : null,
+                h(
+                  'tbody',
+                  { class: [ns.e('tbody'), props.ui?.body, props.classNames?.body], style: props.styles?.body },
+                  sortedData.value.length
+                    ? sortedData.value.flatMap((record, rowIndex) => renderRow(record, rowIndex))
+                    : renderEmpty(),
+                ),
+                summaryAtTop ? null : renderedSummary?.vnode,
+              ],
             ),
-            summaryAtTop ? null : renderedSummary?.vnode,
+            props.loading
+              ? h('div', { class: [ns.e('loading'), props.ui?.loading], role: 'status', 'aria-label': 'Loading' }, [
+                  h('span', { class: ns.e('loading-dot') }),
+                ])
+              : null,
           ]),
-          props.loading
-            ? h('div', { class: ns.e('loading'), role: 'status', 'aria-label': 'Loading' }, [
-                h('span', { class: ns.e('loading-dot') }),
-              ])
-            : null,
-        ]),
-      ])
+        ],
+      )
     }
   },
 })

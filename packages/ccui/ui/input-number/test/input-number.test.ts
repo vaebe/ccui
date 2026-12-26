@@ -530,6 +530,8 @@ describe('inputNumber', () => {
       await input.trigger('compositionstart')
       ;(input.element as HTMLInputElement).value = '2'
       await input.trigger('input')
+      await input.trigger('keydown', { key: 'ArrowUp' })
+      await input.trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 
       await input.trigger('compositionend')
@@ -558,4 +560,19 @@ describe('inputNumber', () => {
       expect(wrapper.find('input').attributes('aria-valuetext')).toBe('1.20')
     })
   })
+})
+
+it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
+  const wrapper = mount(InputNumber, {
+    attrs: { class: 'custom' },
+    props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
+  })
+  expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'shell']))
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.find('input.editor').exists()).toBe(true)
+})
+
+it('没有提供值且不允许空值时，初始值同样遵守最小值', () => {
+  const wrapper = mount(InputNumber, { props: { min: 2 } })
+  expect(wrapper.get('input').element.value).toBe('2')
 })

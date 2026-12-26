@@ -53,6 +53,43 @@ describe('popover', () => {
     vi.clearAllTimers()
   })
 
+  it('unmounts the body panel and releases Escape and virtual trigger handling', async () => {
+    const anchor = document.createElement('button')
+    document.body.appendChild(anchor)
+    const popup = mount(Popover, {
+      props: { virtualTriggering: true, virtualRef: anchor, popperClass: 'detached-layer' },
+    })
+    try {
+      anchor.click()
+      await nextTick()
+      expect(document.querySelector('body > .detached-layer')).not.toBeNull()
+      popup.unmount()
+      expect(document.querySelector('.detached-layer')).toBeNull()
+      const escape = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })
+      window.dispatchEvent(escape)
+      expect(escape.defaultPrevented).toBe(false)
+      anchor.click()
+      await nextTick()
+      expect(document.querySelector('.detached-layer')).toBeNull()
+    } finally {
+      anchor.remove()
+    }
+  })
+
+  it('cancels a pending hover when disabled before the delay expires', async () => {
+    vi.useFakeTimers()
+    try {
+      wrapper = createWrapper({ showAfter: 100, trigger: 'hover' })
+      await wrapper.find('.ccui-popover__trigger').trigger('mouseenter')
+      await wrapper.setProps({ disabled: true })
+      await vi.advanceTimersByTimeAsync(100)
+      expect(wrapper.emitted('show')).toBeUndefined()
+      expect(wrapper.find('.ccui-popover__popper').exists()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   describe('基础功能', () => {
     it('正确渲染组件', () => {
       wrapper = createShallowWrapper()

@@ -1,9 +1,10 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Carousel from './src/carousel'
 export type { CarouselDotPosition, CarouselEffect, CarouselExpose, CarouselProps } from './src/carousel-types'
 
 Carousel.install = function (app: App): void {
-  app.component(Carousel.name!, Carousel)
+  register(app, Carousel)
 }
 
 export { Carousel }
@@ -13,6 +14,6 @@ export default {
   category: '数据展示',
   status: '80%',
   install(app: App): void {
-    app.component(Carousel.name!, Carousel)
+    register(app, Carousel)
   },
 }

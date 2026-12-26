@@ -1,10 +1,11 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import CheckBox from './src/check-box'
 import CheckBoxGroup from './src/check-box-group'
 
 CheckBox.install = function (app: App): void {
-  app.component(CheckBox.name!, CheckBox)
-  app.component(CheckBoxGroup.name!, CheckBoxGroup)
+  register(app, CheckBox)
+  register(app, CheckBoxGroup)
 }
 
 export { CheckBox }
@@ -14,7 +15,7 @@ export default {
   category: '数据录入',
   status: '100%',
   install(app: App): void {
-    app.component(CheckBox.name!, CheckBox)
-    app.component(CheckBoxGroup.name!, CheckBoxGroup)
+    register(app, CheckBox)
+    register(app, CheckBoxGroup)
   },
 }

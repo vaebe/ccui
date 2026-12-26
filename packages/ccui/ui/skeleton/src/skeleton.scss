@@ -18,10 +18,14 @@ $skeleton-bg-active: linear-gradient(
 
   &__avatar {
     display: inline-block;
-    background: $skeleton-bg;
+    :where(.ccui-skeleton:not([data-unstyled])) & {
+      background: $skeleton-bg;
+    }
     width: 32px;
     height: 32px;
-    border-radius: 50%;
+    :where(.ccui-skeleton:not([data-unstyled])) & {
+      border-radius: 50%;
+    }
   }
 
   &__content {
@@ -33,8 +37,10 @@ $skeleton-bg-active: linear-gradient(
     width: 38%;
     height: 16px;
     margin: 0;
-    background: $skeleton-bg;
-    border-radius: $ccui-border-radius-sm;
+    :where(.ccui-skeleton:not([data-unstyled])) & {
+      background: $skeleton-bg;
+      border-radius: $ccui-border-radius-sm;
+    }
   }
 
   &__paragraph {
@@ -45,8 +51,10 @@ $skeleton-bg-active: linear-gradient(
       width: 100%;
       height: 16px;
       margin-top: 16px;
-      background: $skeleton-bg;
-      border-radius: $ccui-border-radius-sm;
+      :where(.ccui-skeleton:not([data-unstyled])) & {
+        background: $skeleton-bg;
+        border-radius: $ccui-border-radius-sm;
+      }
 
       &:first-child {
         margin-top: 0;
@@ -54,14 +62,14 @@ $skeleton-bg-active: linear-gradient(
     }
   }
 
-  &--round {
+  &--round:where(:not([data-unstyled])) {
     .#{$cls-prefix}-skeleton__title,
     .#{$cls-prefix}-skeleton__paragraph-row {
       border-radius: 100px;
     }
   }
 
-  &--active {
+  &--active:where(:not([data-unstyled])) {
     .#{$cls-prefix}-skeleton__avatar,
     .#{$cls-prefix}-skeleton__title,
     .#{$cls-prefix}-skeleton__paragraph-row {

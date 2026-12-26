@@ -1,12 +1,6 @@
 # Divider 分隔线
 
-区隔内容的分隔线。
-
-## 何时使用
-
-- 对不同段落的文本进行分隔
-- 对行内文字、链接进行分隔，例如表格的操作列
-- 配合标题作为章节分割
+用水平线或垂直线分隔相邻内容。
 
 ## 基本使用
 
@@ -98,51 +92,13 @@
 
 ```vue
 <template>
-  <c-button type="text">编辑</c-button>
-  <c-divider direction="vertical" />
-  <c-button type="text">复制</c-button>
-  <c-divider direction="vertical" />
-  <c-button type="text" danger>删除</c-button>
-</template>
-```
-
-:::
-
-## 虚线 + 文案
-
-`border-style="dashed"` 与文案 / `content-position` 可以自由组合，常用于「可选区块分隔」「业务流程节点」。
-
-:::demo
-
-```vue
-<template>
-  <c-divider border-style="dashed">虚线居中</c-divider>
-  <c-divider border-style="dashed" content-position="left">虚线靠左</c-divider>
-  <c-divider border-style="dashed" content-position="right" content-color="#1677ff"> 可选区块 → </c-divider>
-</template>
-```
-
-:::
-
-## 章节标题分隔
-
-把 `<h3>` 与 Divider 搭配使用，是长文档 / 长表单常见的「视觉分章」范式。
-
-:::demo
-
-```vue
-<template>
-  <h3 style="margin: 16px 0 0">基本信息</h3>
-  <c-divider style="margin: 12px 0" />
-  <p style="color: var(--ccui-color-text-secondary); margin: 0">姓名 / 头像 / 联系方式</p>
-
-  <h3 style="margin: 24px 0 0">账号设置</h3>
-  <c-divider style="margin: 12px 0" />
-  <p style="color: var(--ccui-color-text-secondary); margin: 0">密码 / 双因素验证 / 登录历史</p>
-
-  <h3 style="margin: 24px 0 0">通知偏好</h3>
-  <c-divider style="margin: 12px 0" />
-  <p style="color: var(--ccui-color-text-secondary); margin: 0">邮件 / 短信 / 站内消息</p>
+  <c-flex wrap align="center" :gap="0">
+    <c-button type="text">编辑</c-button>
+    <c-divider direction="vertical" />
+    <c-button type="text">复制</c-button>
+    <c-divider direction="vertical" />
+    <c-button type="text" danger>删除</c-button>
+  </c-flex>
 </template>
 ```
 
@@ -155,7 +111,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const styleMode = ref('solid')
@@ -169,37 +125,17 @@ const styleMode = ref('solid')
 
 :::
 
-## 行内多段分组
-
-垂直 Divider 配合一行多段操作时，可以用多个 `c-divider direction="vertical"` 把按钮分成「编辑组 / 状态组 / 危险操作组」三段。
-
-:::demo
-
-```vue
-<template>
-  <div style="display: flex; align-items: center; gap: 4px">
-    <c-button type="text">复制</c-button>
-    <c-button type="text">编辑</c-button>
-    <c-divider direction="vertical" />
-    <c-button type="text">归档</c-button>
-    <c-button type="text">置顶</c-button>
-    <c-divider direction="vertical" />
-    <c-button type="text" danger>删除</c-button>
-  </div>
-</template>
-```
-
-:::
-
 ## API
 
 ### Props
 
-| 参数                   | 类型                            | 默认值       | 说明           |
-| ---------------------- | ------------------------------- | ------------ | -------------- |
-| color                  | string                          | -            | 分隔线颜色     |
-| direction              | `'horizontal' \| 'vertical'`    | `horizontal` | 分隔线方向     |
-| borderStyle            | `'solid' \| 'dashed'`           | `solid`      | 线型           |
-| contentPosition        | `'left' \| 'right' \| 'center'` | `center`     | 文案位置       |
-| contentColor           | string                          | -            | 文案文字颜色   |
-| contentBackgroundColor | string                          | -            | 文案文字背景色 |
+| 属性名                 | 说明                                          | 类型                              | 默认值       |
+| ---------------------- | --------------------------------------------- | --------------------------------- | ------------ |
+| color                  | 分隔线颜色                                    | `string`                          | —            |
+| direction              | 分隔线方向                                    | `'horizontal' \| 'vertical'`      | `horizontal` |
+| borderStyle            | 线型                                          | `'solid' \| 'dashed'`             | `solid`      |
+| contentPosition        | 文案位置                                      | `'left' \| 'right' \| 'center'`   | `center`     |
+| contentColor           | 文案文字颜色                                  | `string`                          | —            |
+| contentBackgroundColor | 文案文字背景色                                | `string`                          | —            |
+| ui                     | 为指定区域添加类名，可用区域为 `root`、`text` | `Partial<Record<区域名, string>>` | —            |
+| unstyled               | 是否移除默认外观                              | `boolean`                         | `false`      |

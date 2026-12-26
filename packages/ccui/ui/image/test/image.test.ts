@@ -86,6 +86,7 @@ describe('image', () => {
     await img.trigger('keydown', { key: 'Enter' })
     await nextTick()
     expect(document.body.querySelector(ns.e('preview-mask'))).not.toBeNull()
+    wrapper.unmount()
   })
 
   it('emits click on image click', async () => {
@@ -128,6 +129,18 @@ describe('image', () => {
     mask?.click()
     await nextTick()
     expect(document.body.querySelector(ns.e('preview-mask'))).toBeNull()
+  })
+
+  it('releases the dialog and restores scrolling when preview is disabled while open', async () => {
+    const wrapper = mount(Image, { props: { src: 'photo.png', preview: true }, attachTo: document.body })
+    const overflow = document.body.style.overflow
+    await wrapper.get('img').trigger('load')
+    await wrapper.get('img').trigger('click')
+    expect(document.body.style.overflow).toBe('hidden')
+    await wrapper.setProps({ preview: false })
+    await nextTick()
+    expect(document.body.style.overflow).toBe(overflow)
+    wrapper.unmount()
   })
 
   it('closes preview with Escape and restores focus to the source image', async () => {

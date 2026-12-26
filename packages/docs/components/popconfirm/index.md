@@ -1,6 +1,6 @@
 # Popconfirm 气泡确认
 
-在被点击的元素附近弹出二次确认气泡。比 Modal 轻量，适合"删除 / 重置 / 注销"等需要明确反悔机会的危险操作。
+在触发元素旁显示确认提示，方便用户在删除或重置前核对操作。
 
 ## 基本使用
 
@@ -9,14 +9,14 @@
 :::demo
 
 ```vue
-<script setup>
-import { message } from '@vaebe/ccui'
+<script setup lang="ts">
+import { Message } from '@vaebe/ccui'
 
 function onConfirm() {
-  message.success('已删除')
+  Message.success('已删除')
 }
 function onCancel() {
-  message.info('已取消')
+  Message.info('已取消')
 }
 </script>
 
@@ -53,17 +53,17 @@ function onCancel() {
 
 ```vue
 <template>
-  <c-popconfirm title="确定执行？" confirm-type="primary">
-    <c-button type="primary">primary</c-button>
-  </c-popconfirm>
-  &nbsp;
-  <c-popconfirm title="确定删除？" confirm-type="danger">
-    <c-button type="danger">danger</c-button>
-  </c-popconfirm>
-  &nbsp;
-  <c-popconfirm title="保留旧数据？" confirm-type="default">
-    <c-button>default</c-button>
-  </c-popconfirm>
+  <c-space wrap>
+    <c-popconfirm title="确定执行？" confirm-type="primary">
+      <c-button type="primary">primary</c-button>
+    </c-popconfirm>
+    <c-popconfirm title="确定删除？" confirm-type="danger">
+      <c-button type="danger">danger</c-button>
+    </c-popconfirm>
+    <c-popconfirm title="保留旧数据？" confirm-type="default">
+      <c-button>default</c-button>
+    </c-popconfirm>
+  </c-space>
 </template>
 ```
 
@@ -77,23 +77,23 @@ function onCancel() {
 
 ```vue
 <template>
-  <c-popconfirm title="弹向上方？" placement="top">
-    <c-button>top</c-button>
-  </c-popconfirm>
-  &nbsp;
-  <c-popconfirm title="弹向右侧？" placement="right">
-    <c-button>right</c-button>
-  </c-popconfirm>
-  &nbsp;
-  <c-popconfirm title="弹向左下？" placement="bottom-end">
-    <c-button>bottom-end</c-button>
-  </c-popconfirm>
+  <c-space wrap>
+    <c-popconfirm title="弹向上方？" placement="top">
+      <c-button>top</c-button>
+    </c-popconfirm>
+    <c-popconfirm title="弹向右侧？" placement="right">
+      <c-button>right</c-button>
+    </c-popconfirm>
+    <c-popconfirm title="弹向左下？" placement="bottom-end">
+      <c-button>bottom-end</c-button>
+    </c-popconfirm>
+  </c-space>
 </template>
 ```
 
 :::
 
-## 隐藏图标 + 自定义图标颜色
+## 图标显示与颜色
 
 `hide-icon` 完全去掉前置感叹号；保留时可用 `icon-color` 调整颜色（默认是警告黄）。
 
@@ -101,28 +101,29 @@ function onCancel() {
 
 ```vue
 <template>
-  <c-popconfirm title="主色感叹号" icon-color="#1677ff">
-    <c-button>蓝色图标</c-button>
-  </c-popconfirm>
-  &nbsp;
-  <c-popconfirm title="无图标" hide-icon>
-    <c-button>无图标</c-button>
-  </c-popconfirm>
+  <c-space wrap>
+    <c-popconfirm title="主色感叹号" icon-color="var(--ccui-primary)">
+      <c-button>蓝色图标</c-button>
+    </c-popconfirm>
+    <c-popconfirm title="无图标" hide-icon>
+      <c-button>无图标</c-button>
+    </c-popconfirm>
+  </c-space>
 </template>
 ```
 
 :::
 
-## 受控显示
+## 受控模式
 
 通过 `v-model:visible` 自己掌控开合，常用于"先做异步校验再决定要不要弹"。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
-import { message } from '@vaebe/ccui'
+import { Message } from '@vaebe/ccui'
 
 const visible = ref(false)
 
@@ -133,7 +134,7 @@ async function tryDelete() {
 }
 
 function confirm() {
-  message.success('已删除')
+  Message.success('已删除')
   visible.value = false
 }
 </script>
@@ -151,35 +152,38 @@ function confirm() {
 
 ### Props
 
-| 参数                      | 类型                                        | 默认值      | 说明                                           |
-| ------------------------- | ------------------------------------------- | ----------- | ---------------------------------------------- |
-| title                     | string                                      | `''`        | 主问句                                         |
-| description               | string                                      | `''`        | 补充说明（可选）                               |
-| placement                 | `PopoverPlacement`                          | `'top'`     | 12 方位之一                                    |
-| confirmText               | string                                      | `'确 定'`   | 确定按钮文案（未传时走 ConfigProvider locale） |
-| cancelText                | string                                      | `'取 消'`   | 取消按钮文案                                   |
-| confirmType               | `'primary' \| 'danger' \| 'default'`        | `'primary'` | 确定按钮类型                                   |
-| icon                      | string                                      | `''`        | 自定义 icon 类名（覆盖默认感叹号）             |
-| iconColor                 | string                                      | `'#faad14'` | 图标颜色                                       |
-| hideIcon                  | boolean                                     | `false`     | 隐藏前置图标                                   |
-| width                     | `number \| string`                          | `''`        | 弹出层宽度                                     |
-| disabled                  | boolean                                     | `false`     | 禁用整个弹出（点击不响应）                     |
-| visible / v-model:visible | boolean                                     | `undefined` | 受控显示状态                                   |
-| trigger                   | `'click' \| 'hover' \| 'focus' \| 'manual'` | `'click'`   | 触发方式                                       |
+| 属性名                   | 说明                                                                                                                                                  | 类型                                        | 默认值      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ----------- |
+| title                    | 主问句                                                                                                                                                | `string`                                    | `''`        |
+| description              | 补充说明（可选）                                                                                                                                      | `string`                                    | `''`        |
+| placement                | 12 方位之一                                                                                                                                           | `PopoverPlacement`                          | `'top'`     |
+| confirmText              | 确定按钮文案（未传时走 ConfigProvider locale）                                                                                                        | `string`                                    | `'确 定'`   |
+| cancelText               | 取消按钮文案                                                                                                                                          | `string`                                    | `'取 消'`   |
+| confirmType              | 确定按钮类型                                                                                                                                          | `'primary' \| 'danger' \| 'default'`        | `'primary'` |
+| icon                     | 自定义 icon 类名（覆盖默认感叹号）                                                                                                                    | `string`                                    | `''`        |
+| iconColor                | 图标颜色                                                                                                                                              | `string`                                    | `'#faad14'` |
+| hideIcon                 | 隐藏前置图标                                                                                                                                          | `boolean`                                   | `false`     |
+| width                    | 弹出层宽度                                                                                                                                            | `number \| string`                          | `''`        |
+| disabled                 | 禁用整个弹出（点击不响应）                                                                                                                            | `boolean`                                   | `false`     |
+| visible / vModel:visible | 受控显示状态                                                                                                                                          | `boolean`                                   | `undefined` |
+| trigger                  | 触发方式                                                                                                                                              | `'click' \| 'hover' \| 'focus' \| 'manual'` | `'click'`   |
+| teleported               | 是否将浮层挂载到 `body`。浮层继承触发器所在区域的主题、方向和动效设置                                                                                 | `boolean`                                   | `true`      |
+| ui                       | 为指定区域添加类名，可用区域为 `root`、`trigger`、`popper`、`inner`、`header`、`icon`、`text`、`title`、`description`、`actions`、`cancel`、`confirm` | `Partial<Record<区域名, string>>`           | —           |
+| unstyled                 | 是否移除默认外观                                                                                                                                      | `boolean`                                   | `false`     |
 
 ### Events
 
-| 事件名         | 回调签名             | 触发时机             |
+| 事件名         | 说明                 | 回调参数             |
 | -------------- | -------------------- | -------------------- |
-| confirm        | `(e: MouseEvent)`    | 点击"确定"按钮       |
-| cancel         | `(e: MouseEvent)`    | 点击"取消"按钮       |
-| update:visible | `(visible: boolean)` | v-model:visible 同步 |
+| confirm        | 点击"确定"按钮       | `(e: MouseEvent)`    |
+| cancel         | 点击"取消"按钮       | `(e: MouseEvent)`    |
+| update:visible | v-model:visible 同步 | `(visible: boolean)` |
 
 ### Slots
 
-| 名称        | 说明                                                      |
-| ----------- | --------------------------------------------------------- |
-| default     | 触发气泡的元素                                            |
-| title       | 自定义标题                                                |
-| description | 自定义描述                                                |
-| actions     | 自定义底部按钮（参数 `{ confirm, cancel }` 用于主动收起） |
+| 插槽名      | 说明           | 作用域参数            |
+| ----------- | -------------- | --------------------- |
+| default     | 触发气泡的元素 | —                     |
+| title       | 自定义标题     | —                     |
+| description | 自定义描述     | —                     |
+| actions     | 自定义底部按钮 | `{ confirm, cancel }` |

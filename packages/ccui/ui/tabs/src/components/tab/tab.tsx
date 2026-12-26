@@ -31,7 +31,8 @@ export default defineComponent({
     return () => {
       return props.name === tabsState?.active ? (
         <div
-          class={ns.b()}
+          class={[ns.b(), props.ui?.root]}
+          data-unstyled={props.unstyled || tabsState?.unstyled || undefined}
           role="tabpanel"
           id={`c-tabpanel-${String(props.name)}`}
           aria-labelledby={`c-tab-${String(props.name)}`}

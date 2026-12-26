@@ -1,10 +1,10 @@
 # SkeletonNode 自定义骨架
 
-自定义形状的骨架占位容器，作为独立顶层组件存在（**不通过 Skeleton.Node 静态属性挂载**）。
-
-default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提供动画背景 + 居中布局。
+为图标、图表等内容预留自定义形状的加载占位。
 
 ## 基本使用
+
+将占位内容放入默认插槽，用于预览内容加载前的布局。
 
 :::demo
 
@@ -40,16 +40,20 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 
 :::
 
-## SkeletonNode 参数
+## API
 
-| 参数   | 类型               | 默认      | 说明                       |
-| ------ | ------------------ | --------- | -------------------------- |
-| active | `boolean`          | `false`   | 是否启用动画               |
-| width  | `string \| number` | `'160px'` | 占位宽度；number 自动加 px |
-| height | `string \| number` | `'96px'`  | 占位高度；number 自动加 px |
+### Props
 
-## SkeletonNode 插槽
+| 属性名   | 说明                                  | 类型                              | 默认值    |
+| -------- | ------------------------------------- | --------------------------------- | --------- |
+| active   | 是否启用动画                          | `boolean`                         | `false`   |
+| width    | 占位宽度；number 自动加 px            | `string \| number`                | `'160px'` |
+| height   | 占位高度；number 自动加 px            | `string \| number`                | `'96px'`  |
+| ui       | 为指定区域添加类名，可用区域为 `root` | `Partial<Record<区域名, string>>` | —         |
+| unstyled | 是否移除默认外观                      | `boolean`                         | `false`   |
 
-| 插槽名  | 说明                            |
-| ------- | ------------------------------- |
-| default | 占位内部内容（图标 / VNode 等） |
+### Slots
+
+| 插槽名  | 说明                            | 作用域参数 |
+| ------- | ------------------------------- | ---------- |
+| default | 占位内部内容（图标 / VNode 等） | —          |

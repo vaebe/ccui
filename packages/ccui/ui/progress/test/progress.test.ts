@@ -117,3 +117,20 @@ describe('progress', () => {
     expect(root.id).toBe('upload-progress')
   })
 })
+
+it('keeps custom styling and progress semantics through failure and recovery', async () => {
+  const wrapper = mount(Progress, {
+    props: {
+      unstyled: true,
+      ui: { root: 'meter', track: 'completed' },
+      percent: 35,
+      status: 'exception',
+    },
+  })
+  expect(wrapper.classes()).toContain('meter')
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.get('.completed').attributes('style')).toContain('width: 35%')
+  await wrapper.setProps({ type: 'circle', percent: 100, status: 'success' })
+  expect(wrapper.attributes('aria-valuenow')).toBe('100')
+  expect(wrapper.get('.completed').element.tagName).toBe('circle')
+})

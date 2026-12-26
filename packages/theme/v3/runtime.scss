@@ -1,0 +1,81 @@
+// Included in the generated theme.scss, including the published standalone SCSS.
+:root,
+.dark {
+  @extend .ccui-theme;
+}
+.dark {
+  @include palette(2, dark);
+}
+
+.ccui-theme {
+  --ccui-color-text: var(--ccui-text);
+  --ccui-color-text-heading: var(--ccui-text);
+  --ccui-color-text-secondary: var(--ccui-text-secondary);
+  --ccui-color-text-tertiary: var(--ccui-text-muted);
+  --ccui-color-text-quaternary: var(--ccui-text-disabled);
+  --ccui-color-text-placeholder: var(--ccui-text-placeholder);
+  --ccui-color-text-disabled: var(--ccui-text-disabled);
+  --ccui-color-text-light-solid: var(--ccui-on-primary);
+  --ccui-color-bg-base: var(--ccui-bg);
+  --ccui-color-bg-layout: var(--ccui-bg);
+  --ccui-color-bg-container: var(--ccui-input);
+  --ccui-color-bg-elevated: var(--ccui-overlay);
+  --ccui-color-bg-spotlight: var(--ccui-text);
+  --ccui-color-bg-text-hover: var(--ccui-hover);
+  --ccui-color-bg-text-active: var(--ccui-pressed);
+  --ccui-color-border: var(--ccui-border);
+  --ccui-color-border-secondary: var(--ccui-border-subtle);
+  --ccui-color-border-disabled: var(--ccui-disabled);
+  --ccui-color-split: var(--ccui-border-subtle);
+  --ccui-color-fill: var(--ccui-pressed);
+  --ccui-color-fill-secondary: var(--ccui-hover);
+  --ccui-color-fill-tertiary: var(--ccui-disabled);
+  --ccui-color-fill-quaternary: var(--ccui-surface);
+  --ccui-control-outline: color-mix(in srgb, var(--ccui-focus) 40%, transparent);
+
+  @each $role in primary, success, warning, error, info {
+    --ccui-color-#{$role}: var(--ccui-#{$role});
+    --ccui-color-#{$role}-hover: color-mix(in srgb, var(--ccui-#{$role}) 87%, var(--ccui-bg));
+    --ccui-color-#{$role}-active: color-mix(in srgb, var(--ccui-#{$role}) 80%, var(--ccui-text));
+    --ccui-color-#{$role}-bg: color-mix(in srgb, var(--ccui-#{$role}) 10%, var(--ccui-bg));
+    --ccui-color-#{$role}-border: color-mix(in srgb, var(--ccui-#{$role}) 38%, var(--ccui-bg));
+  }
+  --ccui-color-primary-bg: var(--ccui-selected);
+  --ccui-color-primary-bg-hover: var(--ccui-pressed);
+  --ccui-color-primary-border-hover: var(--ccui-focus);
+  --ccui-brand: var(--ccui-primary);
+  --ccui-brand-hover: var(--ccui-color-primary-hover);
+  --ccui-brand-active: var(--ccui-color-primary-active);
+  --ccui-link: var(--ccui-primary);
+  --ccui-line: var(--ccui-border);
+  --ccui-danger: var(--ccui-error);
+  --ccui-placeholder: var(--ccui-text-placeholder);
+  --ccui-global-bg: var(--ccui-bg);
+  --ccui-base-bg: var(--ccui-input);
+  --ccui-control-height: var(--ccui-height);
+  --ccui-control-height-sm: var(--ccui-height-sm);
+  --ccui-control-height-xs: var(--ccui-height-xs);
+  --ccui-control-height-lg: var(--ccui-height-lg);
+  --ccui-font-size: var(--ccui-font);
+  --ccui-border-radius: var(--ccui-radius-control);
+  --ccui-border-radius-sm: var(--ccui-radius-small);
+  --ccui-border-radius-lg: var(--ccui-radius-overlay);
+  --ccui-border-radius-xs: var(--ccui-radius-tag);
+}
+
+// Limit reduced motion to CCUI elements, including portals.
+@mixin stop-motion {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+[data-motion='off'] :is([class^='ccui-'], [class*=' ccui-']),
+.ccui-theme[data-motion='off'] {
+  @include stop-motion;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([class^='ccui-'], [class*=' ccui-']) {
+    @include stop-motion;
+  }
+}

@@ -11,8 +11,6 @@ export default defineComponent({
   setup(props: BadgeProps, { slots }) {
     const ns = useNamespace('badge')
 
-    const isStandalone = computed(() => !slots.default)
-
     // 是否显示数字 / dot
     const hasCount = computed(() => {
       if (props.dot) {
@@ -39,7 +37,7 @@ export default defineComponent({
       return String(count ?? '')
     })
 
-    const countStyle = computed<CSSProperties | undefined>(() => {
+    const countStyle = (): CSSProperties | undefined => {
       const style: CSSProperties = {}
       if (props.color) {
         style.backgroundColor = props.color
@@ -48,45 +46,71 @@ export default defineComponent({
         const [x, y] = props.offset
         // 独立模式以 scss 基线 transform: none 为锚做纯平移；
         // 包裹模式以 scss 基线 translate(50%, -50%)（角标推到右上角外侧）为锚做微调
-        style.transform = isStandalone.value
+        style.transform = !slots.default
           ? `translate(${x}px, ${y}px)`
           : `translate(calc(50% + ${x}px), calc(-50% + ${y}px))`
       }
       return Object.keys(style).length ? style : undefined
-    })
+    }
 
     return () => {
       // 状态点 + 文本
       if (props.status || (props.color && !slots.default && !hasCount.value)) {
         return (
-          <span class={[ns.b(), props.classNames?.root]} style={props.styles?.root}>
+          <span
+            data-unstyled={props.unstyled || undefined}
+            class={[ns.b(), props.ui?.root, props.classNames?.root]}
+            style={props.styles?.root}
+          >
             <span
-              class={[ns.e('status-dot'), props.status && ns.em('status-dot', props.status), props.classNames?.dot]}
+              data-unstyled={props.unstyled || undefined}
+              class={[
+                ns.e('status-dot'),
+                props.status && ns.em('status-dot', props.status),
+                props.ui?.dot,
+                props.classNames?.dot,
+              ]}
               style={[props.color ? { backgroundColor: props.color } : undefined, props.styles?.dot] as any}
               aria-hidden="true"
             />
-            {props.text && <span class={ns.e('status-text')}>{props.text}</span>}
+            {props.text && <span class={[ns.e('status-text'), props.ui?.text]}>{props.text}</span>}
           </span>
         )
       }
 
       // 独立模式 - count 或 dot
-      if (isStandalone.value) {
+      if (!slots.default) {
         if (!hasCount.value) {
           return null
         }
         if (props.dot) {
           return (
             <span
-              class={[ns.b(), ns.m('dot-standalone'), props.classNames?.root, props.classNames?.dot]}
-              style={[countStyle.value, props.styles?.root, props.styles?.dot] as any}
+              data-unstyled={props.unstyled || undefined}
+              class={[
+                ns.b(),
+                ns.m('dot-standalone'),
+                props.ui?.root,
+                props.classNames?.root,
+                props.ui?.dot,
+                props.classNames?.dot,
+              ]}
+              style={[countStyle(), props.styles?.root, props.styles?.dot] as any}
             />
           )
         }
         return (
           <span
-            class={[ns.b(), ns.m('count-standalone'), props.classNames?.root, props.classNames?.count]}
-            style={[countStyle.value, props.styles?.root, props.styles?.count] as any}
+            data-unstyled={props.unstyled || undefined}
+            class={[
+              ns.b(),
+              ns.m('count-standalone'),
+              props.ui?.root,
+              props.classNames?.root,
+              props.ui?.count,
+              props.classNames?.count,
+            ]}
+            style={[countStyle(), props.styles?.root, props.styles?.count] as any}
             // 溢出时 displayCount 会截断成 99+，用 title 暴露真实数值给读屏/悬停
             title={props.dot ? undefined : typeof props.count === 'number' ? String(props.count) : displayCount.value}
           >
@@ -101,9 +125,10 @@ export default defineComponent({
           class={[
             ns.e('sup'),
             props.dot && ns.em('sup', 'dot'),
+            props.dot ? props.ui?.dot : props.ui?.count,
             props.dot ? props.classNames?.dot : props.classNames?.count,
           ]}
-          style={[countStyle.value, props.dot ? props.styles?.dot : props.styles?.count] as any}
+          style={[countStyle(), props.dot ? props.styles?.dot : props.styles?.count] as any}
           // 溢出时 displayCount 会截断成 99+，用 title 暴露真实数值给读屏/悬停（dot 模式无数值）
           title={props.dot ? undefined : typeof props.count === 'number' ? String(props.count) : displayCount.value}
         >
@@ -112,7 +137,11 @@ export default defineComponent({
       ) : null
 
       return (
-        <span class={[ns.b(), props.classNames?.root]} style={props.styles?.root}>
+        <span
+          data-unstyled={props.unstyled || undefined}
+          class={[ns.b(), props.ui?.root, props.classNames?.root]}
+          style={props.styles?.root}
+        >
           {slots.default?.()}
           {sup}
         </span>

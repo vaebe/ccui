@@ -90,6 +90,24 @@ describe('descriptions', () => {
     expect(Number(lastCell.getAttribute('colspan'))).toBeGreaterThanOrEqual(2)
   })
 
+  it('fills an incomplete middle row before a full-width item', () => {
+    const wrapper = mount(Descriptions, {
+      props: {
+        column: 3,
+        bordered: true,
+        items: [
+          { label: 'Order', value: '001', span: 2 },
+          { label: 'Status', value: 'Sent' },
+          { label: 'Name', value: 'Alice' },
+          { label: 'Phone', value: '13800001234' },
+          { label: 'Address', value: 'Beijing', span: 3 },
+        ],
+      },
+    })
+    const rows = wrapper.findAll('tr')
+    expect(rows.map((row) => row.findAll('td').map((cell) => cell.element.colSpan))).toEqual([[3, 1], [1, 3], [5]])
+  })
+
   it('collects items from DescriptionsItem child slots', () => {
     const wrapper = mount(Descriptions, {
       props: { column: 2 },
@@ -122,7 +140,7 @@ describe('descriptions', () => {
     expect(wrapper.find(ns.e('header')).exists()).toBe(false)
   })
 
-  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
+  it.each([0, -1, 0.5, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY])(
     'forwards attrs and clamps invalid grid value %s',
     (invalid) => {
       const wrapper = mount(Descriptions, {

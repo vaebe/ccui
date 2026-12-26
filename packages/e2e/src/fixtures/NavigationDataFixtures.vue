@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { TreeNodeData } from '@ccui/tree/src/tree-types'
-import { ref } from 'vue'
+import { ref, onBeforeUnmount } from 'vue'
+import { Avatar } from '@ccui/avatar'
+import { Upload, type UploadFile } from '@ccui/upload'
 import { Affix } from '@ccui/affix'
 import { Anchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
@@ -8,6 +10,7 @@ import { Calendar } from '@ccui/calendar'
 import { Carousel } from '@ccui/carousel'
 import { Collapse, CollapseItem } from '@ccui/collapse'
 import { BackTop, FloatButton } from '@ccui/float-button'
+import { ConfigProvider } from '@ccui/config-provider'
 import { Image } from '@ccui/image'
 import { ImagePreview } from '@ccui/image-preview'
 import { Masonry } from '@ccui/masonry'
@@ -38,6 +41,18 @@ function makeImage(color: string, label: string) {
 
 const imageSource = makeImage('#2563eb', 'Image')
 const brokenImageSource = 'data:image/png;base64,broken'
+const localUrl = ref('')
+const previewState = ref({ visible: false, current: 0 })
+function clearPhoto() {
+  if (localUrl.value) URL.revokeObjectURL(localUrl.value)
+  localUrl.value = ''
+}
+function previewPhoto(file: UploadFile) {
+  clearPhoto()
+  if (file.raw) localUrl.value = URL.createObjectURL(file.raw)
+  previewState.value = { visible: true, current: 0 }
+}
+onBeforeUnmount(clearPhoto)
 const previewItems = [
   { src: makeImage('#dc2626', 'A'), alt: 'Preview A' },
   { src: makeImage('#16a34a', 'B'), alt: 'Preview B' },
@@ -179,8 +194,10 @@ function updateAdvancedTreeExternally() {
         >Open panel two</Button
       >
       <div data-testid="accordion-collapse">
-        <Collapse v-model="accordionValue" accordion>
-          <CollapseItem name="one" title="Accordion one">Accordion content one</CollapseItem>
+        <Collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
+          <CollapseItem name="one" title="Accordion one" :ui="{ header: 'custom-header' }"
+            >Accordion content one</CollapseItem
+          >
           <CollapseItem name="two" title="Accordion two">Accordion content two</CollapseItem>
         </Collapse>
       </div>
@@ -200,9 +217,21 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="image-fixture">
       <h2>Image and ImagePreview</h2>
-      <Image :src="imageSource" alt="Fixture image" :width="160" :height="100" preview />
-      <Image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
-      <ImagePreview :items="previewItems" />
+      <ConfigProvider :theme="{ palette: 'clay', mode: 'dark' }">
+        <Image
+          :ui="{ previewMask: 'photo-overlay' }"
+          :src="imageSource"
+          alt="Fixture image"
+          :width="160"
+          :height="100"
+          preview
+        />
+        <Image :src="brokenImageSource" :fallback="imageSource" alt="Fallback image" :width="160" :height="100" />
+        <ImagePreview :items="previewItems" />
+        <Avatar :img-src="brokenImageSource" custom-text="VIP" unstyled :ui="{ text: 'guest' }" />
+        <Upload list-type="picture-card" accept="image/*" @preview="previewPhoto" @remove="clearPhoto" />
+        <ImagePreview v-if="localUrl" v-model:preview="previewState" :items="[localUrl]"><span /></ImagePreview>
+      </ConfigProvider>
     </section>
 
     <section class="fixture" data-testid="masonry-fixture">
@@ -216,6 +245,11 @@ function updateAdvancedTreeExternally() {
       <h2>Menu</h2>
       <Menu v-model:selected-keys="menuSelectedKeys" v-model:open-keys="menuOpenKeys" :items="menuItems" />
       <output data-testid="menu-selection">{{ menuSelectedKeys.join(',') }}</output>
+    </section>
+
+    <section class="fixture" data-testid="bare-grid">
+      <Table unstyled :columns="[{ title: 'Age', dataIndex: 'age', sorter: true }]" :data-source="tableRows" />
+      <Pagination unstyled :total="30" />
     </section>
 
     <section class="fixture" data-testid="pagination-fixture">

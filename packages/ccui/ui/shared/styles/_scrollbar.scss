@@ -1,0 +1,29 @@
+// 仅作用于组件自己的滚动容器，保留系统的滚动和高对比度行为。
+@mixin thin {
+  @media (forced-colors: none) {
+    &:where(:not([data-unstyled], [data-unstyled] *)) {
+      --_scroll-thumb: color-mix(in srgb, var(--ccui-text-muted) 45%, transparent);
+      scrollbar-width: thin;
+      scrollbar-color: var(--_scroll-thumb) transparent;
+
+      &:hover {
+        --_scroll-thumb: var(--ccui-text-muted);
+      }
+
+      @supports not (scrollbar-width: thin) {
+        &::-webkit-scrollbar {
+          width: 6px;
+          height: 6px;
+        }
+        &::-webkit-scrollbar-thumb {
+          border-radius: 6px;
+          background: var(--_scroll-thumb);
+        }
+        &::-webkit-scrollbar-track,
+        &::-webkit-scrollbar-corner {
+          background: transparent;
+        }
+      }
+    }
+  }
+}

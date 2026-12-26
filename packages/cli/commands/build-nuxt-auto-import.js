@@ -1,6 +1,7 @@
 import path, { dirname } from 'node:path'
 import { existsSync } from 'node:fs'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import { outputFile } from '../shared/fs.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -15,8 +16,7 @@ export const createNuxtPlugin = async () => {
     hooks: {
       'components:dirs'(dirs) {
         dirs.push({
-          path: join(__dirname,'./components'),
-          prefix:'D'
+          path: join(__dirname,'./components')
         })
       }
     }
@@ -30,15 +30,12 @@ export const createAutoImportedComponent = async (dirName) => {
     ? `import '../../${dirName}/style.css' \n`
     : ''
 
-  const compsModule = await import(pathToFileURL(path.resolve(outputDir, `${dirName}/index.es.js`)).href)
-  const comps = compsModule.default || compsModule
-
-  await Promise.all(
-    Object.keys(comps)
-      .filter((compName) => compName !== 'default' && !compName.includes('Directive'))
-      .map((compName) => {
-        const fileStr = `${importStyle}\nexport  { ${compName} as default } from '../../${dirName}/index.es.js'`
-        return outputFile(path.resolve(outputNuxtDir, `components/${compName}.js`), fileStr)
-      }),
-  )
+  const writes = []
+  for (const [name, entry] of Object.entries(manifest.packages['@vaebe/ccui'])) {
+    if (entry.dir !== dirName || entry.imperative || entry.globalOnly) continue
+    const local = entry.exportName ?? name.slice(manifest.prefix.length)
+    const fileStr = `${importStyle}\nexport { ${local} as default } from '../../${dirName}/index.es.js'`
+    writes.push(outputFile(path.resolve(outputNuxtDir, `components/${name}.js`), fileStr))
+  }
+  await Promise.all(writes)
 }

@@ -3,15 +3,15 @@ import { fileURLToPath } from 'node:url'
 import { demoPreviewPlugin } from '@vitepress-code-preview/plugin'
 import { defineConfig } from 'vitepress'
 import nav from './config/nav'
-import sidebar from './config/sidebar'
+import sidebar from './config/catalog'
 
 const prod = process.env.NODE_ENV === 'production'
 
 export default defineConfig({
   base: prod ? '/ccui/' : '/',
   lang: 'zh-CN',
-  title: '@vaebe/ccui',
-  description: 'vue3-ccui 组件库',
+  title: 'CCUI',
+  description: 'Vue 3 组件与图标库',
   vite: {
     resolve: {
       alias: [
@@ -39,6 +39,8 @@ export default defineConfig({
     sidebar,
     nav,
     logo: '/logo.svg',
+    darkModeSwitchTitle: '切换至暗色',
+    lightModeSwitchTitle: '切换至亮色',
     search: {
       provider: 'algolia',
       options: {

@@ -6,6 +6,7 @@ import './spin.scss'
 
 export default defineComponent({
   name: 'CSpin',
+  inheritAttrs: false,
   props: spinProps,
   setup(props: SpinProps, { slots }) {
     const ns = useNamespace('spin')
@@ -51,7 +52,7 @@ export default defineComponent({
         return slots.indicator()
       }
       return (
-        <span class={indicatorCls.value}>
+        <span class={[indicatorCls.value, props.ui?.indicator]}>
           <i class={[ns.e('dot-item'), ns.em('dot-item', '1')]} />
           <i class={[ns.e('dot-item'), ns.em('dot-item', '2')]} />
           <i class={[ns.e('dot-item'), ns.em('dot-item', '3')]} />
@@ -63,22 +64,16 @@ export default defineComponent({
     // Standalone mode owns incoming attributes; nested mode applies them to its wrapper.
     const renderSpinner = (withAttrs = true) => (
       <div
-        {...(withAttrs
-          ? mergeProps(attrs, {
-              class: [ns.b(), ns.m(props.size)],
-              role: 'status',
-              'aria-live': 'polite',
-              'aria-label': spinnerAriaLabel.value,
-            })
-          : {
-              class: [ns.b(), ns.m(props.size)],
-              role: 'status',
-              'aria-live': 'polite',
-              'aria-label': spinnerAriaLabel.value,
-            })}
+        {...mergeProps(withAttrs ? attrs : {}, {
+          'data-unstyled': props.unstyled || undefined,
+          class: [ns.b(), ns.m(props.size), withAttrs && props.ui?.root],
+          role: 'status',
+          'aria-live': 'polite',
+          'aria-label': spinnerAriaLabel.value,
+        })}
       >
         {renderIndicator()}
-        {props.tip && <div class={ns.e('text')}>{props.tip}</div>}
+        {props.tip && <div class={[ns.e('text'), props.ui?.text]}>{props.tip}</div>}
       </div>
     )
 
@@ -87,7 +82,16 @@ export default defineComponent({
         if (!visible.value) {
           return null
         }
-        return <div {...mergeProps(attrs, { class: ns.m('fullscreen') })}>{renderSpinner(false)}</div>
+        return (
+          <div
+            {...mergeProps(attrs, {
+              'data-unstyled': props.unstyled || undefined,
+              class: [ns.m('fullscreen'), props.ui?.root],
+            })}
+          >
+            {renderSpinner(false)}
+          </div>
+        )
       }
 
       if (!slots.default) {
@@ -95,10 +99,15 @@ export default defineComponent({
       }
 
       return (
-        <div {...mergeProps(attrs, { class: [ns.e('nested'), visible.value && ns.is('blur')] })}>
-          {visible.value && <div class={ns.e('overlay')}>{renderSpinner(false)}</div>}
+        <div
+          {...mergeProps(attrs, {
+            'data-unstyled': props.unstyled || undefined,
+            class: [ns.e('nested'), props.ui?.root, visible.value && ns.is('blur')],
+          })}
+        >
+          {visible.value && <div class={[ns.e('overlay'), props.ui?.overlay]}>{renderSpinner(false)}</div>}
           <div
-            class={[ns.e('container'), visible.value && ns.is('blur')]}
+            class={[ns.e('container'), props.ui?.container, visible.value && ns.is('blur')]}
             aria-busy={visible.value ? 'true' : undefined}
           >
             {slots.default()}

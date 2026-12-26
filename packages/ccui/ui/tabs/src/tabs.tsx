@@ -14,6 +14,9 @@ export default defineComponent({
 
     const state: TabsState = reactive({
       data: [],
+      get unstyled() {
+        return props.unstyled
+      },
       active: props.modelValue,
       slots: [],
     })
@@ -49,7 +52,12 @@ export default defineComponent({
 
     return () => {
       return (
-        <div class={[ns.b(), props.cssClass]} style={props.customWidth ? { width: props.customWidth } : undefined}>
+        <div
+          class={[ns.b(), props.cssClass, props.ui?.root]}
+          data-position={props.tabPosition}
+          data-unstyled={props.unstyled || undefined}
+          style={props.customWidth ? { width: props.customWidth } : undefined}
+        >
           {tabsContent()}
         </div>
       )

@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Transfer from './src/transfer'
 
 Transfer.install = function (app: App): void {
-  app.component(Transfer.name!, Transfer)
+  register(app, Transfer)
 }
 
 export { Transfer }
@@ -12,6 +13,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(Transfer.name!, Transfer)
+    register(app, Transfer)
   },
 }

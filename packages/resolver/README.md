@@ -66,8 +66,6 @@ Vue3CCUIResolver({
   importStyle: 'css', // 'css' | 'scss' | false   默认 'css'
   prefix: 'C', //                         默认 'C'
   exclude: [/^CIcon/], // string | RegExp | (string | RegExp)[]
-  importFrom: '@vaebe/ccui',
-  cssBundlePath: '@vaebe/ccui/style.css',
 })
 ```
 
@@ -85,8 +83,7 @@ Vue3CCUIResolver({
 
 ### `prefix`
 
-模板组件名前缀。`@vaebe/ccui` 所有组件在源码里注册为 `name: 'C<Name>'`，所以默认是 `'C'`。
-仅在你用自定义 installer 把组件以另一个前缀注册时才需要改。
+默认只解析以 `C` 开头的完整注册名。
 
 ### `exclude`
 
@@ -111,11 +108,9 @@ monorepo 内做了 re-export、或者你自定义了 CSS bundle 文件名时使�
 
 ## 支持的组件列表
 
-`message` / `notification` / `util` 为命令式或工具入口，不是模板组件，不在此列。当前 resolver 映射与 `src/components.ts` 一致：
+通过包导出的 `componentNames` 获取模板名称列表。`componentMap` 可以按完整注册名查询所属包、公开导出和样式目录。例子包括基础包的 `Button`、`Header`、`Panel`。
 
-`Affix · Alert · Anchor · AutoComplete · Avatar · BackTop · Badge · BadgeRibbon · BorderBeam · Breadcrumb · BreadcrumbItem · Button · Button3d · ButtonGroup · Calendar · Card · CardMeta · Carousel · Cascader · CheckBox · CheckableTag · CheckableTagGroup · Col · Collapse · CollapseItem · ColorPicker · ConfigProvider · DatePicker · Descriptions · DescriptionsItem · Divider · Drawer · Dropdown · Empty · Flex · FloatButton · Form · FormItem · FormList · FormProvider · Icon · Image · ImagePreview · Input · InputNumber · InputOtp · InputSearch · Layout · LayoutContent · LayoutFooter · LayoutHeader · LayoutSider · Masonry · Mentions · Menu · Modal · Pagination · Popconfirm · Popover · Progress · Radio · RadioGroup · RangePicker · Rate · Result · Row · Segmented · Select · Skeleton · SkeletonNode · Slider · Space · SpaceCompact · Spin · Splitter · SplitterPanel · Steps · Switch · Tab · Table · TableColumn · TableColumnGroup · TableSummary · Tabs · Tag · Textarea · TimePicker · TimeRangePicker · Timeline · TimelineItem · Tooltip · Transfer · Tree · TreeSelect · Typography · TypographyLink · TypographyParagraph · TypographyText · TypographyTitle · Upload · Watermark`
-
-不包含 `message` / `notification` —— 它们是命令式 API，不在模板里使用。直接 `import { message, notification } from '@vaebe/ccui'` 即可，按需引入由 ESM tree-shaking 直接处理。
+命令式入口使用 `import { Message, Notification } from '@vaebe/ccui'`。仅全局注册的 `CheckBoxGroup` 随 CheckBox 插件安装。
 
 ## License
 

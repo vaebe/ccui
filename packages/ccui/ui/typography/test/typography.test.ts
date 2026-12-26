@@ -121,3 +121,15 @@ describe('typography', () => {
     expect(wrapper.attributes('title')).toBe('Keep this native hint')
   })
 })
+
+it('keeps disabled text links out of navigation and editing', async () => {
+  const link = mount(Link, {
+    props: { disabled: true, href: '/settings', copyable: true, editable: { triggerType: ['text', 'icon'] } },
+    slots: { default: 'Settings' },
+  })
+  expect(link.attributes('aria-disabled')).toBe('true')
+  expect(link.attributes('href')).toBeUndefined()
+  expect(link.find('[role="button"]').exists()).toBe(false)
+  await link.trigger('click')
+  expect(link.find('textarea').exists()).toBe(false)
+})

@@ -1,10 +1,11 @@
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { VNode } from 'vue'
 import type { ModalClosableObject, ModalProps } from './modal-types'
 import { Icon as IconifyIcon } from '@iconify/vue'
 import { computed, defineComponent, nextTick, onBeforeUnmount, ref, Teleport, Transition, watch } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { activateOverlay, canUseDom, lockBodyScroll } from '../../shared/utils/overlay'
+import { activateOverlay, lockBodyScroll, restoreOverlayFocus } from '../../shared/utils/overlay'
 import { modalProps } from './modal-types'
 import './modal.scss'
 
@@ -20,9 +21,10 @@ let modalIdCounter = 0
 
 export default defineComponent({
   name: 'CModal',
+  inheritAttrs: false,
   props: modalProps,
   emits: ['update:visible', 'ok', 'cancel', 'close', 'open', 'opened', 'closed', 'after-open-change'],
-  setup(props: ModalProps, { emit, slots }) {
+  setup(props: ModalProps, { emit, slots, attrs }) {
     const ns = useNamespace('modal')
     const cfg = useConfig()
     const modalUid = ++modalIdCounter
@@ -123,11 +125,8 @@ export default defineComponent({
         rendered.value = false
       }
       // 焦点还给触发节点
-      if (canUseDom() && props.focusTriggerAfterClose && trigger.value && document.body.contains(trigger.value)) {
-        try {
-          trigger.value.focus({ preventScroll: true })
-        } catch {}
-      }
+      if (props.focusTriggerAfterClose) restoreOverlayFocus(trigger.value)
+      trigger.value = null
       emit('closed')
     }
 
@@ -135,7 +134,7 @@ export default defineComponent({
     const renderCloseIcon = (): VNode => {
       if (slots['close-icon']) return <>{slots['close-icon']()}</>
       const icon = closableObj.value?.closeIcon
-      if (!icon) return <span>×</span>
+      if (!icon) return <Close aria-hidden="true" />
       if (typeof icon === 'string') {
         return isIconifyName(icon) ? <IconifyIcon icon={icon} /> : <i class={icon}></i>
       }
@@ -145,7 +144,7 @@ export default defineComponent({
     const renderFooter = (): VNode | null => {
       if (footerIsHidden.value) return null
 
-      const footerClass = [ns.e('footer'), props.classNames?.footer]
+      const footerClass = [ns.e('footer'), props.classNames?.footer, props.ui?.footer]
       const footerStyle = props.styles?.footer
 
       if (slots.footer) {
@@ -206,7 +205,16 @@ export default defineComponent({
 
       const dialog = (
         <div
-          class={[ns.b(), props.centered && ns.m('centered'), props.wrapClassName, props.classNames?.root]}
+          {...cfg.scopeAttrs}
+          {...attrs}
+          data-unstyled={props.unstyled || undefined}
+          class={[
+            ns.b(),
+            props.centered && ns.m('centered'),
+            props.wrapClassName,
+            props.classNames?.root,
+            props.ui?.root,
+          ]}
           style={[wrapStyle, props.styles?.root] as any}
           aria-modal={isOpen.value ? 'true' : undefined}
           role={isOpen.value ? 'dialog' : undefined}
@@ -216,13 +224,17 @@ export default defineComponent({
         >
           <Transition name={maskTransition}>
             {props.mask && isOpen.value && (
-              <div class={[ns.e('mask'), props.classNames?.mask]} style={props.styles?.mask} onClick={onMaskClick} />
+              <div
+                class={[ns.e('mask'), props.classNames?.mask, props.ui?.mask]}
+                style={props.styles?.mask}
+                onClick={onMaskClick}
+              />
             )}
           </Transition>
           <Transition name={zoomTransition} onAfterEnter={onAfterEnter} onAfterLeave={onAfterLeave}>
             {isOpen.value && (
               <div
-                class={[ns.e('wrap'), props.classNames?.wrap]}
+                class={[ns.e('wrap'), !props.mask && ns.em('wrap', 'maskless'), props.classNames?.wrap, props.ui?.wrap]}
                 style={props.styles?.wrap}
                 onClick={(e: MouseEvent) => {
                   if (e.target === e.currentTarget && props.maskClosable && !props.mask) {
@@ -230,11 +242,11 @@ export default defineComponent({
                   }
                 }}
               >
-                <div ref={contentRef} class={ns.e('content')} style={dialogStyle} tabindex={-1}>
+                <div ref={contentRef} class={[ns.e('content'), props.ui?.content]} style={dialogStyle} tabindex={-1}>
                   {closableEnabled.value && (
                     <button
                       type="button"
-                      class={[ns.e('close'), closeDisabled.value && ns.is('disabled')]}
+                      class={[ns.e('close'), props.ui?.close, closeDisabled.value && ns.is('disabled')]}
                       aria-label={closeAriaLabel.value}
                       disabled={closeDisabled.value}
                       onClick={close}
@@ -243,13 +255,20 @@ export default defineComponent({
                     </button>
                   )}
                   {(props.title || slots.title) && (
-                    <div class={[ns.e('header'), props.classNames?.header]} style={props.styles?.header}>
+                    <div
+                      class={[ns.e('header'), props.classNames?.header, props.ui?.header]}
+                      style={props.styles?.header}
+                    >
                       <div class={ns.e('title')} id={titleId}>
                         {slots.title ? slots.title() : props.title}
                       </div>
                     </div>
                   )}
-                  <div class={[ns.e('body'), props.classNames?.body]} id={bodyId} style={props.styles?.body}>
+                  <div
+                    class={[ns.e('body'), props.classNames?.body, props.ui?.body]}
+                    id={bodyId}
+                    style={props.styles?.body}
+                  >
                     {slots.default?.()}
                   </div>
                   {renderFooter()}

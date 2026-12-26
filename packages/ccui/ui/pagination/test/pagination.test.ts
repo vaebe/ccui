@@ -251,3 +251,20 @@ describe('pagination', () => {
     expect(inactive.attributes('aria-current')).toBeUndefined()
   })
 })
+
+it('keeps named keyboard controls and page events with custom styles', async () => {
+  const wrapper = mount(Pagination, {
+    props: {
+      total: 50,
+      showQuickJumper: true,
+      showSizeChanger: true,
+      unstyled: true,
+      ui: { root: 'pages', item: 'page' },
+    },
+  })
+  expect(wrapper.get('.pages').attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.get('select').attributes('aria-label')).toBe('条/页')
+  expect(wrapper.get('input').attributes('aria-label')).toBe('跳至')
+  await wrapper.findAll('.page')[1].trigger('keydown', { key: 'Enter' })
+  expect(wrapper.emitted('change')).toEqual([[2, 10]])
+})

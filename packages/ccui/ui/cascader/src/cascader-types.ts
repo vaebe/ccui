@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -18,7 +19,7 @@ export type CascaderRawValue = string | number
 export type CascaderValuePath = CascaderRawValue[]
 export type CascaderModelValue = CascaderValuePath | CascaderValuePath[] | null
 export type CascaderExpandTrigger = 'click' | 'hover'
-export type CascaderSize = 'large' | 'default' | 'small'
+export type CascaderSize = ControlSize | 'large' | 'default' | 'small'
 export type CascaderStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type CascaderPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type GetPopupContainer = (triggerNode: HTMLElement | null) => HTMLElement | null
@@ -67,6 +68,7 @@ export interface CascaderShowSearchConfig {
 }
 
 export const cascaderProps = {
+  ...uiProps<'input' | 'popup' | 'option'>(),
   modelValue: {
     type: Array as unknown as PropType<CascaderModelValue>,
     default: undefined,
@@ -176,7 +178,7 @@ export const cascaderProps = {
    */
   expandIcon: {
     type: [String, Object] as PropType<string | VNode>,
-    default: '›',
+    default: undefined,
   },
   /**
    * 自定义清除图标。接 string（Iconify name / CSS class）或 VNode；

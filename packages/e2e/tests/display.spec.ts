@@ -176,13 +176,13 @@ test('[Empty] supplies a decorative default illustration', async ({ page }) => {
 })
 
 test('[Flex] applies flex layout and requested justification', async ({ page }) => {
-  const flex = page.locator('.ccui-flex')
+  const flex = page.getByTestId('display-layout').locator('.ccui-flex')
   await expect(flex).toHaveCSS('display', 'flex')
   await expect(flex).toHaveCSS('justify-content', 'space-between')
 })
 
 test('[Flex] applies numeric gap geometry', async ({ page }) => {
-  await expect(page.locator('.ccui-flex')).toHaveCSS('gap', '12px')
+  await expect(page.getByTestId('display-layout').locator('.ccui-flex')).toHaveCSS('gap', '12px')
 })
 
 test('[Row] renders both provided grid columns', async ({ page }) => {
@@ -234,7 +234,7 @@ test('[Header] remains inside the outer Layout', async ({ page }) => {
 })
 
 test('[Content] renders a semantic main element', async ({ page }) => {
-  await expect(page.locator('main.ccui-layout-content')).toHaveText('Page content')
+  await expect(page.getByTestId('display-layout').locator('main.ccui-layout-content')).toHaveText('Page content')
 })
 
 test('[Content] occupies the nested content branch', async ({ page }) => {
@@ -256,7 +256,10 @@ test('[Sider] uses configured expanded width and expansion ARIA', async ({ page 
 })
 
 test('[Sider] keeps default dark content readable', async ({ page }) => {
-  await expect(page.locator('aside.ccui-layout-sider')).toHaveCSS('color', 'rgba(255, 255, 255, 0.85)')
+  const sider = page.locator('aside.ccui-layout-sider')
+  await expect(sider).toHaveClass(/sider--dark/)
+  await sider.evaluate((el) => el.style.setProperty('--ccui-on-primary', 'rgb(250, 245, 240)'))
+  await expect(sider).toHaveCSS('color', 'rgb(250, 245, 240)')
 })
 
 test('[Sider] preserves controlled state at a narrow responsive breakpoint', async ({ page }) => {
@@ -370,14 +373,14 @@ test('[Steps] stacks navigation items without title overlap on narrow screens', 
 })
 
 test('[Tag] applies success and outlined state classes', async ({ page }) => {
-  const tag = page.locator('.ccui-tag')
+  const tag = page.locator('.ccui-tag').filter({ hasText: 'Stable' })
   await expect(tag).toHaveClass(/success/)
   await expect(tag).toHaveClass(/outlined/)
 })
 
 test('[Tag] emits close and allows its controlled removal', async ({ page }) => {
   await page.locator('.ccui-tag__close').click()
-  await expect(page.locator('.ccui-tag')).toHaveCount(0)
+  await expect(page.locator('.ccui-tag').filter({ hasText: 'Stable' })).toHaveCount(0)
 })
 
 test('[Timeline] renders a timeline root containing all entries', async ({ page }) => {
@@ -424,7 +427,9 @@ test('[Text] uses an inline span host', async ({ page }) => {
 })
 
 test('[Paragraph] renders the paragraph variant host', async ({ page }) => {
-  await expect(page.locator('div.ccui-typography--paragraph')).toContainText('const answer = 42')
+  await expect(page.getByTestId('display-typography').locator('div.ccui-typography--paragraph')).toContainText(
+    'const answer = 42',
+  )
 })
 
 test('[Paragraph] wraps content in code decoration', async ({ page }) => {
@@ -449,4 +454,59 @@ test('[Watermark] repairs its overlay after external DOM removal', async ({ page
   const fixture = page.getByTestId('display-watermark')
   await fixture.locator('[data-ccui-watermark="1"]').evaluate((element) => element.remove())
   await expect(fixture.locator('[data-ccui-watermark="1"]')).toHaveCount(1)
+})
+
+test('[Splitter,Panel] percentage panes survive dragging and viewport changes', async ({ page }) => {
+  const reading = page.getByTestId('reading-layout')
+  const left = reading.locator('.left-pane')
+  await expect(left).toHaveCSS('width', '180px', { timeout: 2000 })
+  const separator = reading.getByRole('separator')
+  await separator.scrollIntoViewIfNeeded()
+  const handle = (await separator.boundingBox())!
+  await page.mouse.move(handle.x, handle.y + 30)
+  await page.mouse.down()
+  await page.mouse.move(handle.x + 220, handle.y + 30)
+  await page.mouse.up()
+  await expect(left).toHaveCSS('width', '300px')
+  await page.setViewportSize({ width: 400, height: 720 })
+  await expect(left).toHaveCSS('width', '160px')
+  const actions = (await reading.getByText('Actions', { exact: true }).boundingBox())!
+  const history = (await reading.getByText('History').boundingBox())!
+  expect(history.y - actions.y - actions.height).toBeCloseTo(8)
+  await reading.getByRole('button', { name: '展开' }).click({ timeout: 2000 })
+  await expect(reading.getByRole('button', { name: '收起' })).toBeVisible()
+  expect(await reading.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+})
+
+test('[Spin] keeps the loading tip readable with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const status = page.getByRole('status', { name: 'Loading preview' })
+  await expect(status.getByText('Loading preview')).toBeVisible()
+  await expect(status.locator('.ccui-spin__dot')).toHaveCSS('animation-iteration-count', '1')
+  await expect(page.locator('.ccui-skeleton__title')).toHaveCSS('animation-name', 'none')
+})
+
+test('[Card] local theme and unstyled mode apply independently of body customization', async ({ page }) => {
+  const card = page.locator('.ccui-card')
+  await expect(card).toHaveCSS('color', 'rgb(237, 237, 171)')
+  await expect(card).toHaveCSS('border-top-width', '1px')
+  await page.getByRole('button', { name: 'Toggle card style' }).click()
+  await expect(card).toHaveCSS('border-top-width', '0px')
+  await expect(card).toHaveCSS('box-shadow', 'none')
+  await expect(card.locator('.release-body')).toHaveCSS('padding-top', '0px')
+})
+
+test('[Tag] [Badge] processing pulses respect system and provider motion preferences', async ({ page }) => {
+  const pulses = () =>
+    page.evaluate(() => [
+      getComputedStyle(document.querySelector('.ccui-tag--processing')!, '::before').animationName,
+      getComputedStyle(document.querySelector('.ccui-badge__status-dot--processing')!, '::after').animationName,
+    ])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  expect(await pulses()).toEqual(['ccui-tag-processing-pulse', 'ccuiBadgeProcessing'])
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect.soft(await pulses()).toEqual(['none', 'none'])
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.getByText('Disable motion').click()
+  expect(await pulses()).toEqual(['none', 'none'])
 })

@@ -2,6 +2,7 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
+import { ConfigProvider } from '../../config-provider'
 import { TreeSelect } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { Form, FormItem } from '../../form'
@@ -744,4 +745,20 @@ describe('XL-4 ARIA combobox / dialog', () => {
     expect(wrapper.emitted('blur')).toHaveLength(1)
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
+})
+
+it('挂到 body 的树面板继承主题和自定义样式', async () => {
+  const wrapper = mount(ConfigProvider, {
+    props: { theme: { palette: 'clay', mode: 'dark' } },
+    slots: {
+      default: () => h(TreeSelect, { treeData, popupAppendToBody: true, unstyled: true, ui: { popup: 'folders' } }),
+    },
+    attachTo: document.body,
+  })
+  wrappers.push(wrapper)
+  await openPanel(wrapper)
+  const popup = document.body.querySelector('.folders')
+  expect(popup?.getAttribute('data-palette')).toBe('clay')
+  expect(popup?.getAttribute('data-mode')).toBe('dark')
+  expect(popup?.querySelector('[role="tree"]')?.hasAttribute('data-unstyled')).toBe(true)
 })

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import fs from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
@@ -9,6 +10,7 @@ const docsRoot = path.resolve(__dirname, '..')
 const componentsDir = path.join(docsRoot, 'components')
 const outDir = path.join(docsRoot, 'public')
 
+const prefix = manifest.prefix.toLowerCase()
 const SITE_URL = 'https://vaebe.github.io/ccui'
 
 function readMd(file) {
@@ -73,7 +75,7 @@ function collectComponents() {
 function buildIndex(items) {
   const intro = `# @vaebe/ccui
 
-> Vue 3 + TypeScript 组件库，视觉对齐 Ant Design v6.3.7。83+ 组件、SeedToken/MapToken 双层主题、内置 zhCN/enUS/jaJP/koKR i18n、暗色模式、可访问性审计。所有组件统一以 \`c-\` 前缀使用（例如 \`<c-button>\`）。
+> Vue 3 + TypeScript 组件库，视觉对齐 Ant Design v6.3.7。83+ 组件、SeedToken/MapToken 双层主题、内置 zhCN/enUS/jaJP/koKR i18n、暗色模式、可访问性审计。所有组件统一以 \`${prefix}-\` 前缀使用（例如 \`<${prefix}-button>\`）。
 
 本文件遵循 [llms.txt](https://llmstxt.org) 规范，便于 AI agent / IDE 内 Copilot 检索 ccui 的组件能力。完整文档见同目录的 \`llms-full.txt\`。
 
@@ -111,8 +113,8 @@ function buildFull(items) {
 
 约定：
 
-- 所有组件以 \`c-\` 前缀使用，如 \`<c-button>\`、\`<c-form-item>\`。
-- 命令式组件（Message / Notification / Modal）通过 \`useMessage()\` / \`useNotification()\` / \`useModal()\` 等 hook 在 setup 中调用。
+- 所有组件以 \`${prefix}-\` 前缀使用，如 \`<${prefix}-button>\`、\`<${prefix}-form-item>\`。
+- 命令式组件（${manifest.prefix}Message / ${manifest.prefix}Notification / ${manifest.prefix}Modal）通过 \`useMessage()\` / \`useNotification()\` / \`useModal()\` 等 hook 在 setup 中调用。
 - 完整引入：\`app.use(ccui)\`；按需引入推荐配合 \`@vaebe/unplugin-vue-components-ccui\` 的 \`Vue3CCUIResolver()\`。
 
 ---

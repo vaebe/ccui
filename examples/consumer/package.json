@@ -2,12 +2,13 @@
   "name": "consumer-fixture",
   "version": "0.0.0",
   "private": true,
-  "description": "End-to-end consumer fixture for @vaebe/ccui — exercises the three published consumption paths (main + tree-shake, subpath, unplugin resolver auto-import).",
+  "description": "CCUI full registration, named imports, subpaths and automatic imports",
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "vite",
-    "preview": "vite preview"
+    "build": "vp build --config vite.workspace.ts",
+    "dev": "vp dev --config vite.workspace.ts",
+    "preview": "vp preview",
+    "verify": "node pack.mjs"
   },
   "dependencies": {
     "@vaebe/ccui": "workspace:*",

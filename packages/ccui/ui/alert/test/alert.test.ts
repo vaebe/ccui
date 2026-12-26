@@ -38,7 +38,7 @@ describe('alert', () => {
       slots: { default: '<ul><li>error detail</li></ul>' },
     })
     expect(wrapper.find('li').text()).toBe('error detail')
-    expect(wrapper.findAll('svg').every((icon) => icon.attributes('aria-hidden') === 'true')).toBe(true)
+    expect(wrapper.findAll('svg').every((icon) => icon.element.closest('[aria-hidden="true"]'))).toBe(true)
   })
 
   it('forwards ordinary root attributes without replacing the alert role', () => {

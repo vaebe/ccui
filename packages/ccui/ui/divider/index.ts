@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Divider from './src/divider'
 
 Divider.install = function (app: App): void {
-  app.component(Divider.name!, Divider)
+  register(app, Divider)
 }
 
 export { Divider }
@@ -13,6 +14,6 @@ export default {
   category: '布局',
   status: '100%',
   install(app: App): void {
-    app.component(Divider.name!, Divider)
+    register(app, Divider)
   },
 }

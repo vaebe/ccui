@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [vue(), vueJsx()],
   resolve: {
     alias: {
+      '@vaebe/ccui': fileURLToPath(new URL('../ccui/ui/vue-ccui.ts', import.meta.url)),
       '@ccui': fileURLToPath(new URL('../ccui/ui', import.meta.url)),
     },
   },

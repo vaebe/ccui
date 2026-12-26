@@ -1,12 +1,14 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 /** 空字符串表示不添加色型 modifier，使用默认灰色 3D 基态。 */
 export type Button3DType = '' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info'
 /** 空字符串表示不添加尺寸 modifier，使用组件默认高度与字号。 */
-export type Button3DSizeType = '' | 'large' | 'default' | 'small'
+export type Button3DSizeType = ControlSize | '' | 'large' | 'default' | 'small'
 export type Button3DNativeType = 'button' | 'submit' | 'reset'
 
 export const button3dProps = {
+  ...uiProps<'front' | 'edge' | 'shadow' | 'loadingIcon'>(),
   size: {
     type: String as PropType<Button3DSizeType>,
     default: '',

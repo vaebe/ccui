@@ -10,6 +10,7 @@ import { Button, ButtonGroup } from '@ccui/button'
 import { Button3d } from '@ccui/button-3d'
 import { Card } from '@ccui/card'
 import { CardMeta } from '@ccui/card-meta'
+import { ConfigProvider } from '@ccui/config-provider'
 import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
 import { Divider } from '@ccui/divider'
 import { Empty } from '@ccui/empty'
@@ -21,6 +22,7 @@ import { Progress } from '@ccui/progress'
 import { Result } from '@ccui/result'
 import { Skeleton } from '@ccui/skeleton'
 import { SkeletonNode } from '@ccui/skeleton-node'
+import { Panel, Splitter } from '@ccui/splitter'
 import { Space } from '@ccui/space'
 import { SpaceCompact } from '@ccui/space-compact'
 import { Spin } from '@ccui/spin'
@@ -30,12 +32,14 @@ import { Timeline, TimelineItem } from '@ccui/timeline'
 import { Link, Paragraph, Text, Title, Typography } from '@ccui/typography'
 import { Watermark } from '@ccui/watermark'
 
+const plainCard = ref(false)
 const buttonClicks = ref(0)
 const alertCloses = ref(0)
 const currentStep = ref(1)
 const iconClicks = ref(0)
 const siderCollapsed = ref(false)
 const tagClosed = ref(false)
+const motion = ref(true)
 
 /** 直接修改祖先 class，确保 BorderBeam 只能通过真实 border-box 变化感知边框更新。 */
 function widenBorderBeamHost(): void {
@@ -63,6 +67,11 @@ function widenBorderBeamHost(): void {
     <section data-testid="display-identity">
       <Avatar name="Ada Lovelace" :width="48" :height="48" />
       <Badge :count="120"><span>Inbox</span></Badge>
+      <button @click="motion = false">Disable motion</button>
+      <ConfigProvider :motion="motion">
+        <Tag color="processing">Processing</Tag>
+        <Badge status="processing" />
+      </ConfigProvider>
       <BadgeRibbon text="Featured" placement="end"><div>Ribbon content</div></BadgeRibbon>
       <BorderBeam color="#1677ff"><div>Beam content</div></BorderBeam>
       <BorderBeam as-child :count="3" border-width="2px">
@@ -117,9 +126,12 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-content">
-      <Card header="Release notes">
-        <CardMeta title="Version 2" description="A stable release" />
-      </Card>
+      <button type="button" @click="plainCard = !plainCard">Toggle card style</button>
+      <ConfigProvider :theme="{ mode: 'dark', token: { text: '#ededab' } }">
+        <Card header="Release notes" :unstyled="plainCard" :ui="{ body: 'release-body' }">
+          <CardMeta title="Version 2" description="A stable release" />
+        </Card>
+      </ConfigProvider>
       <Descriptions title="User profile" bordered :column="2">
         <DescriptionsItem label="Name">Grace Hopper</DescriptionsItem>
         <DescriptionsItem label="Role">Admiral</DescriptionsItem>
@@ -144,6 +156,20 @@ function widenBorderBeamHost(): void {
       <Space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></Space>
       <SpaceCompact><Button>Compact A</Button><Button>Compact B</Button></SpaceCompact>
       <output data-testid="sider-collapsed">{{ siderCollapsed }}</output>
+    </section>
+
+    <section data-testid="reading-layout" style="width: min(600px, 80vw); padding: 0; border: 0">
+      <Splitter style="height: 180px">
+        <Panel default-size="30%" min="20%" max="50%" :ui="{ root: 'left-pane' }">Notes</Panel>
+        <Panel>
+          <Content>
+            <Flex wrap :gap="8"
+              ><span style="width: 100px">Actions</span><span style="width: 100px">History</span></Flex
+            >
+            <Paragraph :ellipsis="{ rows: 2, expandable: true }">{{ 'longword'.repeat(50) }}</Paragraph>
+          </Content>
+        </Panel>
+      </Splitter>
     </section>
 
     <section data-testid="display-loading">

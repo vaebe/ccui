@@ -1,82 +1,125 @@
+@use '../../shared/styles/picker';
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-calendar {
+  box-sizing: border-box;
   width: 100%;
-  background: $ccui-base-bg;
+
+  @include picker.styled {
+    padding: 12px;
+    border: 1px solid var(--ccui-border-subtle);
+    border-radius: var(--ccui-radius-overlay);
+    background: var(--ccui-bg);
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__header,
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
 
   &__header {
-    display: flex;
-    align-content: center;
+    flex-wrap: wrap;
     justify-content: space-between;
-    padding: 5px;
-    border: 1px solid $ccui-form-control-line;
-    border-bottom: none;
-
-    button {
-      margin-left: 10px;
+    @include picker.styled {
+      padding: 4px 4px 12px;
+      font-size: var(--ccui-font-lg);
+      font-weight: 600;
     }
   }
 
-  .current-month {
-    color: $ccui-text;
-  }
-
-  &__day-box {
-    width: 100%;
-
-    &--day {
-      width: calc(100% / 7);
-      height: 85px;
-      padding: 8px;
-      font-weight: 400;
-      color: $ccui-text-weak;
-      cursor: default;
-      border-bottom: 1px solid $ccui-form-control-line;
-      border-left: 1px solid $ccui-form-control-line;
-    }
-
-    &--day:nth-of-type(7n) {
-      margin-right: 0;
-      border-right: 1px solid $ccui-form-control-line;
-    }
-
-    &--day:hover {
-      color: $ccui-list-item-active-text;
-      background: $ccui-list-item-active-hover-bg;
-    }
-
-    &--day.is-disabled {
-      color: $ccui-color-text-disabled;
-      cursor: not-allowed;
-      background: transparent;
-    }
-
-    .current-date {
-      color: $ccui-list-item-active-text;
-      background: $ccui-list-item-active-bg;
-    }
-  }
-
+  &__week,
   &__day-row {
-    display: flex;
-    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: center;
+    text-align: center;
   }
 
   &__week {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    width: 100%;
-    border: 1px solid $ccui-form-control-line;
+    height: 32px;
+    @include picker.styled {
+      color: var(--ccui-text-secondary);
+      font-size: var(--ccui-font-sm);
+    }
+  }
 
-    &--item {
-      padding: 8px;
-      width: calc(100% / 7);
-      height: 40px;
-      text-align: center;
-      color: $ccui-text-weak;
-      font-weight: 400;
+  &__day-box--day {
+    @include control.focus-ring;
+    display: grid;
+    place-items: center;
+    height: 52px;
+    cursor: pointer;
+
+    &.is-disabled {
       cursor: default;
+    }
+
+    @include picker.styled {
+      border-radius: var(--ccui-radius-control);
+      &:not(.current-month) {
+        color: var(--ccui-text-muted);
+      }
+    }
+  }
+
+  &__day-box[aria-readonly='false'] &__day-box--day.is-disabled {
+    cursor: not-allowed;
+    @include picker.styled {
+      color: var(--ccui-text-disabled);
+    }
+  }
+
+  &__number {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: min(32px, 100%);
+    aspect-ratio: 1;
+    @include picker.styled {
+      border-radius: 50%;
+    }
+  }
+
+  &__day-box--day:not(.is-disabled, .current-date):hover > &__number {
+    @include picker.styled {
+      background: var(--ccui-hover);
+    }
+  }
+
+  &__day-box--day[aria-current='date']:not(.current-date) > &__number {
+    @include picker.styled {
+      box-shadow: inset 0 0 0 1px var(--ccui-primary);
+    }
+  }
+
+  .current-date > &__number {
+    @include picker.styled {
+      background: var(--ccui-primary);
+      color: var(--ccui-on-primary);
+      font-weight: 600;
+    }
+  }
+
+  &__day-box--custom &__day-box--day {
+    box-sizing: border-box;
+    display: block;
+    height: 85px;
+    padding: 6px;
+    text-align: start;
+    @include picker.styled {
+      &:not(.is-disabled, .current-date):hover {
+        background: var(--ccui-hover);
+      }
+      &.current-date {
+        background: var(--ccui-selected);
+        box-shadow: inset 0 0 0 1px var(--ccui-primary);
+      }
     }
   }
 }

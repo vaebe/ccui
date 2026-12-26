@@ -1,6 +1,6 @@
 import type { BackTopProps } from './float-button-types'
 import { computed, defineComponent, mergeProps, onBeforeUnmount, onMounted, ref, Transition, watch } from 'vue'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { ArrowUp } from '@vaebe/ccui-icons/icons/arrow-up'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { backTopProps } from './float-button-types'
 import './float-button.scss'
@@ -119,25 +119,26 @@ export default defineComponent({
     return () => {
       // 交给 Vue 规范化外部字符串/数组/对象 class，内部 class 只声明一次，避免 attrs 展开后重复合并。
       const buttonAttrs = mergeProps(attrs, {
-        class: cls.value,
+        class: [cls.value, props.ui?.root],
+        'data-unstyled': props.unstyled || undefined,
         type: 'button',
         onClick,
         'aria-label': (attrs['aria-label'] as string | undefined) || 'Back to top',
       })
 
       return (
-        <Transition name={`${ns.b()}-fade`}>
+        <Transition css={!props.unstyled} name={`${ns.b()}-fade`}>
           {visible.value && (
             <button {...buttonAttrs}>
-              <span class={ns.e('body')}>
-                <span class={ns.e('content')}>
-                  <span class={ns.e('icon')}>
+              <span class={[ns.e('body'), props.ui?.body]}>
+                <span class={[ns.e('content'), props.ui?.content]}>
+                  <span class={[ns.e('icon'), props.ui?.icon]}>
                     {slots.default ? (
                       slots.default()
                     ) : props.icon ? (
                       <i class={props.icon} />
                     ) : (
-                      renderIconNode('mdi:arrow-up')
+                      <ArrowUp aria-hidden="true" />
                     )}
                   </span>
                 </span>

@@ -1,5 +1,7 @@
+import { useConfig } from '../../config-provider/src/config-provider'
+import { useFloatingLayer } from '../../shared/hooks/use-floating-layer'
 import type { PopoverProps } from './popover-types'
-import { arrow, autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
+import { arrow, flip, offset, shift, useFloating } from '@floating-ui/vue'
 import {
   cloneVNode,
   computed,
@@ -34,6 +36,7 @@ export default defineComponent({
     'after-leave',
   ],
   setup(props: PopoverProps, { emit, slots, expose }) {
+    const cfg = useConfig()
     const ns = useNamespace('popover')
     const popperId = `${ns.e('popper')}-${++popoverIdCounter}`
     const titleId = `${popperId}-title`
@@ -85,7 +88,7 @@ export default defineComponent({
       popperRef,
       {
         // 传响应式 placement，保证 placement prop 变化与 flip 翻转都能被 floating-ui 跟踪
-        placement: toRef(props, 'placement') as any,
+        placement: toRef(props, 'placement'),
         // 使用 computed 让 offset、箭头和溢出调整在运行时切换后重新生成中间件。
         middleware: computed(() => [
           props.align?.offset
@@ -94,7 +97,7 @@ export default defineComponent({
           ...(props.autoAdjustOverflow ? [flip()] : []),
           shift({ padding: 8 }),
           ...(props.showArrow ? [arrow({ element: arrowRef })] : []),
-        ]) as any,
+        ]),
       },
     )
 
@@ -134,7 +137,7 @@ export default defineComponent({
       }
     }
 
-    const doHide = () => {
+    const doHide = (immediate = false) => {
       clearTimers()
       const hidePopover = () => {
         emit('before-hide')
@@ -144,12 +147,21 @@ export default defineComponent({
         emit('update:visible', false)
         emit('hide')
       }
-      if (props.hideAfter > 0 && props.trigger !== 'click') {
+      if (!immediate && props.hideAfter > 0 && props.trigger !== 'click') {
         hideTimer.value = window.setTimeout(hidePopover, props.hideAfter)
       } else {
         hidePopover()
       }
     }
+
+    watch(
+      () => props.disabled,
+      (disabled) => {
+        if (!disabled) return
+        if (actualVisible.value) doHide(true)
+        else clearTimers()
+      },
+    )
 
     const doShow = () => {
       if (props.disabled) return
@@ -165,7 +177,7 @@ export default defineComponent({
           update()
           emit('show')
           // 设置自动关闭定时器
-          if (props.autoClose > 0) {
+          if (props.autoClose > 0 && popperRef.value && actualVisible.value) {
             autoCloseTimer.value = window.setTimeout(() => {
               doHide()
             }, props.autoClose)
@@ -209,11 +221,13 @@ export default defineComponent({
       }
     }
     const handleFocus = () => {
+      if (isRestoring()) return
       if (props.trigger === 'focus') {
         doShow()
       }
     }
-    const handleBlur = () => {
+    const handleBlur = (event: FocusEvent) => {
+      if (event.relatedTarget instanceof Node && popperRef.value?.contains(event.relatedTarget)) return
       if (props.trigger === 'focus') {
         doHide()
       }
@@ -254,29 +268,20 @@ export default defineComponent({
     const rootClass = computed(() => {
       return [ns.b(), props.disabled ? ns.m('disabled') : ''].filter(Boolean).join(' ')
     })
-    const onDocumentMouseDown = (e: MouseEvent) => {
-      if (!actualVisible.value) return
-      if (props.trigger === 'manual') return
-      if (!props.hideOnClickOutside) return
-      const rawTarget = e.target as any
-      const target: Node | null = rawTarget instanceof Node ? rawTarget : null
-      const triggerElement = props.virtualTriggering && props.virtualRef ? props.virtualRef : triggerRef.value
-      const inTrigger = !!(target && triggerElement && triggerElement.contains(target))
-      const inPopper = !!(target && popperRef.value && popperRef.value.contains(target))
-      if (!inTrigger && !inPopper) {
-        doHide()
-      }
-    }
-    const onDocumentKeydown = (e: KeyboardEvent) => {
-      if (!actualVisible.value) return
-      if (props.trigger === 'manual') return
-      if (!props.closeOnEsc) return
-      if (e.key === 'Escape') {
-        doHide()
-      }
-    }
-
-    let cleanup: (() => void) | undefined
+    const { isRestoring } = useFloatingLayer({
+      open: actualVisible,
+      trigger: actualTriggerRef,
+      panel: popperRef,
+      update,
+      onOutside: () => {
+        if (props.trigger !== 'manual' && props.hideOnClickOutside) doHide()
+      },
+      onEscape: (event) => {
+        if (props.trigger === 'manual' || !props.closeOnEsc) return
+        event.preventDefault()
+        doHide(true)
+      },
+    })
 
     // 虚拟触发：把触发事件绑定到外部 virtualRef 元素上
     // boundVirtualEl 记录实际绑定的元素，确保 virtualRef 变化时能从正确的节点上解绑
@@ -306,21 +311,7 @@ export default defineComponent({
       boundVirtualEl = undefined
     }
 
-    onMounted(() => {
-      // 虚拟触发模式下，把触发事件绑定到外部元素
-      bindVirtualTriggerEvents()
-      // 初始化时如果 visible 为 true，确保显示并监听文档级事件
-      if (props.visible) {
-        void nextTick(() => {
-          const triggerElement = actualTriggerRef.value
-          if (triggerElement && popperRef.value) {
-            cleanup = autoUpdate(triggerElement, popperRef.value, update)
-          }
-          window.addEventListener('mousedown', onDocumentMouseDown, true)
-          window.addEventListener('keydown', onDocumentKeydown, true)
-        })
-      }
-    })
+    onMounted(bindVirtualTriggerEvents)
     // virtualRef / virtualTriggering 变化时，先从旧元素解绑再绑定到新元素
     watch(
       () => [props.virtualTriggering, props.virtualRef] as const,
@@ -331,44 +322,21 @@ export default defineComponent({
     )
     onUnmounted(() => {
       clearTimers()
-      cleanup?.()
-      window.removeEventListener('mousedown', onDocumentMouseDown, true)
-      window.removeEventListener('keydown', onDocumentKeydown, true)
-
-      // 清理虚拟触发元素的事件监听
       unbindVirtualTriggerEvents()
     })
-    watch(externalOpen, (newVal) => {
-      if (isControlled.value) {
-        const boolVal = Boolean(newVal)
-        if (boolVal !== visible.value) {
-          visible.value = boolVal
-          if (boolVal) {
-            void nextTick(() => update())
-          }
-        }
-      }
-    })
-    watch(actualVisible, (newVal) => {
-      if (newVal) {
-        const triggerElement = actualTriggerRef.value
-        if (triggerElement && popperRef.value) {
-          cleanup?.()
-          cleanup = autoUpdate(triggerElement, popperRef.value, update)
-        }
-        window.addEventListener('mousedown', onDocumentMouseDown, true)
-        window.addEventListener('keydown', onDocumentKeydown, true)
-      } else {
-        cleanup?.()
-        window.removeEventListener('mousedown', onDocumentMouseDown, true)
-        window.removeEventListener('keydown', onDocumentKeydown, true)
-      }
-    })
+    watch(
+      actualVisible,
+      (open) => {
+        if (open) hasRendered.value = true
+        else clearTimers()
+      },
+      { immediate: true },
+    )
 
     const renderArrow = () => {
       if (!props.showArrow) return null
       const arrowClass = [ns.e('arrow'), ns.em('arrow', actualSide.value)].join(' ')
-      return <div ref={arrowRef} class={arrowClass} style={arrowStyles.value}></div>
+      return <div ref={arrowRef} class={[arrowClass, props.ui?.arrow]} style={arrowStyles.value}></div>
     }
 
     const renderHeader = () => {
@@ -376,7 +344,7 @@ export default defineComponent({
       const hasTitleProp = !!props.title
       if (!hasTitleSlot && !hasTitleProp) return null
       return (
-        <div class={ns.e('header')} id={titleId}>
+        <div class={[ns.e('header'), props.ui?.header]} id={titleId}>
           {slots.title ? slots.title() : props.title}
         </div>
       )
@@ -405,7 +373,7 @@ export default defineComponent({
       if (triggerNodes.length !== 1) return triggerNodes
 
       const triggerNode = triggerNodes[0]
-      const triggerProps: Record<string, any> = {
+      const triggerProps: Record<string, unknown> = {
         'aria-haspopup': props.ariaHasPopup,
         'aria-expanded': actualVisible.value ? 'true' : 'false',
       }
@@ -430,11 +398,11 @@ export default defineComponent({
 
     // 暴露方法
     expose({
-      hide: doHide,
+      hide: () => doHide(true),
     })
 
     return () => {
-      const triggerEvents: Record<string, any> = {}
+      const triggerEvents: Record<string, unknown> = {}
       if (!props.virtualTriggering) {
         if (props.trigger === 'hover') {
           triggerEvents.onMouseenter = handleMouseEnter
@@ -450,7 +418,10 @@ export default defineComponent({
       const popperContent = (
         <div
           ref={popperRef}
-          class={popperClass.value}
+          data-placement={placement.value}
+          {...cfg.scopeAttrs}
+          data-unstyled={props.unstyled || undefined}
+          class={[popperClass.value, props.ui?.popper]}
           role={props.role}
           id={popperId}
           aria-labelledby={hasTitle.value ? titleId : undefined}
@@ -462,12 +433,22 @@ export default defineComponent({
             display: actualVisible.value ? undefined : 'none',
             width: props.width ? (typeof props.width === 'number' ? `${props.width}px` : props.width) : undefined,
           }}
+          onFocusout={(event: FocusEvent) => {
+            if (
+              props.trigger === 'focus' &&
+              !isRestoring() &&
+              event.relatedTarget instanceof Node &&
+              !popperRef.value?.contains(event.relatedTarget) &&
+              !actualTriggerRef.value?.contains(event.relatedTarget)
+            )
+              doHide()
+          }}
           onMouseenter={handlePopperMouseEnter}
           onMouseleave={handlePopperMouseLeave}
         >
           {renderArrow()}
           {renderHeader()}
-          <div class={ns.e('content')}>{renderContent()}</div>
+          <div class={[ns.e('content'), props.ui?.content]}>{renderContent()}</div>
         </div>
       )
 
@@ -477,9 +458,9 @@ export default defineComponent({
       }
 
       return (
-        <div class={rootClass.value}>
+        <div class={[rootClass.value, props.ui?.root]} data-unstyled={props.unstyled || undefined}>
           {!props.virtualTriggering && (
-            <div ref={triggerRef} class={ns.e('trigger')} {...triggerEvents}>
+            <div ref={triggerRef} class={[ns.e('trigger'), props.ui?.trigger]} {...triggerEvents}>
               {renderTrigger()}
             </div>
           )}

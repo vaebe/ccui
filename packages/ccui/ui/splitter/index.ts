@@ -1,9 +1,10 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import { Panel, Splitter } from './src/splitter'
 
 ;(Splitter as any).install = function (app: App): void {
-  app.component((Splitter as any).name, Splitter)
-  app.component((Panel as any).name, Panel)
+  register(app, Splitter)
+  register(app, Panel)
 }
 
 export { Panel, Splitter }
@@ -13,7 +14,7 @@ export default {
   category: '布局',
   status: '100%',
   install(app: App): void {
-    app.component((Splitter as any).name, Splitter)
-    app.component((Panel as any).name, Panel)
+    register(app, Splitter)
+    register(app, Panel)
   },
 }

@@ -1,9 +1,11 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
 export type ImageFit = 'fill' | 'contain' | 'cover' | 'none' | 'scale-down'
 
 export const imageProps = {
+  ...uiProps<'image' | 'placeholder' | 'error' | 'previewMask' | 'toolbar' | 'previewImage'>(),
   src: {
     type: String,
     required: true,

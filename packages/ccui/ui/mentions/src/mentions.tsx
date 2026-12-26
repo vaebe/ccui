@@ -193,9 +193,7 @@ export default defineComponent({
       const next = `${before}${inserted}${after}`
       setValue(next)
       emit('select', opt.raw, match.prefix)
-      open.value = false
-      activeMatch.value = null
-      activeIndex.value = -1
+      closePopup()
       // 把光标定位到 inserted 末尾
       const newCursor = before.length + inserted.length
       nextTick(() => {
@@ -313,6 +311,7 @@ export default defineComponent({
     function renderOption(opt: NormalizedOption, index: number): VNode {
       const cls = [
         ns.e('option'),
+        props.ui?.option,
         index === activeIndex.value ? ns.is('active') : '',
         opt.disabled ? ns.is('disabled') : '',
       ]
@@ -352,8 +351,9 @@ export default defineComponent({
       }
       return (
         <div
+          data-unstyled={props.unstyled || undefined}
           id={popupId}
-          class={[ns.e('panel'), props.classNames?.popup]}
+          class={[ns.e('panel'), props.ui?.popup, props.classNames?.popup]}
           style={[popupStyle, props.styles?.popup] as any}
           role="listbox"
         >
@@ -382,15 +382,18 @@ export default defineComponent({
             props.readonly ? ns.is('readonly') : '',
             props.variant ? ns.m(`variant-${props.variant}`) : '',
             mergedStatus.value ? ns.m(`status-${mergedStatus.value}`) : '',
+            ns.m(props.size),
+            props.ui?.root,
             props.classNames?.root,
             rootClass,
           ]}
+          data-unstyled={props.unstyled || undefined}
           style={[props.styles?.root, rootStyle]}
         >
           <textarea
             {...nativeAttrs}
             ref={textareaRef}
-            class={[ns.e('textarea'), props.classNames?.textarea]}
+            class={[ns.e('textarea'), props.ui?.input, props.classNames?.textarea]}
             style={props.styles?.textarea}
             value={currentValue.value}
             rows={props.rows}

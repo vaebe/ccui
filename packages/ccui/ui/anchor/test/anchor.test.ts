@@ -23,6 +23,7 @@ const rectAt = (top: number): DOMRect =>
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   vi.useRealTimers()
   document.body.innerHTML = ''
 })
@@ -251,6 +252,9 @@ describe('anchor', () => {
     await wrapper.find('a').trigger('click')
 
     expect(scrollTo).toHaveBeenCalledWith({ top: 74, behavior: 'smooth' })
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    await wrapper.find('a').trigger('click')
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 74, behavior: 'instant' })
     expect(wrapper.find(ns.em('link-title', 'active')).exists()).toBe(true)
   })
 

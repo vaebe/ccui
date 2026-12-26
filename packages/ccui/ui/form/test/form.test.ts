@@ -1,7 +1,9 @@
+import type { FormListOperation, FormListField } from '../index'
 import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vite-plus/test'
-import { Icon as IconifyIcon } from '@iconify/vue'
+import { CheckCircle } from '@vaebe/ccui-icons/icons/check-circle'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import { defineComponent, h, nextTick, reactive, ref } from 'vue'
 import { Form, FormItem, FormList, FormProvider } from '../index'
 import { Input } from '../../input'
@@ -21,6 +23,26 @@ function getFormVm(wrapper: VueWrapper) {
 }
 
 describe('form', () => {
+  it('styles individual field parts and keeps validation active without default visuals', async () => {
+    const wrapper = mount(Form, {
+      props: { model: { name: '' }, ui: { root: 'custom-form' }, unstyled: true },
+      slots: {
+        default: () =>
+          h(FormItem, {
+            name: 'name',
+            label: 'Name',
+            required: true,
+            ui: { root: 'custom-item', label: 'custom-label', message: 'custom-error' },
+          }),
+      },
+    })
+    expect(await getFormVm(wrapper).validate()).toBe(false)
+    expect(wrapper.get('form.custom-form').attributes('data-unstyled')).toBeDefined()
+    expect(wrapper.get('.custom-item').attributes('data-unstyled')).toBeDefined()
+    expect(wrapper.get('.custom-label').text()).toBe('Name')
+    expect(wrapper.get('.custom-error').attributes('role')).toBe('alert')
+  })
+
   it('renders labels, required mark, and layout classes', () => {
     const wrapper = mount(Form, {
       props: {
@@ -766,6 +788,46 @@ describe('formList', () => {
     expect(wrapper.find(itemNs.e('message')).text()).toBe('Missing')
   })
 
+  it('keeps errors with their row and unregisters removed fields even with preserve disabled', async () => {
+    const model = reactive({ users: [{ name: 'Alice' }, { name: '' }] })
+    let operations!: FormListOperation
+    const wrapper = mount(Form, {
+      props: { model, preserve: false },
+      slots: {
+        default: () =>
+          h(
+            FormList,
+            { name: 'users' },
+            {
+              default: (fields: FormListField[], op: FormListOperation) => {
+                operations = op
+                return fields.map(({ key, name }) =>
+                  h(FormItem, {
+                    key,
+                    name: [name, 'name'],
+                    rules: { required: true, message: 'Missing' },
+                  }),
+                )
+              },
+            },
+          ),
+      },
+    })
+    await nextTick()
+    const form = getFormVm(wrapper)
+    expect(await form.validate()).toBe(false)
+    operations.add({ name: 'Bob' }, 0)
+    await nextTick()
+    expect(wrapper.get('[data-field="users.2.name"]').text()).toBe('Missing')
+    operations.remove(1)
+    await nextTick()
+    expect(model.users).toEqual([{ name: 'Bob' }, { name: '' }])
+    expect(wrapper.get('[data-field="users.1.name"]').text()).toBe('Missing')
+    operations.remove(1)
+    await nextTick()
+    expect(await form.validate()).toBe(true)
+  })
+
   it('supports add / remove / move operations', async () => {
     const model = reactive<{ items: any[] }>({ items: [] })
 
@@ -1282,7 +1344,7 @@ describe('L-1.6 labelCol / wrapperCol 栅格', () => {
 })
 
 describe('L-1.6 hasFeedback', () => {
-  it('FormItem hasFeedback=true 校验成功时显示 mdi:check-circle 图标', async () => {
+  it('CFormItem hasFeedback=true 校验成功时显示 CheckCircle 图标', async () => {
     const model = reactive({ name: '' })
     const wrapper = mount(
       defineComponent({
@@ -1303,10 +1365,10 @@ describe('L-1.6 hasFeedback', () => {
     const feedback = wrapper.find('.ccui-form-item__feedback')
     expect(feedback.exists()).toBe(true)
     expect(feedback.classes()).toContain('ccui-form-item__feedback--success')
-    expect(feedback.findComponent(IconifyIcon).props('icon')).toBe('mdi:check-circle')
+    expect(feedback.findComponent(CheckCircle).exists()).toBe(true)
   })
 
-  it('校验失败时显示 mdi:close-circle 图标 + error 类', async () => {
+  it('校验失败时显示 CloseCircle 图标 + error 类', async () => {
     const model = reactive({ name: 'x' })
     const wrapper = mount(
       defineComponent({
@@ -1326,7 +1388,7 @@ describe('L-1.6 hasFeedback', () => {
     const feedback = wrapper.find('.ccui-form-item__feedback')
     expect(feedback.exists()).toBe(true)
     expect(feedback.classes()).toContain('ccui-form-item__feedback--error')
-    expect(feedback.findComponent(IconifyIcon).props('icon')).toBe('mdi:close-circle')
+    expect(feedback.findComponent(CloseCircle).exists()).toBe(true)
   })
 
   it('Form 级 hasFeedback 默认应用到所有 FormItem', async () => {

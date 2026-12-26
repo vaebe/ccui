@@ -1,11 +1,12 @@
 import type { VNode } from 'vue'
-import type { DescriptionsItem, DescriptionsProps } from './descriptions-types'
+import type { DescriptionsItemProps, DescriptionsItem, DescriptionsProps } from './descriptions-types'
 import { computed, defineComponent, Fragment } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { descriptionsProps } from './descriptions-types'
 import './descriptions.scss'
 
-interface ResolvedItem {
+interface ResolvedItem extends Partial<Pick<DescriptionsItemProps, 'ui' | 'unstyled'>> {
+  className?: unknown
   label: VNode | string
   content: VNode | string | number
   span: number
@@ -36,11 +37,14 @@ function resolveFromSlots(children: VNode[] | undefined): ResolvedItem[] {
       const labelNode = typeof itemSlots.label === 'function' ? itemSlots.label() : ((props.label as string) ?? '')
       const defaultNode = typeof itemSlots.default === 'function' ? itemSlots.default() : ''
       return {
+        className: props.class,
+        ui: props.ui as DescriptionsItemProps['ui'],
+        unstyled: props.unstyled === '' || !!props.unstyled,
         label: labelNode,
         content: defaultNode,
         span: Number(props.span ?? 1),
-        labelStyle: props.labelStyle as Record<string, string | number> | undefined,
-        contentStyle: props.contentStyle as Record<string, string | number> | undefined,
+        labelStyle: (props.labelStyle ?? props['label-style']) as Record<string, string | number> | undefined,
+        contentStyle: (props.contentStyle ?? props['content-style']) as Record<string, string | number> | undefined,
       }
     })
 }
@@ -57,7 +61,7 @@ function resolveFromItems(items: DescriptionsItem[]): ResolvedItem[] {
 
 function normalizeSpan(value: number, fallback = 1): number {
   // Table colspan must be a finite positive integer; invalid public input falls back safely.
-  return Number.isFinite(value) && value > 0 ? Math.floor(value) : fallback
+  return Number.isFinite(value) && value >= 1 ? Math.floor(value) : fallback
 }
 
 function chunkRows(items: ResolvedItem[], column: number): ResolvedItem[][] {
@@ -66,28 +70,22 @@ function chunkRows(items: ResolvedItem[], column: number): ResolvedItem[][] {
   const rows: ResolvedItem[][] = []
   let cur: ResolvedItem[] = []
   let used = 0
-  items.forEach((item) => {
+  function finishRow() {
+    if (!cur.length) return
+    // 下一项放不下时，当前行也由末项补齐剩余列。
+    cur[cur.length - 1].span += safeColumn - used
+    rows.push(cur)
+    cur = []
+    used = 0
+  }
+
+  for (const item of items) {
     const span = Math.min(normalizeSpan(item.span), safeColumn)
-    if (used + span > safeColumn) {
-      if (cur.length) {
-        rows.push(cur)
-      }
-      cur = []
-      used = 0
-    }
+    if (used + span > safeColumn) finishRow()
     cur.push({ ...item, span })
     used += span
-    if (used === safeColumn) {
-      rows.push(cur)
-      cur = []
-      used = 0
-    }
-  })
-  if (cur.length) {
-    // 最后一行如果未填满，最后一项跨满剩余列
-    cur[cur.length - 1] = { ...cur[cur.length - 1], span: cur[cur.length - 1].span + (safeColumn - used) }
-    rows.push(cur)
   }
+  finishRow()
   return rows
 }
 
@@ -97,15 +95,13 @@ export default defineComponent({
   setup(props: DescriptionsProps, { slots, attrs }) {
     const ns = useNamespace('descriptions')
 
-    const items = computed<ResolvedItem[]>(() => {
+    const items = (): ResolvedItem[] => {
       if (props.items && props.items.length) {
         return resolveFromItems(props.items)
       }
       const raw = slots.default?.() as VNode[] | undefined
       return resolveFromSlots(raw)
-    })
-
-    const rows = computed(() => chunkRows(items.value, props.column))
+    }
 
     const cls = computed(() => ({
       [ns.b()]: true,
@@ -119,28 +115,31 @@ export default defineComponent({
         return null
       }
       return (
-        <div class={ns.e('header')}>
-          <div class={ns.e('title')}>{slots.title ? slots.title() : props.title}</div>
-          {(props.extra || slots.extra) && <div class={ns.e('extra')}>{slots.extra ? slots.extra() : props.extra}</div>}
+        <div class={[ns.e('header'), props.ui?.header]}>
+          <div class={[ns.e('title'), props.ui?.title]}>{slots.title ? slots.title() : props.title}</div>
+          {(props.extra || slots.extra) && (
+            <div class={[ns.e('extra'), props.ui?.extra]}>{slots.extra ? slots.extra() : props.extra}</div>
+          )}
         </div>
       )
     }
 
     return () => (
-      <div {...attrs} class={cls.value}>
+      <div {...attrs} data-unstyled={props.unstyled || undefined} class={[cls.value, props.ui?.root]}>
         {renderHeader()}
-        <div class={ns.e('view')}>
+        <div class={[ns.e('view'), props.ui?.view]}>
           <table>
             <tbody>
-              {rows.value.map((row, rIdx) => {
+              {chunkRows(items(), props.column).map((row, rIdx) => {
                 if (props.layout === 'vertical') {
                   return (
                     <Fragment key={`r-${rIdx}`}>
-                      <tr class={ns.e('row')}>
+                      <tr class={[ns.e('row'), props.ui?.row]}>
                         {row.map((it, idx) => (
                           <th
                             key={`l-${idx}`}
-                            class={ns.e('label')}
+                            class={[ns.e('label'), props.ui?.label, it.className, it.ui?.root, it.ui?.label]}
+                            data-unstyled={it.unstyled || undefined}
                             scope="col"
                             colspan={it.span}
                             style={it.labelStyle}
@@ -150,9 +149,15 @@ export default defineComponent({
                           </th>
                         ))}
                       </tr>
-                      <tr class={ns.e('row')}>
+                      <tr class={[ns.e('row'), props.ui?.row]}>
                         {row.map((it, idx) => (
-                          <td key={`c-${idx}`} class={ns.e('content')} colspan={it.span} style={it.contentStyle}>
+                          <td
+                            key={`c-${idx}`}
+                            class={[ns.e('content'), props.ui?.content, it.className, it.ui?.root, it.ui?.content]}
+                            data-unstyled={it.unstyled || undefined}
+                            colspan={it.span}
+                            style={it.contentStyle}
+                          >
                             {it.content}
                           </td>
                         ))}
@@ -161,27 +166,52 @@ export default defineComponent({
                   )
                 }
                 return (
-                  <tr class={ns.e('row')} key={`r-${rIdx}`}>
+                  <tr class={[ns.e('row'), props.ui?.row]} key={`r-${rIdx}`}>
                     {row.map((it, idx) => {
                       if (props.bordered) {
                         return (
                           <Fragment key={`p-${idx}`}>
-                            <th class={ns.e('label')} scope="row" style={it.labelStyle}>
+                            <th
+                              class={[ns.e('label'), props.ui?.label, it.className, it.ui?.root, it.ui?.label]}
+                              data-unstyled={it.unstyled || undefined}
+                              scope="row"
+                              style={it.labelStyle}
+                            >
                               {it.label}
                             </th>
-                            <td class={ns.e('content')} colspan={it.span * 2 - 1} style={it.contentStyle}>
+                            <td
+                              class={[ns.e('content'), props.ui?.content, it.className, it.ui?.root, it.ui?.content]}
+                              data-unstyled={it.unstyled || undefined}
+                              colspan={it.span * 2 - 1}
+                              style={it.contentStyle}
+                            >
                               {it.content}
                             </td>
                           </Fragment>
                         )
                       }
                       return (
-                        <td key={`c-${idx}`} class={ns.e('cell')} colspan={it.span} style={it.contentStyle}>
-                          <span class={ns.e('label')} style={it.labelStyle}>
+                        <td
+                          key={`c-${idx}`}
+                          class={[ns.e('cell'), props.ui?.cell, it.className, it.ui?.root]}
+                          data-unstyled={it.unstyled || undefined}
+                          colspan={it.span}
+                          style={it.contentStyle}
+                        >
+                          <span
+                            class={[ns.e('label'), props.ui?.label, it.ui?.label]}
+                            data-unstyled={it.unstyled || undefined}
+                            style={it.labelStyle}
+                          >
                             {it.label}
                             {props.colon ? ':' : ''}
                           </span>
-                          <span class={ns.e('content')}>{it.content}</span>
+                          <span
+                            class={[ns.e('content'), props.ui?.content, it.ui?.content]}
+                            data-unstyled={it.unstyled || undefined}
+                          >
+                            {it.content}
+                          </span>
                         </td>
                       )
                     })}

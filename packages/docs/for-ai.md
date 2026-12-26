@@ -16,7 +16,7 @@ ccui 文档站按 [llms.txt 规范](https://llmstxt.org)发布了纯文本索引
 
 ```text
 你正在使用 @vaebe/ccui（Vue 3 + TypeScript 组件库）。
-- 所有组件以 c- 前缀使用，例如 <c-button>、<c-form-item>、<c-table>。
+- 组件标签使用 c- 前缀，例如 <c-button>、<c-form-item>、<c-table>。
 - Message / Notification / Modal 可直接调用模块级 API；需要继承
   ConfigProvider / theme / locale 上下文时，在 setup 内使用
   useMessage() / useNotification() / useModal() 并挂载返回的 holder。

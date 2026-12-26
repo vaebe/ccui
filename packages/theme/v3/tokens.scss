@@ -1,0 +1,177 @@
+@use 'sass:list';
+
+// 石墨亮、石墨暗、陶土亮、陶土暗
+$colors: (
+  text: (
+    #202124,
+    #eceef0,
+    #312b27,
+    #f1ede6,
+  ),
+  text-secondary: (
+    #61636a,
+    #a5a7ae,
+    #74665c,
+    #bbb0a6,
+  ),
+  text-muted: (
+    #686a70,
+    #a2a4aa,
+    #796b60,
+    #b2a598,
+  ),
+  text-placeholder: (
+    #6c6e74,
+    #9b9ea6,
+    #7a695e,
+    #ad9f95,
+  ),
+  text-disabled: (
+    #94969c,
+    #777980,
+    #a5988d,
+    #81776f,
+  ),
+  primary: (
+    #212225,
+    #e7e8ea,
+    #954628,
+    #e6a17c,
+  ),
+  on-primary: (
+    #ffffff,
+    #19191c,
+    #ffffff,
+    #291b15,
+  ),
+  bg: (
+    #fcfcfc,
+    #18191b,
+    #fcfaf6,
+    #201e1c,
+  ),
+  surface: (
+    #f0f1f2,
+    #28292d,
+    #f2ede5,
+    #302c28,
+  ),
+  input: (
+    #ffffff,
+    #212225,
+    #fffefa,
+    #292623,
+  ),
+  overlay: (
+    #ffffff,
+    #26272b,
+    #fffefa,
+    #332f2b,
+  ),
+  border: (
+    #dedfe1,
+    #3d3e42,
+    #e4dcd1,
+    #49433e,
+  ),
+  border-subtle: (
+    #ebebed,
+    #313236,
+    #eee8df,
+    #3b3733,
+  ),
+  hover: (
+    #edeef0,
+    #343539,
+    #efe8df,
+    #403932,
+  ),
+  pressed: (
+    #dcdde0,
+    #45464b,
+    #e4d5c6,
+    #574637,
+  ),
+  selected: (
+    #e5e6ea,
+    #3c3e45,
+    #f6e1d4,
+    #52372c,
+  ),
+  disabled: (
+    #f3f4f5,
+    #2c2d30,
+    #f4f0ea,
+    #37322d,
+  ),
+  focus: (
+    #434753,
+    #c3c8da,
+    #954628,
+    #e6a17c,
+  ),
+  success: (
+    #196641,
+    #83d9ab,
+    #32673d,
+    #a4d89b,
+  ),
+  warning: (
+    #885409,
+    #f4bc62,
+    #895013,
+    #ffc27d,
+  ),
+  error: (
+    #b82e39,
+    #ff929c,
+    #ab342a,
+    #ff998d,
+  ),
+  info: (
+    #275da0,
+    #97c2ff,
+    #365e81,
+    #a5ccf5,
+  ),
+);
+
+@mixin palette($index, $mode) {
+  color-scheme: $mode;
+  @each $role, $values in $colors {
+    --ccui-#{$role}: #{list.nth($values, $index)};
+  }
+}
+
+.ccui-theme {
+  @include palette(1, light);
+  &[data-mode='dark'] {
+    @include palette(2, dark);
+  }
+  &[data-palette='clay'] {
+    @include palette(3, light);
+    &[data-mode='dark'] {
+      @include palette(4, dark);
+    }
+  }
+}
+
+.ccui-theme {
+  @each $size, $height, $font in (xs, 24, 12), (sm, 28, 13), (md, 36, 14), (lg, 40, 15), (xl, 48, 16) {
+    --ccui-height-#{$size}: #{$height}px;
+    --ccui-font-#{$size}: #{$font}px;
+  }
+  --ccui-height: var(--ccui-height-md);
+  --ccui-font: var(--ccui-font-md);
+  --ccui-body-size: 16px;
+  --ccui-body-line-height: 1.7;
+  --ccui-radius-tag: 4px;
+  --ccui-radius-small: 6px;
+  --ccui-radius-control: 8px;
+  --ccui-radius-overlay: 12px;
+  --ccui-radius-dialog: 16px;
+  --ccui-radius-round: 999px;
+  @each $space in 4, 8, 12, 16, 20, 24, 32 {
+    --ccui-space-#{$space}: #{$space}px;
+  }
+}

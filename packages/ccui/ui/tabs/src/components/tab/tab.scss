@@ -3,5 +3,7 @@
 .#{$cls-prefix}-tab {
   position: relative;
   overflow: hidden;
-  padding: 4px;
+  &:where(:not([data-unstyled])) {
+    padding: 4px;
+  }
 }

@@ -322,3 +322,27 @@ describe('textarea', () => {
     })
   })
 })
+it('候选词确认前不提交草稿，确认键不触发提交', async () => {
+  const wrapper = mount(Textarea)
+  const field = wrapper.get('textarea')
+  await field.trigger('compositionstart')
+  field.element.value = 'han'
+  await field.trigger('input')
+  await field.trigger('keydown', { key: 'Enter' })
+  expect(wrapper.emitted('press-enter')).toBeUndefined()
+  expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  field.element.value = '汉'
+  await field.trigger('compositionend')
+  await field.trigger('input')
+  expect(wrapper.emitted('update:modelValue')).toEqual([['汉']])
+})
+
+it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
+  const wrapper = mount(Textarea, {
+    attrs: { class: 'custom' },
+    props: { size: 'xl', unstyled: true, ui: { root: 'shell', textarea: 'editor' } },
+  })
+  expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'shell']))
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.find('textarea.editor').exists()).toBe(true)
+})

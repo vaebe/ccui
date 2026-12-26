@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Tooltip from './src/tooltip'
 
 Tooltip.install = function (app: App): void {
-  app.component(Tooltip.name!, Tooltip)
+  register(app, Tooltip)
 }
 
 export { Tooltip }
@@ -12,6 +13,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Tooltip.name!, Tooltip)
+    register(app, Tooltip)
   },
 }

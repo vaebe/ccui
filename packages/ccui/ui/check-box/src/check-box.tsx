@@ -4,8 +4,6 @@ import { computed, defineComponent, inject, onBeforeUnmount, ref, watch } from '
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { checkBoxGroupInjectionKey, checkBoxProps } from './check-box-types'
-import IconActive from './components/icon-active'
-import IconDefault from './components/icon-default'
 import './check-box.scss'
 
 export default defineComponent({
@@ -16,6 +14,7 @@ export default defineComponent({
     const ns = useNamespace('check-box')
 
     const checkBoxGroupInject = inject(checkBoxGroupInjectionKey, null)
+    const appearance = checkBoxGroupInject?.appearance
     const formItem = inject<FormItemInjectedContext | null>(formItemInjectionKey, null)
     const isPending = ref(false)
     let requestId = 0
@@ -129,13 +128,16 @@ export default defineComponent({
 
     return () => {
       return (
-        <label class={labelClass.value}>
+        <label
+          class={[labelClass.value, ns.m(props.size ?? appearance?.size ?? 'md'), appearance?.ui?.item, props.ui?.root]}
+          data-unstyled={props.unstyled || appearance?.unstyled || undefined}
+        >
           <input
             ref={(element: any) => {
               if (element) (element as HTMLInputElement).indeterminate = props.indeterminate
             }}
             type="checkbox"
-            class={ns.e('input')}
+            class={[ns.e('input'), props.ui?.input]}
             onChange={handleChange}
             onBlur={handleBlur}
             name={props.name || checkBoxGroupInject?.name.value}
@@ -145,10 +147,7 @@ export default defineComponent({
             aria-checked={props.indeterminate ? 'mixed' : isChecked.value}
             aria-disabled={isDisabled.value ? true : undefined}
           />
-          {/* 判断展示那种icon */}
-          <span class={ns.e('icon')} style={iconColor.value}>
-            {isChecked.value ? <IconActive /> : <IconDefault />}
-          </span>
+          <span class={[ns.e('icon'), props.ui?.icon]} style={iconColor.value} aria-hidden="true" />
 
           {/* 默认插槽 存在展示默认插槽的数据 否则展示label */}
           {slots.default ? slots.default() : props.label}

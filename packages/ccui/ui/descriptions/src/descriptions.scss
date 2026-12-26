@@ -1,121 +1,88 @@
 @use '../../style-var/index.scss' as *;
 
-.#{$cls-prefix}-descriptions {
-  font-size: $ccui-font-size;
-  color: $ccui-color-text;
-
+.ccui-descriptions {
   &__header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
   }
-
-  &__title {
-    color: $ccui-color-text;
-    font-size: $ccui-font-size-lg;
-    font-weight: 500;
-    line-height: $ccui-line-height-lg;
-  }
-
-  &__extra {
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-  }
-
-  &__view {
+  &__view > table {
     width: 100%;
-    border-radius: $ccui-border-radius;
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
+    border-collapse: collapse;
+    table-layout: fixed;
   }
-
-  &__row {
-    border: 0;
-  }
-
-  &__cell {
-    padding: 12px 0;
-    vertical-align: top;
-    text-align: start;
-  }
-
-  &__label {
-    display: inline-block;
-    margin-inline-end: 8px;
-    color: $ccui-color-text-secondary;
-    font-weight: normal;
-    line-height: $ccui-line-height-base;
-    text-align: start;
-    vertical-align: top;
-  }
-
+  &__cell,
+  &__label,
   &__content {
-    display: inline-block;
+    vertical-align: top;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  &:where(:not([data-unstyled])) {
+    font-size: $ccui-font-size;
     color: $ccui-color-text;
-    line-height: $ccui-line-height-base;
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
-
-  &--small &__cell {
-    padding: 8px 0;
-  }
-
-  &--bordered {
-    .#{$cls-prefix}-descriptions__view {
-      border: 1px solid $ccui-color-border;
-      border-radius: $ccui-border-radius;
-      overflow: hidden;
+    --_cell-padding: 12px;
+    --_bordered-padding: 16px 24px;
+    &.ccui-descriptions--small {
+      --_cell-padding: 8px;
+      --_bordered-padding: 8px 16px;
+    }
+    &.ccui-descriptions--middle {
+      --_bordered-padding: 12px 24px;
     }
 
-    .#{$cls-prefix}-descriptions__label,
-    .#{$cls-prefix}-descriptions__content {
-      display: table-cell;
-      padding: 16px 24px;
-      border-inline-end: 1px solid $ccui-color-border;
-      border-bottom: 1px solid $ccui-color-border;
-    }
-
-    .#{$cls-prefix}-descriptions__label {
-      background-color: $ccui-color-fill-quaternary;
-      font-weight: 500;
-      width: auto;
-    }
-
-    .#{$cls-prefix}-descriptions__row:last-child {
-      .#{$cls-prefix}-descriptions__label,
-      .#{$cls-prefix}-descriptions__content {
-        border-bottom: 0;
+    > .ccui-descriptions__header {
+      margin-bottom: 16px;
+      > .ccui-descriptions__title {
+        font-size: $ccui-font-size-lg;
+        font-weight: 500;
+        line-height: $ccui-line-height-lg;
+      }
+      > .ccui-descriptions__extra {
+        color: $ccui-color-text-secondary;
       }
     }
 
-    table tr > *:last-child {
-      border-inline-end: 0;
+    > .ccui-descriptions__view > table > tbody > tr {
+      > :where(th, td):where(:not([data-unstyled])) {
+        padding: var(--_cell-padding);
+      }
+      > .ccui-descriptions__cell:where(:not([data-unstyled])) {
+        > .ccui-descriptions__label {
+          margin-inline-end: 8px;
+          color: $ccui-color-text-secondary;
+        }
+        > span {
+          display: inline-block;
+          line-height: $ccui-line-height-base;
+        }
+      }
+      > th:where(:not([data-unstyled])) {
+        color: $ccui-color-text-secondary;
+        font-weight: normal;
+        padding-bottom: 8px;
+      }
     }
-  }
-
-  &--small.#{$cls-prefix}-descriptions--bordered {
-    .#{$cls-prefix}-descriptions__label,
-    .#{$cls-prefix}-descriptions__content {
-      padding: 8px 16px;
-    }
-  }
-
-  &--middle.#{$cls-prefix}-descriptions--bordered {
-    .#{$cls-prefix}-descriptions__label,
-    .#{$cls-prefix}-descriptions__content {
-      padding: 12px 24px;
-    }
-  }
-
-  &--vertical {
-    .#{$cls-prefix}-descriptions__label {
-      padding-bottom: 8px;
+    &.ccui-descriptions--bordered > .ccui-descriptions__view {
+      border: 1px solid $ccui-color-border;
+      border-radius: $ccui-border-radius;
+      overflow: hidden;
+      > table > tbody > tr {
+        > :where(th, td):where(:not([data-unstyled])) {
+          padding: var(--_bordered-padding);
+          &:not(:last-child) {
+            border-inline-end: 1px solid $ccui-color-border;
+          }
+        }
+        > th:where(:not([data-unstyled])) {
+          background-color: $ccui-color-fill-quaternary;
+          font-weight: 500;
+        }
+        &:not(:last-child) > :where(th, td):where(:not([data-unstyled])) {
+          border-bottom: 1px solid $ccui-color-border;
+        }
+      }
     }
   }
 }

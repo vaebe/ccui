@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
 
 export type RadioValue = string | number | boolean
@@ -5,6 +6,8 @@ export type BeforeChangeType = (value: RadioValue) => boolean | Promise<boolean>
 export type DirectionType = 'row' | 'column'
 
 export const radioProps = {
+  ...uiProps<'input' | 'icon'>(),
+  size: String as PropType<ControlSize>,
   modelValue: {
     type: [String, Number, Boolean] as PropType<RadioValue>,
     default: null,
@@ -31,6 +34,8 @@ export type RadioProps = ExtractPropTypes<typeof radioProps>
 
 // 单选框组
 export const radioGroupProps = {
+  ...uiProps<'item'>(),
+  size: String as PropType<ControlSize>,
   modelValue: {
     type: [String, Number, Boolean] as PropType<RadioValue>,
     default: null,
@@ -58,6 +63,7 @@ export type RadioGroupProps = ExtractPropTypes<typeof radioGroupProps>
 /** radio-group 注入字段的接口 */
 interface RadioGroupInjection {
   modelValue: Ref<RadioValue | null>
+  appearance: RadioGroupProps
   disabled: Ref<boolean>
   name: Ref<string>
   requestVersion: Ref<number>

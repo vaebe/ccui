@@ -86,24 +86,26 @@ describe('checkBox', () => {
     expect(wrapper.emitted('update:modelValue')).toBeFalsy()
   })
 
-  it('shows IconActive when checked', () => {
+  it('exposes indicator state when checked', () => {
     const wrapper = mount(CheckBox, {
       props: {
         modelValue: true,
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconActive' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(true)
   })
 
-  it('shows IconDefault when not checked', () => {
+  it('exposes indicator state when not checked', () => {
     const wrapper = mount(CheckBox, {
       props: {
         modelValue: false,
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconDefault' }).exists()).toBe(true)
+    expect(wrapper.get(ns.e('icon')).attributes('aria-hidden')).toBe('true')
+    expect(wrapper.classes().includes('active')).toBe(false)
   })
 
   it('applies custom color when provided', () => {
@@ -440,7 +442,7 @@ describe('checkBox', () => {
   })
 
   describe('XL-4 ARIA', () => {
-    it('CheckBoxGroup 根加 role="group"', () => {
+    it('CCheckBoxGroup 根加 role="group"', () => {
       const wrapper = mount(CheckBoxGroup, {
         props: { modelValue: [] },
         slots: { default: () => h(CheckBox, { label: 'a' }) },

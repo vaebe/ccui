@@ -114,7 +114,7 @@ describe('calendar', () => {
       modelValue: new Date(2022, 9, 10),
       readOnly: true,
     })
-    expect(wrapper.props().readOnly).toBe(true)
+    expect(wrapper.find(headerClass).findAllComponents(Button)).toHaveLength(0)
     expect(wrapper.find('[role="grid"]').attributes('aria-readonly')).toBe('true')
     expect(wrapper.findAll(dayClass).every((cell) => cell.attributes('tabindex') === '-1')).toBe(true)
     await wrapper.find(dayClass).trigger('click')

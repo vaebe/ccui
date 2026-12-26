@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Upload from './src/upload'
 
 Upload.install = function (app: App): void {
-  app.component(Upload.name!, Upload)
+  register(app, Upload)
 }
 
 export { Upload }
@@ -26,6 +27,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(Upload.name!, Upload)
+    register(app, Upload)
   },
 }

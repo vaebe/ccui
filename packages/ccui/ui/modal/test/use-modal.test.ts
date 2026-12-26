@@ -1,3 +1,5 @@
+import { ConfigProvider } from '../../config-provider'
+import enUS from '../../locale/en-US'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, inject, nextTick, ref } from 'vue'
@@ -126,4 +128,27 @@ describe('useModal composable', () => {
     await nextTick()
     wrapper.unmount()
   })
+})
+
+it('keeps the caller’s inherited theme and locale and releases the dialog on owner unmount', async () => {
+  const Owner = defineComponent({
+    provide: { unrelated: true },
+    setup() {
+      const { modal, holder } = useModal()
+      return () => h('div', [h(holder), h('button', { onClick: () => modal.confirm({ title: 'Discard?' }) }, 'Open')])
+    },
+  })
+  const wrapper = mount(ConfigProvider, {
+    props: { theme: { palette: 'clay', mode: 'dark' }, locale: enUS },
+    slots: { default: () => h(Owner) },
+    attachTo: document.body,
+  })
+  await wrapper.get('button').trigger('click')
+  const dialog = document.querySelector('[role=dialog]')
+  expect(dialog?.getAttribute('data-palette')).toBe('clay')
+  expect(dialog?.querySelector('.ccui-modal__btn--cancel')?.textContent).toBe('Cancel')
+  wrapper.unmount()
+  await vi.waitFor(() => expect(document.querySelector('.ccui-modal-confirm-host')).toBeNull())
+  expect(document.querySelector('.ccui-modal__mask')).toBeNull()
+  expect(document.body.style.overflow).toBe('')
 })

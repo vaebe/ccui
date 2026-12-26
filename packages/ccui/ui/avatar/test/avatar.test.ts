@@ -93,7 +93,7 @@ describe('avatar', () => {
       },
     })
 
-    expect(wrapper.findComponent({ name: 'IconBody' }).exists()).toBe(true)
+    expect(wrapper.find('[aria-hidden=true] svg').exists()).toBe(true)
 
     wrapper.unmount()
   })
@@ -161,7 +161,7 @@ describe('avatar', () => {
     })
 
     expect(wrapper.find(styleClass).text()).toBe('VIP')
-    expect(wrapper.findComponent({ name: 'IconBody' }).exists()).toBe(false)
+    expect(wrapper.find('[aria-hidden=true] svg').exists()).toBe(false)
     wrapper.unmount()
   })
 

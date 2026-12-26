@@ -1,3 +1,5 @@
+import { useConfig } from '../../config-provider/src/config-provider'
+import { feedbackHandle, notifyClose } from '../../shared/utils/feedback'
 import type { Component } from 'vue'
 import type {
   NotificationGlobalConfig,
@@ -6,7 +8,7 @@ import type {
   NotificationPlacement,
   NotificationType,
 } from './notification-types'
-import { defineComponent, h, reactive, Teleport } from 'vue'
+import { defineComponent, h, mergeProps, onBeforeUnmount, reactive, Teleport } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import NotificationItem from './notification-item'
 import './notification.scss'
@@ -87,7 +89,7 @@ export function useNotification(): UseNotificationReturn {
     // 被挤掉的通知也要触发 onClose，避免用户注册的回调被静默吞掉
     while (arr.length > cap) {
       const removed = arr.shift()
-      removed?.options.onClose?.()
+      notifyClose(removed)
     }
   }
 
@@ -96,13 +98,7 @@ export function useNotification(): UseNotificationReturn {
     const id = `${tag}-${++counter}`
     lists[placement].push({ id, options })
     enforceMaxCount(placement)
-    return {
-      close: () => {
-        const arr = lists[placement]
-        const idx = arr.findIndex((it) => it.id === id)
-        if (idx !== -1) arr.splice(idx, 1)
-      },
-    }
+    return feedbackHandle(lists[placement], id)
   }
 
   function buildShortcut(type: NotificationType) {
@@ -120,7 +116,7 @@ export function useNotification(): UseNotificationReturn {
     },
     destroy() {
       PLACEMENTS.forEach((p) => {
-        lists[p].splice(0, lists[p].length)
+        lists[p].splice(0).forEach(notifyClose)
       })
     },
   }
@@ -128,6 +124,8 @@ export function useNotification(): UseNotificationReturn {
   const holder: Component = defineComponent({
     name: 'CNotificationHolder',
     setup() {
+      const cfg = useConfig()
+      onBeforeUnmount(() => notification.destroy())
       const ns = useNamespace('notification')
       const onDestroy = (placement: NotificationPlacement, id: string) => {
         const arr = lists[placement]
@@ -147,11 +145,11 @@ export function useNotification(): UseNotificationReturn {
 
           return h(
             'div',
-            {
+            mergeProps(cfg.scopeAttrs, {
               key: p,
               class: [ns.b(), ns.m(p), config.stack && ns.m('stack')],
               style: containerStyle,
-            },
+            }),
             lists[p].map((it) =>
               h(NotificationItem, {
                 key: it.id,
@@ -165,9 +163,11 @@ export function useNotification(): UseNotificationReturn {
                 customClass: it.options.customClass ?? '',
                 role: it.options.role ?? config.role ?? 'alert',
                 pauseOnHover: it.options.pauseOnHover ?? config.pauseOnHover ?? true,
+                ui: it.options.ui,
+                unstyled: it.options.unstyled,
                 classNames: it.options.classNames,
                 styles: it.options.styles,
-                onClose: () => it.options.onClose?.(),
+                onClose: () => notifyClose(it),
                 onDestroy: () => onDestroy(p, it.id),
               }),
             ),

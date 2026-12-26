@@ -250,7 +250,8 @@ export default defineComponent({
         } as CSSProperties
         return h('div', {
           key: index,
-          class: [ns.e('effect'), asChild && ns.em('effect', 'child')],
+          'data-unstyled': props.unstyled || undefined,
+          class: [ns.e('effect'), props.ui?.effect, asChild && ns.em('effect', 'child')],
           style,
           'aria-hidden': 'true',
         })
@@ -258,10 +259,16 @@ export default defineComponent({
 
     return () => {
       if (!props.asChild) {
-        return h('div', { ...attrs, class: [ns.b(), attrs.class], style: [attrs.style, rootStyle.value] }, [
-          slots.default?.(),
-          ...renderEffects(false),
-        ])
+        return h(
+          'div',
+          {
+            ...attrs,
+            class: [ns.b(), attrs.class, props.ui?.root],
+            'data-unstyled': props.unstyled || undefined,
+            style: [attrs.style, rootStyle.value],
+          },
+          [slots.default?.(), ...renderEffects(false)],
+        )
       }
 
       const children = getRenderableChildren(slots.default?.() ?? [])
@@ -278,6 +285,8 @@ export default defineComponent({
         children[0],
         {
           ...attrs,
+          class: [attrs.class, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           onVnodeMounted: syncChildHost,
           onVnodeUpdated: syncChildHost,
           onVnodeBeforeUnmount: () => observeChildHost(null),

@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export interface AnchorLink {
@@ -7,6 +8,7 @@ export interface AnchorLink {
 }
 
 export const anchorProps = {
+  ...uiProps<'link' | 'ink'>(),
   items: {
     type: Array as PropType<AnchorLink[]>,
     default: () => [],

@@ -1,0 +1,80 @@
+@use '../../shared/styles/control';
+
+@mixin viewer($toolbar, $image) {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-out;
+  #{$image} {
+    max-width: 90vw;
+    max-height: 90vh;
+    user-select: none;
+    object-fit: contain;
+    cursor: default;
+  }
+  #{$toolbar} {
+    position: absolute;
+    top: 24px;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    cursor: default;
+    button {
+      @include control.reset-button;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+  }
+  &:where(:not([data-unstyled])) {
+    background: var(--ccui-image-mask, rgb(0 0 0 / 65%));
+    #{$toolbar} {
+      padding: 4px;
+      background: var(--ccui-surface);
+      color: var(--ccui-text);
+      border-radius: var(--ccui-radius-overlay);
+      box-shadow:
+        0 4px 20px rgb(0 0 0 / 14%),
+        inset 0 0 0 1px rgb(255 255 255 / 14%);
+      font-size: 18px;
+      button {
+        border-radius: var(--ccui-radius-control);
+        &:hover {
+          background: var(--ccui-hover);
+        }
+      }
+    }
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      background: var(--ccui-image-mask, rgb(0 0 0 / 36%));
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      #{$toolbar} {
+        background: color-mix(in srgb, var(--ccui-surface) 82%, transparent);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &:not([data-motion='off']) #{$image} {
+        transition: transform 140ms;
+      }
+      &:not([data-motion='off']):is(.ccui-image-preview-fade-enter-active, .ccui-image-preview-fade-leave-active) {
+        transition: opacity 140ms;
+      }
+      &:not([data-motion='off']):is(.ccui-image-preview-fade-enter-from, .ccui-image-preview-fade-leave-to) {
+        opacity: 0;
+      }
+    }
+  }
+}

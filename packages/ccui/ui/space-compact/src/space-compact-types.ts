@@ -1,7 +1,9 @@
+import type { ControlSize } from '../../shared/ui'
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type SpaceCompactDirection = 'horizontal' | 'vertical'
-export type SpaceCompactSize = 'large' | 'middle' | 'small'
+export type SpaceCompactSize = ControlSize | 'large' | 'middle' | 'small'
 
 /**
  * 让多个输入类组件（Input / Button / Select / DatePicker 等）视觉上贴边拼接为一组紧凑控件，
@@ -10,6 +12,8 @@ export type SpaceCompactSize = 'large' | 'middle' | 'small'
  * 作为独立顶层组件 `<c-space-compact>`，不挂 Space.Compact 命名空间。
  */
 export const spaceCompactProps = {
+  ...uiProps(),
+
   /** 紧凑布局方向。 */
   direction: {
     type: String as PropType<SpaceCompactDirection>,

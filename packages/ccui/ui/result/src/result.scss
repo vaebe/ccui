@@ -11,7 +11,9 @@
     margin-bottom: 24px;
     text-align: center;
     // 默认色：未匹配状态时（如自定义 status / icon slot 走默认）走 brand。
-    color: $ccui-color-primary;
+    :where(.ccui-result:not([data-unstyled])) & {
+      color: $ccui-color-primary;
+    }
 
     svg {
       display: block;
@@ -21,52 +23,53 @@
   }
 
   // 内置状态：通过状态修饰类驱动 svg fill="currentColor"。
-  &--success &__icon {
+  &--success:where(:not([data-unstyled])) &__icon {
     color: $ccui-color-success;
   }
-  &--error &__icon {
+  &--error:where(:not([data-unstyled])) &__icon {
     color: $ccui-color-error;
   }
-  &--warning &__icon {
+  &--warning:where(:not([data-unstyled])) &__icon {
     color: $ccui-color-warning;
   }
-  &--info &__icon,
-  &--404 &__icon,
-  &--403 &__icon,
-  &--500 &__icon {
-    color: $ccui-color-primary;
-  }
-
   &__title {
-    color: $ccui-color-text-heading;
-    font-size: 24px;
-    line-height: 1.8;
+    :where(.ccui-result:not([data-unstyled])) & {
+      color: $ccui-color-text-heading;
+      font-size: 24px;
+      line-height: 1.8;
+    }
     margin-bottom: 8px;
   }
 
   &__subtitle {
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-    line-height: 1.6;
+    :where(.ccui-result:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      font-size: $ccui-font-size;
+      line-height: 1.6;
+    }
   }
 
   &__extra {
     margin-top: 24px;
 
-    > * {
-      margin-inline-end: 8px;
-
-      &:last-child {
-        margin-inline-end: 0;
-      }
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    > :first-child:nth-last-child(2),
+    > :nth-child(2):last-child {
+      flex: 1;
+      min-width: 0;
+      max-width: 160px;
     }
   }
 
   &__content {
     margin-top: 24px;
     padding: 24px 40px;
-    background-color: $ccui-color-fill-quaternary;
-    border-radius: $ccui-border-radius;
+    :where(.ccui-result:not([data-unstyled])) & {
+      background-color: $ccui-color-fill-quaternary;
+      border-radius: $ccui-border-radius;
+    }
     text-align: start;
   }
 }

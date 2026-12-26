@@ -1,3 +1,7 @@
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
+import { Eye } from '@vaebe/ccui-icons/icons/eye'
+import { EyeOff } from '@vaebe/ccui-icons/icons/eye-off'
+import { textComposition } from './text-composition'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { InputProps, InputShowCountObject } from './input-types'
 import { computed, defineComponent, getCurrentInstance, inject, onBeforeUpdate, ref, watch } from 'vue'
@@ -31,7 +35,6 @@ export default defineComponent({
     let modelValueWasProvided = hasModelValue()
     const initial = modelValueWasProvided ? props.modelValue : (props.defaultValue ?? '')
     const inputValue = ref(initial)
-    const isFocused = ref(false)
     const isPasswordVisible = ref(false)
 
     // ── 计算属性 ─────────────────────────────────────────
@@ -110,10 +113,7 @@ export default defineComponent({
       formItem?.validate('change')
     }
 
-    const handleInput = (e: Event) => {
-      const target = e.target as HTMLInputElement
-      updateValue(target.value)
-    }
+    const composition = textComposition(() => props.disabled || props.readonly, updateValue)
 
     const handleChange = (e: Event) => {
       const target = e.target as HTMLInputElement
@@ -121,18 +121,16 @@ export default defineComponent({
     }
 
     const handleFocus = (e: FocusEvent) => {
-      isFocused.value = true
       emit('focus', e)
     }
 
     const handleBlur = (e: FocusEvent) => {
-      isFocused.value = false
       emit('blur', e)
       formItem?.validate('blur')
     }
 
     const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !composition.isComposing(e)) {
         emit('press-enter', e)
       }
     }
@@ -179,13 +177,13 @@ export default defineComponent({
     const renderAddonBefore = () => {
       if (!hasAddonBefore.value) return null
       const slotContent = slots.prepend?.()
-      return <div class={ns.e('prepend')}>{slotContent ?? <span>{props.prepend}</span>}</div>
+      return <div class={[ns.e('prepend'), props.ui?.prepend]}>{slotContent ?? <span>{props.prepend}</span>}</div>
     }
 
     const renderAddonAfter = () => {
       if (!hasAddonAfter.value) return null
       const slotContent = slots.append?.()
-      return <div class={ns.e('append')}>{slotContent ?? <span>{props.append}</span>}</div>
+      return <div class={[ns.e('append'), props.ui?.append]}>{slotContent ?? <span>{props.append}</span>}</div>
     }
 
     const renderSuffix = () => {
@@ -198,16 +196,16 @@ export default defineComponent({
       if (!hasClear && !hasPasswordToggle && !hasSuffixSlot && !hasCount) return null
 
       return (
-        <div class={ns.e('suffix')}>
+        <div class={[ns.e('suffix'), props.ui?.suffix]}>
           {hasClear && (
             <button
               type="button"
-              class={ns.e('clear')}
+              class={[ns.e('clear'), props.ui?.clear]}
               aria-label="清除输入"
               onMousedown={(event: MouseEvent) => event.preventDefault()}
               onClick={clearInput}
             >
-              <span aria-hidden="true">×</span>
+              <CloseCircle size={14} aria-hidden="true" />
             </button>
           )}
           {hasPasswordToggle && (
@@ -225,10 +223,12 @@ export default defineComponent({
                   togglePasswordVisible()
                 }
               }}
-            />
+            >
+              {isPasswordVisible.value ? <EyeOff /> : <Eye />}
+            </i>
           )}
           {hasSuffixSlot && slots.suffix!()}
-          {hasCount && <span class={ns.e('count')}>{countText.value}</span>}
+          {hasCount && <span class={[ns.e('count'), props.ui?.count]}>{countText.value}</span>}
         </div>
       )
     }
@@ -243,7 +243,7 @@ export default defineComponent({
       return {
         ...nativeAttrs,
         ref: inputRef,
-        class: [inputClass.value, props.classNames?.input],
+        class: [inputClass.value, props.classNames?.input, props.ui?.input],
         style: props.styles?.input,
         placeholder: props.placeholder,
         disabled: props.disabled,
@@ -254,7 +254,7 @@ export default defineComponent({
         'aria-describedby': ariaDescribedBy,
         'aria-disabled': props.disabled ? true : undefined,
         'aria-readonly': props.readonly ? true : undefined,
-        onInput: handleInput,
+        ...composition.events,
         onChange: handleChange,
         onFocus: handleFocus,
         onBlur: handleBlur,
@@ -270,7 +270,7 @@ export default defineComponent({
 
       const mainContent = (
         <>
-          {slots.prefix && <div class={ns.e('prefix')}>{slots.prefix()}</div>}
+          {slots.prefix && <div class={[ns.e('prefix'), props.ui?.prefix]}>{slots.prefix()}</div>}
           {inputElement}
           {renderSuffix()}
         </>
@@ -279,11 +279,15 @@ export default defineComponent({
       if (prependContent || appendContent) {
         return (
           <div
-            class={[getBaseClass.value, props.classNames?.root, attrs.class]}
+            class={[getBaseClass.value, props.classNames?.root, props.ui?.root, attrs.class]}
+            data-unstyled={props.unstyled || undefined}
             style={[props.styles?.root, attrs.style]}
           >
             {prependContent}
-            <div class={[getWrapperClass.value, props.classNames?.wrapper]} style={props.styles?.wrapper}>
+            <div
+              class={[getWrapperClass.value, props.classNames?.wrapper, props.ui?.wrapper]}
+              style={props.styles?.wrapper}
+            >
               {mainContent}
             </div>
             {appendContent}
@@ -297,7 +301,15 @@ export default defineComponent({
       }
       return (
         <div
-          class={[combinedClass, props.classNames?.root, props.classNames?.wrapper, attrs.class]}
+          class={[
+            combinedClass,
+            props.classNames?.root,
+            props.ui?.root,
+            props.classNames?.wrapper,
+            props.ui?.wrapper,
+            attrs.class,
+          ]}
+          data-unstyled={props.unstyled || undefined}
           style={[props.styles?.root, props.styles?.wrapper, attrs.style] as any}
         >
           {mainContent}

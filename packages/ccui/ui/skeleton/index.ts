@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Skeleton from './src/skeleton'
 
 Skeleton.install = function (app: App): void {
-  app.component(Skeleton.name!, Skeleton)
+  register(app, Skeleton)
 }
 
 export { Skeleton }
@@ -18,6 +19,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Skeleton.name!, Skeleton)
+    register(app, Skeleton)
   },
 }

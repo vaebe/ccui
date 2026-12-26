@@ -84,6 +84,11 @@ describe('color util conversions', () => {
 })
 
 describe('color-picker rendering', () => {
+  it('uses clay when no color is supplied', () => {
+    const wrapper = mountCP({ showText: true })
+    expect(wrapper.find(ns.e('value-text')).text()).toBe('#954628')
+  })
+
   it('renders a trigger button with the current color swatch', () => {
     const wrapper = mountCP({ defaultValue: '#ff5500' })
     const fg = wrapper.find(ns.e('swatch-fg'))
@@ -393,9 +398,9 @@ describe('color-picker controlled / uncontrolled', () => {
 
   it('normalizes an invalid controlled color consistently instead of exposing invalid text', async () => {
     const wrapper = mountCP({ modelValue: 'not-a-color', showText: true })
-    expect(wrapper.find(ns.e('value-text')).text()).toBe('#1677FF')
+    expect(wrapper.find(ns.e('value-text')).text()).toBe('#954628')
     await openPanel(wrapper)
-    expect((wrapper.find(ns.e('hex-input')).element as HTMLInputElement).value).toBe('1677FF')
+    expect((wrapper.find(ns.e('hex-input')).element as HTMLInputElement).value).toBe('954628')
   })
 })
 
@@ -738,4 +743,18 @@ describe('XL-4 ARIA dialog', () => {
     expect(panel.attributes('role')).toBe('dialog')
     expect(panel.attributes('aria-label')).toBe('选择颜色')
   })
+})
+
+it('keeps the local theme and custom panel class when attached to body', async () => {
+  const { ConfigProvider } = await import('../../config-provider')
+  const wrapper = mount(ConfigProvider, {
+    props: { theme: { mode: 'dark', palette: 'clay' } },
+    slots: { default: () => h(ColorPicker, { popupAppendToBody: true, ui: { popup: 'custom-panel' } }) },
+  })
+  wrappers.push(wrapper)
+  await openPanel(wrapper)
+  const dialog = document.body.querySelector('[role="dialog"]')
+  expect(dialog?.getAttribute('data-mode')).toBe('dark')
+  expect(dialog?.getAttribute('data-palette')).toBe('clay')
+  expect(dialog?.classList.contains('custom-panel')).toBe(true)
 })

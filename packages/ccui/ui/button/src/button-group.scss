@@ -2,13 +2,14 @@
 
 .#{$cls-prefix}-button-group {
   display: inline-flex;
+  gap: var(--ccui-button-group-gap, 0);
   vertical-align: middle;
 
   // 相邻按钮：去掉中间圆角，让边框对齐
-  > .#{$cls-prefix}-button {
+  &:where(:not([data-unstyled])) > .#{$cls-prefix}-button:where(:not([data-unstyled])) {
     position: relative;
 
-    & + .#{$cls-prefix}-button {
+    & + .#{$cls-prefix}-button:where(:not([data-unstyled])) {
       margin-inline-start: -1px;
     }
 

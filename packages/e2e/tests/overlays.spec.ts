@@ -248,7 +248,11 @@ test('[Dropdown] disabled triggers do not open a menu', async ({ page }) => {
 
 test('[Dropdown] hover trigger opens its menu', async ({ page }) => {
   await page.getByRole('button', { name: 'Hover dropdown' }).hover()
-  await expect(page.getByRole('menuitem', { name: 'Edit record' })).toBeVisible()
+  const item = page.getByRole('menuitem', { name: 'Edit record' })
+  await expect(item).toBeVisible()
+  await item.hover()
+  await item.click()
+  await expect(item).toHaveCount(0)
 })
 
 test('[Dropdown] hideOnClick false preserves the menu after selection', async ({ page }) => {
@@ -352,7 +356,7 @@ test('[Tooltip] moving away hides hover content', async ({ page }) => {
 })
 
 test('[Tooltip] focus trigger opens a tooltip', async ({ page }) => {
-  await page.getByRole('button', { name: 'Focus tooltip trigger' }).locator('..').focus()
+  await page.getByRole('button', { name: 'Focus tooltip trigger' }).focus()
   await expect(page.getByRole('tooltip').filter({ hasText: 'Focus tooltip' })).toBeVisible()
 })
 
@@ -537,4 +541,108 @@ test('[Notification] destroy removes all placement containers', async ({ page })
   await page.getByRole('button', { name: 'Show notification placements' }).click()
   await page.getByRole('button', { name: 'Destroy notifications' }).click()
   await expect(page.locator('.ccui-notification')).toHaveCount(0)
+})
+
+test('[Popover] tracks live local colors in body and returns focus after Escape', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Local popup' })
+  await trigger.click()
+  const layer = page.locator('body > .local-layer')
+  await expect(layer).toHaveCSS('background-color', 'rgb(51, 47, 43)')
+  await expect(layer).toHaveCSS('color', 'rgb(241, 237, 230)')
+  await expect(layer).toHaveAttribute('data-motion', 'off')
+  const gap = async () => {
+    const rect = await trigger.boundingBox()
+    const popup = await layer.boundingBox()
+    return rect && popup ? Math.round(popup.x - rect.x - rect.width) : null
+  }
+  await expect.poll(gap).toBe(4)
+  await trigger.evaluate((el) => (el.style.paddingInline = '32px'))
+  await expect.poll(gap).toBe(4)
+  await page.getByTestId('switch-scope').dispatchEvent('click')
+  await expect(layer).toHaveCSS('background-color', 'rgb(255, 254, 250)')
+  await expect(page.getByTestId('outer-scope')).toHaveCSS('--ccui-overlay', '#ffffff')
+  await layer.getByRole('button').press('Escape')
+  await expect(layer).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+})
+
+test('[Tooltip] keyboard focus exposes a portalled themed hint and Escape dismisses it', async ({ page }) => {
+  const button = page.getByRole('button', { name: 'Local hint' })
+  await button.focus()
+  const panel = page.locator('body > .local-tip')
+  await expect(panel).toHaveCSS('background-color', 'rgb(241, 237, 230)')
+  await expect(button).toHaveAccessibleDescription('Local tip')
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
+  await expect(button).toBeFocused()
+})
+
+test('[Dropdown] opens a hover menu from the keyboard and tracks the light inner scope', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Local choices' })
+  await trigger.press('ArrowUp')
+  const menu = page.locator('body > .local-menu')
+  await expect(menu.getByRole('menuitem', { name: 'Delete record' })).toBeFocused()
+  await expect(menu).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await expect(menu.getByRole('menuitem', { name: 'Edit record' })).toHaveCSS('padding-inline-start', '12px')
+  await page.getByTestId('switch-scope').dispatchEvent('click')
+  await expect(menu).toHaveCSS('background-color', 'rgb(38, 39, 43)')
+  await expect(page.getByTestId('outer-dark')).toHaveCSS('--ccui-overlay', '#26272b')
+  await page.keyboard.press('Escape')
+  await expect(menu).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+})
+
+test('[Popconfirm] uses local colors and returns focus from its keyboard actions', async ({ page }) => {
+  const trigger = page.getByRole('button', { name: 'Local delete' })
+  await trigger.press('Enter')
+  const panel = page.locator('body > .local-confirm')
+  await expect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+  await page.getByTestId('switch-scope').dispatchEvent('click')
+  await expect(panel).toHaveCSS('background-color', 'rgb(38, 39, 43)')
+  await expect(panel.getByRole('button').first()).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(panel).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+})
+
+test('[Modal,Drawer] teleported dialogs preserve local themes and return keyboard focus', async ({ page }) => {
+  for (const [kind, mode, palette] of [
+    ['modal', 'dark', 'clay'],
+    ['drawer', 'light', 'graphite'],
+  ]) {
+    const trigger = page.getByTestId('open-basic-' + kind)
+    await trigger.focus()
+    await trigger.press('Enter')
+    const dialog = page.locator('body > [role="dialog"]')
+    await expect(dialog).toHaveAttribute('data-mode', mode)
+    await expect(dialog).toHaveAttribute('data-palette', palette)
+    if (kind === 'modal') {
+      await expect(dialog).toHaveClass(/sample-modal/)
+      await expect(dialog.locator('.actions')).toHaveCSS('justify-content', 'flex-end')
+    }
+    await page.keyboard.press('Escape')
+    await expect(trigger).toBeFocused()
+    await expect(page.locator('body')).not.toHaveAttribute('data-ccui-overlay-count')
+  }
+})
+
+test('[Modal] short confirmations pair equal actions and clean up after each choice', async ({ page }) => {
+  const trigger = page.getByTestId('confirm-short')
+  for (const [choice, result] of [
+    ['Go back', 'cancelled'],
+    ['Continue now', 'confirmed'],
+  ]) {
+    await trigger.click()
+    const dialog = page.getByRole('dialog', { name: 'Continue?' })
+    const left = await dialog.getByRole('button', { name: 'Go back' }).boundingBox()
+    const right = await dialog.getByRole('button', { name: 'Continue now' }).boundingBox()
+    expect(left!.width).toBe(right!.width)
+    expect(left!.y).toBe(right!.y)
+    expect(right!.x - left!.x - left!.width).toBe(8)
+    await dialog.getByRole('button', { name: choice }).click()
+    await expect(page.getByTestId('modal-result')).toHaveText(result)
+    await expect(trigger).toBeFocused()
+    await expect(page.locator('.ccui-modal-confirm-host, .ccui-modal__mask')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+  }
 })

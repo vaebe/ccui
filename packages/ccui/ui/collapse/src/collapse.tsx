@@ -69,6 +69,11 @@ export default defineComponent({
     }))
 
     // Keep caller-supplied semantics on the public root while merging the namespace class.
-    return () => h('div', { ...attrs, class: [cls.value, attrs.class] }, slots.default?.())
+    return () =>
+      h(
+        'div',
+        { ...attrs, class: [cls.value, attrs.class, props.ui?.root], 'data-unstyled': props.unstyled || undefined },
+        slots.default?.(),
+      )
   },
 })

@@ -1,77 +1,45 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-checkable-tag {
+.ccui-checkable-tag {
+  @include control.focus-ring;
   display: inline-flex;
   align-items: center;
-  height: auto;
-  padding-inline: 8px;
-  margin-inline-end: 8px;
-  font-size: $ccui-font-size-sm;
-  line-height: 22px;
+  box-sizing: border-box;
   white-space: nowrap;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: $ccui-border-radius-sm;
-  color: $ccui-color-text;
   cursor: pointer;
   user-select: none;
-  transition:
-    background-color $ccui-motion-duration-mid,
-    color $ccui-motion-duration-mid,
-    border-color $ccui-motion-duration-mid;
-
-  &:hover {
-    color: $ccui-color-primary;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $ccui-color-primary;
-    outline-offset: 1px;
-  }
-
-  &--checked {
-    background-color: $ccui-color-primary;
-    color: $ccui-color-white;
-
-    &:hover {
-      background-color: $ccui-color-primary-hover;
-      color: $ccui-color-white;
-    }
-
-    &:active {
-      background-color: $ccui-color-primary-active;
-    }
-  }
-
-  &--disabled {
-    color: $ccui-color-text-disabled;
+  &[aria-disabled='true'] {
     cursor: not-allowed;
-    pointer-events: none;
+  }
 
-    &.#{$cls-prefix}-checkable-tag--checked {
-      background-color: $ccui-color-fill;
-      color: $ccui-color-text-disabled;
+  &:where(:not([data-unstyled])) {
+    @include control.sizes(ccui-checkable-tag);
+    padding-inline: min(12px, var(--_padding));
+    min-height: calc(var(--_height) - 4px);
+    font-size: var(--_font);
+    border-radius: var(--_radius);
+    color: var(--ccui-text);
+    &:hover {
+      background: var(--ccui-hover);
     }
-  }
-
-  &--large {
-    font-size: $ccui-font-size;
-    line-height: 28px;
-    padding-inline: 10px;
-  }
-
-  &--small {
-    line-height: 18px;
-    padding-inline: 6px;
+    &[aria-checked='true'] {
+      background: var(--ccui-choice-accent, var(--ccui-primary));
+      color: var(--ccui-on-primary);
+    }
+    &[aria-disabled='true'] {
+      background: transparent;
+      color: var(--ccui-text-disabled);
+      &[aria-checked='true'] {
+        background: var(--ccui-hover);
+      }
+    }
   }
 }
 
-.#{$cls-prefix}-checkable-tag-group {
+.ccui-checkable-tag-group {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-
-  &--disabled {
-    pointer-events: none;
-  }
+  gap: 8px;
 }

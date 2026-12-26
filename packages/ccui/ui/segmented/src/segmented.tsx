@@ -98,7 +98,8 @@ export default defineComponent({
       return (
         <div
           {...nativeAttrs}
-          class={[cls.value, rootClass]}
+          class={[cls.value, props.ui?.root, rootClass]}
+          data-unstyled={props.unstyled || undefined}
           style={rootStyle}
           role="radiogroup"
           aria-disabled={props.disabled ? true : undefined}
@@ -106,12 +107,13 @@ export default defineComponent({
           onKeydown={onKeydown}
           onFocusout={onFocusout}
         >
-          <div class={ns.e('group')}>
+          <div class={[ns.e('group'), props.ui?.group]}>
             {list.value.map((opt) => (
               <label
-                key={String(opt.value)}
+                key={opt.value}
                 class={[
                   ns.e('item'),
+                  props.ui?.item,
                   opt.value === props.modelValue && ns.em('item', 'selected'),
                   opt.disabled && ns.em('item', 'disabled'),
                 ]}
@@ -119,19 +121,19 @@ export default defineComponent({
               >
                 <input
                   type="radio"
-                  class={ns.e('input')}
+                  class={[ns.e('input'), props.ui?.input]}
                   name={inputName}
                   value={opt.value}
                   checked={opt.value === props.modelValue}
                   disabled={props.disabled || opt.disabled}
                   onChange={() => onSelect(opt)}
                 />
-                <div class={ns.e('label')}>
+                <div class={[ns.e('label'), props.ui?.label]}>
                   {slots.default ? (
                     slots.default({ option: opt })
                   ) : (
                     <>
-                      {opt.icon && <i class={[ns.e('icon'), opt.icon]} aria-hidden="true" />}
+                      {opt.icon && <i class={[ns.e('icon'), props.ui?.icon, opt.icon]} aria-hidden="true" />}
                       <span>{opt.label}</span>
                     </>
                   )}

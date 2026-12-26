@@ -1,6 +1,36 @@
 @use '../../style-var/index.scss' as *;
 
+@use '../../shared/styles/control';
+
 .#{$cls-prefix}-menu {
+  @include control.focus-ring;
+  &__item,
+  &__submenu-title {
+    @include control.focus-ring;
+  }
+  &__sub--hidden {
+    display: none;
+  }
+  &--horizontal {
+    display: flex;
+    .#{$cls-prefix}-menu__submenu {
+      position: relative;
+    }
+    .#{$cls-prefix}-menu__sub {
+      position: absolute;
+      z-index: 1000;
+    }
+  }
+  &--collapsed {
+    .#{$cls-prefix}-menu__label,
+    .#{$cls-prefix}-menu__arrow,
+    .#{$cls-prefix}-menu__extra {
+      display: none;
+    }
+  }
+}
+
+.#{$cls-prefix}-menu:where(:not([data-unstyled])) {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -9,15 +39,15 @@
   font-size: $ccui-font-size;
   line-height: $ccui-line-height-base;
   border-inline-end: 1px solid $ccui-color-border;
-  outline: none;
+
   user-select: none;
 
   li {
     list-style: none;
   }
 
-  &__item,
-  &__submenu-title {
+  .#{$cls-prefix}-menu__item,
+  .#{$cls-prefix}-menu__submenu-title {
     position: relative;
     display: flex;
     align-items: center;
@@ -36,14 +66,9 @@
       color: $ccui-color-primary;
       background-color: $ccui-color-fill-tertiary;
     }
-
-    &:focus-visible {
-      outline: 2px solid color-mix(in srgb, $ccui-color-primary 35%, transparent);
-      outline-offset: 1px;
-    }
   }
 
-  &__item--selected {
+  .#{$cls-prefix}-menu__item--selected {
     color: $ccui-color-primary;
     background-color: $ccui-color-primary-bg;
 
@@ -58,13 +83,13 @@
     }
   }
 
-  &__item--active,
-  &__submenu-title--active {
+  .#{$cls-prefix}-menu__item--active,
+  .#{$cls-prefix}-menu__submenu-title--active {
     background-color: $ccui-color-fill-tertiary;
   }
 
-  &__item--disabled,
-  &__submenu-title--disabled {
+  .#{$cls-prefix}-menu__item--disabled,
+  .#{$cls-prefix}-menu__submenu-title--disabled {
     color: $ccui-color-text-disabled;
     cursor: not-allowed;
 
@@ -74,8 +99,8 @@
     }
   }
 
-  &__item--danger,
-  &__submenu-title--danger {
+  .#{$cls-prefix}-menu__item--danger,
+  .#{$cls-prefix}-menu__submenu-title--danger {
     color: $ccui-color-error;
 
     &:hover {
@@ -84,25 +109,25 @@
     }
   }
 
-  &__icon {
+  .#{$cls-prefix}-menu__icon {
     flex: 0 0 auto;
     font-size: $ccui-font-size;
   }
 
-  &__label {
+  .#{$cls-prefix}-menu__label {
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  &__extra {
+  .#{$cls-prefix}-menu__extra {
     flex: 0 0 auto;
     color: $ccui-color-text-secondary;
     font-size: $ccui-font-size-sm;
   }
 
-  &__arrow {
+  .#{$cls-prefix}-menu__arrow {
     flex: 0 0 auto;
     font-size: 14px;
     color: $ccui-color-text-secondary;
@@ -113,42 +138,38 @@
     }
   }
 
-  &__sub {
+  .#{$cls-prefix}-menu__sub {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  &__sub--hidden {
-    display: none;
-  }
-
-  &__divider {
+  .#{$cls-prefix}-menu__divider {
     height: 1px;
     margin: 8px 16px;
     background-color: $ccui-color-border;
   }
 
-  &__group {
+  .#{$cls-prefix}-menu__group {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  &__group-title {
+  .#{$cls-prefix}-menu__group-title {
     padding: $ccui-padding-xs $ccui-padding-md $ccui-padding-xxs;
     color: $ccui-color-text-secondary;
     font-size: $ccui-font-size-sm;
     line-height: 20px;
   }
 
-  &__group-list {
+  .#{$cls-prefix}-menu__group-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  &--horizontal {
+  &.#{$cls-prefix}-menu--horizontal {
     display: flex;
     flex-direction: row;
     border-inline-end: 0;
@@ -176,8 +197,6 @@
     }
 
     .#{$cls-prefix}-menu__sub {
-      position: absolute;
-      z-index: 1000;
       min-width: 160px;
       padding: 4px 0;
       background-color: $ccui-color-bg-elevated;
@@ -185,19 +204,15 @@
       border-radius: $ccui-border-radius;
       box-shadow: $ccui-box-shadow-secondary;
     }
-
-    .#{$cls-prefix}-menu__submenu {
-      position: relative;
-    }
   }
 
-  &--inline {
+  &.#{$cls-prefix}-menu--inline {
     .#{$cls-prefix}-menu__sub {
       background-color: $ccui-color-fill-quaternary;
     }
   }
 
-  &--dark {
+  &.#{$cls-prefix}-menu--dark {
     background-color: #001529;
     color: rgba(255, 255, 255, 0.85);
 
@@ -213,7 +228,7 @@
     }
 
     .#{$cls-prefix}-menu__item--selected {
-      color: #ffffff;
+      color: $ccui-color-text-light-solid;
       background-color: $ccui-color-primary;
     }
 
@@ -237,7 +252,7 @@
     }
   }
 
-  &--collapsed {
+  &.#{$cls-prefix}-menu--collapsed {
     width: 80px;
 
     .#{$cls-prefix}-menu__item,
@@ -245,15 +260,9 @@
       justify-content: center;
       padding-inline: 0;
     }
-
-    .#{$cls-prefix}-menu__label,
-    .#{$cls-prefix}-menu__arrow,
-    .#{$cls-prefix}-menu__extra {
-      display: none;
-    }
   }
 
-  &--disabled {
+  &.#{$cls-prefix}-menu--disabled {
     cursor: not-allowed;
   }
 }

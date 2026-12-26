@@ -1,9 +1,24 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { PopoverPlacement } from '../../popover/src/popover-types'
 
 export type PopconfirmType = 'primary' | 'danger' | 'default'
 
 export const popconfirmProps = {
+  ...uiProps<
+    | 'trigger'
+    | 'popper'
+    | 'inner'
+    | 'header'
+    | 'icon'
+    | 'text'
+    | 'title'
+    | 'description'
+    | 'actions'
+    | 'cancel'
+    | 'confirm'
+  >(),
+  teleported: { type: Boolean, default: true },
   title: {
     type: String,
     default: '',

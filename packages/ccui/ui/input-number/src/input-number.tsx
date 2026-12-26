@@ -1,3 +1,5 @@
+import { Add } from '@vaebe/ccui-icons/icons/add'
+import { Remove } from '@vaebe/ccui-icons/icons/remove'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { InputNumberInstance, InputNumberProps, InputNumberValue } from './input-number-types'
 import { computed, defineComponent, inject, mergeProps, nextTick, ref, watch } from 'vue'
@@ -43,12 +45,11 @@ export default defineComponent({
     const normalizedStep = computed(() => (Number.isFinite(props.step) && props.step > 0 ? props.step : 1))
 
     const formatValue = (value: number | string | undefined | null): InputNumberValue => {
-      if (value === '' || value === undefined || value === null) {
-        return props.allowEmpty ? undefined : 0
-      }
-
       let numValue = typeof value === 'string' ? Number.parseFloat(value) : value
-      if (!Number.isFinite(numValue)) return props.allowEmpty ? undefined : 0
+      if (numValue == null || !Number.isFinite(numValue)) {
+        if (props.allowEmpty) return undefined
+        numValue = 0
+      }
 
       if (normalizedPrecision.value !== undefined) {
         numValue = Number.parseFloat(numValue.toFixed(normalizedPrecision.value))
@@ -227,7 +228,7 @@ export default defineComponent({
 
     // 键盘事件处理
     const handleKeydown = (event: KeyboardEvent) => {
-      if (props.disabled || props.readonly) return
+      if (props.disabled || props.readonly || composing.value || event.isComposing || event.keyCode === 229) return
 
       switch (event.key) {
         case 'ArrowUp':
@@ -309,7 +310,7 @@ export default defineComponent({
         ref: inputRef,
         type: 'number',
         step: normalizedStep.value,
-        class: ns.e('inner'),
+        class: [ns.e('inner'), props.ui?.input],
         value: displayValue.value,
         placeholder: props.placeholder,
         disabled: props.disabled,
@@ -350,14 +351,20 @@ export default defineComponent({
               [ns.m(`status-${mergedStatus.value}`)]: !!mergedStatus.value,
             },
             props.classNames?.root,
+            props.ui?.root,
             rootClass,
           ]}
+          data-unstyled={props.unstyled || undefined}
           style={[props.styles?.root, rootStyle]}
         >
           {/* 左侧控制按钮 */}
           {props.controls && !controlsAtRight && (
             <span
-              class={[ns.e('decrease'), { [ns.is('disabled')]: minDisabled.value || props.disabled }]}
+              class={[
+                ns.e('decrease'),
+                props.ui?.decrease,
+                { [ns.is('disabled')]: minDisabled.value || props.disabled },
+              ]}
               role="button"
               tabindex="-1"
               aria-label="减少"
@@ -370,9 +377,7 @@ export default defineComponent({
                 }
               }}
             >
-              <svg viewBox="0 0 1024 1024" width="1em" height="1em">
-                <path d="M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64z" />
-              </svg>
+              <Remove />
             </span>
           )}
 
@@ -384,7 +389,11 @@ export default defineComponent({
           {/* 左侧增加按钮 */}
           {props.controls && !controlsAtRight && (
             <span
-              class={[ns.e('increase'), { [ns.is('disabled')]: maxDisabled.value || props.disabled }]}
+              class={[
+                ns.e('increase'),
+                props.ui?.increase,
+                { [ns.is('disabled')]: maxDisabled.value || props.disabled },
+              ]}
               role="button"
               tabindex="-1"
               aria-label="增加"
@@ -397,17 +406,22 @@ export default defineComponent({
                 }
               }}
             >
-              <svg viewBox="0 0 1024 1024" width="1em" height="1em">
-                <path d="M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64h352z" />
-              </svg>
+              <Add />
             </span>
           )}
 
           {/* 右侧控制按钮 */}
           {props.controls && controlsAtRight && (
-            <div class={[ns.e('controls'), props.classNames?.controls]} style={props.styles?.controls}>
+            <div
+              class={[ns.e('controls'), props.classNames?.controls, props.ui?.controls]}
+              style={props.styles?.controls}
+            >
               <span
-                class={[ns.e('increase'), { [ns.is('disabled')]: maxDisabled.value || props.disabled }]}
+                class={[
+                  ns.e('increase'),
+                  props.ui?.increase,
+                  { [ns.is('disabled')]: maxDisabled.value || props.disabled },
+                ]}
                 role="button"
                 tabindex="-1"
                 aria-label="增加"
@@ -420,12 +434,14 @@ export default defineComponent({
                   }
                 }}
               >
-                <svg viewBox="0 0 1024 1024" width="1em" height="1em">
-                  <path d="M480 480V128a32 32 0 0 1 64 0v352h352a32 32 0 1 1 0 64H544v352a32 32 0 1 1-64 0V544H128a32 32 0 0 1 0-64h352z" />
-                </svg>
+                <Add />
               </span>
               <span
-                class={[ns.e('decrease'), { [ns.is('disabled')]: minDisabled.value || props.disabled }]}
+                class={[
+                  ns.e('decrease'),
+                  props.ui?.decrease,
+                  { [ns.is('disabled')]: minDisabled.value || props.disabled },
+                ]}
                 role="button"
                 tabindex="-1"
                 aria-label="减少"
@@ -438,9 +454,7 @@ export default defineComponent({
                   }
                 }}
               >
-                <svg viewBox="0 0 1024 1024" width="1em" height="1em">
-                  <path d="M128 544h768a32 32 0 1 0 0-64H128a32 32 0 0 0 0 64z" />
-                </svg>
+                <Remove />
               </span>
             </div>
           )}

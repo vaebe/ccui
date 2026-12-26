@@ -1,7 +1,12 @@
 import type { AppContext, VNode } from 'vue'
 import type { ModalFuncOptions, ModalFuncReturn, ModalFuncType } from './confirm-types'
 import { createApp, defineComponent, h, reactive, ref } from 'vue'
-import { renderIconNode } from '../../shared/hooks/use-icon'
+import { useConfig } from '../../config-provider/src/config-provider'
+import { HelpCircle } from '@vaebe/ccui-icons/icons/help-circle'
+import { AlertCircle } from '@vaebe/ccui-icons/icons/alert-circle'
+import { CheckCircle } from '@vaebe/ccui-icons/icons/check-circle'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
+import { InfoCircle } from '@vaebe/ccui-icons/icons/info-circle'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { canUseDom } from '../../shared/utils/overlay'
 import Modal from './modal'
@@ -9,22 +14,15 @@ import Modal from './modal'
 interface ParentContext {
   provides?: Record<string | symbol, unknown>
   appContext?: AppContext
+  owned?: Set<() => void>
 }
 
-const ICON_MAP: Record<ModalFuncType, string> = {
-  confirm: '?',
-  info: 'ⓘ',
-  success: 'mdi:check-circle',
-  error: 'mdi:close-circle',
-  warning: '!',
-}
-
-function renderTypeIcon(type: ModalFuncType): VNode | string {
-  const value = ICON_MAP[type]
-  if (value.includes(':')) {
-    return renderIconNode(value) ?? value
-  }
-  return value
+const ICON_MAP = {
+  confirm: HelpCircle,
+  info: InfoCircle,
+  success: CheckCircle,
+  error: CloseCircle,
+  warning: AlertCircle,
 }
 
 const TYPE_OK_TYPE: Record<ModalFuncType, 'primary' | 'danger'> = {
@@ -76,6 +74,7 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
   const Inner = defineComponent({
     name: 'CModalConfirmInner',
     setup() {
+      const cfg = useConfig()
       const onClosed = () => {
         // animation done → unmount + remove container
         try {
@@ -90,7 +89,10 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
           containerEl = null
         }
         activeInstances.delete(handle)
+        parentCtx?.owned?.delete(onClosed)
       }
+
+      parentCtx?.owned?.add(onClosed)
 
       const close = () => {
         open.value = false
@@ -129,12 +131,12 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
       return () => {
         const type = state.type ?? 'confirm'
         const okType = state.okType ?? TYPE_OK_TYPE[type]
-        const okText = state.okText ?? '确 定'
-        const cancelText = state.cancelText ?? '取 消'
+        const okText = state.okText ?? cfg.locale?.Modal?.okText ?? '确 定'
+        const cancelText = state.cancelText ?? cfg.locale?.Modal?.cancelText ?? '取 消'
 
         const renderIcon = (): VNode => {
           if (state.icon === undefined) {
-            return <span class={[ns.e('icon'), ns.em('icon', type)]}>{renderTypeIcon(type)}</span>
+            return <span class={[ns.e('icon'), ns.em('icon', type)]}>{h(ICON_MAP[type], { 'aria-hidden': true })}</span>
           }
           if (typeof state.icon === 'string') {
             return state.icon ? (
@@ -181,6 +183,9 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
           Modal,
           {
             visible: open.value,
+            'aria-label': typeof state.title === 'string' ? state.title : undefined,
+            ui: state.ui,
+            unstyled: state.unstyled,
             'onUpdate:visible': (v: boolean) => {
               open.value = v
             },
@@ -209,10 +214,9 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
   containerEl.className = 'ccui-modal-confirm-host'
   document.body.appendChild(containerEl)
   appInstance = createApp(Inner)
-  // 继承调用组件链 + 父 app 的 provides（让 inject 找得到 ConfigProvider / 主题 / locale 等）
-  if (parentCtx?.provides) {
-    appInstance._context.provides = { ...parentCtx.provides, ...appInstance._context.provides }
-  }
+  // Vue 通过原型链继承 provide，展开对象会丢失祖先配置。
+  const provides = parentCtx?.provides ?? parentCtx?.appContext?.provides
+  if (provides) appInstance._context.provides = Object.create(provides)
   if (parentCtx?.appContext) {
     appInstance._context.components = {
       ...parentCtx.appContext.components,
@@ -221,11 +225,6 @@ export function modalFunc(options: ModalFuncOptions = {}, parentCtx?: ParentCont
     appInstance._context.directives = {
       ...parentCtx.appContext.directives,
       ...appInstance._context.directives,
-    }
-    // app-level provides 也合并一份（instance.provides 通常已包含，但显式 app.provide() 的部分这里兜底）
-    appInstance._context.provides = {
-      ...parentCtx.appContext.provides,
-      ...appInstance._context.provides,
     }
   }
   appInstance.mount(containerEl)

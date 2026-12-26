@@ -92,3 +92,42 @@ Webpack / Rspack / Rollup / esbuild 把 `Vue3CCUIResolver()` 注册到对应构�
   app.mount('#app')
 </script>
 ```
+
+## 从 2.x 升级
+
+组件名沿用 2.x 约定。全量注册和自动导入使用 `<c-affix>`（注册名 `CAffix`）。主入口和子路径的具名导入均使用 `Affix`。布局、排版和分栏的子组件保留原注册名，例如 `CLayoutHeader`、`CTypographyText` 和 `CSplitterPanel`。
+
+```ts
+import { Button, Message } from '@vaebe/ccui'
+import { Card } from '@vaebe/ccui/card'
+import '@vaebe/ccui/button/style.css'
+import '@vaebe/ccui/card/style.css'
+import '@vaebe/ccui/message/style.css'
+
+app.use(Button)
+app.use(Card)
+Message.success('保存成功')
+```
+
+### 调整主题、局部样式与图标
+
+1. 将旧的 `theme.token.colorPrimary` 迁移到 `theme.token.primary`，自定义 CSS 使用 `var(--ccui-primary)` 和 `var(--ccui-on-primary)`。通过 `mode` 选择 light、dark 或 system，通过 `palette` 选择 graphite 或 clay。嵌套的 ConfigProvider 只需指定要覆盖的值。
+2. 用组件文档列出的 `ui` 区域名设置 class，替换依赖内部 DOM 结构的选择器。需要自行编写外观时传入 `unstyled`。
+3. 直接使用图标的项目显式安装同版 `@vaebe/ccui-icons`，从图标子路径按名引入。以下示例把搜索图标放在按钮的 icon 插槽里。
+
+```vue
+<script setup lang="ts">
+import { Button, ConfigProvider } from '@vaebe/ccui'
+import { Search } from '@vaebe/ccui-icons/icons/search'
+import '@vaebe/ccui/style.css'
+</script>
+
+<template>
+  <ConfigProvider :theme="{ palette: 'clay', mode: 'light', token: { primary: '#185538' } }">
+    <Button type="primary" :ui="{ content: 'search-label' }">
+      <template #icon><Search /></template>
+      搜索
+    </Button>
+  </ConfigProvider>
+</template>
+```

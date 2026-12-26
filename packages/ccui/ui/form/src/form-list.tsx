@@ -95,7 +95,7 @@ export default defineComponent({
       },
     }
 
-    provide(formListInjectionKey, { prefixName })
+    provide(formListInjectionKey, { prefixName, keyAt: (index) => state.keys[index] })
 
     return () => {
       const fields: FormListField[] = state.keys.map((key, index) => ({ key, name: index }))

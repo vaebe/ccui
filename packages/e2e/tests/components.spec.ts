@@ -29,6 +29,19 @@ test('[Input,Form] exposes validation state and error descriptions after blur', 
   }
 })
 
+test('[Input] follows the theme and focuses only the outer field', async ({ page }) => {
+  const input = page.getByLabel('Email')
+  const field = page.locator('.ccui-input').filter({ has: input })
+  await input.focus()
+  await expect(field).toHaveCSS('height', '36px')
+  await expect(field).toHaveCSS('border-radius', '8px')
+  await expect(field).toHaveCSS('outline-style', 'solid')
+  await expect(input).toHaveCSS('outline-style', 'none')
+  await field.evaluate((el) => el.style.setProperty('--ccui-input', 'rgb(44, 40, 38)'))
+  await expect(field).toHaveCSS('background-color', 'rgb(44, 40, 38)')
+  await expect(input).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
 test('[Input] keeps typed text through its controlled v-model binding', async ({ page }) => {
   const input = page.getByLabel('Email')
   await input.fill('person@example.com')
@@ -306,6 +319,7 @@ test('[Tabs] ArrowRight skips a disabled tab and updates the panel', async ({ pa
   const tabs = fixture.getByRole('tab')
   await tabs.nth(0).focus()
   await page.keyboard.press('ArrowRight')
+  await expect(tabs.nth(2)).toBeFocused()
   await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true')
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })
@@ -501,4 +515,12 @@ test('[Splitter] separator remains keyboard focusable at panel boundaries', asyn
   await expect(separator).toHaveAttribute('tabindex', '0')
   await separator.focus()
   await expect(separator).toBeFocused()
+})
+
+test('[Modal,Drawer] closing the lower dialog keeps focus inside the active drawer', async ({ page }) => {
+  await page.getByTestId('open-overlays').click()
+  const action = page.getByTestId('close-underlying-modal')
+  await action.click()
+  await expect(page.locator('.ccui-modal__content')).toHaveCount(0)
+  await expect(action).toBeFocused()
 })

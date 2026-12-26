@@ -1,8 +1,9 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Cascader from './src/cascader'
 
 Cascader.install = function (app: App): void {
-  app.component(Cascader.name!, Cascader)
+  register(app, Cascader)
 }
 
 export { Cascader }
@@ -15,6 +16,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(Cascader.name!, Cascader)
+    register(app, Cascader)
   },
 }

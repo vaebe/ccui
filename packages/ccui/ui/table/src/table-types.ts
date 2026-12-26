@@ -1,8 +1,9 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { CSSProperties, ExtractPropTypes, InjectionKey, PropType, Slot, VNodeChild } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
 export type TableRowKey = string | ((record: any, index: number) => string | number)
-export type TableSize = 'small' | 'middle' | 'default'
+export type TableSize = ControlSize | 'small' | 'middle' | 'default'
 export type TableAlign = 'left' | 'center' | 'right'
 export type TableSortOrder = 'ascend' | 'descend' | null
 export type TableFilterValue = string | number | boolean
@@ -82,6 +83,9 @@ export interface TableExpandable {
 }
 
 export const tableProps = {
+  ...uiProps<
+    'container' | 'table' | 'header' | 'headerCell' | 'body' | 'row' | 'cell' | 'summary' | 'empty' | 'loading'
+  >(),
   columns: {
     type: Array as PropType<TableColumn[]>,
     default: () => [],

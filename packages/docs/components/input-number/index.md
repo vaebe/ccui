@@ -1,10 +1,6 @@
 # InputNumber 数字输入框
 
-数字输入框组件，用于输入数字类型的数据。
-
-## 何时使用
-
-当需要获取标准数值时。
+输入数值或通过按钮按步长调整数值。
 
 ## 基本使用
 
@@ -13,7 +9,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(0)
@@ -34,7 +30,7 @@ const value = ref(0)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(10)
@@ -54,7 +50,7 @@ const value = ref(10)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(99.5)
@@ -75,7 +71,7 @@ const value = ref(99.5)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(1)
@@ -96,7 +92,7 @@ const value = ref(1)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(0)
@@ -117,7 +113,7 @@ const value = ref(0)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(1.0)
@@ -131,14 +127,14 @@ const value = ref(1.0)
 
 :::
 
-## 尺寸
+## 不同尺寸
 
 支持 `large` / `default` / `small` 三档，与库内其他录入组件（Input / Select 等）统一。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(0)
@@ -162,7 +158,7 @@ const value = ref(0)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(0)
@@ -195,7 +191,7 @@ const value = ref(0)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(undefined)
@@ -209,14 +205,14 @@ const value = ref(undefined)
 
 :::
 
-## 监听 change 事件
+## 监听数值变化
 
 `input` 会随每次合法输入更新，`change` 在输入通过原生 change（通常是失焦）或按 Enter 提交时触发一次，并返回本次编辑后的值与编辑前的旧值两个参数，方便埋点 / 撤销栈等场景。上下方向键和控制按钮会立即提交。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(0)
@@ -239,14 +235,14 @@ function onChange(curr, prev) {
 
 :::
 
-## 实例方法（ref）
+## 实例方法
 
 通过 ref 拿到组件实例后可调用 `focus` / `blur` / `increase` / `decrease` / `getValue` / `setValue` 6 个方法，常用于配合外部按钮操控。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref(5)
@@ -286,7 +282,7 @@ function reset() {
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const price = ref(0)
@@ -300,14 +296,14 @@ const price = ref(0)
 
 :::
 
-## 正则限制 reg
+## 限制输入格式
 
 `reg` 接受 RegExp 或字符串；整段输入不匹配时会恢复为上一次合法显示值，常用于「只允许正整数」「只允许非负数」之类的约束。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const intOnly = ref(0)
@@ -337,7 +333,7 @@ const positiveOnly = ref(0)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const a = ref(10)
@@ -360,7 +356,7 @@ const b = ref(10)
 
 :::
 
-## Variants
+## 外观变体
 
 录入组件统一 `variant` 形态。四档：`outlined`（默认）/ `filled` / `borderless` / `underlined`。
 
@@ -374,7 +370,7 @@ const b = ref(10)
   <c-input-number v-model="value" :variant="variant" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const variant = ref('outlined')
 const value = ref(10)
@@ -383,7 +379,7 @@ const value = ref(10)
 
 :::
 
-## 校验状态 status
+## 校验状态
 
 `status='error' | 'warning'` 控制边框 / focus 阴影色。Form 联动会自动透传 —— 放进 `<c-form-item>` 内校验失败时自动加 `--status-error` 类。change / blur 都会触发 FormItem 校验。
 
@@ -398,7 +394,7 @@ const value = ref(10)
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const v1 = ref(0)
 const v2 = ref(0)
@@ -408,57 +404,59 @@ const v3 = ref(0)
 
 :::
 
-## InputNumber参数
-
-| 参数              | 类型                                                     | 默认值       | 说明                                       |
-| ----------------- | -------------------------------------------------------- | ------------ | ------------------------------------------ |
-| v-model           | `number \| undefined`                                    | `undefined`  | 绑定值                                     |
-| step              | `number`                                                 | `1`          | 计数器步长                                 |
-| placeholder       | `string`                                                 | `''`         | 输入框占位文本                             |
-| max               | `number`                                                 | `Infinity`   | 设置计数器允许的最大值                     |
-| min               | `number`                                                 | `-Infinity`  | 设置计数器允许的最小值                     |
-| disabled          | `boolean`                                                | `false`      | 是否禁用计数器                             |
-| readonly          | `boolean`                                                | `false`      | 是否只读                                   |
-| precision         | `number`                                                 | `undefined`  | 数值精度                                   |
-| size              | `'large' \| 'default' \| 'small'`                        | `'default'`  | 输入框尺寸                                 |
-| controls          | `boolean`                                                | `true`       | 是否显示控制按钮                           |
-| controls-position | `'both' \| 'right'`                                      | `'both'`     | 控制按钮位置                               |
-| allow-empty       | `boolean`                                                | `false`      | 是否允许空值                               |
-| show-glow-style   | `boolean`                                                | `true`       | 是否显示悬浮发光效果                       |
-| reg               | `RegExp \| string`                                       | `undefined`  | 输入限制的正则表达式，不匹配的字符会被过滤 |
-| variant           | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'` | `'outlined'` | 录入组件统一形态                           |
-| status            | `'' \| 'error' \| 'warning'`                             | `''`         | 校验状态，Form 联动会自动透传              |
-
-## InputNumber事件
-
-| 事件名 | 回调参数                                                         | 说明                    |
-| ------ | ---------------------------------------------------------------- | ----------------------- |
-| change | `(currentVal: number \| undefined, oldVal: number \| undefined)` | 绑定值被改变时触发      |
-| blur   | `(event: FocusEvent)`                                            | 在 Input 失去焦点时触发 |
-| focus  | `(event: FocusEvent)`                                            | 在 Input 获得焦点时触发 |
-| input  | `(currentValue: number \| undefined)`                            | 在 Input 值改变时触发   |
-
-## InputNumber方法
-
-通过 ref 调用：
-
-| 方法名   | 说明                          | 参数                  | 返回值                |
-| -------- | ----------------------------- | --------------------- | --------------------- |
-| focus    | 使 input 获取焦点             | —                     | `void`                |
-| blur     | 使 input 失去焦点             | —                     | `void`                |
-| increase | 按 `step` 增加一次            | —                     | `void`                |
-| decrease | 按 `step` 减少一次            | —                     | `void`                |
-| getValue | 获取当前值                    | —                     | `number \| undefined` |
-| setValue | 设置值（受 min/max/精度约束） | `number \| undefined` | `void`                |
-
-在 `disabled` 或 `readonly` 状态下，`increase` / `decrease` 不会修改值。
-
 ## 原生输入属性与无障碍
 
 未被组件声明的原生输入属性（例如 `name`、`id`、`form`、`autocomplete`、`aria-label`）会透传到内部 `<input>`；`class` 和 `style` 仍作用于组件根节点。内部输入使用 `spinbutton` 语义，自动提供有效的 `aria-valuemin`、`aria-valuemax`、`aria-valuenow` 与格式化后的 `aria-valuetext`。默认无限边界不会输出无效的 `Infinity` ARIA 值。
 
 控制按钮不增加额外 Tab 停靠点；聚焦输入后可使用 ↑ / ↓ 步进，并使用 Enter 提交当前编辑值。
 
-## 语义化 DOM
+## API
 
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`input`、`controls`。
+### Props
+
+| 属性名           | 说明                                                                               | 类型                                                     | 默认值       |
+| ---------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------ |
+| modelValue       | 绑定值                                                                             | `number \| undefined`                                    | `undefined`  |
+| step             | 计数器步长                                                                         | `number`                                                 | `1`          |
+| placeholder      | 输入框占位文本                                                                     | `string`                                                 | `''`         |
+| max              | 设置计数器允许的最大值                                                             | `number`                                                 | `Infinity`   |
+| min              | 设置计数器允许的最小值                                                             | `number`                                                 | `-Infinity`  |
+| disabled         | 是否禁用计数器                                                                     | `boolean`                                                | `false`      |
+| readonly         | 是否只读                                                                           | `boolean`                                                | `false`      |
+| precision        | 数值精度                                                                           | `number`                                                 | `undefined`  |
+| size             | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg                              | `xs`、`sm`、`md`、`lg`、`xl`                             | `default`    |
+| controls         | 是否显示控制按钮                                                                   | `boolean`                                                | `true`       |
+| controlsPosition | 控制按钮位置                                                                       | `'both' \| 'right'`                                      | `'both'`     |
+| allowEmpty       | 是否允许空值。关闭时缺省值为 0，受最小值和最大值约束                               | `boolean`                                                | `false`      |
+| showGlowStyle    | 是否显示悬浮发光效果                                                               | `boolean`                                                | `true`       |
+| reg              | 输入限制的正则表达式，不匹配的字符会被过滤                                         | `RegExp \| string`                                       | `undefined`  |
+| variant          | 录入组件统一形态                                                                   | `'outlined' \| 'filled' \| 'borderless' \| 'underlined'` | `'outlined'` |
+| status           | 校验状态，Form 联动会自动透传                                                      | `'' \| 'error' \| 'warning'`                             | `''`         |
+| ui               | 为指定区域添加类名，可用区域为 `root`、`input`、`controls`、`increase`、`decrease` | `Partial<Record<区域名, string>>`                        | —            |
+| unstyled         | 是否移除默认外观                                                                   | `boolean`                                                | `false`      |
+| classNames       | 为指定区域添加类名，可用区域为 `root`、`input`、`controls`                         | `Partial<Record<区域名, string>>`                        | —            |
+| styles           | 设置与 `classNames` 相同区域的内联样式                                             | `Partial<Record<区域名, CSSProperties>>`                 | —            |
+
+### Events
+
+| 事件名 | 说明                    | 回调参数                                                         |
+| ------ | ----------------------- | ---------------------------------------------------------------- |
+| change | 绑定值被改变时触发      | `(currentVal: number \| undefined, oldVal: number \| undefined)` |
+| blur   | 在 Input 失去焦点时触发 | `(event: FocusEvent)`                                            |
+| focus  | 在 Input 获得焦点时触发 | `(event: FocusEvent)`                                            |
+| input  | 在数值改变时触发        | `(currentValue: number \| undefined)`                            |
+
+### Methods
+
+通过 ref 调用：
+
+| 方法名   | 说明                          | 类型                            |
+| -------- | ----------------------------- | ------------------------------- |
+| focus    | 使 input 获取焦点             | `() => void`                    |
+| blur     | 使 input 失去焦点             | `() => void`                    |
+| increase | 按 `step` 增加一次            | `() => void`                    |
+| decrease | 按 `step` 减少一次            | `() => void`                    |
+| getValue | 获取当前值                    | `() => number \| undefined`     |
+| setValue | 设置值（受 min/max/精度约束） | `(number \| undefined) => void` |
+
+在 `disabled` 或 `readonly` 状态下，`increase` / `decrease` 不会修改值。

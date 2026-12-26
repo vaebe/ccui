@@ -68,18 +68,18 @@ export const Breadcrumb = defineComponent({
         const isLast = idx === total - 1
         const link = r.href ?? r.path
         return (
-          <li key={idx} class={ns.e('item')}>
+          <li key={idx} class={[ns.e('item'), props.ui?.item]}>
             {isLast || !link ? (
-              <span class={ns.e('link')} aria-current={isLast ? 'page' : undefined}>
+              <span class={[ns.e('link'), props.ui?.link]} aria-current={isLast ? 'page' : undefined}>
                 {text}
               </span>
             ) : (
-              <a class={ns.e('link')} href={link}>
+              <a class={[ns.e('link'), props.ui?.link]} href={link}>
                 {text}
               </a>
             )}
             {!isLast && (
-              <span class={ns.e('separator')} aria-hidden="true">
+              <span class={[ns.e('separator'), props.ui?.separator]} aria-hidden="true">
                 {props.separator}
               </span>
             )}
@@ -100,16 +100,23 @@ export const Breadcrumb = defineComponent({
             if (entry.isItem && isVNode(entry.child)) {
               return cloneVNode(entry.child, {
                 // 结构末项始终决定 separator；current 仅在纯 BreadcrumbItem 模式下由容器维护。
+                unstyled: props.unstyled || entry.child.props?.unstyled,
+                ui: {
+                  root: props.ui?.item,
+                  link: props.ui?.link,
+                  separator: props.ui?.separator,
+                  ...entry.child.props?.ui,
+                },
                 __ccuiIsLast: isLast,
                 __ccuiIsCurrent: ownsCurrentState && isLast,
               })
             }
             const key = isVNode(entry.child) ? (entry.child.key ?? entry.fallbackKey) : entry.fallbackKey
             return (
-              <li key={key} class={ns.e('item')}>
+              <li key={key} class={[ns.e('item'), props.ui?.item]}>
                 {entry.child}
                 {!isLast && (
-                  <span class={ns.e('separator')} aria-hidden="true">
+                  <span class={[ns.e('separator'), props.ui?.separator]} aria-hidden="true">
                     {props.separator}
                   </span>
                 )}
@@ -117,8 +124,8 @@ export const Breadcrumb = defineComponent({
             )
           })
       return (
-        <nav class={ns.b()} aria-label="Breadcrumb">
-          <ol class={ns.e('list')}>{content}</ol>
+        <nav class={[ns.b(), props.ui?.root]} data-unstyled={props.unstyled || undefined} aria-label="Breadcrumb">
+          <ol class={[ns.e('list'), props.ui?.list]}>{content}</ol>
         </nav>
       )
     }
@@ -142,18 +149,22 @@ export const BreadcrumbItem = defineComponent({
       // undefined 表示继承父级；显式空字符串是合法覆盖值，可用于隐藏单项分隔符。
       const sep = props.separator ?? ctx.separator.value
       return (
-        <li class={ns.e('item')}>
+        <li class={[ns.e('item'), props.ui?.root]} data-unstyled={props.unstyled || undefined}>
           {props.href ? (
-            <a class={ns.e('link')} href={props.href} aria-current={props.__ccuiIsCurrent ? 'page' : undefined}>
+            <a
+              class={[ns.e('link'), props.ui?.link]}
+              href={props.href}
+              aria-current={props.__ccuiIsCurrent ? 'page' : undefined}
+            >
               {slots.default?.()}
             </a>
           ) : (
-            <span class={ns.e('link')} aria-current={props.__ccuiIsCurrent ? 'page' : undefined}>
+            <span class={[ns.e('link'), props.ui?.link]} aria-current={props.__ccuiIsCurrent ? 'page' : undefined}>
               {slots.default?.()}
             </span>
           )}
           {!props.__ccuiIsLast && (
-            <span class={ns.e('separator')} aria-hidden="true">
+            <span class={[ns.e('separator'), props.ui?.separator]} aria-hidden="true">
               {slots.separator ? slots.separator() : sep}
             </span>
           )}

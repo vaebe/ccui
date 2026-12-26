@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { CSSProperties, ExtractPropTypes, PropType } from 'vue'
 
 export type FlexJustify = CSSProperties['justifyContent']
@@ -5,6 +6,8 @@ export type FlexAlign = CSSProperties['alignItems']
 export type FlexWrap = CSSProperties['flexWrap']
 
 export const flexProps = {
+  ...uiProps(),
+
   vertical: {
     type: Boolean,
     default: false,

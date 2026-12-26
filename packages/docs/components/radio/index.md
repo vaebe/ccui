@@ -2,11 +2,6 @@
 
 在多个备选项中选中一个。
 
-## 何时使用
-
-- 在一组备选项中选中单一选项。
-- 与 `<c-radio-group>` 搭配，在多个 Radio 之间形成互斥关系。
-
 ## 基本使用
 
 将 `v-model` 与每个 `<c-radio>` 的 `label` 比对决定选中状态；值可以是字符串、数字或布尔值。
@@ -14,39 +9,43 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref('apple')
 </script>
 
 <template>
-  <c-radio v-model="value" label="apple">苹果</c-radio>
-  <c-radio v-model="value" label="banana">香蕉</c-radio>
-  <c-radio v-model="value" label="orange">橙子</c-radio>
+  <c-flex wrap align="center" :gap="8">
+    <c-radio v-model="value" label="apple">苹果</c-radio>
+    <c-radio v-model="value" label="banana">香蕉</c-radio>
+    <c-radio v-model="value" label="orange">橙子</c-radio>
+  </c-flex>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前：{{ value }}</p>
 </template>
 ```
 
 :::
 
-## 禁用
+## 禁用状态
 
 `disabled` 让单项不可选；常用于"权限不足 / 暂不开放"。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const value = ref('a')
 </script>
 
 <template>
-  <c-radio v-model="value" label="a">可选 A</c-radio>
-  <c-radio v-model="value" label="b" disabled>禁用 B</c-radio>
-  <c-radio v-model="value" label="c">可选 C</c-radio>
+  <c-flex wrap align="center" :gap="8">
+    <c-radio v-model="value" label="a">可选 A</c-radio>
+    <c-radio v-model="value" label="b" disabled>禁用 B</c-radio>
+    <c-radio v-model="value" label="c">可选 C</c-radio>
+  </c-flex>
 </template>
 ```
 
@@ -54,12 +53,14 @@ const value = ref('a')
 
 ## 单选框组
 
+使用 `name` 指定原生表单提交时的字段名。
+
 `<c-radio-group>` 把一组 Radio 收纳到统一的 `v-model` 下，免去给每个 Radio 单独绑值。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const city = ref('shanghai')
@@ -85,7 +86,7 @@ const city = ref('shanghai')
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const a = ref('1')
@@ -118,7 +119,7 @@ const b = ref('1')
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const v = ref('1')
@@ -142,7 +143,7 @@ const v = ref('1')
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const v = ref('safe')
@@ -170,14 +171,14 @@ function beforeChange(val) {
 
 :::
 
-## 监听 change
+## 监听选中变化
 
 `change` 事件返回新值，用于联动其他状态。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const v = ref('s')
@@ -200,51 +201,51 @@ function onChange(val) {
 
 :::
 
-## 键盘与表单
-
-RadioGroup 会为组内原生 radio 使用同一个 `name`：Tab 进入当前选中项后，可使用方向键切换选项，并用 Space 选择。向 RadioGroup 传入 `name` 后，选中值会以该字段名随原生表单提交；未传入时组件会自动生成分组名，需要读取原生 `FormData` 时建议显式传入稳定名称。
-
 ## API
 
 ### Radio Props
 
-| 参数         | 类型                          | 默认值  | 说明                                                   |
-| ------------ | ----------------------------- | ------- | ------------------------------------------------------ |
-| modelValue   | `string \| number \| boolean` | —       | 绑定值（与 `label` 比较决定是否选中），支持 `v-model`  |
-| label        | `string \| number \| boolean` | `''`    | 本项的值                                               |
-| name         | string                        | `''`    | 独立使用时的原生 `name`；组内使用 RadioGroup 的 `name` |
-| disabled     | boolean                       | `false` | 是否禁用                                               |
-| beforeChange | `BeforeChangeType`            | —       | 切换前的钩子，返回 `false` 或拒绝 Promise 时阻止切换   |
+| 属性名       | 说明                                                   | 类型                              | 默认值  |
+| ------------ | ------------------------------------------------------ | --------------------------------- | ------- |
+| modelValue   | 绑定值（与 `label` 比较决定是否选中），支持 `v-model`  | `string \| number \| boolean`     | —       |
+| label        | 本项的值                                               | `string \| number \| boolean`     | `''`    |
+| name         | 独立使用时的原生 `name`；组内使用 RadioGroup 的 `name` | `string`                          | `''`    |
+| disabled     | 是否禁用                                               | `boolean`                         | `false` |
+| beforeChange | 切换前的钩子，返回 `false` 或拒绝 Promise 时阻止切换   | `BeforeChangeType`                | —       |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`input`、`icon` | `Partial<Record<区域名, string>>` | —       |
+| unstyled     | 是否移除默认外观                                       | `boolean`                         | `false` |
 
 ### Radio Events
 
-| 事件   | 回调签名                                       | 说明         |
-| ------ | ---------------------------------------------- | ------------ |
-| change | `(value: string \| number \| boolean) => void` | 值改变时触发 |
+| 事件名 | 说明         | 回调参数                                       |
+| ------ | ------------ | ---------------------------------------------- |
+| change | 值改变时触发 | `(value: string \| number \| boolean) => void` |
+
+### Radio Slots
+
+| 插槽名  | 说明           | 作用域参数 |
+| ------- | -------------- | ---------- |
+| default | 单选框右侧文本 | —          |
 
 ### RadioGroup Props
 
-| 参数         | 类型                          | 默认值     | 说明                                    |
-| ------------ | ----------------------------- | ---------- | --------------------------------------- |
-| modelValue   | `string \| number \| boolean` | —          | 被选中的值，支持 `v-model`              |
-| name         | string                        | `''`       | 组内原生 radio 的 `name`，用于表单提交  |
-| disabled     | boolean                       | `false`    | 整组禁用                                |
-| direction    | `DirectionType`               | `'column'` | 排列方向（`row` / `column`）            |
-| beforeChange | `BeforeChangeType`            | —          | 切换前的钩子，返回 `false` 或拒绝时阻止 |
+| 属性名       | 说明                                          | 类型                              | 默认值     |
+| ------------ | --------------------------------------------- | --------------------------------- | ---------- |
+| modelValue   | 被选中的值，支持 `v-model`                    | `string \| number \| boolean`     | —          |
+| name         | 组内原生 radio 的 `name`，用于表单提交        | `string`                          | `''`       |
+| disabled     | 整组禁用                                      | `boolean`                         | `false`    |
+| direction    | 排列方向（`row` / `column`）                  | `DirectionType`                   | `'column'` |
+| beforeChange | 切换前的钩子，返回 `false` 或拒绝时阻止       | `BeforeChangeType`                | —          |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`item` | `Partial<Record<区域名, string>>` | —          |
+| unstyled     | 是否移除默认外观                              | `boolean`                         | `false`    |
 
 ### RadioGroup Events
 
-| 事件   | 回调签名                                       | 说明         |
-| ------ | ---------------------------------------------- | ------------ |
-| change | `(value: string \| number \| boolean) => void` | 值改变时触发 |
+| 事件名 | 说明         | 回调参数                                       |
+| ------ | ------------ | ---------------------------------------------- |
+| change | 值改变时触发 | `(value: string \| number \| boolean) => void` |
 
-### Slots
-
-| 名称    | 说明           |
-| ------- | -------------- |
-| default | 单选框右侧文本 |
-
-### 类型定义
+### Types
 
 ```ts
 type RadioValue = string | number | boolean

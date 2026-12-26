@@ -1,4 +1,5 @@
 import type { ButtonGroupProps, ButtonProps, ButtonSizeType, ButtonType } from '../index'
+import { Search } from '@vaebe/ccui-icons'
 import { mount, shallowMount } from '@vue/test-utils'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vite-plus/test'
 import { effectScope, h, reactive } from 'vue'
@@ -52,6 +53,26 @@ describe('button', () => {
     expectTypeOf<ButtonProps['nativeType']>().toEqualTypeOf<'button' | 'submit' | 'reset'>()
     expectTypeOf<ButtonProps['loading']>().toMatchTypeOf<boolean | { delay?: number }>()
     expectTypeOf<ButtonGroupProps['size']>().toEqualTypeOf<ButtonSizeType>()
+  })
+
+  it('保留用户区域类名、图标插槽与含两个汉字的元素', async () => {
+    expectTypeOf<keyof NonNullable<ButtonProps['ui']>>().toEqualTypeOf<'root' | 'icon' | 'content' | 'loadingIcon'>()
+    const wrapper = mount(Button, {
+      props: { ui: { root: 'action', icon: 'leading', content: 'caption', loadingIcon: 'pending' }, icon: 'fallback' },
+      attrs: { class: 'personal' },
+      slots: {
+        default: () => h('strong', '搜索'),
+        icon: () => h(Search, { strokeWidth: 2 }),
+        loadingIcon: () => h('svg', { class: 'external' }),
+      },
+    })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['action', 'personal']))
+    expect(wrapper.get('.leading').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.get('.leading svg').attributes('stroke-width')).toBe('2')
+    expect(wrapper.get('.caption strong').text()).toBe('搜索')
+    await wrapper.setProps({ loading: true })
+    expect(wrapper.find('.pending svg.external').exists()).toBe(true)
+    expect(wrapper.find('.leading').exists()).toBe(false)
   })
 
   it('dom', () => {

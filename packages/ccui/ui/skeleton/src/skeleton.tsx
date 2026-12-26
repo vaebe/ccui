@@ -35,7 +35,7 @@ export default defineComponent({
       return {
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: av.shape === 'square' ? '4px' : '50%',
+        borderRadius: props.unstyled ? undefined : av.shape === 'square' ? '4px' : '50%',
       }
     })
 
@@ -84,22 +84,23 @@ export default defineComponent({
       return (
         <div
           {...mergeProps(attrs, {
-            class: cls.value,
+            'data-unstyled': props.unstyled || undefined,
+            class: [cls.value, props.ui?.root],
             // Skeleton content is a loading region; expose its busy state while it is visible.
             'aria-busy': 'true',
           })}
         >
           {props.avatar && (
             <div class={ns.e('header')}>
-              <span class={ns.e('avatar')} style={avatarStyle.value} />
+              <span class={[ns.e('avatar'), props.ui?.avatar]} style={avatarStyle.value} />
             </div>
           )}
-          <div class={ns.e('content')}>
-            {props.title && <h3 class={ns.e('title')} style={titleStyle.value} />}
+          <div class={[ns.e('content'), props.ui?.content]}>
+            {props.title && <h3 class={[ns.e('title'), props.ui?.title]} style={titleStyle.value} />}
             {total > 0 && (
-              <div class={ns.e('paragraph')}>
+              <div class={[ns.e('paragraph'), props.ui?.paragraph]}>
                 {Array.from({ length: total }).map((_, i) => (
-                  <div key={i} class={ns.e('paragraph-row')} style={paragraphRowStyle(i, total)} />
+                  <div key={i} class={[ns.e('paragraph-row'), props.ui?.row]} style={paragraphRowStyle(i, total)} />
                 ))}
               </div>
             )}

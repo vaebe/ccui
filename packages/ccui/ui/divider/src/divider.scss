@@ -5,7 +5,9 @@
   display: block;
   height: 1px;
   margin: 24px 0;
-  border-top: 1px solid $ccui-dividing-line;
+  &:where(:not([data-unstyled])) {
+    border-top: 1px solid $ccui-dividing-line;
+  }
 
   &--vertical {
     position: relative;
@@ -16,11 +18,15 @@
     height: 1em;
     margin: 0 8px;
     vertical-align: middle;
-    border-left: 1px solid $ccui-dividing-line;
+    &:where(:not([data-unstyled])) {
+      border-left: 1px solid $ccui-dividing-line;
+    }
   }
 
   &__text {
     position: absolute;
+  }
+  &:where(:not([data-unstyled])) > &__text {
     padding: 0 16px;
     font-size: $ccui-font-size;
     font-weight: 500;

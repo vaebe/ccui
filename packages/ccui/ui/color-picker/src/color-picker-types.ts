@@ -1,7 +1,9 @@
+import { DEFAULT_COLOR_HEX } from '../../shared/utils/color'
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
-export type ColorPickerSize = 'large' | 'default' | 'small'
+export type ColorPickerSize = ControlSize | 'large' | 'default' | 'small'
 export type ColorPickerStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type ColorPickerPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 
@@ -24,6 +26,7 @@ export type ColorPickerFormat = 'hex' | 'rgb' | 'hsb'
 export type GetPopupContainer = (triggerNode: HTMLElement | null) => HTMLElement | null
 
 export const colorPickerProps = {
+  ...uiProps<'trigger' | 'popup'>(),
   // 当前颜色（hex 字符串），支持 v-model
   modelValue: {
     type: String as PropType<string | null>,
@@ -32,7 +35,7 @@ export const colorPickerProps = {
   // 非受控默认值
   defaultValue: {
     type: String,
-    default: '#1677ff',
+    default: DEFAULT_COLOR_HEX,
   },
   // 显示与输出格式
   format: {

@@ -636,3 +636,19 @@ describe('carousel edge cases', () => {
     expect(wrapper.findComponent(Carousel).emitted('change')).toBeUndefined()
   })
 })
+
+it('honors reduced motion without blocking manual navigation', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
+  try {
+    const wrapper = mountCarousel({ props: { autoplay: true, autoplaySpeed: 100, duration: 300 } })
+    await nextTick()
+    vi.advanceTimersByTime(150)
+    await nextTick()
+    expect(wrapper.get('.is-active').text()).toBe('slide 0')
+    expect(wrapper.get<HTMLElement>(ns.e('track')).element.style.transitionDuration).toBe('0ms')
+    await wrapper.get(ns.b()).trigger('keydown', { key: 'ArrowRight' })
+    expect(wrapper.get('.is-active').text()).toBe('slide 1')
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})

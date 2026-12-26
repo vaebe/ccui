@@ -8,8 +8,8 @@
     "build:lib": "vp run --filter ccui-cli build:lib",
     "release": "node scripts/publish.mjs",
     "release:dry": "node scripts/publish.mjs --dry-run",
-    "check": "vp run --filter ccui-cli generate:meta && vp check",
-    "test": "vp run --filter @vaebe/ccui --filter @vaebe/unplugin-vue-components-ccui test && node --test scripts/publish.test.mjs",
+    "check": "pnpm generate:entries && vp check",
+    "test": "pnpm test:unit && node --test scripts/publish.test.mjs scripts/naming.test.mjs scripts/coverage.test.mjs",
     "e2e:install": "pnpm --filter @vaebe/ccui-e2e exec playwright install chromium",
     "check:e2e-coverage": "node packages/e2e/scripts/check-coverage.mjs",
     "test:e2e": "pnpm check:e2e-coverage && vp run --filter @vaebe/ccui-e2e test:e2e",
@@ -18,8 +18,10 @@
     "lint": "vp lint . --fix",
     "fmt": "vp fmt",
     "prepare": "vp config",
-    "bootstrap": "pnpm --filter @vaebe/ccui-icons build && pnpm --filter ccui-cli generate:theme",
-    "postinstall": "pnpm bootstrap"
+    "bootstrap": "pnpm --filter @vaebe/ccui-icons build && pnpm --filter ccui-cli generate:theme && pnpm generate:entries",
+    "postinstall": "pnpm bootstrap",
+    "generate:entries": "pnpm --filter ccui-cli generate:meta",
+    "test:unit": "pnpm generate:entries && node scripts/test-units.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^20.1.0",

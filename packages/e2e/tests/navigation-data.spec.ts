@@ -100,6 +100,16 @@ test('[Carousel] supports ArrowRight and Home keyboard navigation', async ({ pag
   await expect(fixture.getByTestId('carousel-value')).toHaveText('0')
 })
 
+test('[Collapse] unstyled accordion keeps visible focus and keyboard operation', async ({ page }) => {
+  const group = page.locator('.custom-group')
+  await expect(group).toHaveCSS('border-top-width', '0px')
+  const header = group.locator('.custom-header')
+  await header.focus()
+  await expect(header).toHaveCSS('outline-style', 'solid')
+  await header.press('Space')
+  await expect(group.getByRole('region', { name: 'Accordion one' })).toBeVisible()
+})
+
 test('[Collapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await expect(fixture.getByRole('button')).toHaveCount(3)
@@ -121,7 +131,10 @@ test('[CollapseItem] links each item header to its panel', async ({ page }) => {
   expect(controls).toBeTruthy()
   await header.click()
   await expect(fixture.locator(`#${controls}`)).toHaveAttribute('role', 'region')
-  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', 'c-collapse-header-one')
+  const id = await header.getAttribute('id')
+  expect(id).toBeTruthy()
+  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', id!)
+  await expect(page.locator(`#${id}`)).toHaveCount(1)
 })
 
 test('[CollapseItem] reveals slotted item content after activation', async ({ page }) => {
@@ -225,6 +238,7 @@ test('[ImagePreview] supports keyboard navigation and Escape dismissal', async (
   await expect(overlay.locator('.ccui-image-preview__img')).toHaveAttribute('alt', 'Preview C')
   await page.keyboard.press('Escape')
   await expect(overlay).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Preview B' })).toBeFocused()
 })
 
 test('[ImagePreview] renders every supplied item as a keyboard-reachable thumbnail', async ({ page }) => {
@@ -540,4 +554,53 @@ test('[Tree] external controlled updates synchronize selection and checks', asyn
   await expect(selected).toHaveAttribute('aria-selected', 'true')
   await expect(checked).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
+})
+
+test('[Table] unstyled data and pagination keep keyboard interaction without borders', async ({ page }) => {
+  const bare = page.getByTestId('bare-grid')
+  const column = bare.getByRole('columnheader')
+  await expect(column).toHaveCSS('border-bottom-width', '0px')
+  await column.press('Enter')
+  await expect(column).toHaveAttribute('aria-sort', 'ascending')
+  const second = bare.getByRole('button', { name: '2', exact: true })
+  await second.press('Space')
+  await expect(second).toHaveAttribute('aria-current', 'page')
+  await expect(second).toHaveCSS('border-bottom-width', '0px')
+  await expect(second).toHaveCSS('outline-style', 'solid')
+  await expect(page.getByTestId('pagination-fixture').locator('[aria-current]')).toHaveCSS('border-bottom-width', '1px')
+})
+
+test('[Image] keeps the provider theme and returns keyboard focus after Escape', async ({ page }) => {
+  const source = page.getByRole('button', { name: 'Fixture image' })
+  await source.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Fixture image' })
+  await expect(dialog).toHaveAttribute('data-palette', 'clay', { timeout: 2000 })
+  await expect(dialog).toHaveAttribute('data-mode', 'dark')
+  await expect(dialog).toHaveClass(/photo-overlay/)
+  await page.keyboard.press('Escape')
+  await expect(source).toBeFocused()
+})
+
+test('[Avatar] falls back to unstyled custom text when the source fails', async ({ page }) => {
+  const guest = page.getByTestId('image-fixture').locator('.guest')
+  await expect(guest).toHaveText('VIP')
+  await expect(guest).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+})
+
+test('[Upload] previews and removes a local photo without uploading it', async ({ page }) => {
+  const fixture = page.getByTestId('image-fixture')
+  await fixture.locator('input[type=file]').setInputFiles({
+    name: 'local.svg',
+    mimeType: 'image/svg+xml',
+    buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"/>'),
+  })
+  const trigger = fixture.getByRole('button', { name: 'local.svg', exact: true })
+  await trigger.press('Enter')
+  const viewer = page.getByRole('dialog')
+  await expect(viewer).toHaveAttribute('data-palette', 'clay')
+  await expect.poll(() => viewer.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(40)
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await fixture.getByRole('button', { name: '删除 local.svg' }).click()
+  await expect(trigger).toHaveCount(0)
 })

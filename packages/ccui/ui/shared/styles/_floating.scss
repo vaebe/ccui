@@ -1,0 +1,79 @@
+@use '../../style-var/index.scss' as *;
+@use './control';
+
+@mixin layer($block) {
+  .#{$block} {
+    position: relative;
+    display: inline-block;
+
+    &__trigger {
+      display: inline-block;
+      @include control.focus-ring;
+    }
+
+    &--disabled {
+      cursor: not-allowed;
+      .#{$block}__trigger {
+        pointer-events: none;
+      }
+      &:where(:not([data-unstyled])) .#{$block}__trigger {
+        opacity: 0.6;
+      }
+    }
+
+    &__popper {
+      z-index: 2000;
+      box-sizing: border-box;
+      width: max-content;
+      max-width: min(400px, 100vw - 16px);
+      overflow-wrap: anywhere;
+
+      &:where(:not([data-unstyled])) {
+        border-radius: var(--ccui-radius-overlay);
+        font-size: var(--ccui-font);
+        line-height: 1.5;
+        background: var(--ccui-overlay);
+        color: var(--ccui-text);
+        border: 1px solid var(--ccui-border);
+        box-shadow: var(--ccui-box-shadow-secondary, 0 4px 16px rgb(0 0 0 / 12%));
+        &.#{$block}__popper--dark {
+          background: var(--ccui-feedback-overlay-bg, var(--ccui-text));
+          color: var(--ccui-feedback-overlay-text, var(--ccui-bg));
+          border-color: transparent;
+          &:where(.ccui-theme) {
+            background: var(--ccui-text);
+            color: var(--ccui-bg);
+          }
+        }
+      }
+    }
+
+    &__arrow {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      z-index: -1;
+      .#{$block}__popper:where(:not([data-unstyled])) & {
+        background: inherit;
+        border: inherit;
+        &--top {
+          border-top-color: transparent;
+          border-left-color: transparent;
+        }
+        &--bottom {
+          border-bottom-color: transparent;
+          border-right-color: transparent;
+        }
+        &--left {
+          border-bottom-color: transparent;
+          border-left-color: transparent;
+        }
+        &--right {
+          border-top-color: transparent;
+          border-right-color: transparent;
+        }
+      }
+    }
+  }
+}

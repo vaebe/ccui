@@ -1,28 +1,10 @@
 # Menu 导航菜单
 
-为页面、侧边栏和应用顶部提供导航，使用 Vue 组件的声明式 props、`v-model` 和事件风格。
-
-## 配置式 API
-
-::: tip 为什么不暴露子组件命名空间
-ccui 的 `<c-menu>` 走**配置式 API**：所有菜单项、子菜单、分组、分割线都通过 `items: MenuItem[]` prop 用 `type` 字段表达，**不暴露 `Menu.SubMenu` / `Menu.ItemGroup` / `Menu.Divider` 子组件命名空间**（与 ccui「平铺独立顶层组件，不挂静态属性」原则一致）。
-
-Menu 数据结构高度规整（树形 + 类型枚举），配置式 API 在动态菜单（如基于后端权限）场景比模板式更简洁；模板式如 `<c-sub-menu>` 等子组件如有强需求，留作后续演进项。
-:::
-
-各菜单项类型通过 `items.type` 区分：
-
-| `type`      | 形状                                                                 | 说明                     |
-| ----------- | -------------------------------------------------------------------- | ------------------------ |
-| `'item'`    | `{ key, label, icon? }`                                              | 普通菜单项（默认）       |
-| `'submenu'` | `{ key, label, type: 'submenu' \| undefined, children: MenuItem[] }` | 含 `children` 即为子菜单 |
-| `'group'`   | `{ key, label, type: 'group', children: MenuItem[] }`                | 分组容器（不可点）       |
-| `'divider'` | `{ key, type: 'divider' }`                                           | 分割线                   |
-
-`type` 字段缺省时自动推断：有 `children` 视为 `'submenu'`，无 `children` 视为 `'item'`。
-整棵 `items` 树中的 `String(key)` 必须唯一；因此数字 `1` 与字符串 `'1'` 也视为冲突。开发环境会报告重复 key，键盘查找确定性使用首个声明项。
+展示页面导航，支持多级菜单、分组和选中状态。
 
 ## 基本使用
+
+通过 `items` 提供导航项，每项的 `key` 在整棵菜单树中必须唯一。
 
 :::demo
 
@@ -47,6 +29,8 @@ const items = [
 :::
 
 ## 内联子菜单
+
+将 `mode` 设为 `inline`，在当前菜单中展开子项。
 
 :::demo
 
@@ -123,6 +107,8 @@ const items = [
 
 ## 多选菜单
 
+设置 `multiple` 后，可同时选中多个菜单项。
+
 :::demo
 
 ```vue
@@ -146,6 +132,8 @@ const items = [
 :::
 
 ## 分组、分割线和额外内容
+
+通过菜单项的 `type` 区分分组和分割线。
 
 :::demo
 
@@ -174,6 +162,8 @@ const items = [
 
 ## 暗色主题和收起
 
+侧边栏收起时，用紧凑模式展示菜单。
+
 :::demo
 
 ```vue
@@ -197,35 +187,75 @@ const items = [
 </script>
 
 <template>
-  <button type="button" @click="collapsed = !collapsed">切换</button>
-  <c-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
+  <c-flex vertical :gap="12">
+    <c-button :aria-expanded="!collapsed" @click="collapsed = !collapsed">{{
+      collapsed ? '展开菜单' : '收起菜单'
+    }}</c-button>
+    <c-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
+  </c-flex>
 </template>
 ```
 
 :::
 
-## Menu Props
+## 路由跳转与悬停行为
 
-| 参数                 | 类型                                 | 默认值      | 说明                                           |
-| -------------------- | ------------------------------------ | ----------- | ---------------------------------------------- |
-| mode                 | `vertical` / `horizontal` / `inline` | `vertical`  | 菜单类型                                       |
-| theme                | `light` / `dark`                     | `light`     | 主题                                           |
-| items                | `MenuItem[]`                         | `[]`        | 菜单数据                                       |
-| selectedKeys         | `(string \| number)[]`               | `[]`        | 当前选中的菜单项，支持 `v-model:selected-keys` |
-| defaultSelectedKeys  | `(string \| number)[]`               | `[]`        | 默认选中的菜单项                               |
-| openKeys             | `(string \| number)[]`               | `[]`        | 当前展开的子菜单，支持 `v-model:open-keys`     |
-| defaultOpenKeys      | `(string \| number)[]`               | `[]`        | 默认展开的子菜单                               |
-| inlineIndent         | `number`                             | `24`        | inline 模式下每级缩进                          |
-| collapsed            | `boolean`                            | `false`     | 收起菜单，保留兼容属性                         |
-| inlineCollapsed      | `boolean`                            | `undefined` | inline 模式收起状态，优先级高于 `collapsed`    |
-| multiple             | `boolean`                            | `false`     | 是否允许多选                                   |
-| selectable           | `boolean`                            | `true`      | 是否允许选中菜单项                             |
-| disabled             | `boolean`                            | `false`     | 是否禁用整个菜单                               |
-| accordion            | `boolean`                            | `false`     | 是否只展开一个顶层子菜单                       |
-| forceSubMenuRender   | `boolean`                            | `false`     | 是否强制渲染未展开的子菜单 DOM                 |
-| triggerSubMenuAction | `click` / `hover`                    | `click`     | 子菜单展开触发方式                             |
+- Menu 不绑定特定 Router，也没有 `href` / `to` prop；导航请在 `click` 事件中调用项目 Router。`label` 用于展示内容，不建议嵌套可交互链接；禁用项会阻止 label 内原生链接或 RouterLink 的导航与冒泡。
+- `triggerSubMenuAction="hover"` 没有延迟配置：非 inline 模式在指针进入/离开时立即展开或收起，inline 模式进入后保持展开。需要延时策略时由业务层控制 `openKeys`。
 
-## MenuItem
+## API
+
+### Props
+
+| 属性名               | 说明                                                           | 类型                                 | 默认值      |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------ | ----------- |
+| mode                 | 菜单类型                                                       | `vertical` / `horizontal` / `inline` | `vertical`  |
+| theme                | 主题                                                           | `light` / `dark`                     | `light`     |
+| items                | 菜单数据                                                       | `MenuItem[]`                         | `[]`        |
+| selectedKeys         | 当前选中的菜单项，支持 `v-model:selected-keys`                 | `(string \| number)[]`               | `[]`        |
+| defaultSelectedKeys  | 默认选中的菜单项                                               | `(string \| number)[]`               | `[]`        |
+| openKeys             | 当前展开的子菜单，支持 `v-model:open-keys`                     | `(string \| number)[]`               | `[]`        |
+| defaultOpenKeys      | 默认展开的子菜单                                               | `(string \| number)[]`               | `[]`        |
+| inlineIndent         | inline 模式下每级缩进                                          | `number`                             | `24`        |
+| collapsed            | 收起菜单，保留兼容属性                                         | `boolean`                            | `false`     |
+| inlineCollapsed      | inline 模式收起状态，优先级高于 `collapsed`                    | `boolean`                            | `undefined` |
+| multiple             | 是否允许多选                                                   | `boolean`                            | `false`     |
+| selectable           | 是否允许选中菜单项                                             | `boolean`                            | `true`      |
+| disabled             | 是否禁用整个菜单                                               | `boolean`                            | `false`     |
+| accordion            | 是否只展开一个顶层子菜单                                       | `boolean`                            | `false`     |
+| forceSubMenuRender   | 是否强制渲染未展开的子菜单 DOM                                 | `boolean`                            | `false`     |
+| triggerSubMenuAction | 子菜单展开触发方式                                             | `click` / `hover`                    | `click`     |
+| ui                   | 为指定区域添加类名，可用区域为 `root`、`item`、`label`、`icon` | `Partial<Record<区域名, string>>`    | —           |
+| unstyled             | 是否移除默认外观                                               | `boolean`                            | `false`     |
+
+### Events
+
+| 事件名              | 说明                                     | 回调参数                         |
+| ------------------- | ---------------------------------------- | -------------------------------- |
+| update:selectedKeys | 选中项变化，用于 `v-model:selected-keys` | `(selectedKeys)`                 |
+| update:openKeys     | 展开项变化，用于 `v-model:open-keys`     | `(openKeys)`                     |
+| click               | 点击菜单项                               | `(info: MenuInfo)`               |
+| select              | 选中菜单项                               | `(info: MenuInfo)`               |
+| deselect            | 多选模式下取消选中                       | `(info: MenuInfo)`               |
+| open-change         | 子菜单展开状态变化                       | `(openKeys, info: MenuOpenInfo)` |
+
+Vue 会把模板中的 `@open-change` 与 JSX/渲染函数中的 `onOpenChange` 归一到同一事件监听器；一次展开变化只调用一次处理函数。
+
+### Types
+
+#### MenuItem
+
+各菜单项类型通过 `items.type` 区分：
+
+| `type`      | 形状                                                                 | 说明                     |
+| ----------- | -------------------------------------------------------------------- | ------------------------ |
+| `'item'`    | `{ key, label, icon? }`                                              | 普通菜单项（默认）       |
+| `'submenu'` | `{ key, label, type: 'submenu' \| undefined, children: MenuItem[] }` | 含 `children` 即为子菜单 |
+| `'group'`   | `{ key, label, type: 'group', children: MenuItem[] }`                | 分组容器（不可点）       |
+| `'divider'` | `{ key, type: 'divider' }`                                           | 分割线                   |
+
+`type` 字段缺省时自动推断：有 `children` 视为 `'submenu'`，无 `children` 视为 `'item'`。
+整棵 `items` 树中的 `String(key)` 必须唯一；因此数字 `1` 与字符串 `'1'` 也视为冲突。开发环境会报告重复 key，键盘查找确定性使用首个声明项。
 
 ```ts
 interface MenuItem {
@@ -241,31 +271,3 @@ interface MenuItem {
   children?: MenuItem[]
 }
 ```
-
-## Events
-
-| 事件                | 说明                                                  |
-| ------------------- | ----------------------------------------------------- |
-| update:selectedKeys | 选中项变化，用于 `v-model:selected-keys`              |
-| update:openKeys     | 展开项变化，用于 `v-model:open-keys`                  |
-| click               | 点击菜单项，参数为 `MenuInfo`                         |
-| select              | 选中菜单项，参数为 `MenuInfo`                         |
-| deselect            | 多选模式下取消选中，参数为 `MenuInfo`                 |
-| open-change         | 子菜单展开状态变化，参数为 `(openKeys, MenuOpenInfo)` |
-
-Vue 会把模板中的 `@open-change` 与 JSX/渲染函数中的 `onOpenChange` 归一到同一事件监听器；一次展开变化只调用一次处理函数。
-
-## 键盘交互
-
-- `ArrowUp` / `ArrowDown`：inline 模式按当前可见扁平顺序移动；vertical/horizontal popup 只在当前兄弟层移动。水平 submenu title 使用 Down 进入首子项、Up 进入末子项。
-- `ArrowLeft` / `ArrowRight`：在水平菜单根项间移动焦点，在纵向子菜单上收起或展开。
-- `Home` / `End`：移动到首个 / 末个可用项。
-- `Escape`：收起当前或最近的展开子菜单，并把焦点返回子菜单标题。
-- `Enter` / `Space`：选中当前菜单项或切换当前子菜单。
-
-`items` 为空时保留 default slot 兼容入口。slot 内容需自行提供 `role="menuitem"` 与 `aria-disabled`；Menu 仅接管最近 `role="menu"` / `role="menubar"` 为当前根的直属所有权项，嵌套菜单独立处理。它为这些实际 DOM 项提供 Home/End/Up/Down roving 和 Enter/Space 原生 click 激活，禁用项不会回退激活其他项；不推断业务 key、选中或展开状态。配置式 `items` 仍是推荐 API。
-
-## 路由与 hover 边界
-
-- Menu 不绑定特定 Router，也没有 `href` / `to` prop；导航请在 `click` 事件中调用项目 Router。`label` 用于展示内容，不建议嵌套可交互链接；禁用项会阻止 label 内原生链接或 RouterLink 的导航与冒泡。
-- `triggerSubMenuAction="hover"` 没有延迟配置：非 inline 模式在指针进入/离开时立即展开或收起，inline 模式进入后保持展开。需要延时策略时由业务层控制 `openKeys`。

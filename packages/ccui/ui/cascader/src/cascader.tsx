@@ -1,3 +1,8 @@
+import { Loading } from '@vaebe/ccui-icons/icons/loading'
+import { Check } from '@vaebe/ccui-icons/icons/check'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { Placement } from '@floating-ui/vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type {
@@ -13,6 +18,7 @@ import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui
 import {
   computed,
   defineComponent,
+  mergeProps,
   getCurrentInstance,
   h,
   inject,
@@ -650,7 +656,7 @@ export default defineComponent({
           aria-checked={checked}
           aria-disabled={item.disabled}
         >
-          {checked ? '✓' : ''}
+          {checked ? <Check /> : null}
         </span>
       )
     }
@@ -678,16 +684,16 @@ export default defineComponent({
             return (
               <span class={ns.e('tag')}>
                 <span class={ns.e('tag-label')}>{tagText}</span>
-                <span
-                  class={ns.e('tag-close')}
-                  role="button"
-                  aria-label="移除"
-                  onClick={(e: MouseEvent) => removeTag(e, path)}
-                >
-                  {slots.removeIcon
-                    ? slots.removeIcon()
-                    : (renderIconNode(props.removeIcon) ?? renderIconNode('mdi:close'))}
-                </span>
+                {!props.disabled && (
+                  <button
+                    type="button"
+                    class={ns.e('tag-close')}
+                    aria-label="移除"
+                    onClick={(e: MouseEvent) => removeTag(e, path)}
+                  >
+                    {slots.removeIcon ? slots.removeIcon() : (renderIconNode(props.removeIcon) ?? h(Close))}
+                  </button>
+                )}
               </span>
             )
           })}
@@ -722,6 +728,7 @@ export default defineComponent({
                 id={itemId(columnIndex, idx)}
                 class={[
                   ns.e('item'),
+                  props.ui?.option,
                   active && ns.em('item', 'active'),
                   focused && ns.em('item', 'focused'),
                   item.disabled && ns.em('item', 'disabled'),
@@ -748,14 +755,14 @@ export default defineComponent({
                 )}
                 {loadingSet.value.has(item.raw) ? (
                   <span class={ns.e('expand-icon')} aria-label="loading">
-                    ⟳
+                    <Loading />
                   </span>
                 ) : (
                   !item.isLeaf && (
                     <span class={ns.e('expand-icon')}>
                       {slots.expandIcon
                         ? slots.expandIcon({ item, level: columnIndex })
-                        : (renderIconNode(props.expandIcon) ?? renderIconNode('mdi:chevron-right'))}
+                        : (renderIconNode(props.expandIcon) ?? h(ChevronRight))}
                     </span>
                   )
                 )}
@@ -787,6 +794,7 @@ export default defineComponent({
                 id={searchItemId(idx)}
                 class={[
                   ns.e('search-item'),
+                  props.ui?.option,
                   disabled && ns.em('search-item', 'disabled'),
                   focused && ns.em('search-item', 'focused'),
                 ]}
@@ -819,15 +827,16 @@ export default defineComponent({
       const content = slots.popup ? slots.popup({ default: () => body }) : body
       return h(
         'div',
-        {
+        mergeProps(teleported.value ? cfg.scopeAttrs : {}, {
+          'data-unstyled': props.unstyled || undefined,
           ref: popupRef,
           id: popupId,
-          class: [popupCls, props.classNames?.popup],
+          class: [popupCls, props.ui?.popup, props.classNames?.popup],
           style: [floatingStyles.value, props.styles?.popup] as any,
           role: 'listbox',
           'aria-label': props.placeholder || '请选择',
           'aria-multiselectable': props.multiple || undefined,
-        },
+        }),
         [content],
       )
     }
@@ -872,8 +881,11 @@ export default defineComponent({
       <div
         ref={rootRef}
         class={
-          [...rootCls.value, props.multiple && ns.m('multiple'), props.classNames?.root].filter(Boolean) as string[]
+          [...rootCls.value, props.ui?.root, props.multiple && ns.m('multiple'), props.classNames?.root].filter(
+            Boolean,
+          ) as string[]
         }
+        data-unstyled={props.unstyled || undefined}
         style={props.styles?.root}
       >
         <div
@@ -884,7 +896,7 @@ export default defineComponent({
           {props.multiple && renderTags()}
           <input
             ref={inputRef}
-            class={ns.e('input')}
+            class={[ns.e('input'), props.ui?.input]}
             type="text"
             readonly={inputReadonly.value}
             disabled={props.disabled}
@@ -904,14 +916,12 @@ export default defineComponent({
             onKeydown={onInputKeydown}
           />
           {showClear.value ? (
-            <span class={ns.e('clear')} role="button" aria-label="清除" onClick={clear}>
-              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? renderIconNode('mdi:close'))}
-            </span>
+            <button class={ns.e('clear')} type="button" aria-label="清除" onClick={clear}>
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(Close))}
+            </button>
           ) : (
             <span class={ns.e('suffix')} aria-hidden="true">
-              {slots.suffixIcon
-                ? slots.suffixIcon()
-                : (renderIconNode(props.suffixIcon) ?? renderIconNode('mdi:chevron-down'))}
+              {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? h(ChevronDown))}
             </span>
           )}
         </div>

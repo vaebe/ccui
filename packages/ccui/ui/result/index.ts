@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Result from './src/result'
 
 // Keep the documented result contract importable from the public entry.
 export type { ResultProps, ResultStatus } from './src/result-types'
 
 Result.install = function (app: App): void {
-  app.component(Result.name!, Result)
+  register(app, Result)
 }
 
 export { Result }
@@ -15,6 +16,6 @@ export default {
   category: '反馈',
   status: '100%',
   install(app: App): void {
-    app.component(Result.name!, Result)
+    register(app, Result)
   },
 }

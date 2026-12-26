@@ -42,6 +42,7 @@ export default defineComponent({
     }
 
     provide(checkBoxGroupInjectionKey, {
+      appearance: props,
       disabled: toRef(props, 'disabled'),
       color: toRef(props, 'color'),
       name: toRef(props, 'name'),
@@ -64,7 +65,8 @@ export default defineComponent({
     return () => {
       return (
         <div
-          class={checkBoxGroupClass.value}
+          class={[checkBoxGroupClass.value, props.ui?.root]}
+          data-unstyled={props.unstyled || undefined}
           role="group"
           aria-disabled={props.disabled ? true : undefined}
           onFocusout={handleFocusout}

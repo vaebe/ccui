@@ -1,10 +1,12 @@
+import { Clock } from '@vaebe/ccui-icons/icons/clock'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
 import type { Dayjs } from 'dayjs'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { TimeRangePickerProps, TimeRangeValue } from './time-range-picker-types'
 import { computed, defineComponent, h, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
 import { formItemInjectionKey } from '../../form/src/form-types'
-import { renderIconWithFallback } from '../../shared/hooks/use-icon'
+import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { emitValue, toDayjs } from '../../shared/utils/date'
 import TimePicker from '../../time-picker/src/time-picker'
@@ -206,8 +208,18 @@ export default defineComponent({
       () => props.clearable && !(disabledTuple.value[0] && disabledTuple.value[1]) && !!props.modelValue,
     )
 
+    function endpointListeners(which: RangeEndpoint) {
+      return {
+        onPointerdownCapture: (event: PointerEvent) => markEndpointHandoff(which, 'pointer', event.pointerId ?? null),
+        onMousedownCapture: () => markEndpointHandoff(which, 'mouse'),
+        onFocusCapture: () => markEndpointHandoff(which, 'focus'),
+      }
+    }
+
     function buildEndPicker(which: 'start' | 'end') {
       return h(TimePicker, {
+        unstyled: props.unstyled,
+        ui: { input: props.ui?.input, popup: props.ui?.popup },
         modelValue: which === 'start' ? startValue.value : endValue.value,
         'onUpdate:modelValue': which === 'start' ? onStartChange : onEndChange,
         disabled: disabledTuple.value[which === 'start' ? 0 : 1],
@@ -261,37 +273,33 @@ export default defineComponent({
     ])
 
     return () => (
-      <div ref={rootRef} class={[rootCls.value, props.classNames?.root]} style={props.styles?.root}>
-        <div
-          ref={startEndpointRef}
-          class={ns.e('start')}
-          onPointerdownCapture={(event: PointerEvent) =>
-            markEndpointHandoff('start', 'pointer', event.pointerId ?? null)
-          }
-          onMousedownCapture={() => markEndpointHandoff('start', 'mouse')}
-          onFocusCapture={() => markEndpointHandoff('start', 'focus')}
-        >
+      <div
+        ref={rootRef}
+        class={[rootCls.value, props.classNames?.root, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
+        style={props.styles?.root}
+      >
+        <div ref={startEndpointRef} class={ns.e('start')} {...endpointListeners('start')}>
           {buildEndPicker('start')}
         </div>
         <span class={ns.e('separator')} aria-hidden="true">
           {props.separator}
         </span>
-        <div
-          ref={endEndpointRef}
-          class={ns.e('end')}
-          onPointerdownCapture={(event: PointerEvent) => markEndpointHandoff('end', 'pointer', event.pointerId ?? null)}
-          onMousedownCapture={() => markEndpointHandoff('end', 'mouse')}
-          onFocusCapture={() => markEndpointHandoff('end', 'focus')}
-        >
+        <div ref={endEndpointRef} class={ns.e('end')} {...endpointListeners('end')}>
           {buildEndPicker('end')}
         </div>
         {showClear.value ? (
-          <span class={ns.e('clear')} role="button" aria-label={locale.value.clearLabel || '清除'} onClick={clear}>
-            {renderIconWithFallback(slots.clearIcon, props.clearIcon, 'mdi:close-circle')}
-          </span>
+          <button
+            type="button"
+            class={[ns.e('clear'), props.ui?.clear]}
+            aria-label={locale.value.clearLabel || '清除'}
+            onClick={clear}
+          >
+            {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? <CloseCircle />)}
+          </button>
         ) : (
-          <span class={ns.e('suffix')} aria-hidden="true">
-            {renderIconWithFallback(slots.suffixIcon, props.suffixIcon, 'mdi:clock-outline')}
+          <span class={[ns.e('suffix'), props.ui?.suffix]} aria-hidden="true">
+            {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? <Clock />)}
           </span>
         )}
       </div>

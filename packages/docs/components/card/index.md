@@ -2,12 +2,6 @@
 
 将信息聚合在卡片容器中展示。
 
-## 何时使用
-
-- 概览展示一组信息
-- 信息组合成的入口卡片
-- 列表项的独立单元
-
 ## 基本使用
 
 通过 `header` 设置卡片标题，默认插槽放内容。
@@ -16,7 +10,7 @@
 
 ```vue
 <template>
-  <c-card header="基础卡片">
+  <c-card header="基础卡片" :ui="{ body: 'summary' }">
     我们终将远行，和过去稚嫩的自己告别。这是一个流行告别的时代，陪你颠沛流离的人越来越少，
     直至没有。我们也要习惯昔日好友的渐行渐远，因为我们终将长大，长大到可以独自一人抵挡风雨。
   </c-card>
@@ -33,9 +27,11 @@
 
 ```vue
 <template>
-  <c-card header="一直显示阴影" style="margin-bottom: 12px"> shadow="always" </c-card>
-  <c-card shadow="hover" header="鼠标悬停时显示阴影" style="margin-bottom: 12px"> shadow="hover" </c-card>
-  <c-card shadow="never" header="不显示阴影"> shadow="never" </c-card>
+  <c-flex vertical :gap="12">
+    <c-card header="一直显示阴影"> shadow="always" </c-card>
+    <c-card shadow="hover" header="鼠标悬停时显示阴影"> shadow="hover" </c-card>
+    <c-card shadow="never" header="不显示阴影"> shadow="never" </c-card>
+  </c-flex>
 </template>
 ```
 
@@ -87,15 +83,15 @@
 
 ```vue
 <template>
-  <c-card header="紧凑模式" :body-style="{ padding: '8px 12px' }" style="margin-bottom: 12px">
-    body padding 改为 8px 12px
-  </c-card>
-  <c-card header="去掉内边距" :body-style="{ padding: '0' }">
-    <img
-      src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
-      style="display: block; width: 100%"
-    />
-  </c-card>
+  <c-flex vertical :gap="12">
+    <c-card header="紧凑模式" :body-style="{ padding: '8px 12px' }"> body padding 改为 8px 12px </c-card>
+    <c-card header="去掉内边距" :body-style="{ padding: '0' }">
+      <img
+        src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
+        style="display: block; width: 100%"
+      />
+    </c-card>
+  </c-flex>
 </template>
 ```
 
@@ -125,7 +121,7 @@
 
 :::
 
-## 卡片元数据（c-card-meta）
+## 卡片元信息
 
 `<c-card-meta>` 提供「头像 + 标题 + 描述」标准三段元素，常用于商品 / 用户 / 文章卡片。
 
@@ -136,7 +132,7 @@
   <div style="display: flex; gap: 16px; flex-wrap: wrap">
     <c-card style="width: 240px" :body-style="{ padding: '16px' }">
       <div
-        style="width: 100%; height: 120px; border-radius: 4px; margin-bottom: 12px; background: linear-gradient(135deg, #1677ff 0%, #69c0ff 100%); display: flex; align-items: center; justify-content: center; color: var(--ccui-color-text-light-solid); font-size: 20px; font-weight: 500"
+        style="width: 100%; height: 120px; border-radius: 4px; margin-bottom: 12px; background: var(--ccui-primary); display: flex; align-items: center; justify-content: center; color: var(--ccui-color-text-light-solid); font-size: 20px; font-weight: 500"
       >
         Vue 3
       </div>
@@ -161,7 +157,7 @@
 
 ## 卡片底部操作
 
-用 default slot 内部把内容与操作行分两段；`c-divider` 隔开，操作按钮靠右是常见排版。
+用 default slot 内部把内容与操作行分两段；`c-divider` 隔开，操作按钮在同一行等宽排列。
 
 :::demo
 
@@ -170,7 +166,7 @@
   <c-card header="确认删除" style="max-width: 360px">
     <p style="margin: 0">即将删除 3 条记录，删除后无法恢复。</p>
     <c-divider style="margin: 16px 0 12px" />
-    <div style="display: flex; justify-content: flex-end; gap: 8px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
       <c-button>取消</c-button>
       <c-button type="primary" danger>确认删除</c-button>
     </div>
@@ -180,45 +176,23 @@
 
 :::
 
-## 悬停高亮列表
-
-`shadow="hover"` 让卡片只在鼠标悬停时显阴影，配合列表网格做「可点击的卡片入口」效果。
-
-:::demo
-
-```vue
-<template>
-  <c-row :gutter="12">
-    <c-col v-for="i in 4" :key="i" :span="6">
-      <c-card shadow="hover" :header="`方案 ${i}`" :body-style="{ padding: '12px' }" style="cursor: pointer">
-        <p style="margin: 0; color: var(--ccui-color-text-secondary)">点击查看详情 / 移动到上方变高亮</p>
-      </c-card>
-    </c-col>
-  </c-row>
-</template>
-```
-
-:::
-
 ## API
 
 ### Props
 
-| 参数       | 类型                             | 默认值                | 说明                                                        |
-| ---------- | -------------------------------- | --------------------- | ----------------------------------------------------------- |
-| header     | string                           | `''`                  | 卡片标题（也可用 `header` slot 自定义）                     |
-| bodyStyle  | object                           | `{ padding: '20px' }` | 内容区样式                                                  |
-| shadow     | `'always' \| 'hover' \| 'never'` | `'always'`            | 阴影显示时机                                                |
-| classNames | `Record<string, string>`         | `undefined`           | 语义区域 class，支持 `root` / `header` / `cover` / `body`   |
-| styles     | `Record<string, CSSProperties>`  | `undefined`           | 语义区域内联样式，支持 `root` / `header` / `cover` / `body` |
+| 属性名     | 说明                                                             | 类型                              | 默认值                |
+| ---------- | ---------------------------------------------------------------- | --------------------------------- | --------------------- |
+| header     | 卡片标题（也可用 `header` slot 自定义）                          | `string`                          | `''`                  |
+| bodyStyle  | 内容区样式                                                       | `object`                          | `{ padding: '20px' }` |
+| shadow     | 阴影显示时机                                                     | `'always' \| 'hover' \| 'never'`  | `'always'`            |
+| classNames | 语义区域 class，支持 `root` / `header` / `cover` / `body`        | `Record<string, string>`          | `undefined`           |
+| styles     | 语义区域内联样式，支持 `root` / `header` / `cover` / `body`      | `Record<string, CSSProperties>`   | `undefined`           |
+| ui         | 为指定区域添加类名，可用区域为 `root`、`cover`、`header`、`body` | `Partial<Record<区域名, string>>` | —                     |
+| unstyled   | 是否移除默认外观                                                 | `boolean`                         | `false`               |
 
 ### Slots
 
-| 名称    | 说明         |
-| ------- | ------------ |
-| default | 卡片内容     |
-| header  | 自定义标题区 |
-
-## 语义化 DOM
-
-`classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`header`、`cover`、`body`。
+| 插槽名  | 说明         | 作用域参数 |
+| ------- | ------------ | ---------- |
+| default | 卡片内容     | —          |
+| header  | 自定义标题区 | —          |

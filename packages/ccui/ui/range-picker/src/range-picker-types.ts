@@ -1,9 +1,10 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { Dayjs } from 'dayjs'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 import type { DateValue } from '../../shared/utils/date'
 
-export type RangePickerSize = 'large' | 'default' | 'small'
+export type RangePickerSize = ControlSize | 'large' | 'default' | 'small'
 export type RangePickerStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type RangePickerPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type RangeSide = 'start' | 'end'
@@ -41,6 +42,7 @@ export interface RangeTimeShowConfig {
 export const RANGE_DEFAULT_TIME_FORMAT = 'HH:mm:ss'
 
 export const rangePickerProps = {
+  ...uiProps<'input' | 'popup' | 'clear' | 'suffix'>(),
   modelValue: {
     type: Array as unknown as PropType<RangeValue>,
     default: undefined,

@@ -1,12 +1,28 @@
 @use '../../style-var/index.scss' as *;
 
+@use '../../shared/styles/control';
+
 .#{$cls-prefix}-steps {
   display: flex;
+  &--vertical {
+    flex-direction: column;
+  }
+  &__item {
+    @include control.focus-ring;
+  }
+  @media (max-width: 575px) {
+    &--navigation {
+      flex-direction: column;
+    }
+  }
+}
+
+.#{$cls-prefix}-steps:where(:not([data-unstyled])) {
   width: 100%;
   font-size: $ccui-font-size;
   color: $ccui-color-text;
 
-  &__item {
+  .#{$cls-prefix}-steps__item {
     position: relative;
     display: inline-block;
     flex: 1;
@@ -22,7 +38,7 @@
       }
     }
 
-    &--disabled {
+    &.#{$cls-prefix}-steps--disabled {
       cursor: not-allowed;
 
       .#{$cls-prefix}-steps__title,
@@ -30,21 +46,15 @@
         color: $ccui-color-text-disabled;
       }
     }
-
-    &:focus-visible {
-      // Steps are keyboard-operable; the outline makes the current focus target visible without changing status colors.
-      outline: 2px solid $ccui-color-primary;
-      outline-offset: 2px;
-    }
   }
 
-  &__container {
+  .#{$cls-prefix}-steps__container {
     position: relative;
     display: inline-block;
     vertical-align: top;
   }
 
-  &__icon {
+  .#{$cls-prefix}-steps__icon {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -63,28 +73,28 @@
       border-color $ccui-motion-duration-mid;
   }
 
-  &__number {
+  .#{$cls-prefix}-steps__number {
     color: $ccui-color-text-disabled;
     font-size: $ccui-font-size;
     line-height: 1;
   }
 
-  &__check {
+  .#{$cls-prefix}-steps__check {
     font-size: 14px;
     line-height: 1;
   }
 
-  &__icon-custom {
+  .#{$cls-prefix}-steps__icon-custom {
     color: inherit;
     font-size: 16px;
   }
 
-  &__content {
+  .#{$cls-prefix}-steps__content {
     display: inline-block;
     vertical-align: top;
   }
 
-  &__title {
+  .#{$cls-prefix}-steps__title {
     position: relative;
     display: inline-block;
     padding-inline-end: 16px;
@@ -107,18 +117,18 @@
 
   // 水平排列时连接线左侧有 title 的 padding 间距、右侧却紧贴下一个图标。
   // 给非首个步骤的图标补一段等量左间距，让连接线左右对称。
-  &__item:not(:first-child) &__icon {
+  .#{$cls-prefix}-steps__item:not(:first-child) .#{$cls-prefix}-steps__icon {
     margin-inline-start: 16px;
   }
 
-  &__subtitle {
+  .#{$cls-prefix}-steps__subtitle {
     margin-inline-start: 8px;
     color: $ccui-color-text-secondary;
     font-size: $ccui-font-size-sm;
     font-weight: normal;
   }
 
-  &__description {
+  .#{$cls-prefix}-steps__description {
     color: $ccui-color-text-secondary;
     font-size: $ccui-font-size-sm;
     line-height: $ccui-line-height-sm;
@@ -126,11 +136,11 @@
     word-break: break-word;
   }
 
-  &__tail {
+  .#{$cls-prefix}-steps__tail {
     display: none;
   }
 
-  &__item--wait {
+  .#{$cls-prefix}-steps__item--wait {
     .#{$cls-prefix}-steps__icon {
       border-color: $ccui-color-text-disabled;
     }
@@ -140,7 +150,7 @@
     }
   }
 
-  &__item--process {
+  .#{$cls-prefix}-steps__item--process {
     .#{$cls-prefix}-steps__icon {
       background: $ccui-color-primary;
       border-color: $ccui-color-primary;
@@ -157,7 +167,7 @@
     }
   }
 
-  &__item--finish {
+  .#{$cls-prefix}-steps__item--finish {
     .#{$cls-prefix}-steps__icon {
       background: $ccui-color-bg-container;
       border-color: $ccui-color-primary;
@@ -178,7 +188,7 @@
     }
   }
 
-  &__item--error {
+  .#{$cls-prefix}-steps__item--error {
     .#{$cls-prefix}-steps__icon {
       background: $ccui-color-bg-container;
       border-color: $ccui-color-error;
@@ -195,7 +205,7 @@
     }
   }
 
-  &--small {
+  &.#{$cls-prefix}-steps--small {
     .#{$cls-prefix}-steps__icon {
       width: 24px;
       height: 24px;
@@ -221,7 +231,7 @@
     }
   }
 
-  &--vertical {
+  &.#{$cls-prefix}-steps--vertical {
     flex-direction: column;
 
     .#{$cls-prefix}-steps__item {
@@ -284,7 +294,7 @@
     }
   }
 
-  &--label-vertical {
+  &.#{$cls-prefix}-steps--label-vertical {
     .#{$cls-prefix}-steps__item {
       flex: 1;
     }
@@ -318,7 +328,7 @@
     }
   }
 
-  &--dot {
+  &.#{$cls-prefix}-steps--dot {
     .#{$cls-prefix}-steps__icon {
       width: 8px;
       height: 8px;
@@ -351,7 +361,7 @@
   }
 
   @media (max-width: 575px) {
-    &--navigation {
+    &.#{$cls-prefix}-steps--navigation {
       flex-direction: column;
       gap: 16px;
 

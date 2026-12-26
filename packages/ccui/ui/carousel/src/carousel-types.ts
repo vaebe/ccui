@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type CarouselDotPosition = 'top' | 'bottom' | 'left' | 'right'
@@ -11,6 +12,7 @@ export interface CarouselExpose {
 }
 
 export const carouselProps = {
+  ...uiProps<'slide' | 'arrow' | 'dots' | 'track'>(),
   // 受控当前激活索引
   modelValue: {
     type: Number,

@@ -1,37 +1,20 @@
 # TableColumnGroup 表格列分组
 
-表格列分组组件，作为 `<c-table>` 的子组件，让 thead 多生成一行「分组标题」，子叶子列在 tbody 中被展平渲染（**不通过 Table.ColumnGroup 静态属性挂载**，平铺独立顶层组件）。
-
-::: tip 使用前提
-TableColumnGroup 必须与 [`<c-table-column>`](/components/table-column/) 一起使用（模板式列声明）。
-
-当前仅支持一层分组：Group 的直接子项应为 `<c-table-column>`，不支持在 Group 内继续嵌套 Group。
-:::
-
-## 何时使用
-
-- 多列共享一个上位标题，需要分组表头展示（如「姓名」分为「姓」「名」两列）。
-- 报表场景：横向月份分组、维度分组。
+在 Table 中将多列归入同一个表头，形成多级表头。
 
 ## 基本使用
+
+将相关的列放在同一个分组中，使用 `title` 设置分组标题。分组内只放置 [TableColumn](../table-column/)，不支持嵌套分组。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      data: [
-        { key: '1', firstName: '张', lastName: '三', age: 28, role: 'admin' },
-        { key: '2', firstName: '李', lastName: '四', age: 32, role: 'user' },
-        { key: '3', firstName: '王', lastName: '五', age: 24, role: 'user' },
-      ],
-    }
-  },
-})
+<script setup lang="ts">
+const data = [
+  { key: '1', firstName: '张', lastName: '三', age: 28, role: 'admin' },
+  { key: '2', firstName: '李', lastName: '四', age: 32, role: 'user' },
+  { key: '3', firstName: '王', lastName: '五', age: 24, role: 'user' },
+]
 </script>
 
 <template>
@@ -50,22 +33,16 @@ export default defineComponent({
 
 ## 多组并存
 
+同一表格可以并排放置多个列分组。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      data: [
-        { key: '1', firstName: '张', lastName: '三', q1: 100, q2: 120 },
-        { key: '2', firstName: '李', lastName: '四', q1: 90, q2: 110 },
-      ],
-    }
-  },
-})
+<script setup lang="ts">
+const data = [
+  { key: '1', firstName: '张', lastName: '三', q1: 100, q2: 120 },
+  { key: '2', firstName: '李', lastName: '四', q1: 90, q2: 110 },
+]
 </script>
 
 <template>
@@ -91,19 +68,11 @@ export default defineComponent({
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      data: [
-        { key: '1', name: '张三', q1: 100, q2: 120 },
-        { key: '2', name: '李四', q1: 90, q2: 110 },
-      ],
-    }
-  },
-})
+<script setup lang="ts">
+const data = [
+  { key: '1', name: '张三', q1: 100, q2: 120 },
+  { key: '2', name: '李四', q1: 90, q2: 110 },
+]
 </script>
 
 <template>
@@ -119,17 +88,19 @@ export default defineComponent({
 
 :::
 
-## TableColumnGroup 参数
+## API
 
-| 参数         | 类型                               | 默认 | 说明                                                                   |
-| ------------ | ---------------------------------- | ---- | ---------------------------------------------------------------------- |
-| title        | `string`                           | `''` | 组标题，渲染在 thead 顶部行                                            |
-| align        | `'left' \| 'center' \| 'right'`    | -    | 组标题对齐                                                             |
-| fixed        | `'left' \| 'right'`                | -    | 组固定方向（实际固定行为以子列为准）                                   |
-| onHeaderCell | `(column) => TableCellRenderProps` | -    | 组标题单元格 props 工厂；应用 `class` / `style`，跨度由 Group 自动计算 |
+### Props
 
-## TableColumnGroup 插槽
+| 属性名       | 说明                                                                   | 类型                               | 默认值 |
+| ------------ | ---------------------------------------------------------------------- | ---------------------------------- | ------ |
+| title        | 组标题，渲染在 thead 顶部行                                            | `string`                           | `''`   |
+| align        | 组标题对齐                                                             | `'left' \| 'center' \| 'right'`    | —      |
+| fixed        | 组固定方向（实际固定行为以子列为准）                                   | `'left' \| 'right'`                | —      |
+| onHeaderCell | 组标题单元格 props 工厂；应用 `class` / `style`，跨度由 Group 自动计算 | `(column) => TableCellRenderProps` | —      |
 
-| 插槽名  | 说明                         |
-| ------- | ---------------------------- |
-| default | 子 `<c-table-column>` 列声明 |
+### Slots
+
+| 插槽名  | 说明                         | 作用域参数 |
+| ------- | ---------------------------- | ---------- |
+| default | 子 `<c-table-column>` 列声明 | —          |

@@ -2,12 +2,6 @@
 
 可视化操作的完成度。
 
-## 何时使用
-
-- 操作耗时 ≥ 2 秒，需向用户反馈进度。
-- 文件上传 / 下载 / 后台任务的实时进度。
-- 数据填充率、目标完成率等"百分比"指标。
-
 ## 基本使用
 
 线形进度条，`percent` 取值 0–100。
@@ -16,9 +10,11 @@
 
 ```vue
 <template>
-  <c-progress :percent="30" />
-  <c-progress :percent="50" />
-  <c-progress :percent="100" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="30" />
+    <c-progress :percent="50" />
+    <c-progress :percent="100" />
+  </c-flex>
 </template>
 ```
 
@@ -32,10 +28,12 @@
 
 ```vue
 <template>
-  <c-progress :percent="30" status="normal" />
-  <c-progress :percent="50" status="active" />
-  <c-progress :percent="70" status="exception" />
-  <c-progress :percent="100" status="success" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="30" status="normal" />
+    <c-progress :percent="50" status="active" />
+    <c-progress :percent="70" status="exception" />
+    <c-progress :percent="100" status="success" />
+  </c-flex>
 </template>
 ```
 
@@ -49,9 +47,11 @@
 
 ```vue
 <template>
-  <c-progress :percent="60" stroke-color="#52c41a" />
-  <c-progress :percent="60" stroke-color="#fa541c" />
-  <c-progress :percent="60" stroke-color="#722ed1" trail-color="#f0e6ff" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="60" stroke-color="#52c41a" />
+    <c-progress :percent="60" stroke-color="#fa541c" />
+    <c-progress :percent="60" stroke-color="#722ed1" trail-color="#f0e6ff" />
+  </c-flex>
 </template>
 ```
 
@@ -64,12 +64,18 @@
 :::demo
 
 ```vue
+<script setup lang="ts">
+import { Check } from '@vaebe/ccui-icons/icons/check'
+</script>
+
 <template>
-  <c-progress :percent="50" :format="(p) => `${p} / 100`" />
-  <c-progress :percent="80" :format="(p) => `进度 ${p}%`" />
-  <c-progress :percent="100">
-    <template #format>已完成 <c-icon name="mdi:check" /></template>
-  </c-progress>
+  <c-flex vertical :gap="4">
+    <c-progress :percent="50" :format="(p) => `${p} / 100`" />
+    <c-progress :percent="80" :format="(p) => `进度 ${p}%`" />
+    <c-progress :percent="100">
+      <template #format>已完成 <Check /></template>
+    </c-progress>
+  </c-flex>
 </template>
 ```
 
@@ -119,7 +125,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 
 const percent = ref(0)
@@ -194,8 +200,10 @@ onBeforeUnmount(stop)
 
 ```vue
 <template>
-  <c-progress :percent="40" :show-info="false" />
-  <c-progress :percent="80" :show-info="false" stroke-color="#52c41a" />
+  <c-flex vertical :gap="4">
+    <c-progress :percent="40" :show-info="false" />
+    <c-progress :percent="80" :show-info="false" stroke-color="#52c41a" />
+  </c-flex>
   <div style="display: flex; gap: 16px; margin-top: 16px">
     <c-progress type="circle" :percent="70" :show-info="false" :width="60" />
     <c-progress type="dashboard" :percent="50" :show-info="false" :width="60" />
@@ -251,7 +259,7 @@ onBeforeUnmount(stop)
 
 :::
 
-## 渐变色（line-gradient）
+## 渐变色
 
 `stroke-color` 接受 CSS `linear-gradient` 字符串，实现渐变填充。
 
@@ -280,7 +288,7 @@ onBeforeUnmount(stop)
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 const step = ref(2)
 const steps = ['创建', '审核', '部署', '验收']
@@ -294,21 +302,23 @@ const segPercents = computed(() => steps.map((_, i) => (i < step.value ? 100 : i
       <c-progress :percent="p" :show-info="false" size="small" :stroke-color="i < step ? '#52c41a' : '#1677ff'" />
     </div>
   </div>
-  <c-button @click="step = Math.max(0, step - 1)">上一步</c-button>
-  <c-button style="margin-inline-start: 8px" type="primary" @click="step = Math.min(4, step + 1)">下一步</c-button>
+  <c-flex wrap align="center" :gap="8">
+    <c-button @click="step = Math.max(0, step - 1)">上一步</c-button>
+    <c-button type="primary" @click="step = Math.min(4, step + 1)">下一步</c-button>
+  </c-flex>
 </template>
 ```
 
 :::
 
-## 失败 + 重试
+## 失败重试
 
 `status="exception"` 显示失败态，业务侧改 percent 与 status 切回 `active` 即可重试。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 const percent = ref(45)
 const status = ref('exception')
@@ -346,14 +356,14 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 
 :::
 
-## 剩余时间提示（format 计算）
+## 显示剩余时间
 
 `format` 是普通函数，可结合外部状态计算 ETA。
 
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref, onBeforeUnmount } from 'vue'
 const percent = ref(0)
 const startedAt = ref(0)
@@ -395,15 +405,17 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 
 ### Props
 
-| 参数        | 类型                                                 | 默认值      | 说明                               |
-| ----------- | ---------------------------------------------------- | ----------- | ---------------------------------- |
-| percent     | number                                               | `0`         | 百分比 0–100                       |
-| type        | `'line' \| 'circle' \| 'dashboard'`                  | `'line'`    | 形态                               |
-| status      | `'normal' \| 'active' \| 'success' \| 'exception'`   | `'normal'`  | 状态                               |
-| showInfo    | boolean                                              | `true`      | 显示百分比数字                     |
-| strokeColor | string                                               | —           | 进度条颜色（不传走主色 token）     |
-| trailColor  | string                                               | —           | 未完成段颜色                       |
-| strokeWidth | number                                               | —           | 线宽（line: px；circle: 描边粗细） |
-| width       | number                                               | `120`       | 圆形 / 仪表盘的画布尺寸（px）      |
-| size        | `'default' \| 'small' \| number \| [number, number]` | `'default'` | 尺寸                               |
-| format      | `(percent: number) => string`                        | —           | 自定义中心 / 后置文案              |
+| 属性名      | 说明                                                            | 类型                                                                                         | 默认值      |
+| ----------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------- |
+| percent     | 百分比 0–100                                                    | `number`                                                                                     | `0`         |
+| type        | 形态                                                            | `'line' \| 'circle' \| 'dashboard'`                                                          | `'line'`    |
+| status      | 状态                                                            | `'normal' \| 'active' \| 'success' \| 'exception'`                                           | `'normal'`  |
+| showInfo    | 显示百分比数字                                                  | `boolean`                                                                                    | `true`      |
+| strokeColor | 进度条颜色（不传走主色 token）                                  | `string`                                                                                     | —           |
+| trailColor  | 未完成段颜色                                                    | `string`                                                                                     | —           |
+| strokeWidth | 线宽（line: px；circle: 描边粗细）                              | `number`                                                                                     | —           |
+| width       | 圆形 / 仪表盘的画布尺寸（px）                                   | `number`                                                                                     | `120`       |
+| size        | 尺寸                                                            | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'default' \| 'small' \| number \| [number, number]` | `'default'` |
+| format      | 自定义中心 / 后置文案                                           | `(percent: number) => string`                                                                | —           |
+| ui          | 为指定区域添加类名，可用区域为 `root`、`track`、`trail`、`text` | `Partial<Record<区域名, string>>`                                                            | —           |
+| unstyled    | 是否移除默认外观                                                | `boolean`                                                                                    | `false`     |

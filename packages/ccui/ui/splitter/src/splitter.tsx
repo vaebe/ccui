@@ -1,6 +1,10 @@
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
+import { ChevronUp } from '@vaebe/ccui-icons/icons/chevron-up'
+import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
 import type { CSSProperties } from 'vue'
 import type { PanelProps, SplitterContext, SplitterLayout } from './splitter-types'
-import { computed, defineComponent, inject, onBeforeUnmount, provide, reactive, ref } from 'vue'
+import { computed, defineComponent, inject, onBeforeUnmount, onMounted, provide, reactive, ref, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { panelProps, SPLITTER_INJECT_KEY, splitterProps } from './splitter-types'
 import './splitter.scss'
@@ -18,7 +22,7 @@ function toNumber(v: number | string | undefined): number | undefined {
   return Number.isNaN(n) ? undefined : n
 }
 
-// 百分比字符串按 total 折算为像素，数值仍按像素原样返回（与 computePixel 约定一致）。
+// 百分比字符串按 total 折算为像素，数值仍按像素原样返回。
 function toPixel(v: number | string | undefined, total: number): number | undefined {
   if (typeof v === 'string' && v.endsWith('%')) {
     const n = Number.parseFloat(v)
@@ -50,31 +54,73 @@ export const Splitter = defineComponent({
         size: toNumber(p.size ?? p.defaultSize),
         pixelized: false,
       })
+      // 注册在面板的 setup 中，随面板一起卸载。外部尺寸更新后让自适应兄弟面板重新分配剩余空间。
+      watch(
+        () => p.size,
+        (size) => {
+          for (const panel of panels) {
+            if (panel.id !== id && (panel.props.size ?? panel.props.defaultSize) !== undefined) continue
+            const next = panel.id === id ? toNumber(size ?? p.defaultSize) : undefined
+            if (collapsedPanels.has(panel.id)) collapsedPanels.set(panel.id, next)
+            else panel.size = next
+            panel.pixelized = false
+          }
+        },
+      )
     }
     const unregisterPanel = (id: number) => {
       const i = panels.findIndex((p) => p.id === id)
       if (i >= 0) {
+        collapsedPanels.delete(id)
         panels.splice(i, 1)
       }
     }
-    const getSize = (id: number) => panels.find((p) => p.id === id)?.size
+    const extent = ref(0)
+    let observer: ResizeObserver | undefined
+    onMounted(() => {
+      if (!containerRef.value || typeof ResizeObserver === 'undefined') return
+      observer = new ResizeObserver(([entry]) => {
+        const total = effectiveLayout.value === 'horizontal' ? entry.contentRect.width : entry.contentRect.height
+        if (!total) return
+        const responsive = panels.some(({ props }) => {
+          const size = props.size ?? props.defaultSize
+          return size === undefined || (typeof size === 'string' && size.endsWith('%'))
+        })
+        if (responsive && extent.value && total !== extent.value) {
+          const ratio = total / extent.value
+          for (const panel of panels) {
+            if (!panel.pixelized || panel.size === undefined) continue
+            panel.size *= ratio
+            const saved = collapsedPanels.get(panel.id)
+            if (saved !== undefined) collapsedPanels.set(panel.id, saved * ratio)
+          }
+        }
+        extent.value = total
+      })
+      observer.observe(containerRef.value)
+    })
+
+    const getSize = (id: number) => {
+      const panel = panels.find((p) => p.id === id)
+      if (!panel || panel.pixelized) return panel?.size
+      const initial = panel.props.size ?? panel.props.defaultSize
+      return typeof initial === 'string' && initial.endsWith('%') ? initial : panel.size
+    }
 
     let dragState: { panelIdx: number; startPos: number; startA: number; startB: number; total: number } | null = null
     let previousBodyCursor: string | null = null
     let previousBodyUserSelect: string | null = null
 
-    const computePixel = (
-      panel: { props: PanelProps; size: number | undefined; pixelized: boolean },
-      total: number,
-    ): number => {
-      if (panel.size !== undefined) {
-        // 仅在首次像素化前命中 % 分支，避免把已经是像素的 size 当成百分比再换算。
-        if (!panel.pixelized && typeof panel.props.size === 'string' && panel.props.size.endsWith('%')) {
-          return (panel.size / 100) * total
-        }
-        return panel.size
-      }
-      return total / panels.length
+    // 自适应面板平分固定尺寸和百分比面板占用后的剩余空间。
+    const measurePanels = (total: number) => {
+      extent.value = total
+      const sizes = panels.map((panel) => (collapsedPanels.has(panel.id) ? 0 : toPixel(getSize(panel.id), total)))
+      const free = sizes.filter((size) => size === undefined).length
+      const used = sizes.reduce<number>((sum, size) => sum + (size ?? 0), 0)
+      panels.forEach((panel, index) => {
+        panel.size = sizes[index] ?? Math.max(0, total - used) / free
+        panel.pixelized = true
+      })
     }
 
     const onPointerMove = (e: PointerEvent) => {
@@ -92,7 +138,7 @@ export const Splitter = defineComponent({
       const minA = toPixel(a.props.min, total) ?? 0
       const maxA = toPixel(a.props.max, total) ?? total
       const minB = toPixel(b.props.min, total) ?? 0
-      const maxB = toPixel(b.props.max, total) ?? total
+      const maxB = toPixel(b.props.max, total) ?? dragState.startA + dragState.startB
       let newA = dragState.startA + delta
       let newB = dragState.startB - delta
       newA = Math.max(minA, Math.min(maxA, newA))
@@ -135,12 +181,9 @@ export const Splitter = defineComponent({
       }
       const isH = effectiveLayout.value === 'horizontal'
       const rect = containerRef.value.getBoundingClientRect()
-      const total = isH ? rect.width : rect.height
+      const total = isH ? containerRef.value.clientWidth || rect.width : containerRef.value.clientHeight || rect.height
       // 把所有 panel size 转换为像素
-      panels.forEach((p) => {
-        p.size = computePixel(p, total)
-        p.pixelized = true
-      })
+      measurePanels(total)
       const a = panels[idx]
       const b = panels[idx + 1]
       dragState = {
@@ -166,9 +209,9 @@ export const Splitter = defineComponent({
     const getSeparatorValue = (id: number) => {
       const panel = panels.find((item) => item.id === id)
       return {
-        min: toNumber(panel?.props.min) ?? 0,
-        max: toNumber(panel?.props.max),
-        now: panel?.size ?? toNumber(panel?.props.size ?? panel?.props.defaultSize) ?? 0,
+        min: toPixel(panel?.props.min, extent.value) ?? 0,
+        max: toPixel(panel?.props.max, extent.value),
+        now: collapsedPanels.has(id) ? 0 : (toPixel(getSize(id), extent.value) ?? 0),
       }
     }
 
@@ -176,15 +219,15 @@ export const Splitter = defineComponent({
       const idx = panels.findIndex((panel) => panel.id === id)
       if (idx < 0 || idx === panels.length - 1 || !containerRef.value) return
       const rect = containerRef.value.getBoundingClientRect()
-      const total = effectiveLayout.value === 'horizontal' ? rect.width : rect.height
-      panels.forEach((panel) => {
-        panel.size = computePixel(panel, total)
-        panel.pixelized = true
-      })
+      const total =
+        effectiveLayout.value === 'horizontal'
+          ? containerRef.value.clientWidth || rect.width
+          : containerRef.value.clientHeight || rect.height
+      measurePanels(total)
       const a = panels[idx]
       const b = panels[idx + 1]
       const pairTotal = a.size! + b.size!
-      const minA = toPixel(a.props.min, total) ?? 0
+      const minA = Math.max(toPixel(a.props.min, total) ?? 0, pairTotal - (toPixel(b.props.max, total) ?? pairTotal))
       const maxA = Math.min(toPixel(a.props.max, total) ?? total, pairTotal - (toPixel(b.props.min, total) ?? 0))
       let nextA = action === 'min' ? minA : action === 'max' ? maxA : a.size! + (action === 'increase' ? 10 : -10)
       nextA = Math.max(minA, Math.min(maxA, nextA))
@@ -196,6 +239,7 @@ export const Splitter = defineComponent({
     }
 
     onBeforeUnmount(() => {
+      observer?.disconnect()
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerUp)
@@ -244,7 +288,7 @@ export const Splitter = defineComponent({
     }))
 
     return () => (
-      <div ref={containerRef} class={cls.value}>
+      <div ref={containerRef} class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined}>
         {slots.default?.()}
       </div>
     )
@@ -253,8 +297,9 @@ export const Splitter = defineComponent({
 
 export const Panel = defineComponent({
   name: 'CSplitterPanel',
+  inheritAttrs: false,
   props: panelProps,
-  setup(props: PanelProps, { slots }) {
+  setup(props: PanelProps, { slots, attrs }) {
     const ns = useNamespace('splitter-panel')
     const ctx = inject<SplitterContext | null>(SPLITTER_INJECT_KEY, null)
     const id = ++panelId
@@ -330,16 +375,22 @@ export const Panel = defineComponent({
       const collapsed = ctx?.isCollapsed(id) ?? false
       const separatorValue = ctx?.getSeparatorValue(id)
       // 折叠按钮箭头朝向：未折叠时朝 start（指示「点击折叠到 start」），已折叠时朝 end。
-      const arrow = isHorizontal.value ? (collapsed ? '▶' : '◀') : collapsed ? '▼' : '▲'
+      const Arrow = isHorizontal.value ? (collapsed ? ChevronRight : ChevronLeft) : collapsed ? ChevronDown : ChevronUp
 
       return (
         <>
-          <div class={ns.b()} style={style.value}>
+          <div
+            {...attrs}
+            class={[ns.b(), props.ui?.root]}
+            data-unstyled={props.unstyled || undefined}
+            style={style.value}
+          >
             {slots.default?.()}
           </div>
           {props.resizable && (
             <div
-              class={splitterCls}
+              class={[splitterCls, props.ui?.resizer]}
+              data-unstyled={props.unstyled || undefined}
               role="separator"
               tabindex={0}
               aria-orientation={isHorizontal.value ? 'vertical' : 'horizontal'}
@@ -352,7 +403,11 @@ export const Panel = defineComponent({
               {showIcon && (
                 <button
                   type="button"
-                  class={[ns.e('collapse-btn'), ns.em('collapse-btn', collapsed ? 'collapsed' : 'expanded')]}
+                  class={[
+                    ns.e('collapse-btn'),
+                    props.ui?.collapse,
+                    ns.em('collapse-btn', collapsed ? 'collapsed' : 'expanded'),
+                  ]}
                   aria-label={collapsed ? 'Expand panel' : 'Collapse panel'}
                   onClick={(e: MouseEvent) => {
                     e.stopPropagation()
@@ -360,7 +415,7 @@ export const Panel = defineComponent({
                   }}
                   onPointerdown={(e: PointerEvent) => e.stopPropagation()}
                 >
-                  {arrow}
+                  <Arrow aria-hidden="true" />
                 </button>
               )}
             </div>

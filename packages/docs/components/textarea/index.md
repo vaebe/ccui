@@ -1,27 +1,17 @@
 # Textarea 多行文本
 
-多行文本输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
-
-## 何时使用
-
-- 需要多行长文本输入时。
-- 需要根据内容自动调整高度（`autoSize`）。
-- 需要显示字符计数 / 限制最大长度（`showCount` / `maxLength`）。
+输入和编辑多行文本，可根据内容自动调整高度。
 
 ## 基本使用
+
+使用 `v-model` 绑定多行文本。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    const value = ref('')
-    return { value }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const value = ref('')
 </script>
 
 <template>
@@ -42,27 +32,17 @@ export default defineComponent({
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      v1: ref(''),
-      v2: ref(''),
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const v1 = ref('')
+const v2 = ref('')
 </script>
 
 <template>
-  <c-textarea v-model="v1" :auto-size="true" placeholder="autoSize=true 跟随内容" />
-  <c-textarea
-    v-model="v2"
-    :auto-size="{ minRows: 2, maxRows: 6 }"
-    placeholder="autoSize={ minRows:2, maxRows:6 }"
-    style="margin-top: 12px"
-  />
+  <c-flex vertical :gap="12">
+    <c-textarea v-model="v1" :auto-size="true" placeholder="autoSize=true 跟随内容" />
+    <c-textarea v-model="v2" :auto-size="{ minRows: 2, maxRows: 6 }" placeholder="autoSize={ minRows:2, maxRows:6 }" />
+  </c-flex>
 </template>
 ```
 
@@ -75,28 +55,22 @@ export default defineComponent({
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      v1: ref(''),
-      v2: ref(''),
-    }
-  },
-})
+<script setup lang="ts">
+import { ref } from 'vue'
+const v1 = ref('')
+const v2 = ref('')
 </script>
 
 <template>
-  <c-textarea v-model="v1" :show-count="true" :max-length="100" placeholder="默认 N / max" />
-  <c-textarea
-    v-model="v2"
-    :show-count="{ formatter: ({ count, maxLength }) => `${count} 字 / ${maxLength}` }"
-    :max-length="50"
-    placeholder="自定义 formatter"
-    style="margin-top: 12px"
-  />
+  <c-flex vertical :gap="12">
+    <c-textarea v-model="v1" :show-count="true" :max-length="100" placeholder="默认 N / max" />
+    <c-textarea
+      v-model="v2"
+      :show-count="{ formatter: ({ count, maxLength }) => `${count} 字 / ${maxLength}` }"
+      :max-length="50"
+      placeholder="自定义 formatter"
+    />
+  </c-flex>
 </template>
 ```
 
@@ -104,32 +78,24 @@ export default defineComponent({
 
 ## 清除按钮
 
-`allowClear` 支持 `boolean | { clearIcon }`，`clearIcon` 接 Iconify name 或 VNode。
+启用 `allowClear` 后可一键清空内容。传入 `{ clearIcon }` 可替换默认图标，例如用 `h(Eraser)` 显示橡皮擦。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent, ref } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {
-      v1: ref('可以清除'),
-      v2: ref('Iconify 图标'),
-    }
-  },
-})
+<script setup lang="ts">
+import { h, ref } from 'vue'
+import { Eraser } from '@vaebe/ccui-icons/icons/eraser'
+const v1 = ref('可以清除')
+const v2 = ref('自定义图标')
+const clearIcon = h(Eraser)
 </script>
 
 <template>
-  <c-textarea v-model="v1" allow-clear placeholder="默认清除按钮" />
-  <c-textarea
-    v-model="v2"
-    :allow-clear="{ clearIcon: 'mdi:close-circle' }"
-    placeholder="自定义 Iconify 图标"
-    style="margin-top: 12px"
-  />
+  <c-flex vertical :gap="12">
+    <c-textarea v-model="v1" allow-clear placeholder="默认清除按钮" />
+    <c-textarea v-model="v2" :allow-clear="{ clearIcon }" placeholder="自定义清除图标" />
+  </c-flex>
 </template>
 ```
 
@@ -137,18 +103,22 @@ export default defineComponent({
 
 ## 校验状态
 
+使用 `status` 显示警告或错误状态。
+
 :::demo
 
 ```vue
 <template>
-  <c-textarea status="error" placeholder="error 态" />
-  <c-textarea status="warning" placeholder="warning 态" style="margin-top: 12px" />
+  <c-flex vertical :gap="12">
+    <c-textarea status="error" placeholder="error 态" />
+    <c-textarea status="warning" placeholder="warning 态" />
+  </c-flex>
 </template>
 ```
 
 :::
 
-## Variants
+## 外观变体
 
 录入组件统一 `variant` 形态。四档：`outlined`（默认）/ `filled` / `borderless` / `underlined`。
 
@@ -162,7 +132,7 @@ export default defineComponent({
   <c-textarea v-model="value" :variant="variant" :rows="3" placeholder="切换 variant 观察样式" />
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 const variant = ref('outlined')
 const value = ref('')
@@ -171,39 +141,45 @@ const value = ref('')
 
 :::
 
-## Textarea 参数
+## API
 
-| 参数         | 类型                                              | 默认     | 说明                                                |
-| ------------ | ------------------------------------------------- | -------- | --------------------------------------------------- |
-| modelValue   | string                                            | --       | 绑定值（v-model）                                   |
-| defaultValue | string                                            | --       | 非受控初值，仅首次挂载使用                          |
-| placeholder  | string                                            | --       | 占位符                                              |
-| rows         | number                                            | 2        | 原生 rows，autoSize 开启时忽略                      |
-| autoSize     | boolean \| { minRows?: number; maxRows?: number } | false    | 高度自适应                                          |
-| allowClear   | boolean \| { clearIcon?: VNode \| string }        | false    | 是否显示清除按钮                                    |
-| showCount    | boolean \| { formatter?: (info) => string }       | false    | 显示字符计数                                        |
-| maxLength    | number                                            | --       | 最大长度（透传原生 maxlength）                      |
-| size         | 'large' \| 'default' \| 'small'                   | default  | 尺寸                                                |
-| disabled     | boolean                                           | false    | 是否禁用                                            |
-| readonly     | boolean                                           | false    | 是否只读                                            |
-| status       | '' \| 'error' \| 'warning'                        | ''       | 校验状态，Form 联动会自动透传                       |
-| resize       | 'none' \| 'both' \| 'horizontal' \| 'vertical'    | vertical | 原生 textarea CSS resize，autoSize=true 时强制 none |
+### Props
 
-## Textarea 事件
+| 属性名       | 说明                                                                          | 类型                                                | 默认值     |
+| ------------ | ----------------------------------------------------------------------------- | --------------------------------------------------- | ---------- |
+| modelValue   | 绑定值（v-model）                                                             | `string`                                            | —          |
+| defaultValue | 非受控初值，仅首次挂载使用                                                    | `string`                                            | —          |
+| placeholder  | 占位符                                                                        | `string`                                            | —          |
+| rows         | 原生 rows，autoSize 开启时忽略                                                | `number`                                            | `2`        |
+| autoSize     | 高度自适应                                                                    | `boolean \| { minRows?: number; maxRows?: number }` | `false`    |
+| allowClear   | 是否显示清除按钮                                                              | `boolean \| { clearIcon?: VNode \| string }`        | `false`    |
+| showCount    | 显示字符计数                                                                  | `boolean \| { formatter?: (info) => string }`       | `false`    |
+| maxLength    | 最大长度（透传原生 maxlength）                                                | `number`                                            | —          |
+| size         | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg                         | `xs`、`sm`、`md`、`lg`、`xl`                        | `default`  |
+| disabled     | 是否禁用                                                                      | `boolean`                                           | `false`    |
+| readonly     | 是否只读                                                                      | `boolean`                                           | `false`    |
+| status       | 校验状态，Form 联动会自动透传                                                 | `'' \| 'error' \| 'warning'`                        | `''`       |
+| resize       | 原生 textarea CSS resize，autoSize=true 时强制 none                           | `'none' \| 'both' \| 'horizontal' \| 'vertical'`    | `vertical` |
+| classNames   | 为指定区域添加类名，可用区域为 `root`、`textarea`、`count`                    | `Partial<Record<区域名, string>>`                   | —          |
+| styles       | 设置与 `classNames` 相同区域的内联样式                                        | `Partial<Record<区域名, CSSProperties>>`            | —          |
+| ui           | 为指定区域添加类名，可用区域为 `root`、`textarea`、`clear`、`count`、`suffix` | `Partial<Record<区域名, string>>`                   | —          |
+| unstyled     | 是否移除默认外观                                                              | `boolean`                                           | `false`    |
 
-| 事件名            | 参数       | 说明                              |
-| ----------------- | ---------- | --------------------------------- |
-| update:modelValue | value      | 绑定值改变时触发（v-model）       |
-| input             | value      | 输入时触发                        |
-| change            | value      | 失焦时触发                        |
-| focus             | event      | 获得焦点                          |
-| blur              | event      | 失去焦点                          |
-| clear             | --         | 点击清除按钮时触发                |
-| press-enter       | event      | Enter（不含 Shift/Ctrl/Alt/Meta） |
-| resize            | { height } | autoSize 引起的高度变化           |
+### Events
 
-## Textarea 插槽
+| 事件名            | 说明                              | 回调参数     |
+| ----------------- | --------------------------------- | ------------ |
+| update:modelValue | 绑定值改变时触发（v-model）       | `value`      |
+| input             | 输入时触发                        | `value`      |
+| change            | 失焦时触发                        | `value`      |
+| focus             | 获得焦点                          | `event`      |
+| blur              | 失去焦点                          | `event`      |
+| clear             | 点击清除按钮时触发                | —            |
+| press-enter       | Enter（不含 Shift/Ctrl/Alt/Meta） | `event`      |
+| resize            | autoSize 引起的高度变化           | `{ height }` |
 
-| 插槽名 | 说明                 |
-| ------ | -------------------- |
-| suffix | 文本框下方的附加内容 |
+### Slots
+
+| 插槽名 | 说明                 | 作用域参数 |
+| ------ | -------------------- | ---------- |
+| suffix | 文本框下方的附加内容 | —          |

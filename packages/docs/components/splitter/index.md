@@ -1,11 +1,6 @@
 # Splitter 分隔面板
 
-通过拖拽分隔条调整两个或多个面板的相对尺寸。常用于"代码编辑器布局"、"文件浏览器"、"双栏对比"。
-
-## 何时使用
-
-- 需要让用户在多个区域间动态分配空间。
-- IDE / 数据浏览器 / Diff 视图等。
+拖动分隔条调整相邻面板的大小。
 
 ## 基本使用
 
@@ -16,7 +11,7 @@
 ```vue
 <template>
   <c-splitter style="height: 200px; border: 1px solid var(--ccui-color-border-secondary)">
-    <c-splitter-panel :default-size="200" :min="100">
+    <c-splitter-panel default-size="30%" min="20%" max="50%" :ui="{ resizer: 'reading-resizer' }">
       <div style="padding: 16px">Left</div>
     </c-splitter-panel>
     <c-splitter-panel :min="100">
@@ -59,13 +54,15 @@
 <template>
   <c-splitter style="height: 220px; border: 1px solid var(--ccui-color-border-secondary)">
     <c-splitter-panel :default-size="160" :min="80">
-      <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">侧边栏</div>
+      <div style="padding: 16px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
+        侧边栏
+      </div>
     </c-splitter-panel>
     <c-splitter-panel>
       <div style="padding: 16px">主内容</div>
     </c-splitter-panel>
     <c-splitter-panel :default-size="200" :min="100">
-      <div style="padding: 16px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
+      <div style="padding: 16px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
         右侧详情
       </div>
     </c-splitter-panel>
@@ -75,7 +72,7 @@
 
 :::
 
-## 限制最小 / 最大尺寸
+## 限制面板尺寸
 
 每个面板可独立设置 `min` / `max`，防止被拖到不可用尺寸。
 
@@ -106,7 +103,7 @@
 <template>
   <c-splitter style="height: 160px; border: 1px solid var(--ccui-color-border-secondary)">
     <c-splitter-panel :default-size="200" :resizable="false">
-      <div style="padding: 12px; background: var(--ccui-area); color: var(--ccui-color-text); height: 100%">
+      <div style="padding: 12px; background: var(--ccui-surface); color: var(--ccui-color-text); height: 100%">
         固定 200px
       </div>
     </c-splitter-panel>
@@ -126,7 +123,7 @@
 :::demo
 
 ```vue
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
 const sizes = ref('（未拖动）')
@@ -158,27 +155,31 @@ function onResize(arr) {
 
 ### Splitter Props
 
-| 参数        | 类型                         | 默认值         | 说明                                |
-| ----------- | ---------------------------- | -------------- | ----------------------------------- |
-| layout      | `'horizontal' \| 'vertical'` | `'horizontal'` | 布局方向                            |
-| orientation | `'horizontal' \| 'vertical'` | -              | `layout` 的别名；显式 `layout` 优先 |
+| 属性名      | 说明                                  | 类型                              | 默认值         |
+| ----------- | ------------------------------------- | --------------------------------- | -------------- |
+| layout      | 布局方向                              | `'horizontal' \| 'vertical'`      | `'horizontal'` |
+| orientation | `layout` 的别名；显式 `layout` 优先   | `'horizontal' \| 'vertical'`      | —              |
+| ui          | 为指定区域添加类名，可用区域为 `root` | `Partial<Record<区域名, string>>` | —              |
+| unstyled    | 是否移除默认外观                      | `boolean`                         | `false`        |
 
 ### Splitter Events
 
-| 事件名      | 回调签名            | 触发时机           |
-| ----------- | ------------------- | ------------------ |
-| resize      | `(sizes: number[])` | 拖拽过程中持续触发 |
-| resizeStart | `(sizes: number[])` | 开始拖拽           |
-| resizeEnd   | `(sizes: number[])` | 结束拖拽           |
+| 事件名      | 说明               | 回调参数            |
+| ----------- | ------------------ | ------------------- |
+| resize      | 拖拽过程中持续触发 | `(sizes: number[])` |
+| resizeStart | 开始拖拽           | `(sizes: number[])` |
+| resizeEnd   | 结束拖拽           | `(sizes: number[])` |
 
-### SplitterPanel Props
+### Panel Props
 
-| 参数                | 类型                                            | 默认值  | 说明                                                         |
-| ------------------- | ----------------------------------------------- | ------- | ------------------------------------------------------------ |
-| size                | `number \| string`                              | —       | 由外部状态接管的尺寸                                         |
-| defaultSize         | `number \| string`                              | —       | 初始尺寸（不接管时生效）                                     |
-| min                 | `number \| string`                              | `0`     | 最小尺寸                                                     |
-| max                 | `number \| string`                              | —       | 最大尺寸                                                     |
-| resizable           | `boolean`                                       | `true`  | 是否在该面板右 / 下侧画拖拽条                                |
-| collapsible         | `boolean \| { start?: boolean; end?: boolean }` | `false` | 是否允许折叠；对象形态分别声明两端                           |
-| showCollapsibleIcon | `boolean`                                       | `false` | 是否在 resizer 上渲染折叠 / 展开按钮（需配合 `collapsible`） |
+| 属性名              | 说明                                                         | 类型                                            | 默认值  |
+| ------------------- | ------------------------------------------------------------ | ----------------------------------------------- | ------- |
+| size                | 由外部状态接管的尺寸                                         | `number \| string`                              | —       |
+| defaultSize         | 初始尺寸（不接管时生效）                                     | `number \| string`                              | —       |
+| min                 | 最小尺寸                                                     | `number \| string`                              | `0`     |
+| max                 | 最大尺寸                                                     | `number \| string`                              | —       |
+| resizable           | 是否在该面板右 / 下侧画拖拽条                                | `boolean`                                       | `true`  |
+| collapsible         | 是否允许折叠；对象形态分别声明两端                           | `boolean \| { start?: boolean; end?: boolean }` | `false` |
+| showCollapsibleIcon | 是否在 resizer 上渲染折叠 / 展开按钮（需配合 `collapsible`） | `boolean`                                       | `false` |
+| ui                  | 为指定区域添加类名，可用区域为 `root`、`resizer`、`collapse` | `Partial<Record<区域名, string>>`               | —       |
+| unstyled            | 是否移除默认外观                                             | `boolean`                                       | `false` |

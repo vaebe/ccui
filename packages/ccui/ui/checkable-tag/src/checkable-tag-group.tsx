@@ -23,7 +23,7 @@ export default defineComponent({
     const maxCountRef = computed(() => props.maxCount)
 
     watch(
-      () => props.modelValue,
+      () => props.modelValue?.slice(),
       (newVal) => {
         const next = [...(newVal ?? [])]
         if (next.length !== inner.value.length || next.some((v, i) => v !== inner.value[i])) {
@@ -52,6 +52,7 @@ export default defineComponent({
     }
 
     provide(checkableTagGroupInjectionKey, {
+      appearance: props,
       modelValue: inner,
       disabled: disabledRef,
       size: sizeRef,
@@ -72,7 +73,7 @@ export default defineComponent({
             h(
               CheckableTag,
               {
-                key: String(opt.value),
+                key: opt.value,
                 value: opt.value,
                 disabled: !!opt.disabled,
               },
@@ -85,7 +86,8 @@ export default defineComponent({
         'div',
         {
           ...attrs,
-          class: [wrapperCls.value, attrs.class],
+          class: [wrapperCls.value, props.ui?.root, attrs.class],
+          'data-unstyled': props.unstyled || undefined,
           role: 'group',
           'aria-disabled': props.disabled ? true : undefined,
           'aria-invalid': formItem?.validateStatus.value === 'error' ? true : undefined,

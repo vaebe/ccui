@@ -671,3 +671,14 @@ describe('tree', () => {
     })
   })
 })
+
+it('保留自定义树节点的勾选交互', async () => {
+  const wrapper = mountTree({
+    checkable: true,
+    unstyled: true,
+    ui: { root: 'folders', node: 'folder', checkbox: 'tick' },
+  })
+  expect(wrapper.get('.folders').attributes('data-unstyled')).toBeDefined()
+  await wrapper.get('.folder .tick').trigger('click')
+  expect(wrapper.emitted('update:checkedKeys')?.[0]?.[0]).toContain('root-1')
+})
