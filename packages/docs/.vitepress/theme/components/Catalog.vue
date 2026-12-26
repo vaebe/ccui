@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { Search } from '@vaebe/ccui-icons'
-import ComponentPreview from './ComponentPreview'
+import ComponentPreview from './ComponentPreview.vue'
 
 type Group = { text: string; items: { text: string; link: string }[] }
 const { theme } = useData<{ sidebar: Record<string, Group[]> }>()
@@ -39,12 +39,12 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.ite
         {{ group.text }} <small>{{ group.items.length }}</small>
       </h2>
       <div class="catalog">
-        <a v-for="item in group.items" :key="item.link" :href="withBase(item.link)">
-          <ComponentPreview :slug="item.slug" />
-          <div>
+        <article v-for="item in group.items" :key="item.link">
+          <ClientOnly><ComponentPreview :slug="item.slug" /></ClientOnly>
+          <a :href="withBase(item.link)">
             <strong>{{ item.name }}</strong> <span>{{ item.label }}</span>
-          </div>
-        </a>
+          </a>
+        </article>
       </div>
     </section>
     <div v-if="!count" class="empty">没有匹配的组件 <button @click="search = ''">清空搜索</button></div>
@@ -56,7 +56,7 @@ const count = computed(() => groups.value.reduce((sum, group) => sum + group.ite
   --ink: var(--ccui-primary, var(--vp-c-text-1));
   --paper: var(--vp-c-bg);
   --muted: color-mix(in srgb, var(--ink) 36%, var(--paper));
-  --soft: color-mix(in srgb, var(--ink) 11%, var(--paper));
+  --preview-height: 136px;
   --edge: var(--vp-c-divider);
 }
 .search {
@@ -101,8 +101,9 @@ span {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 202px), 1fr));
   gap: 16px;
 }
-.catalog a {
-  text-decoration: none;
+.catalog > article {
+  position: relative;
+  padding-top: var(--preview-height);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -111,7 +112,9 @@ span {
   color: var(--vp-c-text-1);
   background: var(--paper);
 }
-.catalog a > div {
+.catalog > article > a {
+  text-decoration: none;
+  color: inherit;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -121,14 +124,13 @@ span {
   font-size: 14px;
   line-height: 22px;
 }
-.catalog svg {
-  width: 100%;
-  height: 122px;
-  padding: 7px;
-  background: var(--vp-c-bg-soft);
-  font-family: var(--vp-font-family-base);
+.catalog > article > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
-.catalog a:is(:hover, :focus-visible) {
+.catalog > article:is(:hover, :focus-within) {
   border-color: var(--muted);
   box-shadow: 0 4px 14px rgb(0 0 0 / 6%);
 }
@@ -141,7 +143,7 @@ span {
   margin-left: 10px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .catalog a {
+  .catalog > article {
     transition:
       border-color 0.16s,
       box-shadow 0.16s;
@@ -152,10 +154,10 @@ span {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  .catalog svg {
-    height: 94px;
+  .overview {
+    --preview-height: 110px;
   }
-  .catalog a > div {
+  .catalog > article > a {
     flex-direction: column;
     padding: 9px;
     overflow-wrap: anywhere;
