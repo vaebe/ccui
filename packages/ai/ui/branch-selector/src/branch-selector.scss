@@ -1,0 +1,31 @@
+@use '../../shared/styles/control';
+.ccui-branch-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ccui-space-4);
+  &__button {
+    @include control.reset-button;
+    display: grid;
+    place-items: center;
+    width: var(--ccui-height);
+    height: var(--ccui-height);
+    &:dir(rtl) svg {
+      transform: scaleX(-1);
+    }
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font-sm);
+    font-variant-numeric: tabular-nums;
+    > button {
+      border-radius: var(--ccui-radius-control);
+      font-size: 18px;
+      &:enabled:hover {
+        background: var(--ccui-hover);
+      }
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+  }
+}

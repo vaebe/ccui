@@ -1,0 +1,35 @@
+@use './control';
+@mixin card {
+  @include control.reset-button;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: start;
+  overflow-wrap: anywhere;
+  gap: var(--ccui-space-4);
+  width: 100%;
+  box-sizing: border-box;
+  &__description {
+    white-space: pre-wrap;
+  }
+  &:where(:not([data-unstyled])) {
+    padding: var(--ccui-space-12);
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-overlay);
+    background: var(--ccui-surface);
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    &:enabled:hover {
+      background: var(--ccui-hover);
+    }
+    &[aria-pressed='true'] {
+      background: var(--ccui-selected);
+      border-color: var(--ccui-primary);
+    }
+    > span {
+      color: var(--ccui-text-secondary);
+    }
+    > span:first-child {
+      font-size: var(--ccui-font-sm);
+    }
+  }
+}

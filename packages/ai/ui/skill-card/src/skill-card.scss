@@ -1,0 +1,4 @@
+@use '../../shared/styles/context-card';
+.ccui-skill-card {
+  @include context-card.card;
+}
