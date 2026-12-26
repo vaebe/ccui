@@ -224,7 +224,7 @@ describe('slider', () => {
     const wrapper = mount(Slider, { props: { showTooltip: true, modelValue: 50 } })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
 
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
@@ -233,7 +233,7 @@ describe('slider', () => {
 
   it('hides tooltip when showTooltip is false', () => {
     const wrapper = mount(Slider, { props: { showTooltip: false } })
-    expect(wrapper.findComponent({ name: 'CTooltip' }).exists()).toBe(false)
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).exists()).toBe(false)
     wrapper.unmount()
   })
 
@@ -242,13 +242,13 @@ describe('slider', () => {
       props: { modelValue: 5, tipsRenderer: (v: number) => `${v} apples`, showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CTooltip' }).props('content')).toBe('5 apples')
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('content')).toBe('5 apples')
     wrapper.unmount()
   })
 
   it('tipsRenderer=null clears tooltip content', () => {
     const wrapper = mount(Slider, { props: { modelValue: 50, tipsRenderer: null } })
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.exists()).toBe(true)
     expect(tooltip.props('content')).toBe('')
     wrapper.unmount()
@@ -259,7 +259,7 @@ describe('slider', () => {
       props: { modelValue: 50, placement: 'bottom', showTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    expect(wrapper.findComponent({ name: 'CTooltip' }).props('placement')).toBe('bottom')
+    expect(wrapper.findComponent({ name: 'CcTooltip' }).props('placement')).toBe('bottom')
     wrapper.unmount()
   })
 
@@ -268,7 +268,7 @@ describe('slider', () => {
   it('shows input number when showInput is true', () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50 } })
     expect(wrapper.find(ns.e('input')).exists()).toBe(true)
-    expect(wrapper.findComponent({ name: 'CInputNumber' }).exists()).toBe(true)
+    expect(wrapper.findComponent({ name: 'CcInputNumber' }).exists()).toBe(true)
     wrapper.unmount()
   })
 
@@ -280,7 +280,7 @@ describe('slider', () => {
 
   it('input change emits clamped value', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    const input = wrapper.findComponent({ name: 'CInputNumber' })
+    const input = wrapper.findComponent({ name: 'CcInputNumber' })
 
     await input.vm.$emit('update:modelValue', 75)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(75)
@@ -290,27 +290,27 @@ describe('slider', () => {
 
   it('input value exceeding max is clamped to max', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', 150)
+    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', 150)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(100)
     wrapper.unmount()
   })
 
   it('input value below min is clamped to min', async () => {
     const wrapper = mount(Slider, { props: { showInput: true, modelValue: 50, min: 0, max: 100 } })
-    await wrapper.findComponent({ name: 'CInputNumber' }).vm.$emit('update:modelValue', -10)
+    await wrapper.findComponent({ name: 'CcInputNumber' }).vm.$emit('update:modelValue', -10)
     expect(wrapper.emitted('update:modelValue')![0][0]).toBe(0)
     wrapper.unmount()
   })
 
   it('inputSize prop is forwarded to InputNumber', () => {
     const wrapper = mount(Slider, { props: { showInput: true, inputSize: 'large', modelValue: 50 } })
-    expect(wrapper.findComponent({ name: 'CInputNumber' }).props('size')).toBe('large')
+    expect(wrapper.findComponent({ name: 'CcInputNumber' }).props('size')).toBe('large')
     wrapper.unmount()
   })
 
   it('showInputControls=false hides controls', () => {
     const wrapper = mount(Slider, { props: { showInput: true, showInputControls: false, modelValue: 50 } })
-    const input = wrapper.findComponent({ name: 'CInputNumber' })
+    const input = wrapper.findComponent({ name: 'CcInputNumber' })
     expect(input.props('controls')).toBe(false)
     wrapper.unmount()
   })
@@ -344,7 +344,7 @@ describe('slider', () => {
       props: { modelValue: 50, tipsRenderer: null, showTooltip: true, showDefaultTooltip: true },
     })
     await wrapper.find(ns.e('button')).trigger('mouseenter')
-    const tooltip = wrapper.findComponent({ name: 'CTooltip' })
+    const tooltip = wrapper.findComponent({ name: 'CcTooltip' })
     expect(tooltip.props('visible')).toBe(true)
     expect(tooltip.props('content')).toBe('50')
     wrapper.unmount()

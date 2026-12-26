@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { PopoverPlacement } from '../../popover/src/popover-types'
 
@@ -11,6 +12,8 @@ export interface DropdownItem {
 }
 
 export const dropdownProps = {
+  ...uiProps<'trigger' | 'popper' | 'menu' | 'item' | 'icon' | 'label'>(),
+  teleported: { type: Boolean, default: true },
   items: {
     type: Array as PropType<DropdownItem[]>,
     default: () => [],

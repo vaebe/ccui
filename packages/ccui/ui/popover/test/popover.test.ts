@@ -1,11 +1,11 @@
 import { mount, shallowMount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick } from 'vue'
-import { Popover } from '../index'
+import { CcPopover } from '../index'
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(Popover, {
+  return mount(CcPopover, {
     props: {
       teleported: false,
       ...props,
@@ -18,7 +18,7 @@ function createWrapper(props = {}, slots = {}) {
 }
 
 function createShallowWrapper(props = {}, slots = {}) {
-  return shallowMount(Popover, {
+  return shallowMount(CcPopover, {
     props: {
       teleported: false,
       ...props,
@@ -53,6 +53,43 @@ describe('popover', () => {
     vi.clearAllTimers()
   })
 
+  it('unmounts the body panel and releases Escape and virtual trigger handling', async () => {
+    const anchor = document.createElement('button')
+    document.body.appendChild(anchor)
+    const popup = mount(CcPopover, {
+      props: { virtualTriggering: true, virtualRef: anchor, popperClass: 'detached-layer' },
+    })
+    try {
+      anchor.click()
+      await nextTick()
+      expect(document.querySelector('body > .detached-layer')).not.toBeNull()
+      popup.unmount()
+      expect(document.querySelector('.detached-layer')).toBeNull()
+      const escape = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })
+      window.dispatchEvent(escape)
+      expect(escape.defaultPrevented).toBe(false)
+      anchor.click()
+      await nextTick()
+      expect(document.querySelector('.detached-layer')).toBeNull()
+    } finally {
+      anchor.remove()
+    }
+  })
+
+  it('cancels a pending hover when disabled before the delay expires', async () => {
+    vi.useFakeTimers()
+    try {
+      wrapper = createWrapper({ showAfter: 100, trigger: 'hover' })
+      await wrapper.find('.ccui-popover__trigger').trigger('mouseenter')
+      await wrapper.setProps({ disabled: true })
+      await vi.advanceTimersByTimeAsync(100)
+      expect(wrapper.emitted('show')).toBeUndefined()
+      expect(wrapper.find('.ccui-popover__popper').exists()).toBe(false)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   describe('基础功能', () => {
     it('正确渲染组件', () => {
       wrapper = createShallowWrapper()
@@ -64,13 +101,13 @@ describe('popover', () => {
     it('显示内容与标题', async () => {
       wrapper = createWrapper({
         title: 'Title',
-        content: 'Popover content',
+        content: 'CcPopover content',
         visible: true,
       })
       await nextTick()
       expect(wrapper.find('.ccui-popover__popper').exists()).toBe(true)
       expect(wrapper.find('.ccui-popover__header').text()).toBe('Title')
-      expect(wrapper.find('.ccui-popover__content').text()).toBe('Popover content')
+      expect(wrapper.find('.ccui-popover__content').text()).toBe('CcPopover content')
     })
 
     it('支持插槽内容', async () => {
@@ -182,7 +219,7 @@ describe('popover', () => {
     })
 
     it('获得焦点时显示，失焦时隐藏', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', trigger: 'focus', hideAfter: 0, teleported: false },
         slots: { default: '<input type="text" />' },
         attachTo: document.body,
@@ -335,7 +372,7 @@ describe('popover', () => {
         },
       })
 
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', trigger: 'click', teleported: false },
         slots: { default: () => h(CustomTrigger, { 'aria-label': 'Open details' }) },
       })
@@ -366,7 +403,7 @@ describe('popover', () => {
 
   describe('外部交互', () => {
     it('点击页面空白处应关闭（默认）', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', trigger: 'click', teleported: false },
         slots: { default: '<button>Trigger</button>' },
         attachTo: document.body,
@@ -381,7 +418,7 @@ describe('popover', () => {
     })
 
     it('hideOnClickOutside=false 时点击外部不关闭', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', trigger: 'click', hideOnClickOutside: false, teleported: false },
         slots: { default: '<button>Trigger</button>' },
         attachTo: document.body,
@@ -396,7 +433,7 @@ describe('popover', () => {
     })
 
     it('按下 Escape 应关闭（默认）', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', trigger: 'click', teleported: false },
         slots: { default: '<button>Trigger</button>' },
         attachTo: document.body,
@@ -447,7 +484,7 @@ describe('popover', () => {
       const virtualElement = document.createElement('div')
       document.body.appendChild(virtualElement)
 
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: {
           content: 'Test',
           virtualTriggering: true,
@@ -479,7 +516,7 @@ describe('popover', () => {
     })
 
     it('键盘触发功能', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: {
           content: 'Test',
           trigger: 'focus',
@@ -523,7 +560,7 @@ describe('popover', () => {
     })
 
     it('teleport 功能', async () => {
-      wrapper = mount(Popover, {
+      wrapper = mount(CcPopover, {
         props: { content: 'Test', visible: true, teleported: true },
         slots: { default: '<button>Trigger</button>' },
         attachTo: document.body,
@@ -605,7 +642,7 @@ describe('popover', () => {
 
   describe('同义 prop 解析', () => {
     it('visible=true 显示浮层', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { visible: true, content: 'X', teleported: false },
         slots: { default: '<button>T</button>' },
       })
@@ -614,7 +651,7 @@ describe('popover', () => {
     })
 
     it('visible=false 隐藏浮层', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { visible: false, content: 'X', teleported: false },
         slots: { default: '<button>T</button>' },
       })
@@ -623,7 +660,7 @@ describe('popover', () => {
     })
 
     it('color 应用到 popper inline style', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { visible: true, content: 'X', color: '#000000', teleported: false },
         slots: { default: '<button>T</button>' },
       })
@@ -633,7 +670,7 @@ describe('popover', () => {
     })
 
     it('showArrow=false 不渲染箭头', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { visible: true, content: 'X', showArrow: false, teleported: false },
         slots: { default: '<button>T</button>' },
       })
@@ -642,7 +679,7 @@ describe('popover', () => {
     })
 
     it('popperClass 注入 popper 根类', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { visible: true, content: 'X', popperClass: 'custom-popper', teleported: false },
         slots: { default: '<button>T</button>' },
       })
@@ -651,7 +688,7 @@ describe('popover', () => {
     })
 
     it('update:visible 同步触发', async () => {
-      const wrapper = mount(Popover, {
+      const wrapper = mount(CcPopover, {
         props: { content: 'X', trigger: 'click', teleported: false },
         slots: { default: '<button>T</button>' },
       })

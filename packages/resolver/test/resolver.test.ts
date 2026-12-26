@@ -179,6 +179,14 @@ describe('Vue3CCUIResolver — coverage of the component map', () => {
 it('resolves exact Cc names to the owning package and its styles', () => {
   const r = Vue3CCUIResolver()
   expect(call(r, 'CcButton')).toEqual({ name: 'CcButton', from: '@vaebe/ccui', sideEffects: '@vaebe/ccui/style.css' })
+  expect(call(r, 'CcBubble')).toEqual({
+    name: 'CcBubble',
+    from: '@vaebe/ccui-ai',
+    sideEffects: '@vaebe/ccui-ai/style.css',
+  })
+  expect(call(Vue3CCUIResolver({ importStyle: 'scss' }), 'CcBubble')?.sideEffects).toBe(
+    '@vaebe/ccui-ai/ui/bubble/src/bubble.scss',
+  )
   expect(call(r, 'CcSender')).toEqual({
     name: 'CcSender',
     from: '@vaebe/ccui-ai',

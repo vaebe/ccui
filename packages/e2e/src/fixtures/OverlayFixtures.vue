@@ -3,13 +3,13 @@ import { ref } from 'vue'
 import { Button } from '@ccui/button'
 import { CcConfigProvider } from '@ccui/config-provider'
 import { Drawer } from '@ccui/drawer'
-import { Dropdown } from '@ccui/dropdown'
+import { CcDropdown } from '@ccui/dropdown'
 import { message } from '@ccui/message'
 import { Modal } from '@ccui/modal'
 import { notification } from '@ccui/notification'
-import { Popconfirm } from '@ccui/popconfirm'
-import { Popover } from '@ccui/popover'
-import { Tooltip } from '@ccui/tooltip'
+import { CcPopconfirm } from '@ccui/popconfirm'
+import { CcPopover } from '@ccui/popover'
+import { CcTooltip } from '@ccui/tooltip'
 import { Upload } from '@ccui/upload'
 import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-types'
 
@@ -18,6 +18,7 @@ const persistentDropdownSelection = ref('none')
 const confirmation = ref('pending')
 const focusConfirmation = ref('pending')
 const manualPopover = ref(false)
+const darkInside = ref(true)
 const manualTooltip = ref(false)
 
 const modalVisible = ref(false)
@@ -170,6 +171,24 @@ function uploadState(file?: UploadFile) {
   <section class="fixture overlay-components-fixture" data-testid="overlay-components-fixture">
     <h2>Overlay and provider components</h2>
 
+    <CcConfigProvider unstyled :theme="{ mode: 'light' }" data-testid="outer-scope">
+      <CcConfigProvider unstyled :theme="{ palette: 'clay', mode: darkInside ? 'dark' : 'light' }" :motion="false">
+        <button data-testid="switch-scope" @click="darkInside = !darkInside">Switch theme</button>
+        <CcTooltip content="Local tip" :ui="{ popper: 'local-tip' }"><button>Local hint</button></CcTooltip>
+        <CcPopover placement="right" :ui="{ popper: 'local-layer' }">
+          <button>Local popup</button>
+          <template #content><button>Inside popup</button></template>
+        </CcPopover>
+      </CcConfigProvider>
+    </CcConfigProvider>
+    <CcConfigProvider unstyled :theme="{ mode: 'dark' }" data-testid="outer-dark">
+      <CcConfigProvider unstyled :theme="{ mode: darkInside ? 'light' : 'dark' }">
+        <CcDropdown :items="dropdownItems" :ui="{ popper: 'local-menu' }"><button>Local choices</button></CcDropdown>
+        <CcPopconfirm title="Local confirm" :ui="{ popper: 'local-confirm' }"
+          ><button>Local delete</button></CcPopconfirm
+        >
+      </CcConfigProvider>
+    </CcConfigProvider>
     <CcConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
       <Button data-testid="configured-button">Configured button</Button>
     </CcConfigProvider>
@@ -266,58 +285,58 @@ function uploadState(file?: UploadFile) {
     </div>
 
     <div class="fixture-group" data-testid="small-overlay-fixtures">
-      <Dropdown trigger="click" :items="dropdownItems" @select="dropdownSelection = String($event.key)">
+      <CcDropdown trigger="click" :items="dropdownItems" @select="dropdownSelection = String($event.key)">
         <Button native-type="button">Open dropdown</Button>
-      </Dropdown>
-      <Dropdown trigger="hover" :items="dropdownItems">
+      </CcDropdown>
+      <CcDropdown trigger="hover" :items="dropdownItems">
         <Button native-type="button">Hover dropdown</Button>
-      </Dropdown>
-      <Dropdown trigger="click" :items="dropdownItems" disabled>
+      </CcDropdown>
+      <CcDropdown trigger="click" :items="dropdownItems" disabled>
         <Button native-type="button">Disabled dropdown</Button>
-      </Dropdown>
-      <Dropdown
+      </CcDropdown>
+      <CcDropdown
         trigger="click"
         :items="dropdownItems"
         :hide-on-click="false"
         @select="persistentDropdownSelection = String($event.key)"
       >
         <Button native-type="button">Persistent dropdown</Button>
-      </Dropdown>
+      </CcDropdown>
       <output data-testid="dropdown-selection">{{ dropdownSelection }}</output>
       <output data-testid="persistent-dropdown-selection">{{ persistentDropdownSelection }}</output>
 
-      <Popover title="Popover title" content="Popover body" trigger="click" effect="dark">
+      <CcPopover title="Popover title" content="Popover body" trigger="click" effect="dark">
         <Button native-type="button">Open popover</Button>
-      </Popover>
-      <Popover title="Focus popover" content="Focus popover body" trigger="focus">
+      </CcPopover>
+      <CcPopover title="Focus popover" content="Focus popover body" trigger="focus">
         <Button native-type="button">Focus popover trigger</Button>
-      </Popover>
-      <Popover title="Disabled popover" content="Disabled popover body" trigger="click" disabled>
+      </CcPopover>
+      <CcPopover title="Disabled popover" content="Disabled popover body" trigger="click" disabled>
         <Button native-type="button">Disabled popover trigger</Button>
-      </Popover>
-      <Popover v-model:visible="manualPopover" title="Manual popover" content="Manual popover body" trigger="manual">
+      </CcPopover>
+      <CcPopover v-model:visible="manualPopover" title="Manual popover" content="Manual popover body" trigger="manual">
         <Button native-type="button">Manual popover trigger</Button>
-      </Popover>
+      </CcPopover>
       <Button native-type="button" @click="manualPopover = !manualPopover">Toggle manual popover</Button>
 
-      <Tooltip content="Helpful tooltip" trigger="hover">
+      <CcTooltip content="Helpful tooltip" trigger="hover">
         <Button native-type="button">Hover for tooltip</Button>
-      </Tooltip>
-      <Tooltip content="Focus tooltip" trigger="focus">
+      </CcTooltip>
+      <CcTooltip content="Focus tooltip" trigger="focus">
         <Button native-type="button">Focus tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip content="Click tooltip" trigger="click">
+      </CcTooltip>
+      <CcTooltip content="Click tooltip" trigger="click">
         <Button native-type="button">Click tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip content="Disabled tooltip" trigger="hover" disabled>
+      </CcTooltip>
+      <CcTooltip content="Disabled tooltip" trigger="hover" disabled>
         <Button native-type="button">Disabled tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip v-model:visible="manualTooltip" content="Manual tooltip" trigger="manual">
+      </CcTooltip>
+      <CcTooltip v-model:visible="manualTooltip" content="Manual tooltip" trigger="manual">
         <Button native-type="button">Manual tooltip trigger</Button>
-      </Tooltip>
+      </CcTooltip>
       <Button native-type="button" @click="manualTooltip = !manualTooltip">Toggle manual tooltip</Button>
 
-      <Popconfirm
+      <CcPopconfirm
         title="Delete this item?"
         description="This cannot be undone"
         confirm-text="Delete"
@@ -326,11 +345,11 @@ function uploadState(file?: UploadFile) {
         @cancel="confirmation = 'cancelled'"
       >
         <Button native-type="button">Open confirmation</Button>
-      </Popconfirm>
-      <Popconfirm title="Disabled confirmation" disabled>
+      </CcPopconfirm>
+      <CcPopconfirm title="Disabled confirmation" disabled>
         <Button native-type="button">Disabled confirmation trigger</Button>
-      </Popconfirm>
-      <Popconfirm
+      </CcPopconfirm>
+      <CcPopconfirm
         title="Focus confirmation"
         trigger="focus"
         confirm-text="Accept focus confirmation"
@@ -339,7 +358,7 @@ function uploadState(file?: UploadFile) {
         @cancel="focusConfirmation = 'cancelled'"
       >
         <Button native-type="button">Focus confirmation trigger</Button>
-      </Popconfirm>
+      </CcPopconfirm>
       <output data-testid="confirmation-result">{{ confirmation }}</output>
       <output data-testid="focus-confirmation-result">{{ focusConfirmation }}</output>
     </div>
