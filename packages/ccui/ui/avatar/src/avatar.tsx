@@ -2,13 +2,14 @@ import type { AvatarProps } from './avatar-types'
 import { computed, defineComponent, h, ref, toRefs, useAttrs, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { avatarProps } from './avatar-types'
-import { IconBody } from './components/icon-body'
+import { User } from '@vaebe/ccui-icons/icons/user'
+
 import useGetBackgroundColor from './composables/use-get-background-color'
 import useGetDisplayName from './composables/use-get-display-name'
 import './avatar.scss'
 
 export default defineComponent({
-  name: 'CAvatar',
+  name: 'CcAvatar',
   inheritAttrs: false,
   props: avatarProps,
   emits: [],
@@ -63,14 +64,14 @@ export default defineComponent({
           src: imgSrc.value,
           alt: customText.value || name.value || '',
           onError: showErrorAvatar,
-          class: props.classNames?.image,
+          class: [props.classNames?.image, props.ui?.image],
           style: [
             {
               width: `${width.value}px`,
               height: `${height.value}px`,
               verticalAlign: 'middle',
               objectFit: fit.value,
-              borderRadius: isRound.value ? '100%' : '0',
+              borderRadius: props.unstyled ? undefined : isRound.value ? '100%' : '0',
             },
             props.styles?.image,
           ],
@@ -98,14 +99,14 @@ export default defineComponent({
         return h(
           'span',
           {
-            class: [styleNs, backgroundNs.value, props.classNames?.text],
+            class: [styleNs, backgroundNs.value, props.classNames?.text, props.ui?.text],
             style: [
               {
                 height: `${height.value}px`,
                 width: `${width.value}px`,
                 lineHeight: `${height.value}px`,
                 fontSize: `${fontSize.value}px`,
-                borderRadius: isRound.value ? '100%' : '0',
+                borderRadius: props.unstyled ? undefined : isRound.value ? '100%' : '0',
               },
               props.styles?.text,
             ],
@@ -116,15 +117,28 @@ export default defineComponent({
 
       return h(
         'span',
-        { class: styleNs, style: { borderRadius: isRound.value ? '100%' : '0' }, 'aria-hidden': 'true' },
-        h(IconBody, { width: width.value, height: height.value }),
+        {
+          class: [styleNs, props.ui?.icon],
+          style: {
+            width: `${width.value}px`,
+            height: `${height.value}px`,
+            borderRadius: props.unstyled ? undefined : isRound.value ? '100%' : '0',
+          },
+          'aria-hidden': 'true',
+        },
+        h(User, { size: Math.min(width.value, height.value) * 0.65 }),
       )
     }
 
     return () => {
       return h(
         'div',
-        { ...attrs, class: [ns.b(), attrs.class, props.classNames?.root], style: [attrs.style, props.styles?.root] },
+        {
+          ...attrs,
+          class: [ns.b(), attrs.class, props.classNames?.root, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
+          style: [attrs.style, props.styles?.root],
+        },
         [renderImage(), renderFallback()],
       )
     }

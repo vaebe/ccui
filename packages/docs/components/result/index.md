@@ -15,12 +15,12 @@
 
 ```vue
 <template>
-  <c-result status="success" title="操作成功！" sub-title="订单 #2025-04-001 已提交，结果将于三天内反馈。">
+  <cc-result status="success" title="操作成功！" sub-title="订单 #2025-04-001 已提交，结果将于三天内反馈。">
     <template #extra>
-      <c-button type="primary">查看订单</c-button>
-      <c-button style="margin-inline-start: 8px">返回首页</c-button>
+      <cc-button type="primary">查看订单</cc-button>
+      <cc-button style="margin-inline-start: 8px">返回首页</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -34,9 +34,9 @@
 
 ```vue
 <template>
-  <c-result status="error" title="提交失败" sub-title="请核对并修改下面的信息后重试。" />
-  <c-result status="warning" title="磁盘容量已超 90%" sub-title="请在系统繁忙之前清理或扩容。" />
-  <c-result status="info" title="操作已执行" sub-title="可能需要 1-2 分钟才能在控制台看到结果。" />
+  <cc-result status="error" title="提交失败" sub-title="请核对并修改下面的信息后重试。" />
+  <cc-result status="warning" title="磁盘容量已超 90%" sub-title="请在系统繁忙之前清理或扩容。" />
+  <cc-result status="info" title="操作已执行" sub-title="可能需要 1-2 分钟才能在控制台看到结果。" />
 </template>
 ```
 
@@ -50,11 +50,11 @@
 
 ```vue
 <template>
-  <c-result status="404" title="404" sub-title="抱歉，您访问的页面不存在。">
+  <cc-result status="404" title="404" sub-title="抱歉，您访问的页面不存在。">
     <template #extra>
-      <c-button type="primary">返回首页</c-button>
+      <cc-button type="primary">返回首页</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -64,7 +64,7 @@
 
 ```vue
 <template>
-  <c-result status="403" title="403" sub-title="抱歉，您无权访问该页面。" />
+  <cc-result status="403" title="403" sub-title="抱歉，您无权访问该页面。" />
 </template>
 ```
 
@@ -74,11 +74,11 @@
 
 ```vue
 <template>
-  <c-result status="500" title="500" sub-title="抱歉，服务器出错了。">
+  <cc-result status="500" title="500" sub-title="抱歉，服务器出错了。">
     <template #extra>
-      <c-button type="primary">刷新页面</c-button>
+      <cc-button type="primary">刷新页面</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -91,8 +91,12 @@
 :::demo
 
 ```vue
+<script setup>
+import { Check } from '@vaebe/ccui-icons/icons/check'
+</script>
+
 <template>
-  <c-result title="审核通过" sub-title="资质审核已完成，可以开始发布。">
+  <cc-result title="审核通过" sub-title="资质审核已完成，可以开始发布。">
     <template #icon>
       <div
         style="
@@ -108,13 +112,13 @@
           justify-content: center;
         "
       >
-        <c-icon name="mdi:check" />
+        <Check />
       </div>
     </template>
     <template #extra>
-      <c-button type="primary">前往发布</c-button>
+      <cc-button type="primary">前往发布</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -128,16 +132,16 @@
 
 ```vue
 <template>
-  <c-result status="error" title="提交失败" sub-title="请处理以下问题后重新提交。">
+  <cc-result status="error" title="提交失败" sub-title="请处理以下问题后重新提交。">
     <ul style="margin: 0; padding-left: 20px; color: var(--ccui-color-text-secondary)">
       <li>用户名不能为空</li>
       <li>身份证号格式错误</li>
       <li>地址必须填写省 / 市 / 区</li>
     </ul>
     <template #extra>
-      <c-button type="primary">返回修改</c-button>
+      <cc-button type="primary">返回修改</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -153,10 +157,10 @@
 <template>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
     <div style="border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px; padding: 16px">
-      <c-result status="success" title="已激活" />
+      <cc-result status="success" title="已激活" />
     </div>
     <div style="border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px; padding: 16px">
-      <c-result status="info" title="等待审核" />
+      <cc-result status="info" title="等待审核" />
     </div>
   </div>
 </template>
@@ -199,16 +203,16 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 </script>
 
 <template>
-  <c-result
+  <cc-result
     status="success"
     title="注册成功"
     :sub-title="seconds > 0 ? `将于 ${seconds} 秒后自动跳转到工作台...` : '已跳转'"
   >
     <template #extra>
-      <c-button type="primary" @click="goNow">立即跳转</c-button>
-      <c-button style="margin-inline-start: 8px" @click="reset">重置倒计时</c-button>
+      <cc-button type="primary" @click="goNow">立即跳转</cc-button>
+      <cc-button style="margin-inline-start: 8px" @click="reset">重置倒计时</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -231,12 +235,12 @@ function retry() {
 </script>
 
 <template>
-  <c-result status="error" title="网络异常" :sub-title="`连接超时，请检查网络后重试（已尝试 ${tries} 次）`">
+  <cc-result status="error" title="网络异常" :sub-title="`连接超时，请检查网络后重试（已尝试 ${tries} 次）`">
     <template #extra>
-      <c-button type="primary" @click="retry">重试</c-button>
-      <c-button style="margin-inline-start: 8px">检查网络</c-button>
+      <cc-button type="primary" @click="retry">重试</cc-button>
+      <cc-button style="margin-inline-start: 8px">检查网络</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -250,12 +254,12 @@ function retry() {
 
 ```vue
 <template>
-  <c-result status="403" title="403" sub-title="抱歉，您的账号没有访问该页面的权限。">
+  <cc-result status="403" title="403" sub-title="抱歉，您的账号没有访问该页面的权限。">
     <template #extra>
-      <c-button type="primary">申请权限</c-button>
-      <c-button style="margin-inline-start: 8px">返回首页</c-button>
+      <cc-button type="primary">申请权限</cc-button>
+      <cc-button style="margin-inline-start: 8px">返回首页</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -269,7 +273,7 @@ function retry() {
 
 ```vue
 <template>
-  <c-result title="云端同步完成" sub-title="所有文件已上传至云端，可在任意设备访问。">
+  <cc-result title="云端同步完成" sub-title="所有文件已上传至云端，可在任意设备访问。">
     <template #icon>
       <svg width="80" height="80" viewBox="0 0 80 80" style="display: block; margin: 0 auto">
         <circle cx="40" cy="40" r="36" fill="#e6f4ff" stroke="#1677ff" stroke-width="2" />
@@ -284,9 +288,9 @@ function retry() {
       </svg>
     </template>
     <template #extra>
-      <c-button type="primary">打开文件夹</c-button>
+      <cc-button type="primary">打开文件夹</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -305,15 +309,15 @@ const open = ref(false)
 </script>
 
 <template>
-  <c-button type="primary" @click="open = true">完成订单</c-button>
-  <c-modal v-model:visible="open" :footer="null" :width="520" :closable="false">
-    <c-result status="success" title="支付成功" sub-title="您的订单已生成，预计 3 个工作日内发货。">
+  <cc-button type="primary" @click="open = true">完成订单</cc-button>
+  <cc-modal v-model:visible="open" :footer="null" :width="520" :closable="false">
+    <cc-result status="success" title="支付成功" sub-title="您的订单已生成，预计 3 个工作日内发货。">
       <template #extra>
-        <c-button type="primary" @click="open = false">查看订单</c-button>
-        <c-button style="margin-inline-start: 8px" @click="open = false">关闭</c-button>
+        <cc-button type="primary" @click="open = false">查看订单</cc-button>
+        <cc-button style="margin-inline-start: 8px" @click="open = false">关闭</cc-button>
       </template>
-    </c-result>
-  </c-modal>
+    </cc-result>
+  </cc-modal>
 </template>
 ```
 
@@ -327,14 +331,14 @@ const open = ref(false)
 
 ```vue
 <template>
-  <c-result status="success" title="部署完成" sub-title="新版本 v2.1.0 已成功上线生产环境。">
+  <cc-result status="success" title="部署完成" sub-title="新版本 v2.1.0 已成功上线生产环境。">
     <template #extra>
-      <c-button type="primary">查看监控</c-button>
-      <c-button style="margin-inline-start: 8px">查看日志</c-button>
-      <c-button style="margin-inline-start: 8px">回滚版本</c-button>
-      <c-button type="danger" style="margin-inline-start: 8px">紧急停止</c-button>
+      <cc-button type="primary">查看监控</cc-button>
+      <cc-button style="margin-inline-start: 8px">查看日志</cc-button>
+      <cc-button style="margin-inline-start: 8px">回滚版本</cc-button>
+      <cc-button type="danger" style="margin-inline-start: 8px">紧急停止</cc-button>
     </template>
-  </c-result>
+  </cc-result>
 </template>
 ```
 
@@ -358,3 +362,7 @@ const open = ref(false)
 | icon    | 自定义图标         |
 | extra   | 自定义底部按钮区域 |
 | default | 副标题下方的内容   |
+
+## 外观定制
+
+`ui` 可为`root`、`title`、`subtitle`、`icon`、`extra`、`content` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

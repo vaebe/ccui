@@ -4,6 +4,8 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  font-size: $ccui-font-size;
-  color: $ccui-color-text;
+  &:where(:not([data-unstyled])) {
+    font-size: $ccui-font-size;
+    color: $ccui-color-text;
+  }
 }

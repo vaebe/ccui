@@ -56,6 +56,12 @@ node ./index.js <subcommand> --help     # 查单条命令的 option
 node --inspect-brk ./index.js create -t component
 ```
 
+## 组件名称
+
+脚手架输入 `demo-widget` 或 `CcDemoWidget`，生成 `CcDemoWidget` 导出和 `<cc-demo-widget />` 示例，同时登记到[共享清单](../ccui/ui/shared/components.json)。子组件也需按公开名登记，`dir` 指向入口目录，`styleDir` 可指定共享样式目录。仅全局注册的组件用 `globalOnly` 指向类型来源，命令式入口标记 `imperative`。
+
+运行 `vp run build:lib` 生成并检查根入口、子路径和全量注册。迁移期间 `export { Button, Button as CcButton }` 让新旧名称引用同一对象。
+
 ## 设计取舍
 
 - **不再调 `process.exit` 在工具层**：`with-spinner.js` 失败重抛，由顶层 commander action 决定退出码——便于将来拆测试 / 嵌入 hooks。
@@ -70,7 +76,6 @@ commander  inquirer  chalk  ora
 vite  @vitejs/plugin-vue  @vitejs/plugin-vue-jsx
 @babel/parser  @babel/traverse
 lodash-es
-conventional-changelog-cli  # 发布流程使用
 ```
 
 文件操作走 `node:fs/promises`，子进程走 `node:child_process.spawnSync`，URL 处理走 `node:url`，无更多三方 fs / shell 包。

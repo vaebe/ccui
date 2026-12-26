@@ -1,21 +1,17 @@
-import type { CSSProperties, VNode } from 'vue'
+import type { CSSProperties } from 'vue'
 import type { ButtonLoadingObject, ButtonProps } from './button-types'
-import { Icon as IconifyIcon } from '@iconify/vue'
-import { computed, defineComponent, h, inject, onBeforeUnmount, ref, watch } from 'vue'
+import { Loading } from '@vaebe/ccui-icons'
+import { renderIconNode } from '../../shared/hooks/use-icon'
+import { useButton } from './use-button'
+import { computed, defineComponent, h, Text, onBeforeUnmount, ref, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { buttonGroupInjectionKey, buttonProps } from './button-types'
+import { buttonProps } from './button-types'
 import './button.scss'
 
 // 实心型 type：注入 background-color + border-color
 const SOLID_TYPES = new Set(['primary', 'success', 'warning', 'danger', 'info'])
 // 仅注入文字色（无边框/无背景）
 const TEXT_LIKE_TYPES = new Set(['text', 'link'])
-
-// Iconify 命名规范：`<collection>:<icon>`，例如 `mdi:magnify`。
-// 含 `:` 时按 Iconify 渲染 SVG；否则当 CSS 类名（兼容自定义 iconfont 接入方）。
-function isIconifyName(name: string): boolean {
-  return name.includes(':')
-}
 
 const CJK_RE = /^[一-鿿]{2}$/
 
@@ -25,20 +21,13 @@ function isLoadingObject(value: unknown): value is ButtonLoadingObject {
 }
 
 export default defineComponent({
-  name: 'CButton',
+  name: 'CcButton',
   props: buttonProps,
   emits: ['click'],
   setup(props: ButtonProps, { slots, emit }) {
     const ns = useNamespace('button')
 
-    // Group 注入：size / disabled 透传到子按钮
-    const group = inject(buttonGroupInjectionKey, null)
-
-    // size：Group 注入优先级低于显式 prop
-    const resolvedSize = computed(() => props.size || group?.size.value || '')
-
-    // disabled：Group 注入 OR 自身
-    const resolvedDisabled = computed(() => !!(group?.disabled.value || props.disabled))
+    const { size: resolvedSize, disabled: resolvedDisabled, unstyled } = useButton(props)
 
     // ── loading 解析（含 delay） ──────────────────────────
     const delayLoading = ref(false)
@@ -98,15 +87,14 @@ export default defineComponent({
     })
 
     // ── autoInsertSpace：2 个 CJK 字符之间插空格 ──────────
-    const insertedContent = computed<string | null>(() => {
-      if (!props.autoInsertSpace) return null
-      const child = slots.default?.()
-      if (!child || child.length !== 1) return null
-      const node = child[0]
-      if (typeof node.children !== 'string') return null
-      const txt = node.children
-      return CJK_RE.test(txt) ? `${txt[0]} ${txt[1]}` : null
-    })
+    function renderContent() {
+      const children = slots.default?.()
+      if (!children) return null
+      const node = children.length === 1 ? children[0] : undefined
+      const text = node?.type === Text ? node.children : null
+      const spaced = props.autoInsertSpace && typeof text === 'string' && CJK_RE.test(text)
+      return <span class={[ns.e('content'), props.ui?.content]}>{spaced ? text[0] + ' ' + text[1] : children}</span>
+    }
 
     // ── class 计算 ───────────────────────────────────────
     const butCls = computed(() => {
@@ -153,56 +141,38 @@ export default defineComponent({
 
     // ── 渲染：href 时为 <a>，否则 <button> ──────────────
     return () => {
-      const iconNode = (() => {
-        if (isLoading.value) {
-          // loading icon 优先用 prop 提供的，否则默认 SVG-less span
-          if (loadingIconNode.value) {
-            return typeof loadingIconNode.value === 'string' ? (
-              isIconifyName(loadingIconNode.value) ? (
-                <IconifyIcon icon={loadingIconNode.value} class={ns.e('loading-icon')} />
-              ) : (
-                <i class={[ns.e('loading-icon'), loadingIconNode.value]}></i>
-              )
-            ) : (
-              (loadingIconNode.value as VNode)
-            )
-          }
-          return <span class={ns.e('loading-icon')}></span>
-        }
-        if (slots.icon) return <span class={ns.e('icon')}>{slots.icon()}</span>
-        if (props.icon) {
-          return isIconifyName(props.icon) ? (
-            <IconifyIcon icon={props.icon} class={ns.e('icon')} />
-          ) : (
-            <i class={[ns.e('icon'), props.icon]}></i>
-          )
-        }
-        return null
-      })()
-
-      const contentNode = (() => {
-        if (!slots.default) return null
-        const text = insertedContent.value
-        return <span class={ns.e('content')}>{text ?? slots.default()}</span>
-      })()
-
-      const children = [iconNode, contentNode].filter(Boolean)
+      const icon = isLoading.value
+        ? (slots.loadingIcon?.() ?? renderIconNode(loadingIconNode.value) ?? <Loading />)
+        : (slots.icon?.() ?? renderIconNode(props.icon))
+      const iconNode = icon && (
+        <span
+          aria-hidden="true"
+          class={isLoading.value ? [ns.e('loading-icon'), props.ui?.loadingIcon] : [ns.e('icon'), props.ui?.icon]}
+        >
+          {icon}
+        </span>
+      )
+      const children = [iconNode, renderContent()]
+      const root = {
+        class: [butCls.value, props.ui?.root],
+        'data-unstyled': unstyled.value || undefined,
+        style: customColorStyle.value,
+        'aria-busy': isLoadingPending.value ? 'true' : undefined,
+        onClick,
+      }
 
       // 链接按钮：href 设置时渲染 <a>
       if (props.href !== undefined) {
         return h(
           'a',
           {
-            class: butCls.value,
-            style: customColorStyle.value,
+            ...root,
             href: resolvedDisabled.value || isLoadingPending.value ? undefined : props.href,
             target: props.target,
             autofocus: !resolvedDisabled.value && !isLoadingPending.value && props.autofocus ? true : undefined,
             // 保留原生链接语义与 Enter 行为；禁用时移除导航能力并退出 Tab 顺序。
             'aria-disabled': resolvedDisabled.value || isLoadingPending.value ? 'true' : undefined,
-            'aria-busy': isLoadingPending.value ? 'true' : undefined,
             tabindex: resolvedDisabled.value || isLoadingPending.value ? -1 : undefined,
-            onClick,
           },
           children,
         )
@@ -211,13 +181,10 @@ export default defineComponent({
       return h(
         'button',
         {
-          class: butCls.value,
-          style: customColorStyle.value,
+          ...root,
           type: props.nativeType,
           autofocus: props.autofocus || undefined,
           disabled: resolvedDisabled.value || isLoadingPending.value,
-          'aria-busy': isLoadingPending.value ? 'true' : undefined,
-          onClick,
         },
         children,
       )

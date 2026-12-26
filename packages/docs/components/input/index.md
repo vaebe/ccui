@@ -28,7 +28,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value" placeholder="请输入内容" />
+    <cc-input v-model="value" placeholder="请输入内容" />
   </div>
 </template>
 
@@ -61,9 +61,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value1" size="large" placeholder="大号输入框" class="mb-10" />
-    <c-input v-model="value2" placeholder="默认输入框" class="mb-10" />
-    <c-input v-model="value3" size="small" placeholder="小号输入框" />
+    <cc-input v-model="value1" size="large" placeholder="大号输入框" class="mb-10" />
+    <cc-input v-model="value2" placeholder="默认输入框" class="mb-10" />
+    <cc-input v-model="value3" size="small" placeholder="小号输入框" />
   </div>
 </template>
 
@@ -89,7 +89,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input placeholder="禁用状态" disabled />
+    <cc-input placeholder="禁用状态" disabled />
   </div>
 </template>
 
@@ -118,7 +118,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value" readonly placeholder="只读状态" />
+    <cc-input v-model="value" readonly placeholder="只读状态" />
   </div>
 </template>
 
@@ -147,7 +147,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value" clearable placeholder="可清空的输入框" />
+    <cc-input v-model="value" clearable placeholder="可清空的输入框" />
   </div>
 </template>
 
@@ -176,8 +176,8 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value" type="password" placeholder="密码输入框" class="mb-10" />
-    <c-input v-model="value" type="password" show-password placeholder="可切换密码可见性" />
+    <cc-input v-model="value" type="password" placeholder="密码输入框" class="mb-10" />
+    <cc-input v-model="value" type="password" show-password placeholder="可切换密码可见性" />
   </div>
 </template>
 
@@ -206,9 +206,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-input v-model="value" prepend="http://" placeholder="请输入网址" class="mb-10" />
-    <c-input v-model="value" append=".com" placeholder="请输入域名" class="mb-10" />
-    <c-input v-model="value" prepend="https://" append=".org" placeholder="请输入网址" />
+    <cc-input v-model="value" prepend="http://" placeholder="请输入网址" class="mb-10" />
+    <cc-input v-model="value" append=".com" placeholder="请输入域名" class="mb-10" />
+    <cc-input v-model="value" prepend="https://" append=".org" placeholder="请输入网址" />
   </div>
 </template>
 
@@ -226,9 +226,9 @@ export default defineComponent({
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-input v-model="value" :variant="variant" placeholder="切换 variant 观察样式" style="width: 260px" />
+  <cc-input v-model="value" :variant="variant" placeholder="切换 variant 观察样式" style="width: 260px" />
 </template>
 
 <script setup>
@@ -242,16 +242,16 @@ const value = ref('')
 
 ## 校验状态 status
 
-`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<c-form-item>` 里且校验失败时，Input 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
+`status='error' | 'warning'` 控制边框 / focus 阴影色。**Form 联动会自动透传**：放进 `<cc-form-item>` 里且校验失败时，CcInput 自动加 `--status-error` 类，无需手写。显式 `status` 优先于 Form 注入。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 12px">
-    <c-input v-model="v1" status="error" placeholder="error" style="width: 220px" />
-    <c-input v-model="v2" status="warning" placeholder="warning" style="width: 220px" />
-    <c-input v-model="v3" placeholder="normal" style="width: 220px" />
+    <cc-input v-model="v1" status="error" placeholder="error" style="width: 220px" />
+    <cc-input v-model="v2" status="warning" placeholder="warning" style="width: 220px" />
+    <cc-input v-model="v3" placeholder="normal" style="width: 220px" />
   </div>
 </template>
 
@@ -267,22 +267,22 @@ const v3 = ref('')
 
 ## Input参数
 
-| 参数          | 类型                                        | 默认    | 说明                                                                                        |
-| ------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------- |
-| type          | [InputType](#inputtype)                     | text    | 输入框类型                                                                                  |
-| size          | [InputSize](#inputsize)                     | default | 输入框尺寸                                                                                  |
-| placeholder   | string                                      | --      | 占位符                                                                                      |
-| disabled      | boolean                                     | false   | 是否为禁用状态                                                                              |
-| readonly      | boolean                                     | false   | 是否为只读状态                                                                              |
-| modelValue    | string                                      | --      | 绑定值（v-model）                                                                           |
-| defaultValue  | string                                      | --      | 非受控初值，仅首次挂载使用                                                                  |
-| clearable     | boolean                                     | false   | 是否显示清除按钮                                                                            |
-| show-password | boolean                                     | false   | 密码输入时是否可切换可见性                                                                  |
-| prepend       | string                                      | ''      | 前置 addon 文本（也可用同名 `prepend` slot）                                                |
-| append        | string                                      | ''      | 后置 addon 文本（也可用同名 `append` slot）                                                 |
-| maxLength     | number                                      | --      | 最大长度（透传原生 `maxlength`）                                                            |
-| showCount     | boolean \| { formatter?: (info) => string } | false   | 显示字符计数，配合 `maxLength` 显示 `N / max`；formatter 接 `({ value, count, maxLength })` |
-| status        | '' \| 'error' \| 'warning'                  | ''      | 校验状态，Form 联动会自动透传                                                               |
+| 参数          | 类型                                        | 默认      | 说明                                                                                        |
+| ------------- | ------------------------------------------- | --------- | ------------------------------------------------------------------------------------------- |
+| type          | [InputType](#inputtype)                     | text      | 输入框类型                                                                                  |
+| size          | `xs`、`sm`、`md`、`lg`、`xl`                | `default` | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg                                       |
+| placeholder   | string                                      | --        | 占位符                                                                                      |
+| disabled      | boolean                                     | false     | 是否为禁用状态                                                                              |
+| readonly      | boolean                                     | false     | 是否为只读状态                                                                              |
+| modelValue    | string                                      | --        | 绑定值（v-model）                                                                           |
+| defaultValue  | string                                      | --        | 非受控初值，仅首次挂载使用                                                                  |
+| clearable     | boolean                                     | false     | 是否显示清除按钮                                                                            |
+| show-password | boolean                                     | false     | 密码输入时是否可切换可见性                                                                  |
+| prepend       | string                                      | ''        | 前置 addon 文本（也可用同名 `prepend` slot）                                                |
+| append        | string                                      | ''        | 后置 addon 文本（也可用同名 `append` slot）                                                 |
+| maxLength     | number                                      | --        | 最大长度（透传原生 `maxlength`）                                                            |
+| showCount     | boolean \| { formatter?: (info) => string } | false     | 显示字符计数，配合 `maxLength` 显示 `N / max`；formatter 接 `({ value, count, maxLength })` |
+| status        | '' \| 'error' \| 'warning'                  | ''        | 校验状态，Form 联动会自动透传                                                               |
 
 ## Input类型定义
 
@@ -318,3 +318,17 @@ export type InputSize = 'large' | 'default' | 'small'
 | append  | 后置 addon 内容  |
 | prefix  | 输入框内左侧前缀 |
 | suffix  | 输入框内右侧后缀 |
+
+## 外观定制
+
+`class` 作用于根节点。使用 `ui` 为指定区域添加类名，可用区域有 `root`、`wrapper`、`input`、`prefix`、`suffix`、`clear`、`count`、`prepend`、`append`。设置 `unstyled` 可关闭默认外观，保留布局和键盘焦点。
+
+:::demo
+
+```vue
+<template>
+  <cc-input size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+</template>
+```
+
+:::

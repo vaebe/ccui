@@ -3,17 +3,17 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
-import { TimePicker } from '../index'
+import { CcTimePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 
 const ns = useNamespace('time-picker', true)
 const wrappers: VueWrapper[] = []
 
 function mountTP(props: Record<string, unknown> = {}) {
-  const wrapper = mount(TimePicker, { props, attachTo: document.body })
+  const wrapper = mount(CcTimePicker, { props, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -456,10 +456,10 @@ describe('time-picker size and status', () => {
 })
 
 describe('time-picker integrations', () => {
-  it('triggers FormItem.validate on blur', async () => {
+  it('triggers CcFormItem.validate on blur', async () => {
     const onValidate = vi.fn(async () => true)
     const { formItemInjectionKey } = await import('../../form/src/form-types')
-    const wrapper = mount(TimePicker, {
+    const wrapper = mount(CcTimePicker, {
       attachTo: document.body,
       global: {
         provide: {
@@ -479,7 +479,7 @@ describe('time-picker integrations', () => {
   it('does not emit blur or validate while focus moves into the popup', async () => {
     const onValidate = vi.fn(async () => true)
     const { formItemInjectionKey } = await import('../../form/src/form-types')
-    const wrapper = mount(TimePicker, {
+    const wrapper = mount(CcTimePicker, {
       attachTo: document.body,
       global: {
         provide: {
@@ -503,7 +503,7 @@ describe('time-picker integrations', () => {
   it('aggregates blur across the clear control and validates exactly once when focus leaves', async () => {
     const onValidate = vi.fn(async () => true)
     const { formItemInjectionKey } = await import('../../form/src/form-types')
-    const wrapper = mount(TimePicker, {
+    const wrapper = mount(CcTimePicker, {
       props: { modelValue: '09:30:00' },
       attachTo: document.body,
       global: {
@@ -531,18 +531,22 @@ describe('time-picker integrations', () => {
     outside.remove()
   })
 
-  it('inherits validate status from FormItem', async () => {
+  it('inherits validate status from CcFormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ t: string }>({ t: '' })
         const rules = { t: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
-                h(FormItem, { name: 't', prop: 't' }, { default: () => h(TimePicker, { modelValue: model.value.t }) }),
+                h(
+                  CcFormItem,
+                  { name: 't', prop: 't' },
+                  { default: () => h(CcTimePicker, { modelValue: model.value.t }) },
+                ),
             },
           )
       },
@@ -550,7 +554,7 @@ describe('time-picker integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -583,7 +587,7 @@ describe('time-picker integrations', () => {
       setup() {
         const value = ref('00:00:00')
         return () =>
-          h(TimePicker, {
+          h(CcTimePicker, {
             modelValue: value.value,
             'onUpdate:modelValue': (v: string) => (value.value = v),
             showOk: false,
@@ -602,17 +606,17 @@ describe('time-picker integrations', () => {
 })
 
 describe('time-picker locale', () => {
-  it('switches placeholder / footer buttons / clear label to enUS via ConfigProvider', async () => {
+  it('switches placeholder / footer buttons / clear label to enUS via CcConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { ConfigProvider, TimePicker },
+        components: { CcConfigProvider, CcTimePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <ConfigProvider :locale="enUS">
-            <TimePicker model-value="10:30:45" />
-          </ConfigProvider>
+          <CcConfigProvider :locale="enUS">
+            <CcTimePicker model-value="10:30:45" />
+          </CcConfigProvider>
         `,
       }),
       { attachTo: document.body },
@@ -828,7 +832,7 @@ describe('time-picker auto-scroll', () => {
     })
 
     it('suffixIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(TimePicker, {
+      const wrapper = mount(CcTimePicker, {
         props: { suffixIcon: 'my-clock' },
         slots: { suffixIcon: () => h('span', { class: 'slot-suffix' }) },
         attachTo: document.body,
@@ -854,7 +858,7 @@ describe('time-picker M-A2 classNames / styles 钩子', () => {
 
 describe('time-picker M-B3 cell slot', () => {
   it('cell slot 替换默认 label 渲染', async () => {
-    const wrapper = mount(TimePicker, {
+    const wrapper = mount(CcTimePicker, {
       props: { modelValue: '10:30:45' },
       slots: {
         cell: `<template #cell="{ value, type, label }"><span class="my-cell">{{ type }}-{{ value }}-{{ label }}</span></template>`,
@@ -871,7 +875,7 @@ describe('time-picker M-B3 cell slot', () => {
   })
 
   it('cell slot scope 含 selected / disabled', async () => {
-    const wrapper = mount(TimePicker, {
+    const wrapper = mount(CcTimePicker, {
       props: {
         modelValue: '10:30:45',
         disabledHours: () => [0, 1, 2],

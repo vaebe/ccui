@@ -1,40 +1,24 @@
-import { defineComponent, h } from 'vue'
 import { mount } from '@vue/test-utils'
-import { beforeEach, describe, expect, it, vi } from 'vite-plus/test'
-import {
-  addCollection,
-  addIcon,
-  clearIconRegistry,
-  Icon,
-  loadIcon,
-  registerIcon,
-  resolveIcon,
-  unregisterIcon,
-} from '../index'
+import { describe, expect, it, vi } from 'vite-plus/test'
+import { CcIcon } from '../index'
 import { CONFIG_INJECT_KEY } from '../../config-provider/src/config-provider-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 
 const ns = useNamespace('icon', true)
 
-const SearchIcon = defineComponent({
-  name: 'SearchIcon',
-  setup() {
-    return () =>
-      h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, [
-        h('path', { d: 'M10 4a6 6 0 1 0 3.87 10.59L20 20.7 20.7 20 14.59 13.87A6 6 0 0 0 10 4z' }),
-      ])
-  },
-})
-
-beforeEach(() => {
-  clearIconRegistry()
-})
-
 describe('icon', () => {
-  it('renders registered component icon by name', () => {
-    registerIcon('search', SearchIcon)
-
-    const wrapper = mount(Icon, {
+  it('resolves built-ins in both name formats and ignores unknown or external names', async () => {
+    const wrapper = mount(CcIcon, { props: { name: 'FileText' } })
+    const shape = wrapper.get('svg').html()
+    await wrapper.setProps({ name: 'file-text' })
+    expect(wrapper.get('svg').html()).toBe(shape)
+    for (const name of ['mdi:home', 'unknown', 'constructor']) {
+      await wrapper.setProps({ name })
+      expect(wrapper.find('svg, i').exists()).toBe(false)
+    }
+  })
+  it('renders built-in icon by name', () => {
+    const wrapper = mount(CcIcon, {
       props: { name: 'search' },
     })
 
@@ -43,7 +27,7 @@ describe('icon', () => {
   })
 
   it('applies size, color and rotate styles', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: {
         size: 20,
         color: '#1677ff',
@@ -59,16 +43,8 @@ describe('icon', () => {
     expect(wrapper.attributes('style')).toContain('--ccui-icon-rotate: 90deg')
   })
 
-  it('renders font icon class when a named icon is missing from registry', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'edit' },
-    })
-
-    expect(wrapper.find('i').classes()).toContain('ccui-icon-edit')
-  })
-
   it('supports spin class', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { spin: true },
       slots: {
         default: '<svg viewBox="0 0 24 24" />',
@@ -78,28 +54,8 @@ describe('icon', () => {
     expect(wrapper.classes()).toContain(ns.m('spin').substring(1))
   })
 
-  it('renders Iconify component when name contains a colon', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home' },
-    })
-
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-    expect(wrapper.classes()).toContain(ns.m('svg').substring(1))
-    expect(wrapper.find('i.ccui-icon-mdi\\:home').exists()).toBe(false)
-  })
-
-  it('Iconify name takes precedence over registry name lookup', () => {
-    registerIcon('mdi:home', SearchIcon)
-
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home' },
-    })
-
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
   it('resolves size preset small to 14px', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { size: 'small' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -108,7 +64,7 @@ describe('icon', () => {
   })
 
   it('resolves size preset large to 20px', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { size: 'large' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -117,7 +73,7 @@ describe('icon', () => {
   })
 
   it('does not set inline font-size for size="default" so parent cascades', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { size: 'default' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -126,7 +82,7 @@ describe('icon', () => {
   })
 
   it('passes through CSS unit string size like 1.5em', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { size: '1.5em' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -134,58 +90,10 @@ describe('icon', () => {
     expect(wrapper.attributes('style')).toContain('font-size: 1.5em')
   })
 
-  it('applies theme class for outlined / filled / two-tone', () => {
-    const outlined = mount(Icon, {
-      props: { theme: 'outlined' },
-      slots: { default: '<svg viewBox="0 0 24 24" />' },
-    })
-    const filled = mount(Icon, {
-      props: { theme: 'filled' },
-      slots: { default: '<svg viewBox="0 0 24 24" />' },
-    })
-    const twoTone = mount(Icon, {
-      props: { theme: 'two-tone', twoToneColor: '#1677ff' },
-      slots: { default: '<svg viewBox="0 0 24 24" />' },
-    })
-
-    expect(outlined.classes()).toContain(ns.m('outlined').substring(1))
-    expect(filled.classes()).toContain(ns.m('filled').substring(1))
-    expect(twoTone.classes()).toContain(ns.m('two-tone').substring(1))
-    expect(twoTone.attributes('style')).toContain('--ccui-icon-two-tone-color: #1677ff')
-  })
-
-  it('component prop wins over name lookup', () => {
-    registerIcon('search', SearchIcon)
-    const wrapper = mount(Icon, {
-      props: { name: 'search', component: SearchIcon },
-    })
-
-    expect(wrapper.find('svg').exists()).toBe(true)
-    // both registry and component path render the same icon, so check ARIA setup
-    expect(wrapper.find('svg').attributes('aria-hidden')).toBe('true')
-  })
-
-  it('accepts a functional component without a runtime prop warning', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
-    const FunctionalIcon = () => h('svg', { class: 'functional-icon', viewBox: '0 0 24 24' })
-    const wrapper = mount(Icon, { props: { component: FunctionalIcon } })
-
-    expect(wrapper.find('.functional-icon').exists()).toBe(true)
-    expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('Invalid prop'))
-    warn.mockRestore()
-  })
-
-  it('exposes resolveIcon and unregisterIcon for registry management', () => {
-    registerIcon('search', SearchIcon)
-    expect(resolveIcon('search')).toBe(SearchIcon)
-    unregisterIcon('search')
-    expect(resolveIcon('search')).toBeUndefined()
-  })
-
   it('clickable adds button semantics, tabindex, and emits click', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home', clickable: true, onClick },
+    const wrapper = mount(CcIcon, {
+      props: { name: 'Home', clickable: true, onClick },
     })
 
     expect(wrapper.attributes('role')).toBe('button')
@@ -198,8 +106,8 @@ describe('icon', () => {
 
   it('clickable activates on Enter and Space via keyboard', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home', clickable: true, onClick },
+    const wrapper = mount(CcIcon, {
+      props: { name: 'Home', clickable: true, onClick },
       attachTo: document.body,
     })
 
@@ -214,15 +122,15 @@ describe('icon', () => {
   })
 
   it('non-clickable icon does not pick up button role or tabindex', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home' },
+    const wrapper = mount(CcIcon, {
+      props: { name: 'Home' },
     })
     expect(wrapper.attributes('role')).toBeUndefined()
     expect(wrapper.attributes('tabindex')).toBeUndefined()
   })
 
   it('spinDirection="ccw" applies the spin-ccw modifier class', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { spin: true, spinDirection: 'ccw' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -231,29 +139,15 @@ describe('icon', () => {
   })
 
   it('spinDirection="cw" (default) does not apply the spin-ccw class', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { spin: true },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
     expect(wrapper.classes()).not.toContain(ns.m('spin-ccw').substring(1))
   })
 
-  it('iconifyPrefix prepends bare names with the prefix', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'home', iconifyPrefix: 'mdi' },
-    })
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
-  it('iconifyPrefix is ignored when name already contains a colon', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'material-symbols:home-outline', iconifyPrefix: 'mdi' },
-    })
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
   it('reads default componentSize from ConfigProvider context', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: {},
       slots: { default: '<svg viewBox="0 0 24 24" />' },
       global: {
@@ -273,7 +167,7 @@ describe('icon', () => {
   })
 
   it('explicit size prop overrides ConfigProvider componentSize', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { size: 24 },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
       global: {
@@ -292,55 +186,8 @@ describe('icon', () => {
     expect(wrapper.attributes('style')).toContain('font-size: 24px')
   })
 
-  it('reads iconPrefixCls from ConfigProvider for font-icon fallback', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'edit' },
-      global: {
-        provide: {
-          [CONFIG_INJECT_KEY as symbol]: {
-            prefixCls: 'ccui',
-            componentSize: 'middle',
-            locale: undefined,
-            direction: 'ltr',
-            theme: undefined,
-            iconPrefixCls: 'my-iconfont',
-          },
-        },
-      },
-    })
-    const fontIcon = wrapper.find('i')
-    expect(fontIcon.classes()).toContain('my-iconfont')
-    expect(fontIcon.classes()).toContain('my-iconfont-edit')
-  })
-
-  it('explicit prefixCls prop wins over ConfigProvider iconPrefixCls', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'edit', prefixCls: 'explicit-prefix' },
-      global: {
-        provide: {
-          [CONFIG_INJECT_KEY as symbol]: {
-            prefixCls: 'ccui',
-            componentSize: 'middle',
-            locale: undefined,
-            direction: 'ltr',
-            theme: undefined,
-            iconPrefixCls: 'config-prefix',
-          },
-        },
-      },
-    })
-    expect(wrapper.find('i').classes()).toContain('explicit-prefix')
-  })
-
-  it('re-exports Iconify offline API addCollection / addIcon / loadIcon', () => {
-    expect(typeof addCollection).toBe('function')
-    expect(typeof addIcon).toBe('function')
-    expect(typeof loadIcon).toBe('function')
-  })
-
   it('loading state replaces content with spinner SVG and sets aria-busy', () => {
-    registerIcon('search', SearchIcon)
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { name: 'search', loading: true },
     })
 
@@ -352,8 +199,8 @@ describe('icon', () => {
 
   it('disabled clickable icon blocks click and keyboard activation', async () => {
     const onClick = vi.fn()
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home', clickable: true, disabled: true, onClick },
+    const wrapper = mount(CcIcon, {
+      props: { name: 'Home', clickable: true, disabled: true, onClick },
     })
 
     expect(wrapper.classes()).toContain(ns.m('disabled').substring(1))
@@ -369,50 +216,15 @@ describe('icon', () => {
   })
 
   it('disabled does not apply when not clickable', () => {
-    const wrapper = mount(Icon, {
-      props: { name: 'mdi:home', disabled: true },
+    const wrapper = mount(CcIcon, {
+      props: { name: 'Home', disabled: true },
     })
     expect(wrapper.classes()).not.toContain(ns.m('disabled').substring(1))
     expect(wrapper.attributes('aria-disabled')).toBeUndefined()
   })
 
-  it('themePrefixMap auto-prefixes bare names with theme-mapped Iconify prefix', () => {
-    const wrapper = mount(Icon, {
-      props: {
-        name: 'home',
-        theme: 'outlined',
-        themePrefixMap: { outlined: 'material-symbols', filled: 'mdi', 'two-tone': 'twemoji' },
-      },
-    })
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
-  it('themePrefixMap defers to iconifyPrefix when no entry for current theme', () => {
-    const wrapper = mount(Icon, {
-      props: {
-        name: 'home',
-        theme: 'outlined',
-        themePrefixMap: { filled: 'mdi' },
-        iconifyPrefix: 'fluent',
-      },
-    })
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
-  it('explicit Iconify name (with colon) ignores both themePrefixMap and iconifyPrefix', () => {
-    const wrapper = mount(Icon, {
-      props: {
-        name: 'mdi:custom-icon',
-        theme: 'outlined',
-        themePrefixMap: { outlined: 'should-be-ignored' },
-        iconifyPrefix: 'also-ignored',
-      },
-    })
-    expect(wrapper.classes()).toContain(ns.m('iconify').substring(1))
-  })
-
   it('loading state still spins counter-clockwise when spinDirection=ccw', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       props: { loading: true, spinDirection: 'ccw' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
@@ -420,15 +232,15 @@ describe('icon', () => {
   })
 
   it('attaches role="img" and aria-label when title or ariaLabel is provided', () => {
-    const titled = mount(Icon, {
+    const titled = mount(CcIcon, {
       props: { title: 'home' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
-    const labelled = mount(Icon, {
+    const labelled = mount(CcIcon, {
       props: { ariaLabel: 'menu' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
-    const decorative = mount(Icon, {
+    const decorative = mount(CcIcon, {
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })
 
@@ -440,7 +252,7 @@ describe('icon', () => {
   })
 
   it('preserves native aria-label/title attrs and derives image semantics', () => {
-    const wrapper = mount(Icon, {
+    const wrapper = mount(CcIcon, {
       attrs: { 'aria-label': 'native label', title: 'native title', 'data-testid': 'icon' },
       slots: { default: '<svg viewBox="0 0 24 24" />' },
     })

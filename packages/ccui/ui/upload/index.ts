@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Upload from './src/upload'
 
 Upload.install = function (app: App): void {
-  app.component(Upload.name!, Upload)
+  register(app, Upload)
 }
 
-export { Upload }
+export { Upload as CcUpload }
 
 /** Upload 的公开文件、请求与拒收原因类型。 */
 export type {
@@ -26,6 +27,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(Upload.name!, Upload)
+    register(app, Upload)
   },
 }

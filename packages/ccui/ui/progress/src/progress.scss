@@ -3,8 +3,10 @@
 .#{$cls-prefix}-progress {
   display: inline-block;
   width: 100%;
-  font-size: $ccui-font-size;
-  color: $ccui-color-text;
+  &:where(:not([data-unstyled])) {
+    font-size: $ccui-font-size;
+    color: $ccui-color-text;
+  }
 
   &--line {
     display: flex;
@@ -25,50 +27,58 @@
     width: 100%;
     overflow: hidden;
     vertical-align: middle;
-    background-color: $ccui-color-fill-secondary;
-    border-radius: 100px;
+    :where(.ccui-progress:not([data-unstyled])) & {
+      background-color: $ccui-color-fill-secondary;
+      border-radius: 100px;
+    }
   }
 
   &__bg {
     position: relative;
-    background-color: $ccui-color-primary;
-    border-radius: 100px;
-    transition: all 0.3s cubic-bezier(0.08, 0.82, 0.17, 1);
+    :where(.ccui-progress:not([data-unstyled])) & {
+      background-color: $ccui-color-primary;
+      border-radius: 100px;
+      transition: all 0.3s cubic-bezier(0.08, 0.82, 0.17, 1);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     &__bg {
-      transition: none;
+      :where(.ccui-progress:not([data-unstyled])) & {
+        transition: none;
+      }
     }
   }
 
   &__text {
-    width: 2em;
+    min-width: 2em;
     margin-inline-start: 8px;
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-    line-height: 1;
+    :where(.ccui-progress:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      font-size: $ccui-font-size;
+      line-height: 1;
+    }
     white-space: nowrap;
     text-align: start;
     word-break: normal;
     flex-shrink: 0;
 
     &--status-success {
-      color: $ccui-color-success;
+      :where(.ccui-progress:not([data-unstyled])) & {
+        color: $ccui-color-success;
+      }
     }
 
     &--status-exception {
-      color: $ccui-color-error;
+      :where(.ccui-progress:not([data-unstyled])) & {
+        color: $ccui-color-error;
+      }
     }
   }
 
   &__status-icon {
-    font-size: 1em;
-  }
-
-  &--small {
-    .#{$cls-prefix}-progress__inner {
-      border-radius: 100px;
+    :where(.ccui-progress:not([data-unstyled])) & {
+      font-size: 1em;
     }
   }
 
@@ -85,14 +95,18 @@
   }
 
   &__track {
-    transition:
-      stroke-dashoffset 0.3s ease 0s,
-      stroke 0.3s;
+    :where(.ccui-progress:not([data-unstyled])) & {
+      transition:
+        stroke-dashoffset 0.3s ease 0s,
+        stroke 0.3s;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     &__track {
-      transition: none;
+      :where(.ccui-progress:not([data-unstyled])) & {
+        transition: none;
+      }
     }
   }
 
@@ -104,17 +118,19 @@
     justify-content: center;
     margin: 0;
     padding: 0;
-    color: $ccui-color-text;
-    font-size: 1em;
-    line-height: 1;
+    :where(.ccui-progress:not([data-unstyled])) & {
+      color: $ccui-color-text;
+      font-size: 1em;
+      line-height: 1;
+    }
     white-space: normal;
     text-align: center;
 
-    .#{$cls-prefix}-progress--status-success & {
+    .#{$cls-prefix}-progress--status-success:where(:not([data-unstyled])) & {
       color: $ccui-color-success;
     }
 
-    .#{$cls-prefix}-progress--status-exception & {
+    .#{$cls-prefix}-progress--status-exception:where(:not([data-unstyled])) & {
       color: $ccui-color-error;
     }
   }

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vite-plus/test'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import type { InputSearchProps } from '../index'
-import { InputSearch } from '../index'
+import { CcInputSearch } from '../index'
 
 const ns = useNamespace('input-search', true)
 const legacyPropsTypeCompatibility = {
@@ -47,35 +47,35 @@ const focusRemovalCases: Array<{
 describe('input-search', () => {
   describe('基本渲染', () => {
     it('挂载基础 DOM', () => {
-      const wrapper = mount(InputSearch)
+      const wrapper = mount(CcInputSearch)
       expect(wrapper.find(ns.b()).exists()).toBe(true)
       expect(wrapper.find('input').exists()).toBe(true)
     })
 
     it('placeholder 透传', () => {
-      const wrapper = mount(InputSearch, { props: { placeholder: '请搜索' } })
+      const wrapper = mount(CcInputSearch, { props: { placeholder: '请搜索' } })
       expect(wrapper.find('input').attributes('placeholder')).toBe('请搜索')
     })
 
     it('disabled 渲染 + 类', () => {
-      const wrapper = mount(InputSearch, { props: { disabled: true } })
+      const wrapper = mount(CcInputSearch, { props: { disabled: true } })
       expect(wrapper.find('input').attributes('disabled')).toBeDefined()
       expect(wrapper.find(ns.m('disabled')).exists()).toBe(true)
     })
 
     it('readonly 渲染 + 类', () => {
-      const wrapper = mount(InputSearch, { props: { readonly: true } })
+      const wrapper = mount(CcInputSearch, { props: { readonly: true } })
       expect(wrapper.find('input').attributes('readonly')).toBeDefined()
       expect(wrapper.find(ns.m('readonly')).exists()).toBe(true)
     })
 
     it('size=large 加 --large', () => {
-      const wrapper = mount(InputSearch, { props: { size: 'large' } })
+      const wrapper = mount(CcInputSearch, { props: { size: 'large' } })
       expect(wrapper.find(ns.m('large')).exists()).toBe(true)
     })
 
     it('保留历史 Input props 的类型和运行时识别兼容', () => {
-      const wrapper = mount(InputSearch, { props: legacyPropsTypeCompatibility })
+      const wrapper = mount(CcInputSearch, { props: legacyPropsTypeCompatibility })
       expect(wrapper.props()).toMatchObject(legacyPropsTypeCompatibility)
       expect(wrapper.find('input').attributes('showpassword')).toBeUndefined()
       expect(wrapper.find('input').attributes('prepend')).toBeUndefined()
@@ -87,28 +87,28 @@ describe('input-search', () => {
 
   describe('v-model + defaultValue', () => {
     it('modelValue 初始值', () => {
-      const wrapper = mount(InputSearch, { props: { modelValue: 'hello' } })
+      const wrapper = mount(CcInputSearch, { props: { modelValue: 'hello' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('hello')
     })
 
     it('defaultValue 在未传 modelValue 时生效', () => {
-      const wrapper = mount(InputSearch, { props: { defaultValue: 'preset' } })
+      const wrapper = mount(CcInputSearch, { props: { defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('preset')
     })
 
     it('显式空 modelValue 优先于 defaultValue', () => {
-      const wrapper = mount(InputSearch, { props: { modelValue: '', defaultValue: 'preset' } })
+      const wrapper = mount(CcInputSearch, { props: { modelValue: '', defaultValue: 'preset' } })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
     })
 
     it('从缺省 modelValue 切换为显式空值时同步受控值', async () => {
-      const wrapper = mount(InputSearch, { props: { defaultValue: 'preset' } })
+      const wrapper = mount(CcInputSearch, { props: { defaultValue: 'preset' } })
       await wrapper.setProps({ modelValue: '' })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('')
     })
 
     it('输入触发 update:modelValue + input', async () => {
-      const wrapper = mount(InputSearch)
+      const wrapper = mount(CcInputSearch)
       const input = wrapper.find('input')
       ;(input.element as HTMLInputElement).value = 'typed'
       await input.trigger('input')
@@ -117,7 +117,7 @@ describe('input-search', () => {
     })
 
     it('父 modelValue 变化时内部值同步', async () => {
-      const wrapper = mount(InputSearch, { props: { modelValue: 'a' } })
+      const wrapper = mount(CcInputSearch, { props: { modelValue: 'a' } })
       await wrapper.setProps({ modelValue: 'b' })
       expect((wrapper.find('input').element as HTMLInputElement).value).toBe('b')
     })
@@ -125,13 +125,13 @@ describe('input-search', () => {
 
   describe('enterButton', () => {
     it('enterButton=false（默认）不渲染按钮，只在 suffix 显示放大镜', () => {
-      const wrapper = mount(InputSearch)
+      const wrapper = mount(CcInputSearch)
       expect(wrapper.find(ns.e('button')).exists()).toBe(false)
       expect(wrapper.find(ns.e('inline-icon')).exists()).toBe(true)
     })
 
     it('enterButton=true 渲染按钮（图标态）', () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.exists()).toBe(true)
       expect(wrapper.find(ns.em('button', 'icon-only')).exists()).toBe(true)
@@ -139,14 +139,14 @@ describe('input-search', () => {
     })
 
     it('enterButton="搜索" 渲染文字按钮', () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: '搜索' } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: '搜索' } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.exists()).toBe(true)
       expect(btn.text()).toBe('搜索')
     })
 
     it('enter-button slot 优先于 enterButton 字符串', () => {
-      const wrapper = mount(InputSearch, {
+      const wrapper = mount(CcInputSearch, {
         props: { enterButton: '默认' },
         slots: { 'enter-button': '<span class="my-btn">自定义</span>' },
       })
@@ -155,14 +155,14 @@ describe('input-search', () => {
     })
 
     it('有 enterButton 时 wrap 加 --with-button 类', () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true } })
       expect(wrapper.find(ns.m('with-button')).exists()).toBe(true)
     })
   })
 
   describe('@search 事件', () => {
     it('点击 enterButton 触发 search', async () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true, modelValue: 'kw' } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true, modelValue: 'kw' } })
       await wrapper.find(ns.e('button')).trigger('click')
       const emitted = wrapper.emitted('search')
       expect(emitted).toBeTruthy()
@@ -170,7 +170,7 @@ describe('input-search', () => {
     })
 
     it('按 Enter 触发 search + press-enter', async () => {
-      const wrapper = mount(InputSearch, { props: { modelValue: 'kw' } })
+      const wrapper = mount(CcInputSearch, { props: { modelValue: 'kw' } })
       await wrapper.find('input').trigger('keydown', { key: 'Enter' })
       expect(wrapper.emitted('press-enter')).toBeTruthy()
       const emitted = wrapper.emitted('search')
@@ -179,7 +179,7 @@ describe('input-search', () => {
     })
 
     it('点击 suffix 的放大镜（无按钮时）触发 search', async () => {
-      const wrapper = mount(InputSearch, { props: { modelValue: 'kw' } })
+      const wrapper = mount(CcInputSearch, { props: { modelValue: 'kw' } })
       await wrapper.find(ns.e('inline-icon')).trigger('click')
       const emitted = wrapper.emitted('search')
       expect(emitted).toBeTruthy()
@@ -187,19 +187,19 @@ describe('input-search', () => {
     })
 
     it('disabled 时点击按钮不触发 search', async () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true, modelValue: 'kw', disabled: true } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true, modelValue: 'kw', disabled: true } })
       await wrapper.find(ns.e('button')).trigger('click')
       expect(wrapper.emitted('search')).toBeUndefined()
     })
 
     it('loading 时点击按钮不触发 search', async () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true, modelValue: 'kw', loading: true } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true, modelValue: 'kw', loading: true } })
       await wrapper.find(ns.e('button')).trigger('click')
       expect(wrapper.emitted('search')).toBeUndefined()
     })
 
     it('loading 时清除仍更新值但不触发 search', async () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: 'kw', loading: true } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: 'kw', loading: true } })
       await wrapper.find(ns.e('clear')).trigger('click')
       expect(wrapper.emitted('update:modelValue')).toEqual([['']])
       expect(wrapper.emitted('clear')).toEqual([[]])
@@ -207,7 +207,7 @@ describe('input-search', () => {
     })
 
     it('清除按钮也会触发 search("")', async () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: 'kw' } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: 'kw' } })
       await wrapper.find(ns.e('clear')).trigger('click')
       expect(wrapper.emitted('clear')).toBeTruthy()
       const emitted = wrapper.emitted('search')
@@ -218,7 +218,7 @@ describe('input-search', () => {
 
   describe('loading', () => {
     it('loading=true 时按钮渲染 loading 图标', () => {
-      const wrapper = mount(InputSearch, { props: { enterButton: true, loading: true } })
+      const wrapper = mount(CcInputSearch, { props: { enterButton: true, loading: true } })
       const btn = wrapper.find(ns.e('button'))
       expect(btn.find(ns.e('loading-icon')).exists()).toBe(true)
       expect(btn.attributes('disabled')).toBeDefined()
@@ -226,47 +226,47 @@ describe('input-search', () => {
     })
 
     it('loading=true 且无按钮时 suffix 渲染 loading 图标', () => {
-      const wrapper = mount(InputSearch, { props: { loading: true } })
+      const wrapper = mount(CcInputSearch, { props: { loading: true } })
       expect(wrapper.find(ns.e('loading-icon')).exists()).toBe(true)
     })
   })
 
   describe('status', () => {
     it('status="error" 加 --status-error', () => {
-      const wrapper = mount(InputSearch, { props: { status: 'error' } })
+      const wrapper = mount(CcInputSearch, { props: { status: 'error' } })
       expect(wrapper.find(ns.m('status-error')).exists()).toBe(true)
     })
 
     it('status="warning" 加 --status-warning', () => {
-      const wrapper = mount(InputSearch, { props: { status: 'warning' } })
+      const wrapper = mount(CcInputSearch, { props: { status: 'warning' } })
       expect(wrapper.find(ns.m('status-warning')).exists()).toBe(true)
     })
   })
 
   describe('clearable', () => {
     it('clearable=true 有内容时显示清除按钮', () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: 'x' } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: 'x' } })
       expect(wrapper.find(ns.e('clear')).exists()).toBe(true)
     })
 
     it('clearable=true 无内容时不显示', () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: '' } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: '' } })
       expect(wrapper.find(ns.e('clear')).exists()).toBe(false)
     })
 
     it('disabled 时不显示清除按钮', () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: 'x', disabled: true } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: 'x', disabled: true } })
       expect(wrapper.find(ns.e('clear')).exists()).toBe(false)
     })
 
     it('点击清除按钮清空内容', async () => {
-      const wrapper = mount(InputSearch, { props: { clearable: true, modelValue: 'x' } })
+      const wrapper = mount(CcInputSearch, { props: { clearable: true, modelValue: 'x' } })
       await wrapper.find(ns.e('clear')).trigger('click')
       expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([''])
     })
 
     it('清除后把焦点恢复到输入框', async () => {
-      const wrapper = mount(InputSearch, { attachTo: document.body, props: { clearable: true, modelValue: 'x' } })
+      const wrapper = mount(CcInputSearch, { attachTo: document.body, props: { clearable: true, modelValue: 'x' } })
       const input = wrapper.find('input')
       ;(input.element as HTMLInputElement).focus()
       await wrapper.find(ns.e('clear')).trigger('click')
@@ -277,7 +277,7 @@ describe('input-search', () => {
 
   describe('IME、原生属性与 FormItem', () => {
     it('IME 组合期间不提交中间值，compositionend 最终值只提交一次', async () => {
-      const wrapper = mount(InputSearch)
+      const wrapper = mount(CcInputSearch)
       const input = wrapper.find('input')
       const element = input.element as HTMLInputElement
 
@@ -296,7 +296,7 @@ describe('input-search', () => {
     })
 
     it('把原生属性透传给 input，并将 class/style 保留在根节点', () => {
-      const wrapper = mount(InputSearch, {
+      const wrapper = mount(CcInputSearch, {
         attrs: {
           class: 'consumer-root',
           style: 'width: 240px',
@@ -315,7 +315,7 @@ describe('input-search', () => {
 
     it('继承 FormItem 状态、描述，并在 change/blur 时触发校验', async () => {
       const validate = vi.fn(async () => true)
-      const wrapper = mount(InputSearch, {
+      const wrapper = mount(CcInputSearch, {
         attachTo: document.body,
         attrs: { 'aria-describedby': 'hint' },
         global: {
@@ -344,7 +344,7 @@ describe('input-search', () => {
     })
 
     it('disabled 的内联搜索控件退出 Tab 顺序并暴露禁用状态', () => {
-      const wrapper = mount(InputSearch, { props: { disabled: true } })
+      const wrapper = mount(CcInputSearch, { props: { disabled: true } })
       const icon = wrapper.find(ns.e('inline-icon'))
       expect(icon.attributes('tabindex')).toBe('-1')
       expect(icon.attributes('aria-disabled')).toBe('true')
@@ -354,7 +354,7 @@ describe('input-search', () => {
       '$name 时恰好结算一次 blur，恢复后可再次 focus',
       async ({ props, selector, removeProps, restoreProps }) => {
         const validate = vi.fn(async (_trigger?: string) => true)
-        const wrapper = mount(InputSearch, {
+        const wrapper = mount(CcInputSearch, {
           attachTo: document.body,
           props,
           global: {
@@ -386,18 +386,28 @@ describe('input-search', () => {
 
   describe('prefix / suffix slot', () => {
     it('prefix slot 渲染', () => {
-      const wrapper = mount(InputSearch, {
+      const wrapper = mount(CcInputSearch, {
         slots: { prefix: '<span class="my-prefix">@</span>' },
       })
       expect(wrapper.find('.my-prefix').exists()).toBe(true)
     })
 
     it('suffix slot 在无按钮时与放大镜共存', () => {
-      const wrapper = mount(InputSearch, {
+      const wrapper = mount(CcInputSearch, {
         slots: { suffix: '<span class="my-suffix">.com</span>' },
       })
       expect(wrapper.find('.my-suffix').exists()).toBe(true)
       expect(wrapper.find(ns.e('inline-icon')).exists()).toBe(true)
     })
   })
+})
+
+it('保留外部 class，并支持独立定制根节点和编辑区域', () => {
+  const wrapper = mount(CcInputSearch, {
+    attrs: { class: 'custom' },
+    props: { size: 'xl', unstyled: true, ui: { root: 'shell', input: 'editor' } },
+  })
+  expect(wrapper.classes()).toEqual(expect.arrayContaining(['custom', 'shell']))
+  expect(wrapper.attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.find('input.editor').exists()).toBe(true)
 })

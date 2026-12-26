@@ -1,12 +1,12 @@
 import type { TabsProps, TabsState } from '../../tabs-types'
 import type { TabProps } from '../tab/tab-types'
-import { computed, defineComponent, inject } from 'vue'
+import { computed, defineComponent, inject, nextTick } from 'vue'
 import { useNamespace } from '../../../../shared/hooks/use-namespace'
 import { tabsInjectionKey, tabsProps } from '../../tabs-types'
 import './tabs-nav.scss'
 
 export default defineComponent({
-  name: 'CTabs-nav',
+  name: 'CcTabsNav',
   props: tabsProps,
   emits: ['active-tab-change'],
   setup(props: TabsProps, { emit }) {
@@ -53,6 +53,8 @@ export default defineComponent({
         direction = 1
       } else if ((isHorizontal && event.key === 'ArrowLeft') || (!isHorizontal && event.key === 'ArrowUp')) {
         direction = -1
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        nextIndex = index
       } else if (event.key === 'Home') {
         nextIndex = list.findIndex((item) => !item.disabled)
       } else if (event.key === 'End') {
@@ -75,23 +77,32 @@ export default defineComponent({
       if (nextIndex !== null) {
         event.preventDefault()
         const target = list[nextIndex]
-        if (target) navItemClick(target)
+        if (!target) return
+        const listElement = (event.currentTarget as HTMLElement).parentElement
+        navItemClick(target)
+        void nextTick(() => {
+          if (tabsState?.active === target.name) {
+            listElement?.querySelector<HTMLElement>(':scope > [role="tab"][aria-selected="true"]')?.focus()
+          }
+        })
       }
     }
 
     const navItemDom = computed(() => {
+      const selected = navList.value.findIndex((item) => !item.disabled && item.name === tabsState?.active)
+      const tabStop = selected < 0 ? navList.value.findIndex((item) => !item.disabled) : selected
       return navList.value.map((item, index) => {
         const curSlotTitle = slotsList.value[index]
         const active = tabsState?.active === item.name
         return (
           <p
-            class={getNavItemClass(item)}
+            class={[getNavItemClass(item), props.ui?.tab]}
             role="tab"
             id={`c-tab-${String(item.name)}`}
             aria-selected={active}
             aria-controls={`c-tabpanel-${String(item.name)}`}
             aria-disabled={item.disabled || undefined}
-            tabindex={active && !item.disabled ? 0 : -1}
+            tabindex={index === tabStop ? 0 : -1}
             onClick={() => {
               navItemClick(item)
             }}
@@ -106,7 +117,7 @@ export default defineComponent({
     return () => {
       return (
         <div
-          class={containerClass.value}
+          class={[containerClass.value, props.ui?.nav]}
           role="tablist"
           aria-orientation={['top', 'bottom'].includes(props.tabPosition) ? 'horizontal' : 'vertical'}
         >

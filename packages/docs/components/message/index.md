@@ -4,33 +4,33 @@
 
 ## 基本使用
 
-调用 `message.info` / `success` / `warning` / `error` / `loading` 即可弹出对应类型的提示。
+调用 `CcMessage.info` / `success` / `warning` / `error` / `loading` 即可弹出对应类型的提示。
 
 :::demo
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function showInfo() {
-  message.info('这是一条信息')
+  CcMessage.info('这是一条信息')
 }
 function showSuccess() {
-  message.success('操作成功')
+  CcMessage.success('操作成功')
 }
 function showWarning() {
-  message.warning('注意：磁盘空间不足')
+  CcMessage.warning('注意：磁盘空间不足')
 }
 function showError() {
-  message.error('保存失败，请稍后重试')
+  CcMessage.error('保存失败，请稍后重试')
 }
 </script>
 
 <template>
-  <c-button @click="showInfo">Info</c-button>
-  <c-button type="primary" @click="showSuccess">Success</c-button>
-  <c-button @click="showWarning">Warning</c-button>
-  <c-button type="danger" @click="showError">Error</c-button>
+  <cc-button @click="showInfo">Info</cc-button>
+  <cc-button type="primary" @click="showSuccess">Success</cc-button>
+  <cc-button @click="showWarning">Warning</cc-button>
+  <cc-button type="danger" @click="showError">Error</cc-button>
 </template>
 ```
 
@@ -38,21 +38,21 @@ function showError() {
 
 ## 加载中
 
-`message.loading` 用于异步操作前的占位提示，自动播放旋转图标。
+`CcMessage.loading` 用于异步操作前的占位提示，自动播放旋转图标。
 
 :::demo
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function showLoading() {
-  message.loading('加载中…')
+  CcMessage.loading('加载中…')
 }
 </script>
 
 <template>
-  <c-button @click="showLoading">Loading</c-button>
+  <cc-button @click="showLoading">Loading</cc-button>
 </template>
 ```
 
@@ -74,23 +74,23 @@ function showLoading() {
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function shortToast() {
-  message.success('1 秒后消失', 1) // 秒
+  CcMessage.success('1 秒后消失', 1) // 秒
 }
 function longToast() {
-  message.info('停留 8 秒', 8)
+  CcMessage.info('停留 8 秒', 8)
 }
 function msUnit() {
-  message.info('毫秒写法', 5000) // > 100 按 ms 处理
+  CcMessage.info('毫秒写法', 5000) // > 100 按 ms 处理
 }
 </script>
 
 <template>
-  <c-button @click="shortToast">短 (1s)</c-button>
-  <c-button @click="longToast">长 (8s)</c-button>
-  <c-button @click="msUnit">毫秒 (5000)</c-button>
+  <cc-button @click="shortToast">短 (1s)</cc-button>
+  <cc-button @click="longToast">长 (8s)</cc-button>
+  <cc-button @click="msUnit">毫秒 (5000)</cc-button>
 </template>
 ```
 
@@ -104,54 +104,54 @@ function msUnit() {
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 function pop(p) {
-  message.open({ content: `placement: ${p}`, placement: p, duration: 2 })
+  CcMessage.open({ content: `placement: ${p}`, placement: p, duration: 2 })
 }
 </script>
 
 <template>
-  <c-button @click="pop('top')">top</c-button>
-  <c-button @click="pop('topLeft')">topLeft</c-button>
-  <c-button @click="pop('topRight')">topRight</c-button>
-  <c-button @click="pop('bottom')">bottom</c-button>
-  <c-button @click="pop('bottomLeft')">bottomLeft</c-button>
-  <c-button @click="pop('bottomRight')">bottomRight</c-button>
+  <cc-button @click="pop('top')">top</cc-button>
+  <cc-button @click="pop('topLeft')">topLeft</cc-button>
+  <cc-button @click="pop('topRight')">topRight</cc-button>
+  <cc-button @click="pop('bottom')">bottom</cc-button>
+  <cc-button @click="pop('bottomLeft')">bottomLeft</cc-button>
+  <cc-button @click="pop('bottomRight')">bottomRight</cc-button>
 </template>
 ```
 
 :::
 
-## 全局配置 message.config
+## 全局配置 CcMessage.config
 
-`message.config(...)` 可一次性设定 `maxCount` / `stack` / `pauseOnHover` / `role` / `duration` / `top` / `bottom` / `getContainer` 等全局默认值。再次调用以覆盖前一次配置。
+`CcMessage.config(...)` 可一次性设定 `maxCount` / `stack` / `pauseOnHover` / `role` / `duration` / `top` / `bottom` / `getContainer` 等全局默认值。再次调用以覆盖前一次配置。
 
 :::demo
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function setupStack() {
-  message.config({ maxCount: 3, stack: true })
-  for (let i = 1; i <= 5; i += 1) message.info(`第 ${i} 条`, 0)
+  CcMessage.config({ maxCount: 3, stack: true })
+  for (let i = 1; i <= 5; i += 1) CcMessage.info(`第 ${i} 条`, 0)
 }
 
 function setupOffset() {
-  message.config({ top: 100 }) // 顶部偏移 100px
-  message.success('从顶 100px 处弹出', 2)
+  CcMessage.config({ top: 100 }) // 顶部偏移 100px
+  CcMessage.success('从顶 100px 处弹出', 2)
 }
 
 function reset() {
-  message.destroy()
-  message.config({ maxCount: Infinity, stack: false, top: undefined })
+  CcMessage.destroy()
+  CcMessage.config({ maxCount: Infinity, stack: false, top: undefined })
 }
 </script>
 
 <template>
-  <c-button @click="setupStack">maxCount=3 + stack</c-button>
-  <c-button @click="setupOffset">top=100px</c-button>
-  <c-button @click="reset">还原</c-button>
+  <cc-button @click="setupStack">maxCount=3 + stack</cc-button>
+  <cc-button @click="setupOffset">top=100px</cc-button>
+  <cc-button @click="reset">还原</cc-button>
 </template>
 ```
 
@@ -165,13 +165,13 @@ function reset() {
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 import { ref } from 'vue'
 
 const handle = ref(null)
 
 function openSticky() {
-  handle.value = message.open({
+  handle.value = CcMessage.open({
     content: '这条不会自动消失',
     type: 'warning',
     duration: 0,
@@ -185,8 +185,8 @@ function closeSticky() {
 </script>
 
 <template>
-  <c-button @click="openSticky">弹出常驻提示</c-button>
-  <c-button @click="closeSticky" :disabled="!handle">手动关闭</c-button>
+  <cc-button @click="openSticky">弹出常驻提示</cc-button>
+  <cc-button @click="closeSticky" :disabled="!handle">手动关闭</cc-button>
 </template>
 ```
 
@@ -200,13 +200,13 @@ function closeSticky() {
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 import { ref } from 'vue'
 
 const closedCount = ref(0)
 
 function withClose() {
-  message.open({
+  CcMessage.open({
     content: '5 秒后自动关，可点 × 提前关闭',
     type: 'info',
     duration: 5000,
@@ -219,7 +219,7 @@ function withClose() {
 </script>
 
 <template>
-  <c-button @click="withClose">弹出可关闭提示</c-button>
+  <cc-button @click="withClose">弹出可关闭提示</cc-button>
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">已关闭：{{ closedCount }} 次</span>
 </template>
 ```
@@ -228,27 +228,27 @@ function withClose() {
 
 ## 全局清空
 
-`message.destroy()` 关闭所有当前显示的提示并卸载容器；下次再调用 `message.*` 会重新挂载。
+`CcMessage.destroy()` 关闭所有当前显示的提示并卸载容器；下次再调用 `CcMessage.*` 会重新挂载。
 
 :::demo
 
 ```vue
 <script setup>
-import { message } from '@vaebe/ccui'
+import { CcMessage } from '@vaebe/ccui'
 
 function spawnFive() {
   for (let i = 1; i <= 5; i += 1) {
-    message.info(`第 ${i} 条`)
+    CcMessage.info(`第 ${i} 条`)
   }
 }
 function destroyAll() {
-  message.destroy()
+  CcMessage.destroy()
 }
 </script>
 
 <template>
-  <c-button @click="spawnFive">连发 5 条</c-button>
-  <c-button type="danger" @click="destroyAll">全部清空</c-button>
+  <cc-button @click="spawnFive">连发 5 条</cc-button>
+  <cc-button type="danger" @click="destroyAll">全部清空</cc-button>
 </template>
 ```
 
@@ -260,7 +260,7 @@ function destroyAll() {
 
 ::: tip 何时用模块级 vs Hook 版？
 
-- **模块级 `import { message } from '@vaebe/ccui'`**：脚手架 / utils / 命令式弹一条，简单直接，但容器走独立 `createApp`，**拿不到调用方 app 的 inject**（如自定义 ConfigProvider、主题、locale）。
+- **模块级 `import { CcMessage } from '@vaebe/ccui'`**：脚手架 / utils / 命令式弹一条，简单直接，但容器走独立 `createApp`，**拿不到调用方 app 的 inject**（如自定义 ConfigProvider、主题、locale）。
 - **Hook `useMessage()`**：当弹层需要继承组件树上下文（深色主题、自定义 locale、自定义 ConfigProvider）时用。**必须**在模板中挂 `<component :is="holder" />`。
 
 :::
@@ -280,7 +280,7 @@ function show() {
 
 <template>
   <component :is="holder" />
-  <c-button type="primary" @click="show">弹出（继承上下文）</c-button>
+  <cc-button type="primary" @click="show">弹出（继承上下文）</cc-button>
 </template>
 ```
 
@@ -297,16 +297,16 @@ function show() {
 
 ### message 命名空间
 
-| 方法                                  | 说明                                                    |
-| ------------------------------------- | ------------------------------------------------------- |
-| `message.open(options)`               | 通用入口，传完整 `MessageOptions`，返回 `MessageHandle` |
-| `message.info(content, duration?)`    | 信息（默认 3 秒），返回 `MessageHandle`                 |
-| `message.success(content, duration?)` | 成功                                                    |
-| `message.warning(content, duration?)` | 警告                                                    |
-| `message.error(content, duration?)`   | 错误                                                    |
-| `message.loading(content, duration?)` | 加载（带旋转图标）                                      |
-| `message.config(cfg)`                 | 全局默认值配置                                          |
-| `message.destroy()`                   | 关闭全部当前提示并卸载容器                              |
+| 方法                                    | 说明                                                    |
+| --------------------------------------- | ------------------------------------------------------- |
+| `CcMessage.open(options)`               | 通用入口，传完整 `MessageOptions`，返回 `MessageHandle` |
+| `CcMessage.info(content, duration?)`    | 信息（默认 3 秒），返回 `MessageHandle`                 |
+| `CcMessage.success(content, duration?)` | 成功                                                    |
+| `CcMessage.warning(content, duration?)` | 警告                                                    |
+| `CcMessage.error(content, duration?)`   | 错误                                                    |
+| `CcMessage.loading(content, duration?)` | 加载（带旋转图标）                                      |
+| `CcMessage.config(cfg)`                 | 全局默认值配置                                          |
+| `CcMessage.destroy()`                   | 关闭全部当前提示并卸载容器                              |
 
 ### MessageOptions
 
@@ -326,7 +326,7 @@ function show() {
 
 ### MessageGlobalConfig
 
-通过 `message.config({...})` 设置；优先级低于单次 `open()` 选项。
+通过 `CcMessage.config({...})` 设置；优先级低于单次 `open()` 选项。
 
 | 字段         | 类型                  | 默认       | 说明                                      |
 | ------------ | --------------------- | ---------- | ----------------------------------------- |
@@ -341,6 +341,34 @@ function show() {
 
 ### MessageHandle
 
-| 字段  | 类型         | 说明           |
-| ----- | ------------ | -------------- |
-| close | `() => void` | 主动关闭该提示 |
+| 字段   | 类型                                                          | 说明               |
+| ------ | ------------------------------------------------------------- | ------------------ |
+| update | `(patch: Partial<Omit<MessageOptions, 'placement'>>) => void` | 更新当前内容和状态 |
+| close  | `() => void`                                                  | 主动关闭该提示     |
+
+## 原地更新
+
+全局方法和组合式函数都返回同一种句柄。更新保留原位置，设置新的时长会重新计时。调用 `handle.close()` 可立即移除。需要继承局部主题时，挂载 `useMessage()` 返回的 `holder`。
+
+:::demo
+
+```vue
+<script setup>
+import { CcMessage } from '@vaebe/ccui'
+
+function save() {
+  const handle = CcMessage.loading('保存中', 0)
+  setTimeout(() => handle.update({ type: 'success', content: '保存成功', duration: 2 }), 800)
+}
+</script>
+
+<template>
+  <cc-button @click="save">保存</cc-button>
+</template>
+```
+
+:::
+
+## 外观定制
+
+`ui` 可为`root`、`icon`、`content`、`close` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

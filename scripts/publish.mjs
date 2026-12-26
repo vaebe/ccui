@@ -172,8 +172,15 @@ if (!existsSync(resolve(ROOT, 'pnpm-workspace.yaml'))) {
   fatal(`未找到 pnpm-workspace.yaml，cwd 异常: ${cwd()}`)
 }
 
-const rl = createInterface({ input: stdin, output: stdout })
-const ask = (question) => rl.question(question)
+// 预演不读取 stdin。提前打开 readline 会让 Vite preview 把非交互环境的 EOF 当成退出信号。
+async function ask(question) {
+  const rl = createInterface({ input: stdin, output: stdout })
+  try {
+    return await rl.question(question)
+  } finally {
+    rl.close()
+  }
+}
 
 // pack 产物只存在系统临时目录；包括异常退出在内都做同步清理。
 let packDir = ''
@@ -254,7 +261,8 @@ function createReleaseCommit(version) {
   runOrFatal('git', ['add', ...RELEASE_PATHS])
   const staged = runCapture('git', ['diff', '--cached', '--quiet'])
   if (staged.status === 0) fatal('没有可提交的版本或 Changelog 变化，请改用 --use-current-version')
-  runOrFatal('git', ['commit', '-m', `chore: release v${version}`])
+  runOrFatal('git', ['commit', '-S', '-m', `chore: release v${version}`])
+  runOrFatal('git', ['verify-commit', 'HEAD'])
   ok(`已创建本地 release commit v${version}；发布成功前不会推送`)
 }
 
@@ -462,9 +470,13 @@ if (!DRY_RUN && !USE_CURRENT_VERSION) createReleaseCommit(VERSION)
 buildPackages()
 const packedPackages = packPackages(VERSION)
 
-// npm publish --dry-run 仍会查询 registry 并对已发布版本报 E409；pack 成功即完成离线预演。
+step('验证同批归档的基础项目')
+const { verifyArchives } = await import('../examples/consumer/verify.mjs')
+await verifyArchives(packedPackages, VERSION, {
+  head: gitText(['rev-parse', 'HEAD']),
+  changedPaths: changedPaths(),
+})
 if (DRY_RUN) {
-  rl.close()
   warn('dry-run 完成：tarball 已验证；未查询 registry、未发布、未改 dist-tag、未创建 tag 或推送')
   console.log(`\n${green('🎉')} 发布预演完成`)
   exit(0)
@@ -485,8 +497,6 @@ for (const [index, pkg] of packedPackages.entries()) {
   }
   await publishTarball(pkg, index, STAGING_TAG)
 }
-
-rl.close()
 
 promoteDistTags(packedPackages, VERSION, STAGING_TAG)
 pushRelease(VERSION)

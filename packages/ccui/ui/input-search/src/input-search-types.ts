@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import { inputProps } from '../../input/src/input-types'
 
@@ -7,6 +8,7 @@ export const inputSearchProps = {
   // 保留历史上由 Input 展开的完整 props，避免小版本升级收窄 InputSearchProps，或让这些
   // 已识别属性意外跌落为原生 DOM attrs。未实现的兼容项已在文档标为 deprecated。
   ...inputProps,
+  ...uiProps<'wrapper' | 'input' | 'prefix' | 'suffix' | 'clear' | 'button'>(),
   /**
    * 搜索按钮：
    *

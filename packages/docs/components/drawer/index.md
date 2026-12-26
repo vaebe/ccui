@@ -1,6 +1,6 @@
 # Drawer 抽屉
 
-从屏幕侧边滑入的浮层，承载较多详情或表单。相比 Modal，Drawer 不打断当前页面纵深，更适合"补充信息"场景。
+从屏幕侧边滑入的浮层，承载较多详情或表单。相比 CcModal，CcDrawer 不打断当前页面纵深，更适合"补充信息"场景。
 
 ## 基本使用
 
@@ -16,10 +16,10 @@ const open = ref(false)
 </script>
 
 <template>
-  <c-button type="primary" @click="open = true">打开抽屉</c-button>
-  <c-drawer v-model:visible="open" title="详情">
+  <cc-button type="primary" @click="open = true">打开抽屉</cc-button>
+  <cc-drawer v-model:visible="open" :ui="{ body: 'detail-body' }" title="详情">
     <p>抽屉里可以放任意复杂内容：表单、表格、富文本……</p>
-  </c-drawer>
+  </cc-drawer>
 </template>
 ```
 
@@ -42,14 +42,14 @@ const right = ref(false)
 </script>
 
 <template>
-  <c-button @click="top = true">上</c-button>
-  <c-button @click="bottom = true">下</c-button>
-  <c-button @click="left = true">左</c-button>
-  <c-button @click="right = true">右</c-button>
-  <c-drawer v-model:visible="top" placement="top" title="顶部">从上方滑入</c-drawer>
-  <c-drawer v-model:visible="bottom" placement="bottom" title="底部">从下方滑入</c-drawer>
-  <c-drawer v-model:visible="left" placement="left" title="左侧">从左侧滑入</c-drawer>
-  <c-drawer v-model:visible="right" placement="right" title="右侧">从右侧滑入</c-drawer>
+  <cc-button @click="top = true">上</cc-button>
+  <cc-button @click="bottom = true">下</cc-button>
+  <cc-button @click="left = true">左</cc-button>
+  <cc-button @click="right = true">右</cc-button>
+  <cc-drawer v-model:visible="top" placement="top" title="顶部">从上方滑入</cc-drawer>
+  <cc-drawer v-model:visible="bottom" placement="bottom" title="底部">从下方滑入</cc-drawer>
+  <cc-drawer v-model:visible="left" placement="left" title="左侧">从左侧滑入</cc-drawer>
+  <cc-drawer v-model:visible="right" placement="right" title="右侧">从右侧滑入</cc-drawer>
 </template>
 ```
 
@@ -71,12 +71,12 @@ const half = ref(false)
 </script>
 
 <template>
-  <c-button @click="small = true">小 (260)</c-button>
-  <c-button @click="big = true">大 (640)</c-button>
-  <c-button @click="half = true">百分比 (50%)</c-button>
-  <c-drawer v-model:visible="small" :size="260" title="小抽屉">size=260</c-drawer>
-  <c-drawer v-model:visible="big" :size="640" title="大抽屉">size=640</c-drawer>
-  <c-drawer v-model:visible="half" size="50%" title="半屏">size='50%'</c-drawer>
+  <cc-button @click="small = true">小 (260)</cc-button>
+  <cc-button @click="big = true">大 (640)</cc-button>
+  <cc-button @click="half = true">百分比 (50%)</cc-button>
+  <cc-drawer v-model:visible="small" :size="260" title="小抽屉">size=260</cc-drawer>
+  <cc-drawer v-model:visible="big" :size="640" title="大抽屉">size=640</cc-drawer>
+  <cc-drawer v-model:visible="half" size="50%" title="半屏">size='50%'</cc-drawer>
 </template>
 ```
 
@@ -106,15 +106,15 @@ function cancel() {
 </script>
 
 <template>
-  <c-button type="primary" @click="open = true">编辑</c-button>
+  <cc-button type="primary" @click="open = true">编辑</cc-button>
   <span style="margin-inline-start: 12px; color: var(--ccui-color-text-secondary)">最近操作：{{ result }}</span>
-  <c-drawer v-model:visible="open" title="编辑信息">
+  <cc-drawer v-model:visible="open" title="编辑信息">
     <p>这里放编辑表单……</p>
     <template #footer>
-      <c-button @click="cancel">取消</c-button>
-      <c-button type="primary" style="margin-inline-start: 8px" @click="ok">保存</c-button>
+      <cc-button @click="cancel">取消</cc-button>
+      <cc-button type="primary" @click="ok">保存</cc-button>
     </template>
-  </c-drawer>
+  </cc-drawer>
 </template>
 ```
 
@@ -134,10 +134,10 @@ const open = ref(false)
 </script>
 
 <template>
-  <c-button @click="open = true">打开（不可点蒙层关、Esc 不关）</c-button>
-  <c-drawer v-model:visible="open" title="只能点 × 才能关" :mask-closable="false" :close-on-esc="false">
+  <cc-button @click="open = true">打开（不可点蒙层关、Esc 不关）</cc-button>
+  <cc-drawer v-model:visible="open" title="只能点 × 才能关" :mask-closable="false" :close-on-esc="false">
     <p>这种用法适合"必须显式确认"的流程。</p>
-  </c-drawer>
+  </cc-drawer>
 </template>
 ```
 
@@ -158,15 +158,15 @@ const text = ref('')
 </script>
 
 <template>
-  <c-button type="primary" @click="open = true">打开</c-button>
-  <c-drawer v-model:visible="open" title="关后销毁" destroy-on-close>
+  <cc-button type="primary" @click="open = true">打开</cc-button>
+  <cc-drawer v-model:visible="open" title="关后销毁" destroy-on-close>
     <p>关闭后下次重新打开，输入框会被清空：</p>
     <input
       v-model="text"
       placeholder="输点东西然后关掉再打开"
       style="width: 100%; padding: 6px 8px; border: 1px solid var(--ccui-color-border); border-radius: 4px"
     />
-  </c-drawer>
+  </cc-drawer>
 </template>
 ```
 
@@ -197,14 +197,14 @@ const text = ref('')
 
 ### Events
 
-| 事件名            | 回调签名             | 触发时机                                                 |
-| ----------------- | -------------------- | -------------------------------------------------------- |
-| update:visible    | `(visible: boolean)` | 显示状态变化（v-model:visible）                          |
-| after-open-change | `(open: boolean)`    | 打开 / 关闭动画完成后触发（immediate watch，首次 false） |
-| open              | `()`                 | 开启动画开始                                             |
-| opened            | `()`                 | 开启动画结束                                             |
-| close             | `()`                 | 关闭被触发                                               |
-| closed            | `()`                 | 关闭动画结束                                             |
+| 事件名            | 回调签名             | 触发时机                        |
+| ----------------- | -------------------- | ------------------------------- |
+| update:visible    | `(visible: boolean)` | 显示状态变化（v-model:visible） |
+| after-open-change | `(open: boolean)`    | 可见状态变化时触发，包含初始值  |
+| open              | `()`                 | 开启动画开始                    |
+| opened            | `()`                 | 开启动画结束                    |
+| close             | `()`                 | 关闭被触发                      |
+| closed            | `()`                 | 关闭动画结束                    |
 
 ### Slots
 
@@ -219,3 +219,7 @@ const text = ref('')
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`mask`、`wrap`、`header`、`body`、`footer`。
+
+默认挂载到 `body`，保留所在 `CcConfigProvider` 的主题、语言和方向。根节点可直接传 `class` 和 CSS 变量。按 Esc 关闭后，焦点回到打开前的元素。
+
+`ui` 可为 `root`、`mask`、`wrap`、`header`、`body`、`footer`、`close` 和 `extra` 指定类名。`unstyled` 移除默认配色、边框、阴影和动画，保留布局和键盘焦点。

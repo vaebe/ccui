@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Table } from '../index'
+import { CcTable } from '../index'
 
 const ns = useNamespace('table', true)
 
@@ -36,7 +36,7 @@ function asInput(element: Element): HTMLInputElement {
 
 describe('table', () => {
   it('renders columns and rows', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -46,7 +46,7 @@ describe('table', () => {
   })
 
   it('reads nested dataIndex paths', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'City', dataIndex: 'profile.city', key: 'city' },
@@ -61,7 +61,7 @@ describe('table', () => {
   })
 
   it('falls back to row index when rowKey value is missing', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [{ name: 'No key' }],
@@ -74,7 +74,7 @@ describe('table', () => {
   })
 
   it('uses rowKey functions for stable row identity', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [{ id: 'row-a', name: 'Alice' }],
@@ -86,7 +86,7 @@ describe('table', () => {
   })
 
   it('renders custom body cells', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
       slots: {
         bodyCell: ({ text, column }: any) => (column.key === 'name' ? `User: ${text}` : text),
@@ -97,7 +97,7 @@ describe('table', () => {
   })
 
   it('uses column customRender when bodyCell slot is not provided', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name', customRender: ({ text }: any) => `Name=${text}` }],
         dataSource,
@@ -108,7 +108,7 @@ describe('table', () => {
   })
 
   it('lets bodyCell slot override column customRender', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name', customRender: ({ text }: any) => `Name=${text}` }],
         dataSource,
@@ -123,7 +123,7 @@ describe('table', () => {
   })
 
   it('renders custom header cells', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
       slots: {
         headerCell: ({ column }: any) => `Column: ${column.title}`,
@@ -134,7 +134,7 @@ describe('table', () => {
   })
 
   it('does not emit sorting events for non-sortable headers', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -145,7 +145,7 @@ describe('table', () => {
   })
 
   it('does not trigger sorting when clicking a filter control inside a sortable header', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -169,7 +169,7 @@ describe('table', () => {
   })
 
   it('sorts rows by clicking sortable header', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -183,7 +183,7 @@ describe('table', () => {
   })
 
   it('supports keyboard sorting and exposes aria-sort', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         dataSource: [
           { key: 1, age: 20 },
@@ -204,7 +204,7 @@ describe('table', () => {
   })
 
   it('clears sorting on the third sortable header click', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -217,7 +217,7 @@ describe('table', () => {
   })
 
   it('sorts with a function sorter', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -229,7 +229,7 @@ describe('table', () => {
   })
 
   it('uses externally provided sortOrder from columns', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'Name', dataIndex: 'name', key: 'name', sorter: true, sortOrder: 'descend' },
@@ -244,7 +244,7 @@ describe('table', () => {
   })
 
   it('responds to externally provided sortOrder prop changes', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name', sorter: true }],
         dataSource,
@@ -260,7 +260,7 @@ describe('table', () => {
   })
 
   it('uses the current column definition after a sorted column is replaced', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Age', dataIndex: 'age', key: 'age', sorter: (a: any, b: any) => a.age - b.age }],
         dataSource,
@@ -277,7 +277,7 @@ describe('table', () => {
   })
 
   it('clears internal sorting when the sorted column is removed', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: [{ title: 'Age', dataIndex: 'age', key: 'age', sorter: true }], dataSource },
     })
 
@@ -289,7 +289,7 @@ describe('table', () => {
   })
 
   it('derives sorter columnKey from dataIndex when key is absent', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', sorter: true }],
         dataSource,
@@ -302,7 +302,7 @@ describe('table', () => {
   })
 
   it('derives sorter columnKey from column index when key and dataIndex are absent', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Virtual', sorter: true, customRender: ({ index }: any) => index }],
         dataSource,
@@ -315,7 +315,7 @@ describe('table', () => {
   })
 
   it('filters rows with column filters', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
     const filter = wrapper.find('select')
@@ -327,7 +327,7 @@ describe('table', () => {
   })
 
   it('clears single-select filters', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
     const filter = wrapper.find('select')
@@ -340,7 +340,7 @@ describe('table', () => {
   })
 
   it('supports multi-select filters', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -363,7 +363,7 @@ describe('table', () => {
   })
 
   it('preserves number and boolean filter values', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -402,7 +402,7 @@ describe('table', () => {
   })
 
   it('applies multiple column filters with AND semantics', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -437,7 +437,7 @@ describe('table', () => {
   })
 
   it('uses externally provided filteredValue from columns', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'Name', dataIndex: 'name', key: 'name' },
@@ -452,7 +452,7 @@ describe('table', () => {
   })
 
   it('responds to externally provided filteredValue prop changes', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'Name', dataIndex: 'name', key: 'name' },
@@ -476,7 +476,7 @@ describe('table', () => {
   })
 
   it('drops internal filters when their column is removed', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -494,7 +494,7 @@ describe('table', () => {
   })
 
   it('emits change with filters, sorter, and current data on sort', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -508,7 +508,7 @@ describe('table', () => {
   })
 
   it('emits the requested sorter snapshot before controlled columns update', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Age', dataIndex: 'age', key: 'age', sorter: true, sortOrder: 'ascend' }],
         dataSource,
@@ -523,7 +523,7 @@ describe('table', () => {
   })
 
   it('emits change with filtered data after filtering', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -537,7 +537,7 @@ describe('table', () => {
   })
 
   it('emits the requested filter snapshot before controlled columns update', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ ...columns[1], filteredValue: ['admin'] }],
         dataSource,
@@ -552,7 +552,7 @@ describe('table', () => {
   })
 
   it('does not sort a header when keyboard events originate from its filter', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ ...columns[1], sorter: true }],
         dataSource,
@@ -567,7 +567,7 @@ describe('table', () => {
   })
 
   it('sorts filtered data without bringing filtered-out rows back', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource },
     })
 
@@ -578,7 +578,7 @@ describe('table', () => {
   })
 
   it('renders empty and loading states', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource: [], loading: true },
     })
 
@@ -589,7 +589,7 @@ describe('table', () => {
   })
 
   it('renders custom empty content', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource: [] },
       slots: {
         empty: () => 'Nothing here',
@@ -600,7 +600,7 @@ describe('table', () => {
   })
 
   it('uses a safe empty colspan when there are no columns', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: [], dataSource: [] },
     })
 
@@ -608,7 +608,7 @@ describe('table', () => {
   })
 
   it('renders empty cells for missing data paths without throwing', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Missing', dataIndex: 'profile.name', key: 'missing' }],
         dataSource: [{ key: '1', name: 'Tom' }],
@@ -619,7 +619,7 @@ describe('table', () => {
   })
 
   it('applies bordered, size, alignment, and width classes/styles', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Age', dataIndex: 'age', key: 'age', align: 'right', width: 120 }],
         dataSource,
@@ -636,7 +636,7 @@ describe('table', () => {
   })
 
   it('applies middle size, center alignment, and string width styles', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name', align: 'center', width: '40%' }],
         dataSource,
@@ -651,7 +651,7 @@ describe('table', () => {
   })
 
   it('keeps loading overlay while still rendering current rows', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource, loading: true },
     })
 
@@ -660,7 +660,7 @@ describe('table', () => {
   })
 
   it('hides table header when showHeader is false', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns, dataSource, showHeader: false },
     })
 
@@ -671,7 +671,7 @@ describe('table', () => {
   it('renders row selection column and selects a checkbox row', async () => {
     const onChange = vi.fn()
     const onSelect = vi.fn()
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -690,7 +690,7 @@ describe('table', () => {
   })
 
   it('supports externally provided selectedRowKeys and responds to prop changes', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -707,7 +707,7 @@ describe('table', () => {
   })
 
   it('uses radio row selection as a single selected row', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -727,7 +727,7 @@ describe('table', () => {
 
   it('selects all enabled display rows from the header checkbox', async () => {
     const onSelectAll = vi.fn()
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -746,7 +746,7 @@ describe('table', () => {
   })
 
   it('clears selected display rows from the header checkbox', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -761,7 +761,7 @@ describe('table', () => {
   })
 
   it('keeps default selection when only rowSelection callbacks change', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns,
         dataSource,
@@ -777,7 +777,7 @@ describe('table', () => {
   })
 
   it('uses source indexes as fallback row keys after sorting', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Age', dataIndex: 'age', sorter: true }],
         dataSource: [{ age: 30 }, { age: 10 }, { age: 20 }],
@@ -793,7 +793,7 @@ describe('table', () => {
   })
 
   it('passes the current display index to function rowKey after sorting', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Age', dataIndex: 'age', sorter: true }],
         dataSource: [{ age: 30 }, { age: 10 }, { age: 20 }],
@@ -809,7 +809,7 @@ describe('table', () => {
   })
 
   it('reorders columns so left-fixed appear first and right-fixed last', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'Mid', dataIndex: 'mid', key: 'mid', width: 100 },
@@ -827,7 +827,7 @@ describe('table', () => {
   })
 
   it('positions left-fixed columns with cumulative left offsets', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'A', dataIndex: 'a', key: 'a', width: 80, fixed: 'left' },
@@ -845,7 +845,7 @@ describe('table', () => {
   })
 
   it('positions right-fixed columns with cumulative right offsets', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'A', dataIndex: 'a', key: 'a', width: 100 },
@@ -863,7 +863,7 @@ describe('table', () => {
   })
 
   it('shifts the selection column to the left when any column is left-fixed', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           { title: 'Pin', dataIndex: 'name', key: 'name', width: 100, fixed: 'left' },
@@ -881,7 +881,7 @@ describe('table', () => {
   })
 
   it('renders an expanded row when expandedRowRender returns content', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [
@@ -905,7 +905,7 @@ describe('table', () => {
   })
 
   it('honors controlled expandedRowKeys', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [
@@ -933,7 +933,7 @@ describe('table', () => {
 
   it('keeps default expansion when only expandable callbacks change', async () => {
     const expandedRowRender = (record: any) => record.detail
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [
@@ -953,7 +953,7 @@ describe('table', () => {
   })
 
   it('expands all rows by default when defaultExpandAllRows is true', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [
@@ -971,7 +971,7 @@ describe('table', () => {
   })
 
   it('hides the expand icon when rowExpandable returns false', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [
@@ -990,7 +990,7 @@ describe('table', () => {
   })
 
   it('toggles the row when expandRowByClick is enabled', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [{ title: 'Name', dataIndex: 'name', key: 'name' }],
         dataSource: [{ key: '1', name: 'Alice', detail: 'A' }],
@@ -1007,7 +1007,7 @@ describe('table', () => {
   })
 
   it('skips cells where onCell returns rowSpan or colSpan of 0', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -1035,7 +1035,7 @@ describe('table', () => {
   })
 
   it('honors colSpan from onCell', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -1062,7 +1062,7 @@ describe('table', () => {
   })
 
   it('applies onHeaderCell rowSpan/colSpan output', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: {
         columns: [
           {
@@ -1108,7 +1108,7 @@ describe('table tree data', () => {
   ]
 
   it('renders tree expand icon for rows with children', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: treeColumns, dataSource: treeData },
     })
     // 有 children 的行显示展开图标
@@ -1121,14 +1121,14 @@ describe('table tree data', () => {
   })
 
   it('does not show tree expand icon for leaf rows', () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: treeColumns, dataSource: [{ key: '1', name: 'Leaf', value: 5 }] },
     })
     expect(wrapper.find(ns.e('tree-expand-icon')).exists()).toBe(false)
   })
 
   it('expands children on tree expand icon click', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: treeColumns, dataSource: treeData },
     })
     // 初始只有 2 行
@@ -1144,7 +1144,7 @@ describe('table tree data', () => {
   })
 
   it('emits update:expandedRowKeys on tree expand', async () => {
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: treeColumns, dataSource: treeData },
     })
     await wrapper.find(ns.e('tree-expand-icon')).trigger('click')
@@ -1154,7 +1154,7 @@ describe('table tree data', () => {
 
   it('supports custom childrenColumnName', () => {
     const data = [{ key: 'a', name: 'A', value: 1, items: [{ key: 'a1', name: 'A1', value: 2 }] }]
-    const wrapper = mount(Table, {
+    const wrapper = mount(CcTable, {
       props: { columns: treeColumns, dataSource: data, childrenColumnName: 'items' },
     })
     expect(wrapper.find(ns.e('tree-expand-icon')).exists()).toBe(true)
@@ -1162,17 +1162,27 @@ describe('table tree data', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到根节点', () => {
-      const wrapper = mount(Table, {
+      const wrapper = mount(CcTable, {
         props: { columns, dataSource, classNames: { root: 'my-root' } },
       })
       expect(wrapper.find('.ccui-table').classes()).toContain('my-root')
     })
 
     it('styles.root 注入到根节点 style', () => {
-      const wrapper = mount(Table, {
+      const wrapper = mount(CcTable, {
         props: { columns, dataSource, styles: { root: { color: 'red' } } },
       })
       expect(wrapper.find('.ccui-table').attributes('style') || '').toContain('red')
     })
   })
+})
+
+it('keeps custom regions and the empty state when default visuals are disabled', () => {
+  const wrapper = mount(CcTable, {
+    props: { columns, unstyled: true, ui: { root: 'report', header: 'titles', empty: 'placeholder' } },
+    slots: { empty: 'No results' },
+  })
+  expect(wrapper.get('.report').attributes('data-unstyled')).toBeDefined()
+  expect(wrapper.get('thead.titles').text()).toContain('Name')
+  expect(wrapper.get('td.placeholder').text()).toBe('No results')
 })

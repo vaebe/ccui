@@ -2,17 +2,17 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ColorPicker } from '../index'
+import { CcColorPicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { hexToRgb, hsvToRgb, hsvToString, rgbToHex, rgbToHsv, rgbToString } from '../../shared/utils/color'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
 const ns = useNamespace('color-picker', true)
 const wrappers: VueWrapper[] = []
 
 function mountCP(props: Record<string, unknown> = {}) {
-  const wrapper = mount(ColorPicker, { props, attachTo: document.body })
+  const wrapper = mount(CcColorPicker, { props, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -370,7 +370,7 @@ describe('color-picker controlled / uncontrolled', () => {
     const Host = defineComponent({
       setup() {
         return () =>
-          h(ColorPicker, {
+          h(CcColorPicker, {
             modelValue: value.value,
             presets: ['#ff0000'],
             'onUpdate:modelValue': (_v: string) => {
@@ -400,21 +400,21 @@ describe('color-picker controlled / uncontrolled', () => {
 })
 
 describe('color-picker form integration', () => {
-  it('inherits validate status from FormItem and triggers validate on change', async () => {
+  it('inherits validate status from CcFormItem and triggers validate on change', async () => {
     const value = ref<string | null>('')
     const Host = defineComponent({
-      components: { Form, FormItem, ColorPicker },
+      components: { CcForm, CcFormItem, CcColorPicker },
       setup() {
         return () =>
           h(
-            Form,
+            CcForm,
             {
               model: { color: value.value },
               rules: { color: [{ required: true, message: '请选择颜色', trigger: 'change' }] },
             },
             () => [
-              h(FormItem, { name: 'color', prop: 'color', label: 'color' }, () =>
-                h(ColorPicker, {
+              h(CcFormItem, { name: 'color', prop: 'color', label: 'color' }, () =>
+                h(CcColorPicker, {
                   modelValue: value.value,
                   presets: ['#ff0000'],
                   'onUpdate:modelValue': (v: string) => (value.value = v),
@@ -435,7 +435,7 @@ describe('color-picker form integration', () => {
 
   it('does not validate blur while focus moves into the popup and validates once when leaving the component', async () => {
     const validate = vi.fn()
-    const wrapper = mount(ColorPicker, {
+    const wrapper = mount(CcColorPicker, {
       props: { popupAppendToBody: true },
       attachTo: document.body,
       global: {
@@ -524,7 +524,7 @@ describe('color-picker trigger slot', () => {
       setup() {
         return () =>
           h(
-            ColorPicker,
+            CcColorPicker,
             { modelValue: '#ff0000' },
             {
               trigger: ({ color }: { color: string }) => h('div', { class: 'my-trigger' }, color),
@@ -541,7 +541,7 @@ describe('color-picker trigger slot', () => {
   })
 
   it('gives a custom trigger button semantics and supports keyboard open and Escape focus restore', async () => {
-    const wrapper = mount(ColorPicker, {
+    const wrapper = mount(CcColorPicker, {
       props: { modelValue: '#ff0000' },
       slots: { trigger: () => h('span', '自定义颜色') },
       attachTo: document.body,
@@ -614,7 +614,7 @@ describe('color-picker M-A4 clearIcon 钩子', () => {
   })
 
   it('clearIcon slot 优先级高于 prop', () => {
-    const wrapper = mount(ColorPicker, {
+    const wrapper = mount(CcColorPicker, {
       props: { modelValue: '#ff0000', allowClear: true, clearIcon: 'my-clear' },
       slots: { clearIcon: () => h('span', { class: 'slot-clear' }, 'X') },
     })
@@ -679,7 +679,7 @@ describe('color-picker M-B6 panel slot', () => {
       setup() {
         return () =>
           h(
-            ColorPicker,
+            CcColorPicker,
             { modelValue: '#1677ff', presets: ['#ff0000', '#00ff00'] },
             {
               panel: ({
@@ -738,4 +738,18 @@ describe('XL-4 ARIA dialog', () => {
     expect(panel.attributes('role')).toBe('dialog')
     expect(panel.attributes('aria-label')).toBe('选择颜色')
   })
+})
+
+it('keeps the local theme and custom panel class when attached to body', async () => {
+  const { CcConfigProvider } = await import('../../config-provider')
+  const wrapper = mount(CcConfigProvider, {
+    props: { theme: { mode: 'dark', palette: 'clay' } },
+    slots: { default: () => h(CcColorPicker, { popupAppendToBody: true, ui: { popup: 'custom-panel' } }) },
+  })
+  wrappers.push(wrapper)
+  await openPanel(wrapper)
+  const dialog = document.body.querySelector('[role="dialog"]')
+  expect(dialog?.getAttribute('data-mode')).toBe('dark')
+  expect(dialog?.getAttribute('data-palette')).toBe('clay')
+  expect(dialog?.classList.contains('custom-panel')).toBe(true)
 })

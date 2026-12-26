@@ -50,13 +50,9 @@ export interface Vue3CCUIResolverOptions {
    */
   importStyle?: 'css' | 'scss' | false
   /**
-   * Component prefix used in templates. Defaults to `'C'` matching the
-   * `name: 'C<Name>'` convention used by every @vaebe/ccui component.
+   * Filter exact registered names.
    *
-   * Override only if you've registered components under a different prefix
-   * via a custom installer.
-   *
-   * @default 'C'
+   * @default 'Cc'
    */
   prefix?: string
   /**
@@ -68,21 +64,19 @@ export interface Vue3CCUIResolverOptions {
    * Override the package name to import from. Mostly an escape hatch for
    * monorepos that re-export `@vaebe/ccui` under a different alias.
    *
-   * @default '@vaebe/ccui'
+   * @default The owning package in the component manifest.
    */
   importFrom?: string
   /**
    * Path of the global CSS bundle inside the imported package, used when
    * `importStyle: 'css'`. Override if your build customises the bundle name.
    *
-   * @default '@vaebe/ccui/style.css'
+   * @default '<owning package>/style.css'
    */
   cssBundlePath?: string
 }
 
-const DEFAULT_PREFIX = 'C'
-const DEFAULT_PACKAGE = '@vaebe/ccui'
-const DEFAULT_CSS_BUNDLE = '@vaebe/ccui/style.css'
+const DEFAULT_PREFIX = 'Cc'
 
 function shouldExclude(name: string, exclude: Vue3CCUIResolverOptions['exclude']): boolean {
   if (!exclude) return false
@@ -97,7 +91,7 @@ function resolveStylePath(
   cssBundle: string,
 ): string | undefined {
   if (importStyle === false) return undefined
-  // hasStyle:false 的组件（如 ConfigProvider）没有 .scss / .css 资产，
+  // hasStyle:false 的组件没有 .scss / .css 资产，
   // 跳过 side-effect 注入避免 resolver 制造一个不存在的导入路径。
   // 'css' 模式注入的是全局 bundle，不受单组件 hasStyle 影响。
   if (importStyle === 'scss') {
@@ -133,8 +127,6 @@ function resolveStylePath(
 export function Vue3CCUIResolver(options: Vue3CCUIResolverOptions = {}): ComponentResolver {
   const prefix = options.prefix ?? DEFAULT_PREFIX
   const importStyle = options.importStyle ?? 'css'
-  const pkg = options.importFrom ?? DEFAULT_PACKAGE
-  const cssBundle = options.cssBundlePath ?? DEFAULT_CSS_BUNDLE
 
   return {
     type: 'component',
@@ -145,6 +137,8 @@ export function Vue3CCUIResolver(options: Vue3CCUIResolverOptions = {}): Compone
       const entry = componentMap[name]
       if (!entry) return
 
+      const pkg = options.importFrom ?? entry.packageName
+      const cssBundle = options.cssBundlePath ?? 'style.css'
       const stylePath = resolveStylePath(entry, importStyle, pkg, cssBundle)
 
       return {

@@ -33,7 +33,7 @@ const data = [
 </script>
 
 <template>
-  <c-tree :data="data" default-expand-all />
+  <cc-tree :ui="{ node: 'custom-tree' }" :data="data" default-expand-all />
 </template>
 ```
 
@@ -64,8 +64,8 @@ const data = [
 </script>
 
 <template>
-  <c-switch v-model="rowClick" checked-children="整行" unchecked-children="仅图标" />
-  <c-tree :data="data" :expand-action="rowClick ? 'click' : false" default-expand-all style="margin-top: 12px;" />
+  <cc-switch v-model="rowClick" checked-children="整行" unchecked-children="仅图标" />
+  <cc-tree :data="data" :expand-action="rowClick ? 'click' : false" default-expand-all style="margin-top: 12px;" />
 </template>
 ```
 
@@ -96,7 +96,7 @@ const data = [
 </script>
 
 <template>
-  <c-tree v-model:selected-keys="selected" v-model:expanded-keys="expanded" :data="data" />
+  <cc-tree v-model:selected-keys="selected" v-model:expanded-keys="expanded" :data="data" />
   <p>已选：{{ selected.join(', ') || '(无)' }} ｜ 已展开：{{ expanded.join(', ') }}</p>
 </template>
 ```
@@ -106,7 +106,7 @@ const data = [
 ## 多选
 
 ```vue
-<c-tree multiple v-model:selected-keys="selected" :data="data" />
+<cc-tree multiple v-model:selected-keys="selected" :data="data" />
 ```
 
 ## 勾选 + 父子半选联动
@@ -141,7 +141,7 @@ const data = [
 </script>
 
 <template>
-  <c-tree v-model:checked-keys="checked" checkable default-expand-all :data="data" />
+  <cc-tree v-model:checked-keys="checked" checkable default-expand-all :data="data" />
   <p>勾选：{{ checked.join(', ') || '(无)' }}</p>
 </template>
 ```
@@ -151,7 +151,7 @@ const data = [
 ## fieldNames 字段名映射
 
 ```vue
-<c-tree :data="data" :field-names="{ key: 'id', title: 'name', children: 'items' }" default-expand-all />
+<cc-tree :data="data" :field-names="{ key: 'id', title: 'name', children: 'items' }" default-expand-all />
 ```
 
 ## 异步加载
@@ -179,7 +179,7 @@ async function loadData(node: any) {
 </script>
 
 <template>
-  <c-tree :data="data" :load-data="loadData" />
+  <cc-tree :data="data" :load-data="loadData" />
 </template>
 ```
 
@@ -217,7 +217,7 @@ const data = [
 
 <template>
   <input v-model="keyword" placeholder="搜索节点 title" style="margin-bottom: 8px;" />
-  <c-tree :data="data" :search-value="keyword" default-expand-all />
+  <cc-tree :data="data" :search-value="keyword" default-expand-all />
 </template>
 ```
 
@@ -243,13 +243,13 @@ const data = [
 </script>
 
 <template>
-  <c-tree :data="data" default-expand-all>
+  <cc-tree :data="data" default-expand-all>
     <template #title="{ node, expanded }">
       <strong style="color: var(--ccui-color-primary);">{{ node.raw.title }}</strong>
       <span v-if="expanded" style="margin-left: 8px; color: var(--ccui-color-text-tertiary);">(展开)</span>
     </template>
     <template #icon="{ node }">{{ node.raw.icon }}</template>
-  </c-tree>
+  </cc-tree>
 </template>
 ```
 
@@ -257,7 +257,7 @@ const data = [
 
 ## 键盘导航
 
-将焦点设到 Tree 上后，可以用键盘漫游：
+将焦点设到 CcTree 上后，可以用键盘漫游：
 
 | 按键       | 行为                                        |
 | ---------- | ------------------------------------------- |
@@ -275,7 +275,7 @@ const data = [
 数据量大（数百 / 数千节点）时启用 `virtualScroll`，组件只渲染可视区 + 缓冲区：
 
 ```vue
-<c-tree :data="hugeData" default-expand-all virtual-scroll :virtual-item-height="32" :virtual-max-height="400" />
+<cc-tree :data="hugeData" default-expand-all virtual-scroll :virtual-item-height="32" :virtual-max-height="400" />
 ```
 
 键盘导航触发的焦点变化会自动滚到可见区。
@@ -305,7 +305,7 @@ const data = [
 </script>
 
 <template>
-  <c-tree :data="data" default-expand-all show-line />
+  <cc-tree :data="data" default-expand-all show-line />
 </template>
 ```
 
@@ -313,11 +313,11 @@ const data = [
 
 ```vue
 <!-- 自定义 connector 内容 -->
-<c-tree :data="data" show-line>
+<cc-tree :data="data" show-line>
   <template #connector="{ depth }">
     <span style="color: var(--ccui-color-border);">·</span>
   </template>
-</c-tree>
+</cc-tree>
 ```
 
 ## 拖拽 hover 自动展开
@@ -325,7 +325,7 @@ const data = [
 启用 `draggable` 后，把节点拖到一个折叠节点上停留 `dragHoverExpandDelay`（默认 600ms）会自动展开它，方便把节点拖入深层目录。设为 0 关闭该行为。
 
 ```vue
-<c-tree :data="data" draggable :drag-hover-expand-delay="800" />
+<cc-tree :data="data" draggable :drag-hover-expand-delay="800" />
 ```
 
 ## 拖拽 auto-scroll
@@ -333,7 +333,7 @@ const data = [
 启用虚拟滚动或自定义滚动容器后，拖到顶/底边缘 `dragAutoScrollEdge`（默认 32px）以内时容器按 `dragAutoScrollSpeed`（默认 12px/帧）滚动。`dragAutoScroll=false` 关闭。
 
 ```vue
-<c-tree
+<cc-tree
   :data="big"
   draggable
   virtual-scroll
@@ -359,7 +359,7 @@ function onLoadError(info: { error: Error; node: any }) {
 </script>
 
 <template>
-  <c-tree :data="data" :load-data="loadData" @load-error="onLoadError" />
+  <cc-tree :data="data" :load-data="loadData" @load-error="onLoadError" />
 </template>
 ```
 
@@ -376,7 +376,7 @@ function retry(key: string) {
 </script>
 
 <template>
-  <c-tree ref="treeRef" :data="data" :load-data="loadData" />
+  <cc-tree ref="treeRef" :data="data" :load-data="loadData" />
   <button @click="retry('lazy-1')">手动重试</button>
 </template>
 ```
@@ -398,7 +398,7 @@ function onDrop(info: { dragNode: any; node: any; dropPosition: 'before' | 'insi
 </script>
 
 <template>
-  <c-tree :data="data" draggable default-expand-all @drop="onDrop" />
+  <cc-tree :data="data" draggable default-expand-all @drop="onDrop" />
 </template>
 ```
 
@@ -516,3 +516,7 @@ type TreeDropPosition = 'before' | 'inside' | 'after'
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`node`、`switcher`、`label`。
+
+## 样式定制
+
+`ui` 接受区域名到 CSS 类名的映射，可用区域为 root、node、switcher、checkbox、label。开启 `unstyled` 可移除默认外观，保留布局与键盘交互。

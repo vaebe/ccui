@@ -1,4 +1,5 @@
 import type { ExtractPropTypes, InjectionKey, PropType, Ref, VNode } from 'vue'
+import { uiProps, type ControlSize } from '../../shared/ui'
 
 /**
  * Button 取值集合（联合）：
@@ -19,7 +20,7 @@ export type ButtonType =
   | 'danger'
   | 'info'
 
-export type ButtonSizeType = '' | 'large' | 'default' | 'small'
+export type ButtonSizeType = ControlSize | '' | 'large' | 'default' | 'small'
 export type ButtonNativeType = 'button' | 'submit' | 'reset'
 export type ButtonIconPosition = 'start' | 'end'
 
@@ -36,6 +37,7 @@ export interface ButtonLoadingObject {
 export type ButtonLoading = boolean | ButtonLoadingObject
 
 export const buttonProps = {
+  ...uiProps<'content' | 'icon' | 'loadingIcon'>(),
   type: {
     type: String as PropType<ButtonType>,
     default: '',
@@ -156,6 +158,7 @@ export type ButtonProps = ExtractPropTypes<typeof buttonProps>
 // ──────────────────────────────────────────────────────────────────────────────
 
 export const buttonGroupProps = {
+  ...uiProps(),
   size: {
     type: String as PropType<ButtonSizeType>,
     default: '',
@@ -171,6 +174,7 @@ export type ButtonGroupProps = ExtractPropTypes<typeof buttonGroupProps>
 export interface ButtonGroupInjection {
   size: Ref<ButtonSizeType>
   disabled: Ref<boolean>
+  unstyled: Ref<boolean>
 }
 
-export const buttonGroupInjectionKey: InjectionKey<ButtonGroupInjection> = Symbol('CButtonGroup')
+export const buttonGroupInjectionKey: InjectionKey<ButtonGroupInjection> = Symbol('CcButtonGroup')

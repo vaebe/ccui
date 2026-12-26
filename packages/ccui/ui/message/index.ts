@@ -2,9 +2,9 @@ import type { App } from 'vue'
 import message from './src/message'
 import { useMessage } from './src/use-message'
 
-export { message, useMessage }
+export { message as CcMessage, useMessage }
+export type { MessageHandle, MessageOptions } from './src/message-types'
 export type { UseMessageReturn } from './src/use-message'
-export const Message = message
 
 export default {
   title: 'Message 全局提示',

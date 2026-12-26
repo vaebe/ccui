@@ -1,95 +1,57 @@
-# 主题定制 / 深色模式
+# 主题与明暗模式
 
-ccui 的所有组件样式都建立在一套 `--ccui-*` CSS 变量之上。深色模式、品牌色定制、圆角调整都归结为一件事：**覆盖这些 CSS 变量**。本页梳理三种由浅入深的用法。
+应用入口引入一次 `@vaebe/ccui/style.css`。使用按需样式时，加载各组件对应的 CSS 即可。内置石墨和陶土两套配色，默认使用石墨亮色。
 
-## 深色模式怎么生效
+## 全局与局部切换
 
-深色样式集中在 `darkTheme.css`，所有规则都 scope 在 `.dark` 选择器下，形如：
-
-```css
-.dark {
-  --ccui-color-bg-container: #141414;
-  --ccui-color-text: rgba(255, 255, 255, 0.85);
-  /* …整套 token 的深色取值 */
-}
-```
-
-只要某个祖先元素带上 `.dark` 类，其子树内的 ccui 组件就会就地切换到深色取值。因此「切换深色」=「在合适的元素上挂 `.dark` 类」。`darkTheme.css` 已在文档站全局引入；接入你自己的应用时，从 `@vaebe/ccui-theme/darkTheme.css` 引入一次即可。
-
-## 应用级深色切换（主推）
-
-整站统一切换深色，推荐把 `.dark` 类挂在根元素（`<html>` 或 `<body>`）上。这样所有组件、布局、自定义样式同时切换，无需逐处包裹。
-
-下面是一个「跟随系统 + 手动切换」的最小实现：首屏跟随系统偏好，用户手动点击后记住选择并落到 `localStorage`。
-
-```ts
-const STORAGE_KEY = 'ccui-theme'
-
-function applyDark(isDark: boolean) {
-  document.documentElement.classList.toggle('dark', isDark)
-}
-
-// 1. 初始化：优先读取用户已保存的选择，否则跟随系统
-const media = window.matchMedia('(prefers-color-scheme: dark)')
-const saved = localStorage.getItem(STORAGE_KEY) // 'dark' | 'light' | null
-applyDark(saved ? saved === 'dark' : media.matches)
-
-// 2. 手动切换：写入存储并即时应用
-function setTheme(isDark: boolean) {
-  localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light')
-  applyDark(isDark)
-}
-
-// 3. 未手动指定时，继续跟随系统变化
-media.addEventListener('change', (e) => {
-  if (!localStorage.getItem(STORAGE_KEY)) applyDark(e.matches)
-})
-```
-
-把 `setTheme(true / false)` 接到你的开关按钮即可。Vue 项目里也可以直接用 `useDark` / `useToggle`（来自 VueUse）托管同样的逻辑，行为一致。
-
-## 局部 / 子树方案
-
-只想让页面的某一块走深色（例如预览面板、对比区域），无需触碰根元素，用 `c-config-provider` 的 `theme.algorithm` 即可。设为 `'dark'` 时，ConfigProvider 会在其包裹层挂上 `.dark` 类，从而只让这棵子树切换深色。
+在应用根部用 `cc-config-provider` 包住页面。下例的外层使用石墨暗色。内层可以独立切换陶土亮色、暗色或跟随系统。系统设置改变时，跟随系统的区域会自动更新。
 
 :::demo
 
 ```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const mode = ref<'light' | 'dark' | 'system'>('system')
+</script>
+
 <template>
-  <c-config-provider :theme="{ algorithm: 'dark' }">
-    <c-card title="子树深色" style="width: 320px">
-      <c-space>
-        <c-button type="primary">主按钮</c-button>
-        <c-button>默认按钮</c-button>
-      </c-space>
-    </c-card>
-  </c-config-provider>
+  <cc-config-provider :theme="{ mode: 'dark' }">
+    <div style="padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
+      <cc-button type="primary">石墨暗色</cc-button>
+      <cc-config-provider :theme="{ palette: 'clay', mode }">
+        <div style="margin-top: 12px; padding: 16px; background: var(--ccui-bg); color: var(--ccui-text)">
+          <cc-select
+            v-model="mode"
+            aria-label="陶土明暗模式"
+            style="width: 136px; margin-inline-end: 8px"
+            :options="[
+              { value: 'light', label: '亮色' },
+              { value: 'dark', label: '暗色' },
+              { value: 'system', label: '跟随系统' },
+            ]"
+          />
+          <cc-button type="primary">陶土</cc-button>
+        </div>
+      </cc-config-provider>
+    </div>
+  </cc-config-provider>
 </template>
 ```
 
 :::
 
-`algorithm` 与 `token` 可以同时使用：先由 `algorithm: 'dark'` 给出整套深色基线，再用 `token` 覆盖个别值。
+## 常用变量
 
-## token 体系简介
+| 变量                | 石墨亮  | 石墨暗  | 陶土亮  | 陶土暗  |
+| ------------------- | ------- | ------- | ------- | ------- |
+| `--ccui-primary`    | #212225 | #e7e8ea | #954628 | #e6a17c |
+| `--ccui-on-primary` | #ffffff | #19191c | #ffffff | #291b15 |
+| `--ccui-text`       | #202124 | #eceef0 | #312b27 | #f1ede6 |
+| `--ccui-bg`         | #fcfcfc | #18191b | #fcfaf6 | #201e1c |
+| `--ccui-input`      | #ffffff | #212225 | #fffefa | #292623 |
 
-ccui 的设计变量统一以 `--ccui-` 开头，覆盖颜色、圆角、字号、间距、动效、层级等。组件样式只读这些变量，所以你既可以直接在 CSS 里覆盖变量，也可以通过 `c-config-provider` 的 `theme.token` 用 camelCase 形式传入（如 `colorPrimary`、`borderRadius`），ConfigProvider 会自动映射成对应的 `--ccui-*` 变量并下传给子组件。
-
-### 关键色 light / dark 对照
-
-下表节选几个最常用的 token，列出浅色与深色两套取值，方便对照理解变量在两种模式下的差异：
-
-| token（camelCase） | CSS 变量                    | Light             | Dark                    |
-| ------------------ | --------------------------- | ----------------- | ----------------------- |
-| colorPrimary       | `--ccui-color-primary`      | `#1677ff`         | `#1668dc`               |
-| colorSuccess       | `--ccui-color-success`      | `#52c41a`         | `#49aa19`               |
-| colorWarning       | `--ccui-color-warning`      | `#faad14`         | `#d89614`               |
-| colorError         | `--ccui-color-error`        | `#ff4d4f`         | `#dc4446`               |
-| colorText          | `--ccui-color-text`         | `rgba(0,0,0,.88)` | `rgba(255,255,255,.85)` |
-| colorBgContainer   | `--ccui-color-bg-container` | `#ffffff`         | `#141414`               |
-| colorBgBase        | `--ccui-color-bg-base`      | `#ffffff`         | `#000000`               |
-| colorBorder        | `--ccui-color-border`       | `#d9d9d9`         | `#424242`               |
-| borderRadius       | `--ccui-border-radius`      | `6px`             | `6px`                   |
+通过 `theme.token` 调整主色时也可指定 `onPrimary`，保证按钮文字清晰。兼容旧的 `colorPrimary`、`algorithm: 'dark'`、`algorithm: 'compact'` 和根元素的 `.dark` 类。推荐在 [CcConfigProvider](../config-provider/) 中设置模式，让传送到页面主体的自定义浮层也能读取生效的配置。
 
 ### 自定义 token 覆盖品牌色
 
@@ -99,25 +61,27 @@ ccui 的设计变量统一以 `--ccui-` 开头，覆盖颜色、圆角、字号�
 
 ```vue
 <template>
-  <c-config-provider :theme="{ token: { colorPrimary: color, borderRadius: radius } }">
-    <c-space>
-      <c-button type="primary">主按钮</c-button>
-      <c-button type="primary" danger>危险按钮</c-button>
-      <c-switch :default-checked="true" />
-    </c-space>
-  </c-config-provider>
+  <cc-config-provider :theme="{ token: { primary: color, radiusControl: radius + 'px' } }">
+    <cc-space>
+      <cc-button type="primary">主按钮</cc-button>
+      <cc-button type="primary" danger>危险按钮</cc-button>
+      <cc-switch :default-checked="true" />
+    </cc-space>
+  </cc-config-provider>
 
   <div style="margin-top: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
-    <c-button
+    <cc-button
       v-for="c in colors"
       :key="c"
       :style="{ background: c, color: 'var(--ccui-color-text-light-solid)', border: 'none' }"
       @click="color = c"
     >
       {{ c }}
-    </c-button>
+    </cc-button>
+    <label style="display: inline-flex; align-items:center; gap:8px">主色<input type="color" v-model="color" /></label>
     <span style="margin-inline-start: 8px">圆角</span>
-    <c-input-number v-model:value="radius" :min="0" :max="20" style="width: 96px" />
+    <cc-input-number v-model="radius" :min="0" :max="20" style="width: 96px" />
+    <cc-button @click="resetTheme">重置主题</cc-button>
   </div>
 </template>
 
@@ -127,15 +91,13 @@ import { ref } from 'vue'
 const colors = ['#1677ff', '#52c41a', '#722ed1', '#fa541c']
 const color = ref('#1677ff')
 const radius = ref(6)
+function resetTheme() {
+  color.value = colors[0]
+  radius.value = 6
+}
 </script>
 ```
 
 :::
 
-`theme.token` 接收的字段与上表的 camelCase 名一一对应，`colorPrimary` / `borderRadius` / `colorError` 等都可以一起传。需要更细的派生色（hover / active / 边框 / 浅底）时，直接覆盖对应的 `--ccui-color-primary-hover` 等 CSS 变量即可。
-
-## 三种方案怎么选
-
-- 整站统一深色：在根元素切 `.dark` 类（**主推**），配合全局引入的 `darkTheme.css`。
-- 仅局部子树深色：用 `c-config-provider` 的 `theme.algorithm: 'dark'` 包裹。
-- 定制品牌色 / 圆角：用 `c-config-provider` 的 `theme.token`，或直接覆盖 `--ccui-*` 变量。
+`theme.token` 接收的字段使用 camelCase，`primary` / `radiusControl` / `colorError` 等都可以一起传。需要更细的派生色（hover / active / 边框 / 浅底）时，直接覆盖对应的 `--ccui-color-primary-hover` 等 CSS 变量即可。

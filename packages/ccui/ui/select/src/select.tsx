@@ -1,3 +1,10 @@
+import { selectZhCN } from '../../locale/zh-CN'
+import { suggestionWidth } from '../../shared/hooks/suggestion-width'
+import { CONFIG_INJECT_KEY, type EffectiveConfig } from '../../config-provider/src/config-provider-types'
+import { Check } from '@vaebe/ccui-icons/icons/check'
+import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
+import { CloseCircle } from '@vaebe/ccui-icons/icons/close-circle'
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { ResolvedSelectOption, SelectProps } from './select-types'
@@ -5,6 +12,7 @@ import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/vue'
 import {
   computed,
   defineComponent,
+  mergeProps,
   getCurrentInstance,
   h,
   inject,
@@ -48,11 +56,15 @@ function labelAsString(value: unknown): string {
 }
 
 export default defineComponent({
-  name: 'CSelect',
+  name: 'CcSelect',
   props: selectProps,
   emits: ['update:modelValue', 'change', 'search', 'visible-change', 'clear', 'focus', 'blur'],
   setup(props: SelectProps, { emit, slots }) {
     const ns = useNamespace('select')
+    const cfg = inject<Pick<EffectiveConfig, 'scopeAttrs' | 'locale'>>(CONFIG_INJECT_KEY, {
+      scopeAttrs: {},
+      locale: undefined,
+    })
     const instance = getCurrentInstance()
     uniqueIdCounter += 1
     const uid = `${instance?.uid ?? uniqueIdCounter}-${uniqueIdCounter}`
@@ -111,7 +123,7 @@ export default defineComponent({
       placement: placement as never,
       open,
       whileElementsMounted: autoUpdate,
-      middleware: [offset(4), flip(), shift({ padding: 8 })],
+      middleware: [offset(4), flip(), shift({ padding: 8 }), suggestionWidth()],
       strategy: computed(() => (teleported.value ? 'fixed' : 'absolute')) as never,
     })
 
@@ -140,7 +152,7 @@ export default defineComponent({
     })
 
     const setOpen = (value: boolean) => {
-      if (props.disabled || open.value === value) {
+      if ((value && props.disabled) || open.value === value) {
         return
       }
       open.value = value
@@ -161,6 +173,12 @@ export default defineComponent({
       }
     }
 
+    watch(
+      () => props.disabled,
+      (disabled) => {
+        if (disabled) setOpen(false)
+      },
+    )
     const onDocumentClick = (event: MouseEvent) => {
       const target = event.target as Node
       if (rootRef.value?.contains(target)) return
@@ -300,7 +318,7 @@ export default defineComponent({
 
     const onRemoveTag = (value: ResolvedSelectOption['value'], event: MouseEvent) => {
       event.stopPropagation()
-      removeValue(value)
+      if (!props.disabled) removeValue(value)
     }
 
     const tryCreateTag = () => {
@@ -315,7 +333,9 @@ export default defineComponent({
     }
 
     const onKeydown = (event: KeyboardEvent) => {
-      if (props.disabled) {
+      if (props.disabled || event.isComposing || event.target instanceof HTMLButtonElement) return
+      if (event.key === 'Tab') {
+        setOpen(false)
         return
       }
       if (event.key === 'Escape') {
@@ -323,6 +343,7 @@ export default defineComponent({
         return
       }
       if (event.key === 'Enter') {
+        event.preventDefault()
         if (!open.value) {
           setOpen(true)
           return
@@ -377,14 +398,13 @@ export default defineComponent({
     const renderSearchInput = (placeholder: string) =>
       h('input', {
         ref: inputRef,
-        class: ns.e('search'),
+        class: [ns.e('search'), props.ui?.input],
         value: searchText.value,
         placeholder,
         disabled: props.disabled,
         'aria-autocomplete': 'list',
         'aria-controls': listboxId,
         onInput: onSearchInput,
-        onKeydown,
       })
 
     const renderSingleSelection = () => {
@@ -407,7 +427,7 @@ export default defineComponent({
     }
 
     const onTagDragStart = (event: DragEvent, option: ResolvedSelectOption) => {
-      if (!props.tagsDraggable || option.disabled) {
+      if (props.disabled || !props.tagsDraggable || option.disabled) {
         event.preventDefault()
         return
       }
@@ -416,13 +436,13 @@ export default defineComponent({
     }
 
     const onTagDragOver = (event: DragEvent, option: ResolvedSelectOption) => {
-      if (!props.tagsDraggable || draggingTagValue.value === null) return
+      if (props.disabled || !props.tagsDraggable || draggingTagValue.value === null) return
       event.preventDefault()
       dragOverTagValue.value = option.value
     }
 
     const onTagDrop = (event: DragEvent, option: ResolvedSelectOption) => {
-      if (!props.tagsDraggable || draggingTagValue.value === null) return
+      if (props.disabled || !props.tagsDraggable || draggingTagValue.value === null) return
       event.preventDefault()
       const fromValue = draggingTagValue.value
       if (fromValue !== option.value) {
@@ -450,12 +470,12 @@ export default defineComponent({
         {
           class: [
             ns.e('tag'),
-            props.tagsDraggable && ns.em('tag', 'draggable'),
+            !props.disabled && props.tagsDraggable && ns.em('tag', 'draggable'),
             dragOverTagValue.value === option.value && ns.em('tag', 'drop-over'),
             draggingTagValue.value === option.value && ns.em('tag', 'dragging'),
           ],
           key: option.value,
-          draggable: props.tagsDraggable && !option.disabled ? true : undefined,
+          draggable: !props.disabled && props.tagsDraggable && !option.disabled ? true : undefined,
           onDragstart: (event: DragEvent) => onTagDragStart(event, option),
           onDragover: (event: DragEvent) => onTagDragOver(event, option),
           // 拖出当前 tag 时仅清除自身的 drop-over 标记，避免残留高亮；
@@ -468,16 +488,18 @@ export default defineComponent({
         },
         [
           h('span', { class: ns.e('tag-label') }, tagLabel as never),
-          h(
-            'span',
-            {
-              class: ns.e('tag-close'),
-              onClick: (event: MouseEvent) => onRemoveTag(option.value, event),
-            },
-            slots.removeIcon
-              ? slots.removeIcon()
-              : (renderIconNode(props.removeIcon) ?? renderIconNode('mdi:close') ?? undefined),
-          ),
+          props.disabled
+            ? null
+            : h(
+                'button',
+                {
+                  type: 'button',
+                  'aria-label': cfg.locale?.Select?.removeLabel || selectZhCN.removeLabel,
+                  class: ns.e('tag-close'),
+                  onClick: (event: MouseEvent) => onRemoveTag(option.value, event),
+                },
+                slots.removeIcon ? slots.removeIcon() : (renderIconNode(props.removeIcon) ?? h(Close)),
+              ),
         ],
       )
     }
@@ -508,7 +530,7 @@ export default defineComponent({
         : (option.label as VNode | string)
       const optionContent = slots.option
         ? slots.option({ option, selected })
-        : [h('span', null, labelContent as never), selected ? h('span', { class: ns.e('check') }, '*') : null]
+        : [h('span', null, labelContent as never), selected ? h('span', { class: ns.e('check') }, [h(Check)]) : null]
 
       return h(
         'li',
@@ -517,6 +539,7 @@ export default defineComponent({
           id: optionId(index),
           class: [
             ns.e('option'),
+            props.ui?.option,
             index === activeIndex.value && ns.em('option', 'active'),
             selected && ns.em('option', 'selected'),
             option.disabled && ns.em('option', 'disabled'),
@@ -582,7 +605,11 @@ export default defineComponent({
           left: 0,
           right: 0,
           top: `${top}px`,
-          height: `${props.virtualItemHeight}px`,
+          // Absolute rows bypass grid gaps. Reserve the gap within the fixed scroll step.
+          height:
+            props.unstyled || data.type === 'group'
+              ? `${props.virtualItemHeight}px`
+              : `calc(${props.virtualItemHeight}px - var(--ccui-space-4, 4px))`,
         }
         if (data.type === 'group' && data.group) {
           const indent = data.group.depth * 12
@@ -649,22 +676,20 @@ export default defineComponent({
     const buildPopup = (): VNode => {
       const popupCls = [ns.e('dropdown'), props.popupClassName, props.classNames?.popup].filter(Boolean)
       const popupStyle = [floatingStyles.value, props.styles?.popup] as any
+      const popupAttrs = mergeProps(teleported.value ? cfg.scopeAttrs : {}, {
+        ref: popupRef,
+        class: [popupCls, props.ui?.popup],
+        style: popupStyle,
+        'data-unstyled': props.unstyled || undefined,
+      })
       if (props.loading) {
-        return h(
-          'div',
-          { ref: popupRef, class: popupCls, style: popupStyle },
-          h('div', { class: ns.e('loading') }, props.loadingText),
-        )
+        return h('div', popupAttrs, h('div', { class: ns.e('loading') }, props.loadingText))
       }
       if (visibleOptions.value.length === 0) {
         const emptyContent = slots.empty ? slots.empty() : props.noDataText
-        return h(
-          'div',
-          { ref: popupRef, class: popupCls, style: popupStyle },
-          h('div', { class: ns.e('empty') }, emptyContent as never),
-        )
+        return h('div', popupAttrs, h('div', { class: ns.e('empty') }, emptyContent as never))
       }
-      return h('div', { ref: popupRef, class: popupCls, style: popupStyle }, renderListContent())
+      return h('div', popupAttrs, renderListContent())
     }
 
     const renderDropdown = () => {
@@ -690,7 +715,8 @@ export default defineComponent({
         'div',
         {
           ref: rootRef,
-          class: [cls.value, props.classNames?.root],
+          class: [cls.value, props.ui?.root, props.classNames?.root],
+          'data-unstyled': props.unstyled || undefined,
           style: props.styles?.root,
           tabindex: props.disabled ? undefined : 0,
           role: 'combobox',
@@ -714,18 +740,19 @@ export default defineComponent({
             ),
             props.clearable && hasValue.value && !props.disabled
               ? h(
-                  'span',
-                  { class: ns.e('clear'), onClick: onClear },
-                  slots.clearIcon
-                    ? slots.clearIcon()
-                    : (renderIconNode(props.clearIcon) ?? renderIconNode('mdi:close-circle') ?? undefined),
+                  'button',
+                  {
+                    type: 'button',
+                    'aria-label': cfg.locale?.Select?.clearLabel || selectZhCN.clearLabel,
+                    class: ns.e('clear'),
+                    onClick: onClear,
+                  },
+                  slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(CloseCircle)),
                 )
               : h(
                   'span',
                   { class: ns.e('arrow') },
-                  slots.suffixIcon
-                    ? slots.suffixIcon()
-                    : (renderIconNode(props.suffixIcon) ?? renderIconNode('mdi:chevron-down') ?? undefined),
+                  slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? h(ChevronDown)),
                 ),
           ]),
           slots.suffix ? h('span', { class: ns.e('suffix') }, slots.suffix()) : null,

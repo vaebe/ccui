@@ -1,8 +1,9 @@
 import type { Component, ExtractPropTypes, PropType } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 // Timeline 主组件的 props
 export const timelineProps = {
-  // 暂时没有特殊的 props，主要通过插槽传递 TimelineItem
+  ...uiProps(),
 } as const
 
 export type TimelineProps = ExtractPropTypes<typeof timelineProps>
@@ -11,6 +12,7 @@ export type TimelineItemType = 'primary' | 'success' | 'warning' | 'danger' | 'i
 
 // TimelineItem 组件的 props
 export const timelineItemProps = {
+  ...uiProps<'tail' | 'node' | 'dot' | 'icon' | 'timestamp' | 'wrapper' | 'content'>(),
   /**
    * 时间戳内容
    */

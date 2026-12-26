@@ -1,3 +1,4 @@
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-notification {
@@ -52,38 +53,47 @@
 
   // L-3.5 stack 模式：视觉堆叠
   &--stack {
-    .#{$cls-prefix}-notification__item {
+    .#{$cls-prefix}-notification__item:where(:not([data-unstyled])) {
       margin-bottom: 0;
+
       transition: transform $ccui-motion-duration-mid;
     }
 
-    .#{$cls-prefix}-notification__item:not(:first-child) {
+    .#{$cls-prefix}-notification__item:where(:not([data-unstyled])):not(:first-child) {
       margin-top: -48px;
       transform: scale(0.96);
       opacity: 0.85;
     }
 
-    .#{$cls-prefix}-notification__item:nth-child(n + 3) {
+    .#{$cls-prefix}-notification__item:where(:not([data-unstyled])):nth-child(n + 3) {
       transform: scale(0.92);
       opacity: 0.7;
     }
   }
 
   &__item {
+    max-width: calc(100vw - 32px);
     width: 100%;
     margin-bottom: 16px;
     pointer-events: auto;
   }
 
   &__inner {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
     position: relative;
     display: flex;
     align-items: flex-start;
-    padding: 16px 24px;
-    background-color: $ccui-color-bg-elevated;
-    border-radius: $ccui-border-radius;
+    padding: 16px;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      background-color: $ccui-color-bg-elevated;
+      border-radius: $ccui-border-radius;
+    }
     // 弹层阴影统一走 token，与 dropdown/select/menu 等浮层族对齐，深色模式下自动加深
-    box-shadow: $ccui-box-shadow-secondary;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      box-shadow: $ccui-box-shadow-secondary;
+    }
   }
 
   &__icon {
@@ -94,26 +104,35 @@
     width: 22px;
     height: 22px;
     margin-inline-end: 12px;
-    border-radius: 50%;
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1;
+
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+    }
 
     &--info {
-      background: $ccui-color-primary;
+      :where(.ccui-notification__item:not([data-unstyled])) & {
+        color: $ccui-color-primary;
+      }
     }
 
     &--success {
-      background: $ccui-color-success;
+      :where(.ccui-notification__item:not([data-unstyled])) & {
+        color: $ccui-color-success;
+      }
     }
 
     &--warning {
-      background: $ccui-color-warning;
+      :where(.ccui-notification__item:not([data-unstyled])) & {
+        color: $ccui-color-warning;
+      }
     }
 
     &--error {
-      background: $ccui-color-error;
+      :where(.ccui-notification__item:not([data-unstyled])) & {
+        color: $ccui-color-error;
+      }
     }
   }
 
@@ -124,34 +143,48 @@
 
   &__title {
     margin-bottom: 4px;
-    color: $ccui-color-text;
-    font-size: $ccui-font-size-lg;
-    font-weight: 500;
-    line-height: $ccui-line-height-lg;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      color: $ccui-color-text;
+      font-size: $ccui-font-size-lg;
+      font-weight: 500;
+      line-height: $ccui-line-height-lg;
+    }
   }
 
   &__desc {
-    color: $ccui-color-text-secondary;
-    font-size: $ccui-font-size;
-    line-height: $ccui-line-height-base;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      font-size: $ccui-font-size;
+      line-height: $ccui-line-height-base;
+    }
     word-wrap: break-word;
   }
 
   &__close {
-    position: absolute;
-    top: 12px;
-    inset-inline-end: 12px;
+    @include control.reset-button;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    margin-inline-start: 8px;
     padding: 0;
-    color: $ccui-color-text-secondary;
-    background: transparent;
-    border: 0;
-    font-size: 16px;
-    line-height: 1;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      color: $ccui-color-text-secondary;
+      background: transparent;
+      border: 0;
+      font-size: 16px;
+      line-height: 1;
+    }
     cursor: pointer;
-    transition: color $ccui-motion-duration-mid;
+    :where(.ccui-notification__item:not([data-unstyled])) & {
+      transition: color $ccui-motion-duration-mid;
+    }
 
     &:hover {
-      color: $ccui-color-text;
+      :where(.ccui-notification__item:not([data-unstyled])) & {
+        color: $ccui-color-text;
+      }
     }
   }
 
@@ -168,8 +201,8 @@
   }
 }
 
-.#{$cls-prefix}-notification-fade-enter-active,
-.#{$cls-prefix}-notification-fade-leave-active {
+.#{$cls-prefix}-notification-fade-enter-active:where(:not([data-unstyled])),
+.#{$cls-prefix}-notification-fade-leave-active:where(:not([data-unstyled])) {
   transition:
     opacity $ccui-motion-duration-mid,
     transform $ccui-motion-duration-mid,
@@ -177,8 +210,8 @@
     margin $ccui-motion-duration-mid;
 }
 
-.#{$cls-prefix}-notification-fade-enter-from,
-.#{$cls-prefix}-notification-fade-leave-to {
+.#{$cls-prefix}-notification-fade-enter-from:where(:not([data-unstyled])),
+.#{$cls-prefix}-notification-fade-leave-to:where(:not([data-unstyled])) {
   opacity: 0;
   transform: translateX(100%);
 }

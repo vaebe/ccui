@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type TooltipPlacement =
@@ -33,6 +34,8 @@ export interface TooltipAlign {
 export type TooltipGetPopupContainer = (trigger: HTMLElement | null) => HTMLElement | null
 
 export const tooltipProps = {
+  ...uiProps<'trigger' | 'popper' | 'arrow' | 'content'>(),
+  teleported: { type: Boolean, default: true },
   // ── 内容 ───────────────────────────────────────────────
   /**
    * tooltip 内容。也可用同名 `content` slot 传入富文本。
@@ -133,7 +136,7 @@ export const tooltipProps = {
     default: false,
   },
   /**
-   * 每次隐藏后销毁浮层 DOM。默认 false 时浮层 DOM 保留以备复用。
+   * 每次隐藏后销毁浮层 DOM。当前关闭总会移除节点。
    */
   destroyTooltipOnHide: {
     type: Boolean,

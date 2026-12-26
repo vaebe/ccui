@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { defineComponent, h, nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Menu } from '../index'
+import { CcMenu } from '../index'
 import type { MenuInfo, MenuItem, MenuKey, MenuOpenInfo, MenuProps } from '../index'
 
 const ns = useNamespace('menu', true)
@@ -29,21 +29,21 @@ describe('menu', () => {
   })
 
   it('renders top-level items', () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
     expect(wrapper.findAll(ns.e('item')).length).toBe(2)
     expect(wrapper.findAll(ns.e('submenu')).length).toBe(1)
     expect(wrapper.findAll(ns.e('divider')).length).toBe(1)
   })
 
   it('selects item on click', async () => {
-    const wrapper = mount(Menu, { props: { items, selectedKeys: [] } })
+    const wrapper = mount(CcMenu, { props: { items, selectedKeys: [] } })
     await wrapper.findAll(ns.e('item'))[0].trigger('click')
     expect(wrapper.emitted('select')?.[0][0]).toMatchObject({ key: '1', keyPath: ['1'], selectedKeys: ['1'] })
     expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([['1']])
   })
 
   it('toggles submenu on title click', async () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
     await wrapper.find(ns.e('submenu-title')).trigger('click')
     expect(wrapper.emitted('open-change')?.[0][0]).toEqual(['2'])
     expect(wrapper.emitted('open-change')?.[0][1]).toMatchObject({ key: '2', open: true, openKeys: ['2'] })
@@ -51,7 +51,7 @@ describe('menu', () => {
 
   it('invokes a normalized open-change listener exactly once', async () => {
     const onOpenChange = vi.fn()
-    const wrapper = mount(Menu, { props: { items, onOpenChange } })
+    const wrapper = mount(CcMenu, { props: { items, onOpenChange } })
 
     await wrapper.find(ns.e('submenu-title')).trigger('click')
 
@@ -60,13 +60,13 @@ describe('menu', () => {
   })
 
   it('renders submenu children when open', async () => {
-    const wrapper = mount(Menu, { props: { items, openKeys: ['2'] } })
+    const wrapper = mount(CcMenu, { props: { items, openKeys: ['2'] } })
     expect(wrapper.find(ns.e('sub')).exists()).toBe(true)
     expect(wrapper.findAll(ns.em('item', 'disabled')).length).toBe(1)
   })
 
   it('does not select on disabled item', async () => {
-    const wrapper = mount(Menu, { props: { items, openKeys: ['2'] } })
+    const wrapper = mount(CcMenu, { props: { items, openKeys: ['2'] } })
     const disabled = wrapper.find(ns.em('item', 'disabled'))
     await disabled.trigger('click')
     expect(wrapper.emitted('update:selectedKeys')).toBeUndefined()
@@ -77,7 +77,7 @@ describe('menu', () => {
     document.body.append(host)
     const delegatedClick = vi.fn()
     host.addEventListener('click', delegatedClick)
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       attachTo: host,
       props: {
         items: [{ key: 'disabled-link', disabled: true, label: h('a', { href: '/admin' }, 'Admin') }],
@@ -111,7 +111,7 @@ describe('menu', () => {
         children: [{ key: 'submenu-child', label: 'Submenu child' }],
       },
     ]
-    const wrapper = mount(Menu, { props: { items: disabledTree, defaultOpenKeys: ['submenu'] } })
+    const wrapper = mount(CcMenu, { props: { items: disabledTree, defaultOpenKeys: ['submenu'] } })
 
     const groupChild = wrapper.find('[data-menu-key="group-child"]')
     const submenuChild = wrapper.find('[data-menu-key="submenu-child"]')
@@ -131,13 +131,13 @@ describe('menu', () => {
   })
 
   it('supports default selected and open keys', () => {
-    const wrapper = mount(Menu, { props: { items, defaultSelectedKeys: ['3'], defaultOpenKeys: ['2'] } })
+    const wrapper = mount(CcMenu, { props: { items, defaultSelectedKeys: ['3'], defaultOpenKeys: ['2'] } })
     expect(wrapper.findAll(ns.em('item', 'selected')).length).toBe(1)
     expect(wrapper.find(ns.e('sub')).exists()).toBe(true)
   })
 
   it('supports multiple select and deselect', async () => {
-    const wrapper = mount(Menu, { props: { items, multiple: true, defaultSelectedKeys: ['1'] } })
+    const wrapper = mount(CcMenu, { props: { items, multiple: true, defaultSelectedKeys: ['1'] } })
 
     await wrapper.findAll(ns.e('item'))[1].trigger('click')
     expect(wrapper.emitted('update:selectedKeys')?.[0]).toEqual([['1', '3']])
@@ -149,7 +149,7 @@ describe('menu', () => {
   })
 
   it('emits click without selecting when selectable is false', async () => {
-    const wrapper = mount(Menu, { props: { items, selectable: false } })
+    const wrapper = mount(CcMenu, { props: { items, selectable: false } })
 
     await wrapper.findAll(ns.e('item'))[0].trigger('click')
     expect(wrapper.emitted('click')?.[0][0]).toMatchObject({ key: '1' })
@@ -158,7 +158,7 @@ describe('menu', () => {
   })
 
   it('renders group danger and extra items', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: {
         items: [
           {
@@ -180,21 +180,21 @@ describe('menu', () => {
   })
 
   it('supports hover submenu trigger', async () => {
-    const wrapper = mount(Menu, { props: { items, triggerSubMenuAction: 'hover' } })
+    const wrapper = mount(CcMenu, { props: { items, triggerSubMenuAction: 'hover' } })
 
     await wrapper.find(ns.e('submenu')).trigger('mouseenter')
     expect(wrapper.emitted('open-change')?.[0][0]).toEqual(['2'])
   })
 
   it('supports keyboard selection', async () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'Enter' })
     expect(wrapper.emitted('select')?.[0][0]).toMatchObject({ key: '1' })
   })
 
   it('uses roving tabindex and supports Home/End while skipping disabled items', async () => {
-    const wrapper = mount(Menu, { props: { items, defaultOpenKeys: ['2'] } })
+    const wrapper = mount(CcMenu, { props: { items, defaultOpenKeys: ['2'] } })
     const focusableItems = () => wrapper.findAll('[data-menu-key][tabindex="0"]')
 
     expect(wrapper.find(ns.b()).attributes('tabindex')).toBeUndefined()
@@ -211,7 +211,7 @@ describe('menu', () => {
   })
 
   it('Escape closes the nearest open submenu and returns roving focus to its title', async () => {
-    const wrapper = mount(Menu, { props: { items, defaultOpenKeys: ['2'] } })
+    const wrapper = mount(CcMenu, { props: { items, defaultOpenKeys: ['2'] } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowRight' })
@@ -227,7 +227,7 @@ describe('menu', () => {
   })
 
   it('horizontal arrows stay in menubar roots and ArrowDown enters submenu', async () => {
-    const wrapper = mount(Menu, { props: { items, mode: 'horizontal' } })
+    const wrapper = mount(CcMenu, { props: { items, mode: 'horizontal' } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowRight' })
     await nextTick()
@@ -257,7 +257,7 @@ describe('menu', () => {
       },
       { key: 'b', label: 'B', children: [{ key: 'b-1', label: 'B1' }] },
     ]
-    const wrapper = mount(Menu, { props: { items: popupItems, mode: 'horizontal', defaultOpenKeys: ['a'] } })
+    const wrapper = mount(CcMenu, { props: { items: popupItems, mode: 'horizontal', defaultOpenKeys: ['a'] } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await nextTick()
@@ -291,12 +291,12 @@ describe('menu', () => {
       },
       { key: 'after', label: 'After' },
     ]
-    const inline = mount(Menu, { props: { items: nestedItems, mode: 'inline', defaultOpenKeys: ['sub'] } })
+    const inline = mount(CcMenu, { props: { items: nestedItems, mode: 'inline', defaultOpenKeys: ['sub'] } })
     await inline.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await inline.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     expect(inline.find('[data-menu-key="child-1"]').attributes('tabindex')).toBe('0')
 
-    const popup = mount(Menu, { props: { items: nestedItems, mode: 'vertical', defaultOpenKeys: ['sub'] } })
+    const popup = mount(CcMenu, { props: { items: nestedItems, mode: 'vertical', defaultOpenKeys: ['sub'] } })
     await popup.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await popup.find(ns.b()).trigger('keydown', { key: 'ArrowRight' })
     await popup.find('[data-menu-key="child-1"]').trigger('keydown', { key: 'ArrowUp' })
@@ -315,7 +315,7 @@ describe('menu', () => {
         ],
       },
     ]
-    const accepted = mount(Menu, {
+    const accepted = mount(CcMenu, {
       attachTo: document.body,
       props: { items: controlledItems, mode: 'horizontal', openKeys: ['a'] },
     })
@@ -332,7 +332,7 @@ describe('menu', () => {
     await nextTick()
     expect(accepted.find('[data-menu-key="b-1"]').attributes('tabindex')).toBe('0')
 
-    const rejected = mount(Menu, {
+    const rejected = mount(CcMenu, {
       attachTo: document.body,
       props: { items: controlledItems, mode: 'horizontal', openKeys: ['a'] },
     })
@@ -354,7 +354,7 @@ describe('menu', () => {
       { key: 'a', label: 'A', children: [{ key: 'a-1', label: 'A1' }] },
       { key: 'b', label: 'B', children: [{ key: 'b-1', label: 'B1' }] },
     ]
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       attachTo: document.body,
       props: { items: controlledItems, mode: 'horizontal', openKeys: ['a'] },
     })
@@ -384,19 +384,19 @@ describe('menu', () => {
         ],
       },
     ]
-    const down = mount(Menu, { props: { items: titleItems, mode: 'horizontal' } })
+    const down = mount(CcMenu, { props: { items: titleItems, mode: 'horizontal' } })
     await down.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await nextTick()
     expect(down.find('[data-menu-key="first"]').attributes('tabindex')).toBe('0')
 
-    const up = mount(Menu, { props: { items: titleItems, mode: 'horizontal' } })
+    const up = mount(CcMenu, { props: { items: titleItems, mode: 'horizontal' } })
     await up.find(ns.b()).trigger('keydown', { key: 'ArrowUp' })
     await nextTick()
     expect(up.find('[data-menu-key="last"]').attributes('tabindex')).toBe('0')
   })
 
   it('applies mode theme collapsed disabled and multiple modifiers', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: {
         items,
         mode: 'horizontal',
@@ -417,7 +417,7 @@ describe('menu', () => {
   })
 
   it('does not select or open when menu is disabled', async () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, disabled: true },
     })
 
@@ -429,7 +429,7 @@ describe('menu', () => {
   })
 
   it('updates selected and open states from v-model prop changes', async () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, selectedKeys: [], openKeys: [] },
     })
 
@@ -443,7 +443,7 @@ describe('menu', () => {
   })
 
   it('controlled selectedKeys/openKeys only emit requests until parent props update', async () => {
-    const wrapper = mount(Menu, { props: { items, selectedKeys: [], openKeys: [] } })
+    const wrapper = mount(CcMenu, { props: { items, selectedKeys: [], openKeys: [] } })
 
     await wrapper.findAll(ns.e('item'))[0].trigger('click')
     await wrapper.find(ns.e('submenu-title')).trigger('click')
@@ -459,7 +459,7 @@ describe('menu', () => {
   })
 
   it('dynamic items removal moves the roving tab stop to the next available item', async () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
     await wrapper.find(ns.b()).trigger('keydown', { key: 'End' })
     expect(wrapper.find('[data-menu-key="3"]').attributes('tabindex')).toBe('0')
 
@@ -476,7 +476,7 @@ describe('menu', () => {
       { key: 'b', label: 'B' },
       { key: 'c', label: 'C' },
     ]
-    const wrapper = mount(Menu, { props: { items: dynamicItems } })
+    const wrapper = mount(CcMenu, { props: { items: dynamicItems } })
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     expect(wrapper.find('[data-menu-key="b"]').attributes('tabindex')).toBe('0')
 
@@ -503,7 +503,7 @@ describe('menu', () => {
       { key: 'b', label: 'B' },
       { key: 'c', label: 'C' },
     ]
-    const wrapper = mount(Menu, { attachTo: host, props: { items: focusItems } })
+    const wrapper = mount(CcMenu, { attachTo: host, props: { items: focusItems } })
     ;(wrapper.find('[data-menu-key="b"]').element as HTMLElement).focus()
     await wrapper.setProps({ items: [focusItems[0], { ...focusItems[1], disabled: true }, focusItems[2]] })
     await nextTick()
@@ -538,7 +538,7 @@ describe('menu', () => {
       { key: 'b', label: 'B' },
       { key: 'c', label: 'C' },
     ]
-    const wrapper = mount(Menu, { attachTo: host, props: { items: focusItems } })
+    const wrapper = mount(CcMenu, { attachTo: host, props: { items: focusItems } })
     ;(wrapper.find('[data-menu-key="b"]').element as HTMLElement).focus()
 
     await wrapper.setProps({ items: [focusItems[0], { ...focusItems[1], disabled: true }, focusItems[2]] })
@@ -560,7 +560,7 @@ describe('menu', () => {
       { key: 'b', label: 'B' },
       { key: 'c', label: 'C' },
     ]
-    const wrapper = mount(Menu, { attachTo: host, props: { items: focusItems } })
+    const wrapper = mount(CcMenu, { attachTo: host, props: { items: focusItems } })
     ;(wrapper.find('[data-menu-key="b"]').element as HTMLElement).focus()
     const replacementFocus = vi.spyOn(wrapper.find('[data-menu-key="c"]').element as HTMLElement, 'focus')
 
@@ -578,7 +578,7 @@ describe('menu', () => {
       { key: 1, label: 'First' },
       { key: '1', label: 'Second' },
     ]
-    const wrapper = mount(Menu, { props: { items: duplicateItems } })
+    const wrapper = mount(CcMenu, { props: { items: duplicateItems } })
 
     expect(warning).toHaveBeenCalledWith(expect.stringContaining('duplicate normalized key "1"'))
     expect(wrapper.findAll('[data-menu-key="1"][tabindex="0"]')).toHaveLength(1)
@@ -601,7 +601,7 @@ describe('menu', () => {
       { key: 'a', label: h(StatefulLabel, { name: 'a' }) },
       { key: 'b', label: h(StatefulLabel, { name: 'b' }) },
     ]
-    const wrapper = mount(Menu, { props: { items: keyedItems } })
+    const wrapper = mount(CcMenu, { props: { items: keyedItems } })
     const aText = wrapper.find('.label-a').text()
     const bText = wrapper.find('.label-b').text()
 
@@ -612,7 +612,7 @@ describe('menu', () => {
   })
 
   it('uses inlineCollapsed over collapsed and hides inline submenu content', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, mode: 'inline', collapsed: false, inlineCollapsed: true, defaultOpenKeys: ['2'] },
     })
 
@@ -621,7 +621,7 @@ describe('menu', () => {
   })
 
   it('force renders hidden submenu content', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, forceSubMenuRender: true },
     })
 
@@ -630,7 +630,7 @@ describe('menu', () => {
   })
 
   it('closes hover submenu on mouse leave in non-inline mode', async () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, mode: 'vertical', triggerSubMenuAction: 'hover', defaultOpenKeys: ['2'] },
     })
 
@@ -641,7 +641,7 @@ describe('menu', () => {
   })
 
   it('keeps hover submenu open on mouse leave in inline mode', async () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items, mode: 'inline', triggerSubMenuAction: 'hover', defaultOpenKeys: ['2'] },
     })
 
@@ -655,7 +655,7 @@ describe('menu', () => {
       { key: 'a', label: 'A', children: [{ key: 'a-1', label: 'A1' }] },
       { key: 'b', label: 'B', children: [{ key: 'b-1', label: 'B1' }] },
     ]
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: { items: accordionItems, accordion: true, defaultOpenKeys: ['a'] },
     })
 
@@ -665,7 +665,7 @@ describe('menu', () => {
   })
 
   it('moves active item with keyboard arrows and selects focused item', async () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
@@ -676,7 +676,7 @@ describe('menu', () => {
   })
 
   it('opens and closes submenu from keyboard arrows', async () => {
-    const wrapper = mount(Menu, { props: { items } })
+    const wrapper = mount(CcMenu, { props: { items } })
 
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowDown' })
     await wrapper.find(ns.b()).trigger('keydown', { key: 'ArrowRight' })
@@ -687,7 +687,7 @@ describe('menu', () => {
   })
 
   it('renders icon title and inline indent style', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       props: {
         mode: 'inline',
         inlineIndent: 32,
@@ -702,7 +702,7 @@ describe('menu', () => {
   })
 
   it('renders default slot when items are empty', () => {
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       slots: { default: '<li class="slot-item">Slot item</li>' },
     })
 
@@ -713,7 +713,7 @@ describe('menu', () => {
   it('slot-only role=menuitem supports roving boundaries and keyboard activation', async () => {
     const firstClick = vi.fn()
     const secondClick = vi.fn()
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       slots: {
         default: () => [
           h('li', { role: 'menuitem', onClick: firstClick }, 'First'),
@@ -742,7 +742,7 @@ describe('menu', () => {
   it('slot-only disabled target never falls back to another item for Enter or Space', async () => {
     const enabledClick = vi.fn()
     const disabledClick = vi.fn()
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       attachTo: document.body,
       slots: {
         default: () => [
@@ -767,12 +767,12 @@ describe('menu', () => {
     const outerClick = vi.fn()
     const innerFirstClick = vi.fn()
     const innerSecondClick = vi.fn()
-    const wrapper = mount(Menu, {
+    const wrapper = mount(CcMenu, {
       slots: {
         default: () => [
           h('li', { role: 'menuitem', class: 'outer-item', onClick: outerClick }, 'Outer'),
           h(
-            Menu,
+            CcMenu,
             {},
             {
               default: () => [
@@ -800,7 +800,7 @@ describe('menu', () => {
   })
 
   it('exposes aria roles for menu submenu and menubar', () => {
-    const verticalWrapper = mount(Menu, { props: { items, defaultOpenKeys: ['2'] } })
+    const verticalWrapper = mount(CcMenu, { props: { items, defaultOpenKeys: ['2'] } })
     expect(verticalWrapper.find(ns.b()).attributes('role')).toBe('menu')
     expect(verticalWrapper.find(ns.b()).attributes('aria-orientation')).toBe('vertical')
 
@@ -812,10 +812,10 @@ describe('menu', () => {
     expect(verticalWrapper.find('[role="menuitemradio"]').attributes('aria-checked')).toBe('false')
     expect(verticalWrapper.find('[aria-selected]').exists()).toBe(false)
 
-    const multipleWrapper = mount(Menu, { props: { items, multiple: true, defaultSelectedKeys: ['1'] } })
+    const multipleWrapper = mount(CcMenu, { props: { items, multiple: true, defaultSelectedKeys: ['1'] } })
     expect(multipleWrapper.find('[role="menuitemcheckbox"]').attributes('aria-checked')).toBe('true')
 
-    const horizontalWrapper = mount(Menu, { props: { items, mode: 'horizontal' } })
+    const horizontalWrapper = mount(CcMenu, { props: { items, mode: 'horizontal' } })
     expect(horizontalWrapper.find(ns.b()).attributes('role')).toBe('menubar')
     expect(horizontalWrapper.find(ns.b()).attributes('aria-orientation')).toBe('horizontal')
   })

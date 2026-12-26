@@ -1,14 +1,15 @@
+import { Warning } from '@vaebe/ccui-icons/icons/warning'
 import type { PopconfirmProps } from './popconfirm-types'
 import { computed, defineComponent, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useConfig } from '../../config-provider/src/config-provider'
-import Popover from '../../popover/src/popover'
+import CcPopover from '../../popover/src/popover'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { activateOverlay, canUseDom } from '../../shared/utils/overlay'
+import { activateOverlay } from '../../shared/utils/overlay'
 import { popconfirmProps } from './popconfirm-types'
 import './popconfirm.scss'
 
 export default defineComponent({
-  name: 'CPopconfirm',
+  name: 'CcPopconfirm',
   props: popconfirmProps,
   emits: ['confirm', 'cancel', 'update:visible'],
   setup(props: PopconfirmProps, { emit, slots }) {
@@ -23,7 +24,6 @@ export default defineComponent({
     const popoverRef = ref<{ hide?: () => void } | null>(null)
     const contentRef = ref<HTMLElement | null>(null)
     const innerVisible = ref(false)
-    let restoreFocusTarget: HTMLElement | null = null
     let releaseOverlay: (() => void) | null = null
 
     const isControlled = computed(() => externalOpen.value !== undefined)
@@ -45,24 +45,10 @@ export default defineComponent({
       }
     }
 
-    const restoreTriggerFocus = () => {
-      const target = restoreFocusTarget
-      restoreFocusTarget = null
-      if (!target || !canUseDom() || !document.body.contains(target)) return
-      try {
-        target.focus({ preventScroll: true })
-      } catch {}
-    }
-
     watch(
       popoverVisible,
       (visible) => {
         if (visible) {
-          if (canUseDom()) {
-            const activeElement = document.activeElement
-            if (activeElement instanceof HTMLElement && activeElement !== document.body)
-              restoreFocusTarget = activeElement
-          }
           void nextTick(() => {
             if (!popoverVisible.value || !contentRef.value) return
             releaseOverlay?.()
@@ -71,7 +57,6 @@ export default defineComponent({
         } else {
           releaseOverlay?.()
           releaseOverlay = null
-          void nextTick(restoreTriggerFocus)
         }
       },
       { immediate: true },
@@ -92,7 +77,7 @@ export default defineComponent({
     }
 
     return () => (
-      <Popover
+      <CcPopover
         ref={popoverRef}
         trigger={props.trigger}
         placement={props.placement}
@@ -100,6 +85,9 @@ export default defineComponent({
         visible={popoverVisible.value}
         width={props.width}
         popperClass={ns.b()}
+        ui={{ root: props.ui?.root, trigger: props.ui?.trigger, popper: props.ui?.popper }}
+        unstyled={props.unstyled}
+        teleported={props.teleported}
         showArrow={true}
         closeOnEsc={false}
         ariaLabel={slots.title ? '确认操作' : props.title || '确认操作'}
@@ -112,29 +100,42 @@ export default defineComponent({
         v-slots={{
           default: () => slots.default?.(),
           content: () => (
-            <div ref={contentRef} class={ns.e('inner')}>
-              <div class={ns.e('header')}>
+            <div ref={contentRef} class={[ns.e('inner'), props.ui?.inner]}>
+              <div class={[ns.e('header'), props.ui?.header]}>
                 {!props.hideIcon && (
-                  <span class={ns.e('icon')} style={props.iconColor ? { color: props.iconColor } : undefined}>
-                    {props.icon ? <i class={props.icon} /> : <span class={ns.e('warning')}>!</span>}
+                  <span
+                    class={[ns.e('icon'), props.ui?.icon]}
+                    style={props.iconColor ? { color: props.iconColor } : undefined}
+                  >
+                    {props.icon ? <i class={props.icon} /> : <Warning size={16} aria-hidden="true" />}
                   </span>
                 )}
-                <div class={ns.e('text')}>
-                  <div class={ns.e('title')}>{slots.title ? slots.title() : props.title}</div>
+                <div class={[ns.e('text'), props.ui?.text]}>
+                  <div class={[ns.e('title'), props.ui?.title]}>{slots.title ? slots.title() : props.title}</div>
                   {(props.description || slots.description) && (
-                    <div class={ns.e('description')}>{slots.description ? slots.description() : props.description}</div>
+                    <div class={[ns.e('description'), props.ui?.description]}>
+                      {slots.description ? slots.description() : props.description}
+                    </div>
                   )}
                 </div>
               </div>
-              <div class={ns.e('actions')}>
+              <div class={[ns.e('actions'), props.ui?.actions]}>
                 {slots.actions ? (
                   slots.actions({ confirm: onConfirm, cancel: onCancel })
                 ) : (
                   <>
-                    <button type="button" class={[ns.e('btn'), ns.em('btn', 'cancel')]} onClick={onCancel}>
+                    <button
+                      type="button"
+                      class={[ns.e('btn'), ns.em('btn', 'cancel'), props.ui?.cancel]}
+                      onClick={onCancel}
+                    >
                       {cancelTextLocal.value}
                     </button>
-                    <button type="button" class={[ns.e('btn'), ns.em('btn', props.confirmType)]} onClick={onConfirm}>
+                    <button
+                      type="button"
+                      class={[ns.e('btn'), ns.em('btn', props.confirmType), props.ui?.confirm]}
+                      onClick={onConfirm}
+                    >
                       {confirmTextLocal.value}
                     </button>
                   </>

@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 
 export type TransferDirection = 'left' | 'right'
@@ -11,6 +12,10 @@ export interface TransferItem {
 }
 
 export interface TransferLocale {
+  prevPage?: string
+  nextPage?: string
+  moveRight?: string
+  moveLeft?: string
   itemUnit?: string
   itemsUnit?: string
   notFoundContent?: string
@@ -20,6 +25,7 @@ export interface TransferLocale {
 export type TransferRender = (item: TransferItem) => unknown
 
 export const transferProps = {
+  ...uiProps<'column' | 'header' | 'search' | 'list' | 'item' | 'operation'>(),
   dataSource: {
     type: Array as PropType<TransferItem[]>,
     default: () => [],
@@ -84,10 +90,3 @@ export const transferProps = {
 } as const
 
 export type TransferProps = ExtractPropTypes<typeof transferProps>
-
-export const DEFAULT_LOCALE: Required<TransferLocale> = {
-  itemUnit: '项',
-  itemsUnit: '项',
-  notFoundContent: '列表为空',
-  searchPlaceholder: '请输入搜索内容',
-}

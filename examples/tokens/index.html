@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" class="ccui-theme">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CCUI · 设计参数</title>
+    <link rel="stylesheet" href="../../packages/theme/v3/tokens.css" />
+    <style>
+      html {
+        background: var(--ccui-bg);
+        color: var(--ccui-text);
+        font:
+          var(--ccui-body-size)/var(--ccui-body-line-height) system-ui,
+          sans-serif;
+      }
+      body {
+        max-width: 960px;
+        margin: auto;
+        padding: var(--ccui-space-24);
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        margin-top: var(--ccui-space-32);
+      }
+      select,
+      output,
+      span {
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+        background: var(--ccui-input);
+        color: inherit;
+        border: 1px solid var(--ccui-border);
+        border-radius: var(--ccui-radius-control);
+        padding: 0 var(--ccui-space-12);
+        height: var(--ccui-height);
+        font-size: var(--ccui-font);
+      }
+      select {
+        margin-inline: var(--ccui-space-8);
+      }
+      select:hover {
+        background: var(--ccui-hover);
+      }
+      select:focus-visible {
+        outline: 2px solid var(--ccui-focus);
+        outline-offset: 2px;
+      }
+      section {
+        display: flex;
+        gap: var(--ccui-space-8);
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--ccui-space-12);
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: var(--ccui-space-8);
+        font-size: var(--ccui-font);
+      }
+      i {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--ccui-border);
+        border-radius: var(--ccui-radius-small);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>设计参数</h1>
+    <label
+      >配色<select name="palette">
+        <option value="graphite">石墨</option>
+        <option value="clay">陶土</option>
+      </select></label
+    >
+    <label
+      >模式<select name="mode">
+        <option value="light">亮色</option>
+        <option value="dark">暗色</option>
+      </select></label
+    >
+    <h2>对话正文 · 16 px / 1.7</h2>
+    <p>本周先完成对话输入框，下周再评审图标。<br />我把分工和时间整理到了附件里。</p>
+    <h2>高度 / 字号（px）</h2>
+    <section>
+      <output style="height: var(--ccui-height-xs); font-size: var(--ccui-font-xs)">xs 24 / 12</output>
+      <output style="height: var(--ccui-height-sm); font-size: var(--ccui-font-sm)">sm 28 / 13</output>
+      <output>md 默认 36 / 14</output>
+      <output style="height: var(--ccui-height-lg); font-size: var(--ccui-font-lg)">lg 40 / 15</output>
+      <output style="height: var(--ccui-height-xl); font-size: var(--ccui-font-xl)">xl 48 / 16</output>
+    </section>
+    <h2>圆角（px）</h2>
+    <section>
+      <span style="border-radius: var(--ccui-radius-tag)">标签 4</span>
+      <span style="border-radius: var(--ccui-radius-small)">小控件 6</span>
+      <span>输入框 8</span>
+      <span style="border-radius: var(--ccui-radius-overlay)">浮层 12</span>
+      <span style="border-radius: var(--ccui-radius-dialog)">弹窗 16</span>
+    </section>
+    <h2>语义色 · --ccui-</h2>
+    <ul></ul>
+    <script>
+      const roles =
+        'text text-secondary text-muted text-placeholder text-disabled primary on-primary bg surface input overlay border border-subtle hover pressed selected disabled focus success warning error info'
+      for (const role of roles.split(' ')) {
+        const item = document.createElement('li')
+        const swatch = document.createElement('i')
+        swatch.style.background = 'var(--ccui-' + role + ')'
+        item.append(swatch, role)
+        document.querySelector('ul').append(item)
+      }
+      for (const select of document.querySelectorAll('select')) {
+        select.onchange = () => {
+          document.documentElement.dataset[select.name] = select.value
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+@use '../../style-var/index.scss' as *;
+@use 'control';
+
+@mixin editor {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  :where(&) {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font: inherit;
+    margin: 0;
+  }
+  &:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@mixin field($block) {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  align-items: center;
+  vertical-align: middle;
+  .#{$block}__inner {
+    @include editor;
+  }
+
+  // 只有编辑区域聚焦时才点亮外框，按钮保留自己的键盘焦点。
+  &:has(.#{$block}__inner:focus) {
+    outline: 2px solid var(--ccui-focus, currentColor);
+    outline-offset: var(--ccui-focus-offset, 2px);
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+
+  &:where(:not([data-unstyled])) {
+    @include control.sizes($block);
+    --_line: var(--ccui-border);
+    --_surface: var(--ccui-input);
+    --_inset: min(12px, var(--_padding));
+    --_ink: var(--ccui-text);
+    @if $block != ccui-textarea {
+      height: var(--ccui-field-height, var(--_height));
+    }
+    color: var(--ccui-field-color, var(--_ink));
+    background: var(--ccui-field-bg, var(--_surface));
+    border: 1px solid var(--ccui-field-border, var(--_line));
+    border-radius: var(--ccui-field-radius, var(--_radius));
+    font-size: var(--_font);
+    line-height: 1.5;
+    transition:
+      border-color 140ms,
+      background-color 140ms;
+
+    &:hover {
+      --_line: var(--ccui-text-muted);
+    }
+    &:focus-within {
+      --_line: var(--ccui-focus);
+    }
+    &.#{$block}--variant-filled {
+      --_line: transparent;
+      --_surface: var(--ccui-hover);
+      &:hover {
+        --_surface: var(--ccui-pressed);
+      }
+    }
+    &.#{$block}--variant-borderless {
+      --_line: transparent;
+      --_surface: transparent;
+    }
+    &.#{$block}--variant-underlined {
+      border-width: 0 0 1px;
+      border-radius: 0;
+      --_surface: transparent;
+    }
+    &.#{$block}--status-warning {
+      --_line: var(--ccui-warning);
+    }
+    &.#{$block}--status-error {
+      --_line: var(--ccui-error);
+    }
+    &.#{$block}--disabled {
+      --_surface: var(--ccui-disabled);
+      --_ink: var(--ccui-text-disabled);
+      --_line: var(--ccui-border-subtle);
+      cursor: not-allowed;
+    }
+    .#{$block}__inner {
+      &::placeholder {
+        color: var(--ccui-text-placeholder);
+        opacity: 1;
+      }
+      &::selection {
+        background: var(--ccui-selected);
+        color: var(--ccui-text);
+      }
+    }
+    .#{$block}__suffix,
+    .#{$block}__prefix,
+    .#{$block}__count {
+      color: var(--ccui-text-secondary);
+    }
+    .#{$block}__count {
+      font-size: var(--ccui-font-xs);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+@mixin row {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+@mixin action {
+  @include control.reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+@mixin action-style {
+  color: var(--ccui-text-muted);
+  font-size: var(--_icon-size);
+  border-radius: var(--ccui-radius-small);
+  &:hover:not([aria-disabled='true']) {
+    color: var(--ccui-text);
+    background: var(--ccui-hover);
+  }
+}

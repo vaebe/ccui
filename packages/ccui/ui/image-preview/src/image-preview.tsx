@@ -1,3 +1,10 @@
+import { useConfig } from '../../config-provider/src/config-provider'
+import { Close } from '@vaebe/ccui-icons/icons/close'
+import { ZoomIn } from '@vaebe/ccui-icons/icons/zoom-in'
+import { ZoomOut } from '@vaebe/ccui-icons/icons/zoom-out'
+import { Refresh } from '@vaebe/ccui-icons/icons/refresh'
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { ImagePreviewProps, ImagePreviewItem } from './image-preview-types'
 import { computed, defineComponent, h, nextTick, onBeforeUnmount, ref, Teleport, Transition, watch } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
@@ -14,10 +21,11 @@ function normalizeItems(raw: ImagePreviewProps['items']): ImagePreviewItem[] {
 }
 
 export default defineComponent({
-  name: 'CImagePreview',
+  name: 'CcImagePreview',
   props: imagePreviewProps,
   emits: ['update:preview', 'change', 'visible-change'],
   setup(props: ImagePreviewProps, { emit, slots }) {
+    const cfg = useConfig()
     const ns = useNamespace('image-preview')
 
     const items = computed(() => normalizeItems(props.items))
@@ -166,7 +174,7 @@ export default defineComponent({
     const renderThumb = (item: ImagePreviewItem, idx: number) =>
       h('img', {
         key: idx,
-        class: ns.e('thumb'),
+        class: [ns.e('thumb'), props.ui?.thumb],
         src: item.src,
         alt: item.alt ?? '',
         'aria-label': item.alt || `Preview image ${idx + 1}`,
@@ -193,8 +201,10 @@ export default defineComponent({
                 ? h(
                     'div',
                     {
+                      ...cfg.scopeAttrs,
                       ref: overlayRef,
-                      class: ns.e('mask'),
+                      class: [cfg.scopeAttrs.class, ns.e('mask'), props.ui?.mask],
+                      'data-unstyled': props.unstyled || undefined,
                       role: 'dialog',
                       'aria-modal': 'true',
                       'aria-label': activeItem.value.alt ? `${activeItem.value.alt} preview` : 'Image preview',
@@ -204,39 +214,51 @@ export default defineComponent({
                       h(
                         'div',
                         {
-                          class: ns.e('toolbar'),
+                          class: [ns.e('toolbar'), props.ui?.toolbar],
                           onClick: (e: MouseEvent) => e.stopPropagation(),
                         },
                         [
-                          h('button', { type: 'button', onClick: prev, 'aria-label': 'prev', class: ns.e('btn') }, '‹'),
+                          h(
+                            'button',
+                            { type: 'button', onClick: prev, 'aria-label': 'prev', class: ns.e('btn') },
+                            h(ChevronLeft),
+                          ),
                           h(
                             'button',
                             { type: 'button', onClick: zoomOut, 'aria-label': 'zoom out', class: ns.e('btn') },
-                            '−',
+                            h(ZoomOut),
                           ),
                           h(
                             'button',
                             { type: 'button', onClick: resetZoom, 'aria-label': 'reset', class: ns.e('btn') },
-                            '⟳',
+                            h(Refresh),
                           ),
                           h(
                             'button',
                             { type: 'button', onClick: zoomIn, 'aria-label': 'zoom in', class: ns.e('btn') },
-                            '+',
+                            h(ZoomIn),
                           ),
-                          h('button', { type: 'button', onClick: next, 'aria-label': 'next', class: ns.e('btn') }, '›'),
+                          h(
+                            'button',
+                            { type: 'button', onClick: next, 'aria-label': 'next', class: ns.e('btn') },
+                            h(ChevronRight),
+                          ),
                           h(
                             'button',
                             { type: 'button', onClick: close, 'aria-label': 'close', class: ns.e('btn') },
-                            '×',
+                            h(Close),
                           ),
                           items.value.length > 1
-                            ? h('span', { class: ns.e('counter') }, `${current.value + 1} / ${items.value.length}`)
+                            ? h(
+                                'span',
+                                { class: [ns.e('counter'), props.ui?.counter] },
+                                `${current.value + 1} / ${items.value.length}`,
+                              )
                             : null,
                         ],
                       ),
                       h('img', {
-                        class: ns.e('img'),
+                        class: [ns.e('img'), props.ui?.image],
                         src: activeItem.value.src,
                         alt: activeItem.value.alt ?? '',
                         style: { transform: `scale(${scale.value})` },
@@ -252,7 +274,10 @@ export default defineComponent({
     return () => {
       const children = slots.default ? slots.default() : items.value.map((item, idx) => renderThumb(item, idx))
 
-      return h('div', { class: ns.b() }, [children, renderOverlay()])
+      return h('div', { class: [ns.b(), props.ui?.root], 'data-unstyled': props.unstyled || undefined }, [
+        children,
+        renderOverlay(),
+      ])
     }
   },
 })

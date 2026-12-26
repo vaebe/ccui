@@ -1,18 +1,19 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Watermark from './src/watermark'
 export type { WatermarkFont, WatermarkProps } from './src/watermark-types'
 
 Watermark.install = function (app: App): void {
-  app.component(Watermark.name!, Watermark)
+  register(app, Watermark)
 }
 
-export { Watermark }
+export { Watermark as CcWatermark }
 
 export default {
   title: 'Watermark 水印',
   category: '数据展示',
   status: '100%',
   install(app: App): void {
-    app.component(Watermark.name!, Watermark)
+    register(app, Watermark)
   },
 }

@@ -1,3 +1,4 @@
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import { resolve, dirname } from 'node:path'
 import { promises as fsp } from 'node:fs'
 import { isEmpty, kebabCase } from 'lodash-es'
@@ -6,6 +7,7 @@ import logger from '../shared/logger.js'
 import { bigCamelCase, resolveDirFilesInfo, parseExportByFileInfo, readComponentMeta } from '../shared/utils.js'
 import {
   UI_DIR,
+  publicName,
   TESTS_DIR_NAME,
   INDEX_FILE_NAME,
   DOCS_FILE_NAME,
@@ -45,7 +47,7 @@ async function writeIfNew(path, content) {
 async function createComponent(params = {}) {
   const { name, hasComponent, hasDirective, hasService } = params
 
-  const componentName = kebabCase(name)
+  const componentName = kebabCase(name.replace(new RegExp(`^${manifest.prefix}(?=[A-Z])`), ''))
   const styleName = componentName
   const typesName = `${componentName}-types`
   const directiveName = `${componentName}-directive`
@@ -67,6 +69,9 @@ async function createComponent(params = {}) {
   const testsDir = resolve(componentDir, TESTS_DIR_NAME)
   const docsDir = resolve(SITES_COMPONENTS_DIR, componentName)
 
+  if (hasComponent && Object.hasOwn(manifest.packages['@vaebe/ccui'], publicName(bigCamelCase(componentName)))) {
+    throw new Error(`${publicName(bigCamelCase(componentName))} 已登记`)
+  }
   if (existsSync(componentDir)) {
     logger.error(`${bigCamelCase(componentName)} 组件目录已存在！`)
     process.exit(1)
@@ -112,6 +117,10 @@ async function createComponent(params = {}) {
       }
 
       await Promise.all(writes)
+      if (hasComponent) {
+        manifest.packages['@vaebe/ccui'][publicName(bigCamelCase(componentName))] = { dir: componentName }
+        await fsp.writeFile(resolve(UI_DIR, 'shared/components.json'), JSON.stringify(manifest, null, 2) + '\n')
+      }
     },
     { successText: `${bigCamelCase(componentName)} 组件创建成功！` },
   )

@@ -1,3 +1,4 @@
+import { useConfig } from '../../config-provider/src/config-provider'
 import type { CSSProperties, VNode } from 'vue'
 import type { CarouselExpose, CarouselProps } from './carousel-types'
 import {
@@ -39,7 +40,7 @@ function clamp(n: number, min: number, max: number): number {
 }
 
 export default defineComponent({
-  name: 'CCarousel',
+  name: 'CcCarousel',
   props: carouselProps,
   emits: ['update:modelValue', 'change', 'afterChange'],
   setup(props: CarouselProps, { slots, emit, expose, attrs }) {
@@ -48,6 +49,10 @@ export default defineComponent({
     const innerActive = shallowRef(props.defaultActive ?? 0)
     const isHover = shallowRef(false)
     const animating = shallowRef(false)
+    const cfg = useConfig()
+    const systemReduced = shallowRef(false)
+    const reducedMotion = computed(() => systemReduced.value || cfg.scopeAttrs['data-motion'] === 'off')
+    const duration = computed(() => (reducedMotion.value ? 0 : props.duration))
     let timer: ReturnType<typeof setInterval> | null = null
     let animationTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -106,7 +111,7 @@ export default defineComponent({
           animating.value = false
           animationTimer = null
           emit('afterChange', target)
-        }, props.duration)
+        }, duration.value)
       } else {
         emit('afterChange', target)
       }
@@ -150,7 +155,7 @@ export default defineComponent({
     // ─── Autoplay ────────────────────────────────────────
     function startAutoplay(): void {
       stopAutoplay()
-      if (!props.autoplay) return
+      if (reducedMotion.value || !props.autoplay) return
       if (props.autoplaySpeed <= 0) return
       timer = setInterval(() => {
         if (props.pauseOnHover && isHover.value) return
@@ -167,12 +172,22 @@ export default defineComponent({
     }
 
     watch(
-      () => [props.autoplay, props.autoplaySpeed],
+      () => [props.autoplay, props.autoplaySpeed, reducedMotion.value],
       () => startAutoplay(),
     )
 
-    onMounted(() => startAutoplay())
+    let media: MediaQueryList | undefined
+    function syncMotion() {
+      systemReduced.value = media?.matches ?? false
+    }
+    onMounted(() => {
+      media = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+      media?.addEventListener('change', syncMotion)
+      syncMotion()
+      startAutoplay()
+    })
     onBeforeUnmount(() => {
+      media?.removeEventListener('change', syncMotion)
       stopAutoplay()
       if (animationTimer) clearTimeout(animationTimer)
     })
@@ -256,11 +271,11 @@ export default defineComponent({
       return list.map((node, index) => {
         // 多帧并排时，在视窗内的所有 slide 都标记 active
         const isActive = multi ? index >= current && index < current + slidesToShow.value : index === current
-        const cls = [ns.e('slide'), isActive ? ns.is('active') : '']
+        const cls = [ns.e('slide'), props.ui?.slide, isActive ? ns.is('active') : '']
         if (props.effect === 'fade') {
           const fadeStyle: CSSProperties = {
             opacity: isActive ? 1 : 0,
-            transitionDuration: `${props.duration}ms`,
+            transitionDuration: `${duration.value}ms`,
           }
           return h(
             'div',
@@ -322,7 +337,7 @@ export default defineComponent({
       return h(
         'ul',
         {
-          class: [ns.e('dots'), ns.em('dots', props.dotPosition)],
+          class: [ns.e('dots'), props.ui?.dots, ns.em('dots', props.dotPosition)],
           role: 'tablist',
         },
         items,
@@ -336,7 +351,7 @@ export default defineComponent({
           'button',
           {
             type: 'button',
-            class: [ns.e('arrow'), ns.em('arrow', 'prev')],
+            class: [ns.e('arrow'), props.ui?.arrow, ns.em('arrow', 'prev')],
             'aria-label': 'Previous slide',
             onClick: prev,
           },
@@ -346,7 +361,7 @@ export default defineComponent({
           'button',
           {
             type: 'button',
-            class: [ns.e('arrow'), ns.em('arrow', 'next')],
+            class: [ns.e('arrow'), props.ui?.arrow, ns.em('arrow', 'next')],
             'aria-label': 'Next slide',
             onClick: next,
           },
@@ -361,7 +376,7 @@ export default defineComponent({
         // 单帧：每步 100%；多帧并排：每帧宽度 = 100/slidesToShow %
         const stepPercent = isMulti.value ? 100 / slidesToShow.value : 100
         trackStyle.transform = `translateX(-${active.value * stepPercent}%)`
-        trackStyle.transitionDuration = `${props.duration}ms`
+        trackStyle.transitionDuration = `${duration.value}ms`
       }
 
       const rootClass = [
@@ -379,7 +394,8 @@ export default defineComponent({
         {
           ...fallthroughAttrs,
           ref: rootRef,
-          class: [rootClass, userClass],
+          class: [rootClass, userClass, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
           style: userStyle,
           tabindex: 0,
           role: 'region',
@@ -396,7 +412,7 @@ export default defineComponent({
             h(
               'div',
               {
-                class: [ns.e('track'), ns.em('track', props.effect)],
+                class: [ns.e('track'), props.ui?.track, ns.em('track', props.effect)],
                 style: trackStyle,
               },
               renderSlides(),

@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { message } from '../index'
+import { CcMessage } from '../index'
 
 afterEach(() => {
   // 还原可能在用例里被改的全局配置
-  message.config({
+  CcMessage.config({
     maxCount: Infinity,
     stack: false,
     pauseOnHover: true,
@@ -13,24 +13,24 @@ afterEach(() => {
     top: undefined,
     bottom: undefined,
   })
-  message.destroy()
+  CcMessage.destroy()
 })
 
 describe('message', () => {
   it('opens and renders text content', async () => {
-    message.success('Saved!', 0)
+    CcMessage.success('Saved!', 0)
     await nextTick()
     expect(document.body.textContent).toContain('Saved!')
   })
 
   it('supports type shortcuts', async () => {
-    message.error('Boom', 0)
+    CcMessage.error('Boom', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message__icon--error')).not.toBeNull()
   })
 
   it('returns handle with close', async () => {
-    const handle = message.info('Hello', 0)
+    const handle = CcMessage.info('Hello', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message__item')).not.toBeNull()
     handle.close()
@@ -40,45 +40,45 @@ describe('message', () => {
 
   it('auto closes after duration', async () => {
     vi.useFakeTimers()
-    message.info('Bye', 100)
+    CcMessage.info('Bye', 100)
     await nextTick()
     expect(document.body.textContent).toContain('Bye')
     vi.advanceTimersByTime(200)
     await nextTick()
     vi.useRealTimers()
-    expect(typeof message.info).toBe('function')
+    expect(typeof CcMessage.info).toBe('function')
   })
 
   it('exposes warning and loading shortcuts with correct icon class', async () => {
-    message.warning('Warn', 0)
+    CcMessage.warning('Warn', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message__icon--warning')).not.toBeNull()
-    message.destroy()
+    CcMessage.destroy()
 
-    message.loading('Loading', 0)
+    CcMessage.loading('Loading', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message__icon--loading')).not.toBeNull()
   })
 
   it('open() accepts options object directly', async () => {
-    const handle = message.open({ content: 'Generic', type: 'success', duration: 0 })
+    const handle = CcMessage.open({ content: 'Generic', type: 'success', duration: 0 })
     await nextTick()
     expect(document.body.textContent).toContain('Generic')
     expect(typeof handle.close).toBe('function')
   })
 
   it('destroy() removes the container element', async () => {
-    message.info('temp', 0)
+    CcMessage.info('temp', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message')).not.toBeNull()
-    message.destroy()
+    CcMessage.destroy()
     await nextTick()
     expect(document.body.querySelector('.ccui-message')).toBeNull()
   })
 
   it('renders close button custom class custom icon and calls onClose', async () => {
     const onClose = vi.fn()
-    message.open({
+    CcMessage.open({
       content: 'Closable',
       type: 'info',
       duration: 0,
@@ -101,7 +101,7 @@ describe('message', () => {
 
   it('pauses auto close on mouse enter and restarts on mouse leave', async () => {
     vi.useFakeTimers()
-    message.info('Hover', 100)
+    CcMessage.info('Hover', 100)
     await nextTick()
 
     const item = document.body.querySelector('.ccui-message__item') as HTMLElement
@@ -115,13 +115,13 @@ describe('message', () => {
     await nextTick()
     vi.useRealTimers()
 
-    expect(typeof message.destroy).toBe('function')
+    expect(typeof CcMessage.destroy).toBe('function')
   })
 
   it('resumes auto close with the remaining duration after hover', async () => {
     vi.useFakeTimers()
     const onClose = vi.fn()
-    message.open({ content: 'Remaining', duration: 200, onClose })
+    CcMessage.open({ content: 'Remaining', duration: 200, onClose })
     await nextTick()
     const item = document.body.querySelector('.ccui-message__item') as HTMLElement
 
@@ -140,7 +140,7 @@ describe('message', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(0))
     const onClose = vi.fn()
-    message.open({ content: 'Expired', duration: 200, onClose })
+    CcMessage.open({ content: 'Expired', duration: 200, onClose })
     await nextTick()
     const expiredItem = document.body.querySelector('.ccui-message__item') as HTMLElement
 
@@ -151,7 +151,7 @@ describe('message', () => {
     await nextTick()
     expect(onClose).toHaveBeenCalledTimes(1)
 
-    message.info('Persistent', 0)
+    CcMessage.info('Persistent', 0)
     await nextTick()
     const persistentItem = Array.from(document.body.querySelectorAll<HTMLElement>('.ccui-message__item')).find((item) =>
       item.textContent?.includes('Persistent'),
@@ -166,8 +166,8 @@ describe('message', () => {
   })
 
   it('reuses existing container for multiple messages', async () => {
-    message.info('One', 0)
-    message.success('Two', 0)
+    CcMessage.info('One', 0)
+    CcMessage.success('Two', 0)
     await nextTick()
 
     expect(document.body.querySelectorAll('.ccui-message').length).toBe(1)
@@ -177,15 +177,15 @@ describe('message', () => {
   // ── L-3.5 新增 ────────────────────────────────────────────
 
   it('uses "top" as default placement (L-3.5)', async () => {
-    message.info('p', 0)
+    CcMessage.info('p', 0)
     await nextTick()
     expect(document.body.querySelector('.ccui-message--top')).not.toBeNull()
   })
 
   it('supports multiple placements (L-3.5)', async () => {
-    message.open({ content: 'tr', placement: 'topRight', duration: 0 })
-    message.open({ content: 'bl', placement: 'bottomLeft', duration: 0 })
-    message.open({ content: 'b', placement: 'bottom', duration: 0 })
+    CcMessage.open({ content: 'tr', placement: 'topRight', duration: 0 })
+    CcMessage.open({ content: 'bl', placement: 'bottomLeft', duration: 0 })
+    CcMessage.open({ content: 'b', placement: 'bottom', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-message--topRight')).not.toBeNull()
     expect(document.body.querySelector('.ccui-message--bottomLeft')).not.toBeNull()
@@ -193,7 +193,7 @@ describe('message', () => {
   })
 
   it('respects role prop and aria-live (L-3.5)', async () => {
-    message.open({ content: 'a', duration: 0, role: 'status' })
+    CcMessage.open({ content: 'a', duration: 0, role: 'status' })
     await nextTick()
     const item = document.body.querySelector('.ccui-message__item') as HTMLElement
     expect(item.getAttribute('role')).toBe('status')
@@ -201,7 +201,7 @@ describe('message', () => {
   })
 
   it('default role=alert + aria-live=assertive (L-3.5)', async () => {
-    message.open({ content: 'b', duration: 0 })
+    CcMessage.open({ content: 'b', duration: 0 })
     await nextTick()
     const item = document.body.querySelector('.ccui-message__item') as HTMLElement
     expect(item.getAttribute('role')).toBe('alert')
@@ -209,10 +209,10 @@ describe('message', () => {
   })
 
   it('config.maxCount caps and ejects oldest (L-3.5)', async () => {
-    message.config({ maxCount: 2 })
-    message.open({ content: 'a', duration: 0 })
-    message.open({ content: 'b', duration: 0 })
-    message.open({ content: 'c', duration: 0 })
+    CcMessage.config({ maxCount: 2 })
+    CcMessage.open({ content: 'a', duration: 0 })
+    CcMessage.open({ content: 'b', duration: 0 })
+    CcMessage.open({ content: 'c', duration: 0 })
     await nextTick()
     const items = document.body.querySelectorAll('.ccui-message__item')
     expect(items.length).toBe(2)
@@ -222,17 +222,17 @@ describe('message', () => {
   })
 
   it('config.stack toggles --stack modifier on container (L-3.5)', async () => {
-    message.config({ stack: true })
-    message.open({ content: 's', duration: 0 })
+    CcMessage.config({ stack: true })
+    CcMessage.open({ content: 's', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-message--stack')).not.toBeNull()
-    message.config({ stack: false })
+    CcMessage.config({ stack: false })
     expect(document.body.querySelector('.ccui-message--stack')).toBeNull()
   })
 
   it('pauseOnHover=false does not pause timer (L-3.5)', async () => {
     vi.useFakeTimers()
-    message.open({ content: 'np', duration: 0.05, pauseOnHover: false })
+    CcMessage.open({ content: 'np', duration: 0.05, pauseOnHover: false })
     await nextTick()
 
     const item = document.body.querySelector('.ccui-message__item') as HTMLElement
@@ -242,13 +242,13 @@ describe('message', () => {
     vi.useRealTimers()
     // timer 50ms 已触发关闭流程，visible=false
     // 由于 jsdom transition 不真实，只断言 close 流程被触发即可
-    expect(typeof message.destroy).toBe('function')
+    expect(typeof CcMessage.destroy).toBe('function')
   })
 
   it('duration as seconds (≤100) converts to ms (L-3.5)', async () => {
     vi.useFakeTimers()
     // 0.05 秒 = 50 ms 内部
-    message.open({ content: 'sec', duration: 0.05 })
+    CcMessage.open({ content: 'sec', duration: 0.05 })
     await nextTick()
     expect(document.body.textContent).toContain('sec')
     vi.advanceTimersByTime(10)
@@ -257,13 +257,13 @@ describe('message', () => {
     vi.advanceTimersByTime(60) // 累计 70ms > 50ms
     await nextTick()
     vi.useRealTimers()
-    expect(typeof message.destroy).toBe('function')
+    expect(typeof CcMessage.destroy).toBe('function')
   })
 
   it('duration > 100 stays as ms for backward compat (L-3.5)', async () => {
     vi.useFakeTimers()
     // 200 > 100 → 200ms 原样
-    message.open({ content: 'msc', duration: 200 })
+    CcMessage.open({ content: 'msc', duration: 200 })
     await nextTick()
     vi.advanceTimersByTime(50)
     await nextTick()
@@ -271,12 +271,12 @@ describe('message', () => {
     vi.advanceTimersByTime(200) // 累计 250ms > 200ms
     await nextTick()
     vi.useRealTimers()
-    expect(typeof message.destroy).toBe('function')
+    expect(typeof CcMessage.destroy).toBe('function')
   })
 
   it('duration=0 never auto-closes (L-3.5)', async () => {
     vi.useFakeTimers()
-    message.open({ content: 'forever', duration: 0 })
+    CcMessage.open({ content: 'forever', duration: 0 })
     await nextTick()
     vi.advanceTimersByTime(100000)
     await nextTick()
@@ -286,18 +286,31 @@ describe('message', () => {
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到 item 根节点', async () => {
-      message.open({ content: 'cn', duration: 0, classNames: { root: 'my-root' } })
+      CcMessage.open({ content: 'cn', duration: 0, classNames: { root: 'my-root' } })
       await nextTick()
       const item = document.body.querySelector('.ccui-message__item.my-root')
       expect(item).not.toBeNull()
     })
 
     it('styles.root 注入到 item 根节点 style', async () => {
-      message.open({ content: 'st', duration: 0, styles: { root: { color: 'red' } } })
+      CcMessage.open({ content: 'st', duration: 0, styles: { root: { color: 'red' } } })
       await nextTick()
       const item = document.body.querySelector('.ccui-message__item') as HTMLElement | null
       expect(item).not.toBeNull()
       expect(item!.getAttribute('style') || '').toContain('red')
     })
   })
+})
+
+it('updates a pending message in place and closes the same handle', async () => {
+  const handle = CcMessage.loading('Saving', 0)
+  await nextTick()
+  await nextTick()
+  handle.update({ type: 'success', content: 'Saved', ui: { content: 'confirmation' } })
+  await nextTick()
+  expect(document.querySelector('.confirmation')?.textContent).toBe('Saved')
+  expect(document.body.textContent).not.toContain('Saving')
+  handle.close()
+  await nextTick()
+  expect(document.querySelector('.confirmation')).toBeNull()
 })

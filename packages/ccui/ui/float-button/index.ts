@@ -1,13 +1,14 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import BackTop from './src/back-top'
 import FloatButton from './src/float-button'
 
 FloatButton.install = function (app: App): void {
-  app.component(FloatButton.name!, FloatButton)
-  app.component(BackTop.name!, BackTop)
+  register(app, FloatButton)
+  register(app, BackTop)
 }
 
-export { BackTop, FloatButton }
+export { BackTop as CcBackTop, FloatButton as CcFloatButton }
 export type { BackTopProps, FloatButtonProps, FloatButtonShape, FloatButtonType } from './src/float-button-types'
 
 export default {
@@ -15,7 +16,7 @@ export default {
   category: '通用',
   status: '100%',
   install(app: App): void {
-    app.component(FloatButton.name!, FloatButton)
-    app.component(BackTop.name!, BackTop)
+    register(app, FloatButton)
+    register(app, BackTop)
   },
 }

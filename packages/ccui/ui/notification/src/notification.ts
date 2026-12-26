@@ -1,3 +1,4 @@
+import { feedbackHandle, notifyClose } from '../../shared/utils/feedback'
 import type { Component } from 'vue'
 import type {
   NotificationAriaRole,
@@ -70,7 +71,7 @@ function ensureContainer(placement: NotificationPlacement) {
   containers.set(placement, el)
 
   const Container: Component = {
-    name: `CNotificationContainer-${placement}`,
+    name: `CcNotificationContainer-${placement}`,
     setup() {
       const onDestroy = (id: string) => {
         const arr = lists[placement]
@@ -91,9 +92,11 @@ function ensureContainer(placement: NotificationPlacement) {
             customClass: it.options.customClass ?? '',
             role: it.options.role ?? globalConfig.role ?? 'alert',
             pauseOnHover: it.options.pauseOnHover ?? globalConfig.pauseOnHover ?? true,
+            ui: it.options.ui,
+            unstyled: it.options.unstyled,
             classNames: it.options.classNames,
             styles: it.options.styles,
-            onClose: () => it.options.onClose?.(),
+            onClose: () => notifyClose(it),
             onDestroy: () => onDestroy(it.id),
           }),
         )
@@ -112,25 +115,19 @@ function enforceMaxCount(placement: NotificationPlacement) {
   // 被挤掉的通知也要触发 onClose，避免用户注册的回调被静默吞掉
   while (arr.length > cap) {
     const removed = arr.shift()
-    removed?.options.onClose?.()
+    notifyClose(removed)
   }
 }
 
 function open(options: NotificationOptions): NotificationHandle {
-  if (!canUseDom()) return { close: () => {} }
+  if (!canUseDom()) return { close: () => {}, update: () => {} }
   const placement = options.placement ?? globalConfig.placement ?? 'topRight'
   ensureContainer(placement)
   const id = `noti-${++counter}`
   lists[placement].push({ id, options })
   enforceMaxCount(placement)
 
-  return {
-    close: () => {
-      const arr = lists[placement]
-      const idx = arr.findIndex((it) => it.id === id)
-      if (idx !== -1) arr.splice(idx, 1)
-    },
-  }
+  return feedbackHandle(lists[placement], id)
 }
 
 function buildShortcut(type: NotificationType) {
@@ -152,7 +149,7 @@ const notification = {
   },
   destroy(): void {
     PLACEMENTS.forEach((p) => {
-      lists[p].splice(0, lists[p].length)
+      const removed = lists[p].splice(0)
       const inst = apps.get(p)
       const el = containers.get(p)
       if (inst) {
@@ -163,6 +160,7 @@ const notification = {
         el.remove()
         containers.delete(p)
       }
+      removed.forEach(notifyClose)
     })
   },
 }

@@ -4,17 +4,17 @@
 
 ## 基本使用
 
-每个直接子节点会被当作一帧，`Carousel` 自动渲染指示器。
+每个直接子节点会被当作一帧，`CcCarousel` 自动渲染指示器。
 
 :::demo
 
 ```vue
 <template>
-  <c-carousel style="height: 160px">
+  <cc-carousel style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">第 1 帧</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">第 2 帧</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">第 3 帧</div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -28,11 +28,11 @@
 
 ```vue
 <template>
-  <c-carousel autoplay :autoplay-speed="2000" style="height: 160px">
+  <cc-carousel autoplay :autoplay-speed="2000" style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">A</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -46,7 +46,7 @@
 
 ```vue
 <template>
-  <c-carousel autoplay pause-on-hover :autoplay-speed="1500" style="height: 160px">
+  <cc-carousel autoplay pause-on-hover :autoplay-speed="1500" style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">
       鼠标移入即暂停 1
     </div>
@@ -56,7 +56,7 @@
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">
       鼠标移入即暂停 3
     </div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -70,7 +70,7 @@
 
 ```vue
 <template>
-  <c-carousel :slides-to-show="3" arrows style="height: 140px">
+  <cc-carousel :slides-to-show="3" arrows style="height: 140px">
     <div
       v-for="i in 6"
       :key="i"
@@ -87,7 +87,7 @@
     >
       商品 {{ i }}
     </div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -101,7 +101,7 @@
 
 ```vue
 <template>
-  <c-carousel :slides-to-show="3" :slides-to-scroll="2" autoplay :autoplay-speed="2000" style="height: 140px">
+  <cc-carousel :slides-to-show="3" :slides-to-scroll="2" autoplay :autoplay-speed="2000" style="height: 140px">
     <div
       v-for="i in 8"
       :key="i"
@@ -118,7 +118,7 @@
     >
       卡片 {{ i }}
     </div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -132,14 +132,14 @@
 
 ```vue
 <template>
-  <c-carousel dot-position="top" style="height: 140px">
+  <cc-carousel dot-position="top" style="height: 140px">
     <div style="height: 140px; background: #1677ff; color: #fff; line-height: 140px; text-align: center">top</div>
     <div style="height: 140px; background: #36ad6a; color: #fff; line-height: 140px; text-align: center">top</div>
-  </c-carousel>
-  <c-carousel dot-position="left" style="height: 140px; margin-top: 16px">
+  </cc-carousel>
+  <cc-carousel dot-position="left" style="height: 140px; margin-top: 16px">
     <div style="height: 140px; background: #1677ff; color: #fff; line-height: 140px; text-align: center">left</div>
     <div style="height: 140px; background: #36ad6a; color: #fff; line-height: 140px; text-align: center">left</div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -153,11 +153,11 @@
 
 ```vue
 <template>
-  <c-carousel effect="fade" autoplay :autoplay-speed="2500" style="height: 160px">
+  <cc-carousel effect="fade" autoplay :autoplay-speed="2500" style="height: 160px">
     <div style="height: 160px; background: linear-gradient(135deg, #1677ff, #69c0ff)" />
     <div style="height: 160px; background: linear-gradient(135deg, #36ad6a, #95de64)" />
     <div style="height: 160px; background: linear-gradient(135deg, #f7b500, #ffd666)" />
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -171,11 +171,11 @@
 
 ```vue
 <template>
-  <c-carousel arrows :infinite="false" style="height: 160px">
+  <cc-carousel arrows :infinite="false" style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">1</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">2</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">3</div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -189,13 +189,13 @@
 
 ```vue
 <template>
-  <c-carousel style="height: 160px">
+  <cc-carousel style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">
       ← 左滑下一帧 / 右滑上一帧 →
     </div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -209,7 +209,7 @@
 
 ```vue
 <template>
-  <c-carousel style="height: 160px">
+  <cc-carousel style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">1</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">2</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">3</div>
@@ -228,7 +228,7 @@
         {{ index + 1 }}
       </span>
     </template>
-  </c-carousel>
+  </cc-carousel>
 </template>
 ```
 
@@ -248,15 +248,15 @@ const active = ref(0)
 </script>
 
 <template>
-  <c-carousel v-model="active" style="height: 160px">
+  <cc-carousel v-model="active" style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">0</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">1</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">2</div>
-  </c-carousel>
+  </cc-carousel>
   <div style="margin-top: 12px; display: flex; gap: 8px">
-    <c-button @click="active = (active + 2) % 3">上一帧</c-button>
-    <c-button @click="active = (active + 1) % 3">下一帧</c-button>
-    <c-button @click="active = 0">回到首帧</c-button>
+    <cc-button @click="active = (active + 2) % 3">上一帧</cc-button>
+    <cc-button @click="active = (active + 1) % 3">下一帧</cc-button>
+    <cc-button @click="active = 0">回到首帧</cc-button>
   </div>
 </template>
 ```
@@ -281,15 +281,15 @@ const carouselRef = ref<{
 </script>
 
 <template>
-  <c-carousel ref="carouselRef" style="height: 160px">
+  <cc-carousel ref="carouselRef" style="height: 160px">
     <div style="height: 160px; background: #1677ff; color: #fff; line-height: 160px; text-align: center">A</div>
     <div style="height: 160px; background: #36ad6a; color: #fff; line-height: 160px; text-align: center">B</div>
     <div style="height: 160px; background: #f7b500; color: #fff; line-height: 160px; text-align: center">C</div>
-  </c-carousel>
+  </cc-carousel>
   <div style="margin-top: 12px; display: flex; gap: 8px">
-    <c-button @click="carouselRef?.prev()">prev()</c-button>
-    <c-button @click="carouselRef?.next()">next()</c-button>
-    <c-button @click="carouselRef?.goTo(2, true)">goTo(2, true)</c-button>
+    <cc-button @click="carouselRef?.prev()">prev()</cc-button>
+    <cc-button @click="carouselRef?.next()">next()</cc-button>
+    <cc-button @click="carouselRef?.goTo(2, true)">goTo(2, true)</cc-button>
   </div>
 </template>
 ```
@@ -357,3 +357,7 @@ const carouselRef = ref<{
 
 - **adaptiveHeight**：当前所有帧共用容器高度，按内容自适应留给后续。
 - **responsive 断点配置**：暂未支持按断点动态切换 `slidesToShow` / `slidesToScroll`。
+
+## 外观定制
+
+通过 `ui` 为 `root`、`slide`、`arrow`、`dots`、`track` 添加类名。使用 `unstyled` 关闭默认装饰并保留结构。系统开启减少动效或配置 `motion=false` 时暂停自动播放，仍可手动切换。

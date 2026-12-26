@@ -2,6 +2,11 @@
 
 点击或悬停后弹出的菜单。
 
+## 浮层主题与样式
+
+浮层默认挂到 `body`，跟随触发器所在的 `CcConfigProvider` 切换主题、文字方向和动效。使用 `:teleported="false"` 可留在原位置。
+根节点可传 `class`。通过 `:ui="{ popper: 'record-layer' }"` 单独设置浮层类名，支持 root、trigger、popper、menu、item、icon、label。使用 `unstyled` 可保留定位和交互，自行定义外观。
+
 ## 基本使用
 
 `items` 提供菜单项，触发器写在默认插槽里。
@@ -10,15 +15,15 @@
 
 ```vue
 <template>
-  <c-dropdown
+  <cc-dropdown
     :items="[
       { key: '1', label: '编辑' },
       { key: '2', label: '复制' },
       { key: '3', label: '删除', danger: true, divided: true },
     ]"
   >
-    <c-button>更多操作 ▾</c-button>
-  </c-dropdown>
+    <cc-button>更多操作 ▾</cc-button>
+  </cc-dropdown>
 </template>
 ```
 
@@ -32,17 +37,17 @@
 
 ```vue
 <template>
-  <c-dropdown trigger="hover" :items="[{ key: '1', label: '悬停显示' }]">
-    <c-button>hover 触发</c-button>
-  </c-dropdown>
+  <cc-dropdown trigger="hover" :items="[{ key: '1', label: '悬停显示' }]">
+    <cc-button>hover 触发</cc-button>
+  </cc-dropdown>
   &nbsp;
-  <c-dropdown trigger="click" :items="[{ key: '1', label: '点我才显示' }]">
-    <c-button>click 触发</c-button>
-  </c-dropdown>
+  <cc-dropdown trigger="click" :items="[{ key: '1', label: '点我才显示' }]">
+    <cc-button>click 触发</cc-button>
+  </cc-dropdown>
   &nbsp;
-  <c-dropdown trigger="contextmenu" :items="[{ key: '1', label: '右键菜单' }]">
-    <c-button>右键此处</c-button>
-  </c-dropdown>
+  <cc-dropdown trigger="contextmenu" :items="[{ key: '1', label: '右键菜单' }]">
+    <cc-button>右键此处</cc-button>
+  </cc-dropdown>
 </template>
 ```
 
@@ -56,7 +61,7 @@
 
 ```vue
 <template>
-  <c-dropdown
+  <cc-dropdown
     :items="[
       { key: '1', label: '查看' },
       { key: '2', label: '编辑（禁用）', disabled: true },
@@ -64,8 +69,8 @@
       { key: '4', label: '删除', danger: true, divided: true },
     ]"
   >
-    <c-button>操作</c-button>
-  </c-dropdown>
+    <cc-button>操作</cc-button>
+  </cc-dropdown>
 </template>
 ```
 
@@ -89,7 +94,7 @@ function onSelect(item) {
 </script>
 
 <template>
-  <c-dropdown
+  <cc-dropdown
     :items="[
       { key: 'a', label: '选项 A' },
       { key: 'b', label: '选项 B' },
@@ -97,8 +102,8 @@ function onSelect(item) {
     ]"
     @select="onSelect"
   >
-    <c-button>请选择</c-button>
-  </c-dropdown>
+    <cc-button>请选择</cc-button>
+  </cc-dropdown>
   <p style="margin-top: 12px">最近选中：{{ last }}</p>
 </template>
 ```
@@ -113,17 +118,17 @@ function onSelect(item) {
 
 ```vue
 <template>
-  <c-dropdown placement="top-start" :items="[{ key: '1', label: '弹向上方' }]">
-    <c-button>top-start</c-button>
-  </c-dropdown>
+  <cc-dropdown placement="top-start" :items="[{ key: '1', label: '弹向上方' }]">
+    <cc-button>top-start</cc-button>
+  </cc-dropdown>
   &nbsp;
-  <c-dropdown placement="bottom-end" :items="[{ key: '1', label: '右下对齐' }]">
-    <c-button>bottom-end</c-button>
-  </c-dropdown>
+  <cc-dropdown placement="bottom-end" :items="[{ key: '1', label: '右下对齐' }]">
+    <cc-button>bottom-end</cc-button>
+  </cc-dropdown>
   &nbsp;
-  <c-dropdown placement="right-start" :items="[{ key: '1', label: '弹向右侧' }]">
-    <c-button>right-start</c-button>
-  </c-dropdown>
+  <cc-dropdown placement="right-start" :items="[{ key: '1', label: '弹向右侧' }]">
+    <cc-button>right-start</cc-button>
+  </cc-dropdown>
 </template>
 ```
 
@@ -143,8 +148,8 @@ const visible = ref(false)
 </script>
 
 <template>
-  <c-button @click="visible = !visible">外部按钮：{{ visible ? '关闭' : '打开' }}</c-button>
-  <c-dropdown
+  <cc-button @click="visible = !visible">外部按钮：{{ visible ? '关闭' : '打开' }}</cc-button>
+  <cc-dropdown
     v-model:visible="visible"
     trigger="click"
     :items="[
@@ -152,8 +157,8 @@ const visible = ref(false)
       { key: '2', label: '受控状态项 2' },
     ]"
   >
-    <c-button style="margin-inline-start: 12px">触发器</c-button>
-  </c-dropdown>
+    <cc-button style="margin-inline-start: 12px">触发器</cc-button>
+  </cc-dropdown>
 </template>
 ```
 
@@ -173,7 +178,7 @@ const visible = ref(false)
 | hideOnClick | boolean                               | `true`           | 点击菜单项后是否自动收起             |
 | width       | `number \| string`                    | `''`             | 弹层最小宽度                         |
 
-### DropdownItem
+### CcDropdownItem
 
 | 字段     | 类型               | 说明                                   |
 | -------- | ------------------ | -------------------------------------- |

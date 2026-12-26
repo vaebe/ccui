@@ -64,7 +64,7 @@ function resolveGutter(gutter: Gutter, screens: Record<Breakpoint, boolean>): [n
 }
 
 export const Row = defineComponent({
-  name: 'CRow',
+  name: 'CcRow',
   props: rowProps,
   setup(props: RowProps, { slots }) {
     const ns = useNamespace('row')
@@ -95,7 +95,7 @@ export const Row = defineComponent({
     })
 
     return () => (
-      <div class={cls.value} style={style.value}>
+      <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
         {slots.default?.()}
       </div>
     )
@@ -113,7 +113,7 @@ function normalizeSize(size: ColSizeProp | undefined): ColSize {
 }
 
 export const Col = defineComponent({
-  name: 'CCol',
+  name: 'CcCol',
   props: colProps,
   setup(props: ColProps, { slots }) {
     const ns = useNamespace('col')
@@ -193,7 +193,7 @@ export const Col = defineComponent({
     })
 
     return () => (
-      <div class={cls.value} style={style.value}>
+      <div class={[cls.value, props.ui?.root]} data-unstyled={props.unstyled || undefined} style={style.value}>
         {slots.default?.()}
       </div>
     )

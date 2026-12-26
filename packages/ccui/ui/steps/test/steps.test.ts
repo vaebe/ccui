@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, expectTypeOf, it } from 'vitest'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Steps } from '../index'
+import { CcSteps } from '../index'
 import type { StepItem, StepsDirection, StepsProps, StepsSize, StepsType, StepStatus } from '../index'
 
 const ns = useNamespace('steps', true)
@@ -16,7 +16,7 @@ describe('steps', () => {
   })
 
   it('renders all items', () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 0,
         items: [{ title: 'A' }, { title: 'B' }, { title: 'C' }],
@@ -26,7 +26,7 @@ describe('steps', () => {
   })
 
   it('marks finished and process items correctly', () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 1,
         items: [{ title: 'A' }, { title: 'B' }, { title: 'C' }],
@@ -38,7 +38,7 @@ describe('steps', () => {
   })
 
   it('emits update:current on click', async () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 0,
         items: [{ title: 'A' }, { title: 'B' }],
@@ -50,7 +50,7 @@ describe('steps', () => {
   })
 
   it('allows keyboard activation while keeping disabled steps out of the tab order', async () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 0,
         items: [{ title: 'A' }, { title: 'B', disabled: true }],
@@ -68,7 +68,7 @@ describe('steps', () => {
   })
 
   it('does not emit on disabled item', async () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 0,
         items: [{ title: 'A' }, { title: 'B', disabled: true }],
@@ -80,7 +80,7 @@ describe('steps', () => {
   })
 
   it('respects custom item status', () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 0,
         items: [{ title: 'A', status: 'error' }, { title: 'B' }],
@@ -90,7 +90,7 @@ describe('steps', () => {
   })
 
   it('marks the current step with aria-current and exposes per-step label', () => {
-    const wrapper = mount(Steps, {
+    const wrapper = mount(CcSteps, {
       props: {
         current: 1,
         items: [{ title: '登录' }, { title: '校验' }, { title: '完成' }],

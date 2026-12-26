@@ -1,7 +1,8 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
-export type AutoCompleteSize = 'large' | 'default' | 'small'
+export type AutoCompleteSize = ControlSize | 'large' | 'default' | 'small'
 export type AutoCompleteStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type AutoCompletePlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type GetPopupContainer = (triggerNode: HTMLElement | null) => HTMLElement | null
@@ -20,6 +21,7 @@ export type AutoCompleteSourceItem = string | number | AutoCompleteOption
 export type FilterOption = boolean | ((inputValue: string, option: AutoCompleteOption) => boolean)
 
 export const autoCompleteProps = {
+  ...uiProps<'input' | 'popup' | 'option'>(),
   modelValue: {
     type: [String, Number] as PropType<string | number | null>,
     default: undefined,

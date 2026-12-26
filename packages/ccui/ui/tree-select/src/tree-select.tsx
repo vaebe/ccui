@@ -1,3 +1,5 @@
+import { ChevronDown } from '@vaebe/ccui-icons/icons/chevron-down'
+import { Close } from '@vaebe/ccui-icons/icons/close'
 import type { Placement } from '@floating-ui/vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { TreeFieldNames, TreeFilterPredicate, TreeNodeData, TreeNodeKey } from '../../tree/src/tree-types'
@@ -14,6 +16,7 @@ import {
   getCurrentInstance,
   h,
   inject,
+  mergeProps,
   nextTick,
   onMounted,
   onUnmounted,
@@ -26,7 +29,7 @@ import { useConfig } from '../../config-provider/src/config-provider'
 import { formItemInjectionKey } from '../../form/src/form-types'
 import { renderIconNode } from '../../shared/hooks/use-icon'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Tree } from '../../tree'
+import { CcTree } from '../../tree'
 import { treeSelectProps } from './tree-select-types'
 import './tree-select.scss'
 
@@ -53,7 +56,7 @@ function resolveFieldNames(input: TreeSelectFieldNames | undefined): ResolvedFie
   }
 }
 
-// 把 TreeSelect 的 fieldNames（label/value/children/disabled）映射到 c-tree 的（title/key/children/disabled）。
+// 把 TreeSelect 的 fieldNames（label/value/children/disabled）映射到 cc-tree 的（title/key/children/disabled）。
 function toTreeFieldNames(fn: ResolvedFieldNames): TreeFieldNames {
   return {
     title: fn.label,
@@ -104,7 +107,7 @@ function normalizeMultipleValue(v: unknown): TreeNodeKey[] {
 }
 
 export default defineComponent({
-  name: 'CTreeSelect',
+  name: 'CcTreeSelect',
   props: treeSelectProps,
   emits: ['update:modelValue', 'change', 'popup-visible-change', 'focus', 'blur'],
   setup(props: TreeSelectProps, { emit, slots }) {
@@ -133,8 +136,8 @@ export default defineComponent({
     })
     const searchValue = shallowRef('')
     // showSearch 启用时：
-    // - 用户传 filterTreeNode：包装为 c-tree 的 (node, parentKeys) 签名，input 来自 searchValue
-    // - 未传 filterTreeNode：返回 undefined → c-tree 走内置 title 子串匹配（基于 searchValue）
+    // - 用户传 filterTreeNode：包装为 cc-tree 的 (node, parentKeys) 签名，input 来自 searchValue
+    // - 未传 filterTreeNode：返回 undefined → cc-tree 走内置 title 子串匹配（基于 searchValue）
     // 当用户传 treeNodeFilterProp 且 fieldNames.label 不一致时，用 prop 字段子串匹配
     const effectiveFilter = computed<TreeFilterPredicate | undefined>(() => {
       if (!showSearchActive.value) return undefined
@@ -154,7 +157,7 @@ export default defineComponent({
           return String(v).toLowerCase().includes(inputVal.toLowerCase())
         }
       }
-      // 走 c-tree 内置 title 子串匹配
+      // 走 cc-tree 内置 title 子串匹配
       return undefined
     })
     const searchPlaceholderText = computed(
@@ -258,7 +261,7 @@ export default defineComponent({
         closePopup()
         return
       }
-      // 多选 + 非 checkable：用 c-tree 的 multiple selectable
+      // 多选 + 非 checkable：用 cc-tree 的 multiple selectable
       if (!props.treeCheckable) {
         emitChange(keys.length === 0 ? null : keys)
       }
@@ -316,6 +319,8 @@ export default defineComponent({
       const baseProps = {
         ref: treeRootRef,
         data: props.treeData,
+        unstyled: props.unstyled,
+        disabled: props.disabled,
         fieldNames: treeFieldNames.value,
         defaultExpandAll: props.treeDefaultExpandAll,
         defaultExpandedKeys: props.treeDefaultExpandedKeys,
@@ -336,13 +341,13 @@ export default defineComponent({
         baseProps.selectedKeys = selectedKeys.value
         baseProps.onSelect = (keys: TreeNodeKey[]) => onTreeSelect(keys)
       }
-      return h(Tree, baseProps)
+      return h(CcTree, baseProps)
     }
 
     function renderSearchBox() {
       if (!showSearchActive.value) return null
       return (
-        <div class={ns.e('search')}>
+        <div class={[ns.e('search'), props.ui?.search]}>
           <input
             ref={searchInputRef}
             class={ns.e('search-input')}
@@ -367,16 +372,17 @@ export default defineComponent({
       const isEmpty = !props.treeData || props.treeData.length === 0
       return h(
         'div',
-        {
+        mergeProps(teleported.value ? cfg.scopeAttrs : {}, {
+          'data-unstyled': props.unstyled || undefined,
           ref: popupRef,
           id: popupId,
-          class: [popupCls, props.classNames?.popup],
+          class: [popupCls, props.classNames?.popup, props.ui?.popup],
           style: [popupStyle, props.styles?.popup] as any,
           role: 'dialog',
           'aria-label': props.placeholder || '选择',
           onFocusin: props.multiple ? onComponentFocusin : undefined,
           onFocusout: props.multiple ? onComponentFocusout : undefined,
-        },
+        }),
         [
           renderSearchBox(),
           isEmpty ? (
@@ -491,7 +497,7 @@ export default defineComponent({
         return (
           <span class={ns.e('tags')}>
             {visibleTags.value.map((tag) => (
-              <span class={ns.e('tag')}>
+              <span class={[ns.e('tag'), props.ui?.tag]}>
                 <span class={ns.e('tag-label')}>{tag.label}</span>
                 {!props.disabled && (
                   <span
@@ -507,9 +513,7 @@ export default defineComponent({
                       }
                     }}
                   >
-                    {slots.removeIcon
-                      ? slots.removeIcon()
-                      : (renderIconNode(props.removeIcon) ?? renderIconNode('mdi:close'))}
+                    {slots.removeIcon ? slots.removeIcon() : (renderIconNode(props.removeIcon) ?? h(Close))}
                   </span>
                 )}
               </span>
@@ -547,10 +551,15 @@ export default defineComponent({
     }
 
     return () => (
-      <div ref={rootRef} class={[rootCls.value, props.classNames?.root]} style={props.styles?.root}>
+      <div
+        ref={rootRef}
+        data-unstyled={props.unstyled || undefined}
+        class={[rootCls.value, props.classNames?.root, props.ui?.root]}
+        style={props.styles?.root}
+      >
         <div
           ref={inputWrapRef}
-          class={[ns.e('input-wrap'), props.classNames?.inputWrap]}
+          class={[ns.e('input-wrap'), props.classNames?.inputWrap, props.ui?.inputWrap]}
           style={props.styles?.inputWrap}
           tabindex={props.multiple ? (props.disabled ? -1 : 0) : undefined}
           role={props.multiple ? 'combobox' : undefined}
@@ -578,13 +587,11 @@ export default defineComponent({
                 }
               }}
             >
-              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? renderIconNode('mdi:close'))}
+              {slots.clearIcon ? slots.clearIcon() : (renderIconNode(props.clearIcon) ?? h(Close))}
             </span>
           ) : (
             <span class={ns.e('suffix')} aria-hidden="true">
-              {slots.suffixIcon
-                ? slots.suffixIcon()
-                : (renderIconNode(props.suffixIcon) ?? renderIconNode('mdi:chevron-down'))}
+              {slots.suffixIcon ? slots.suffixIcon() : (renderIconNode(props.suffixIcon) ?? h(ChevronDown))}
             </span>
           )}
         </div>

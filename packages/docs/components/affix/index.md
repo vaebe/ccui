@@ -20,9 +20,9 @@ const containerRef = ref<HTMLElement | null>(null)
     style="height: 220px; overflow: auto; border: 1px solid var(--ccui-color-border-secondary); border-radius: 4px; padding: 12px; position: relative;"
   >
     <div style="height: 60px; color: var(--ccui-color-text-tertiary)">向下滚动这个容器 ↓</div>
-    <c-affix :offset-top="0" :target="() => containerRef">
-      <c-button type="primary">固定到顶部 0px</c-button>
-    </c-affix>
+    <cc-affix :offset-top="0" :target="() => containerRef">
+      <cc-button type="primary">固定到顶部 0px</cc-button>
+    </cc-affix>
     <div style="height: 600px; padding-top: 12px; color: var(--ccui-color-text-tertiary)">占位内容，撑开滚动空间……</div>
   </div>
 </template>
@@ -38,9 +38,9 @@ const containerRef = ref<HTMLElement | null>(null)
 
 ```vue
 <template>
-  <c-affix :offset-top="80">
-    <c-button type="primary">距顶 80px</c-button>
-  </c-affix>
+  <cc-affix :offset-top="80">
+    <cc-button type="primary">距顶 80px</cc-button>
+  </cc-affix>
   <p>向下滚动查看固定效果</p>
 </template>
 ```
@@ -55,9 +55,9 @@ const containerRef = ref<HTMLElement | null>(null)
 
 ```vue
 <template>
-  <c-affix :offset-bottom="20">
-    <c-button type="primary">距底 20px</c-button>
-  </c-affix>
+  <cc-affix :offset-bottom="20">
+    <cc-button type="primary">距底 20px</cc-button>
+  </cc-affix>
   <p>滚动直到容器超出视口下边界，按钮会贴在底部</p>
 </template>
 ```
@@ -83,9 +83,9 @@ function onChange(val: boolean) {
 
 <template>
   <p>当前是否固定：{{ fixed ? '是' : '否' }}</p>
-  <c-affix :offset-top="100" @change="onChange">
-    <c-button :type="fixed ? 'primary' : 'default'">{{ fixed ? '已固定到顶部 100px' : '未固定，向下滚动' }}</c-button>
-  </c-affix>
+  <cc-affix :offset-top="100" @change="onChange">
+    <cc-button :type="fixed ? 'primary' : 'default'">{{ fixed ? '已固定到顶部 100px' : '未固定，向下滚动' }}</cc-button>
+  </cc-affix>
 </template>
 ```
 
@@ -115,9 +115,9 @@ const containerRef = ref<HTMLElement | null>(null)
     "
   >
     <div style="height: 80px">先滚动这个容器</div>
-    <c-affix :offset-top="0" :target="() => containerRef">
-      <c-button type="primary">在容器内固定</c-button>
-    </c-affix>
+    <cc-affix :offset-top="0" :target="() => containerRef">
+      <cc-button type="primary">在容器内固定</cc-button>
+    </cc-affix>
     <div style="height: 600px; padding-top: 12px">
       <p>占位内容用来撑开滚动空间...</p>
       <p>继续滚动...</p>
@@ -136,9 +136,9 @@ const containerRef = ref<HTMLElement | null>(null)
 
 ```vue
 <template>
-  <c-affix :offset-top="0" :z-index="1100">
-    <c-button type="primary">z-index = 1100</c-button>
-  </c-affix>
+  <cc-affix :offset-top="0" :z-index="1100">
+    <cc-button type="primary">z-index = 1100</cc-button>
+  </cc-affix>
   <p>常见取值：默认 10、悬浮触发器 100、Modal mask 1000、需要盖住 mask 时 1100+</p>
 </template>
 ```
@@ -153,20 +153,20 @@ const containerRef = ref<HTMLElement | null>(null)
 
 ```vue
 <template>
-  <c-affix :offset-top="0">
+  <cc-affix :offset-top="0">
     <div
       style="background: var(--ccui-color-primary); color: var(--ccui-color-text-light-solid); padding: 8px 12px; border-radius: 4px"
     >
       第一层：主导航（offsetTop=0）
     </div>
-  </c-affix>
-  <c-affix :offset-top="48" style="margin-top: 8px">
+  </cc-affix>
+  <cc-affix :offset-top="48" style="margin-top: 8px">
     <div
       style="background: var(--ccui-color-bg-container); border: 1px solid var(--ccui-color-border); padding: 8px 12px; border-radius: 4px"
     >
       第二层：筛选条（offsetTop=48）
     </div>
-  </c-affix>
+  </cc-affix>
   <p style="margin-top: 12px">向下滚动，两层依次贴住顶部不重叠</p>
 </template>
 ```
@@ -187,7 +187,7 @@ const keyword = ref('')
 </script>
 
 <template>
-  <c-affix :offset-top="0">
+  <cc-affix :offset-top="0">
     <div
       style="
         background: var(--ccui-color-bg-container);
@@ -198,11 +198,11 @@ const keyword = ref('')
         align-items: center;
       "
     >
-      <c-input v-model="keyword" placeholder="搜索订单号" style="width: 200px" />
-      <c-button>批量删除</c-button>
-      <c-button type="primary">+ 新建订单</c-button>
+      <cc-input v-model="keyword" placeholder="搜索订单号" style="width: 200px" />
+      <cc-button>批量删除</cc-button>
+      <cc-button type="primary">+ 新建订单</cc-button>
     </div>
-  </c-affix>
+  </cc-affix>
   <p style="margin-top: 12px">下方表格略...</p>
 </template>
 ```
@@ -218,7 +218,7 @@ const keyword = ref('')
 ```vue
 <template>
   <div style="display: flex; gap: 24px; align-items: flex-start">
-    <c-affix :offset-top="80" style="width: 160px; flex-shrink: 0">
+    <cc-affix :offset-top="80" style="width: 160px; flex-shrink: 0">
       <div style="background: var(--ccui-area); border-radius: 6px; padding: 12px">
         <p style="margin: 0 0 8px; color: var(--ccui-color-text-secondary); font-size: 12px">目录</p>
         <a href="#" style="display: block; color: var(--ccui-color-primary); margin: 4px 0">第一章 介绍</a>
@@ -226,7 +226,7 @@ const keyword = ref('')
         <a href="#" style="display: block; color: var(--ccui-color-primary); margin: 4px 0">第三章 用法</a>
         <a href="#" style="display: block; color: var(--ccui-color-primary); margin: 4px 0">第四章 进阶</a>
       </div>
-    </c-affix>
+    </cc-affix>
     <div style="flex: 1">
       <h3>正文区</h3>
       <p>左侧目录会随页面滚动贴到 80px 处保持可见。</p>
@@ -253,18 +253,18 @@ const boxRef = ref(null)
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
     <div>
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">target = window（默认）</p>
-      <c-affix :offset-top="60">
-        <c-button>滚整页时贴顶</c-button>
-      </c-affix>
+      <cc-affix :offset-top="60">
+        <cc-button>滚整页时贴顶</cc-button>
+      </cc-affix>
     </div>
     <div
       ref="boxRef"
       style="height: 160px; overflow: auto; border: 1px solid var(--ccui-color-border-secondary); padding: 8px"
     >
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">target = 本容器</p>
-      <c-affix :offset-top="0" :target="() => boxRef">
-        <c-button type="primary">只在此盒子内贴顶</c-button>
-      </c-affix>
+      <cc-affix :offset-top="0" :target="() => boxRef">
+        <cc-button type="primary">只在此盒子内贴顶</cc-button>
+      </cc-affix>
       <div style="height: 400px; padding-top: 12px">滚动此处验证 →</div>
     </div>
   </div>
@@ -292,5 +292,11 @@ const boxRef = ref(null)
 
 ## 注意事项
 
-- `c-affix` 内部用一个占位元素保持原始位置和尺寸，固定时把内容切换为 `position: fixed`。所以父容器不要给固钉外层加 `transform`，会让 `position: fixed` 失效。
+- `cc-affix` 内部用一个占位元素保持原始位置和尺寸，固定时把内容切换为 `position: fixed`。所以父容器不要给固钉外层加 `transform`，会让 `position: fixed` 失效。
 - 如果固定后宽度异常，请检查父级是否使用 `display: flex` 等会改变子元素宽度计算的布局。
+
+## 样式定制
+
+根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+
+- `CcAffix` 支持 `ui.inner`。

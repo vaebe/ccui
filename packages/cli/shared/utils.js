@@ -46,7 +46,7 @@ export const parseExportByFileInfo = (fileInfo, ignoreParseError) => {
       if (node.specifiers.length) {
         node.specifiers.forEach((specifier) => {
           if (specifier.exportKind === 'type') return
-          exportName.push(specifier.local.name)
+          exportName.push(specifier.exported.name ?? specifier.exported.value)
         })
       } else if (node.declaration) {
         if (node.declaration.declarations) {

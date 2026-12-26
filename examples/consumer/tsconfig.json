@@ -14,5 +14,6 @@
     "allowSyntheticDefaultImports": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts"]
+  "vueCompilerOptions": { "strictTemplates": true },
+  "include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts", "components.d.ts"]
 }

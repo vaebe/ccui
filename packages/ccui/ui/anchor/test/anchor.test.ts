@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { nextTick, reactive } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Anchor } from '../index'
+import { CcAnchor } from '../index'
 import type { AnchorLink, AnchorProps } from '../index'
 
 const ns = useNamespace('anchor', true)
@@ -23,6 +23,7 @@ const rectAt = (top: number): DOMRect =>
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   vi.useRealTimers()
   document.body.innerHTML = ''
 })
@@ -34,7 +35,7 @@ describe('anchor', () => {
   })
 
   it('renders top-level links', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#one', title: 'One' },
@@ -46,7 +47,7 @@ describe('anchor', () => {
   })
 
   it('renders nested children', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           {
@@ -79,7 +80,7 @@ describe('anchor', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#duplicate', title: 'First' },
@@ -131,7 +132,7 @@ describe('anchor', () => {
   it('emits click on link click', async () => {
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     document.body.innerHTML = '<div id="x" style="height: 100px;"></div>'
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [{ href: '#x', title: 'X' }] },
     })
     await wrapper.find('a').trigger('click')
@@ -140,14 +141,14 @@ describe('anchor', () => {
   })
 
   it('falls back to href when title is missing', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [{ href: '#raw' }] },
     })
     expect(wrapper.find(ns.e('link-title')).text()).toBe('#raw')
   })
 
   it('renders ink ball element', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [{ href: '#a', title: 'A' }] },
     })
     expect(wrapper.find(ns.e('ink-ball')).exists()).toBe(true)
@@ -155,7 +156,7 @@ describe('anchor', () => {
   })
 
   it('applies affix modifier class when affix=true', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         affix: true,
         items: [{ href: '#a', title: 'A' }],
@@ -165,7 +166,7 @@ describe('anchor', () => {
   })
 
   it('affix 使用 offsetTop 真实固定，并可动态关闭', async () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         affix: true,
         offsetTop: 24,
@@ -182,7 +183,7 @@ describe('anchor', () => {
   })
 
   it('uses default slot when items is empty', () => {
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [] },
       slots: { default: '<a class="custom-link">Custom</a>' },
     })
@@ -191,7 +192,7 @@ describe('anchor', () => {
 
   it('emits change event when scroll lands on a section', async () => {
     document.body.innerHTML = '<div id="sec-a" style="height:50px;"></div><div id="sec-b" style="height:50px;"></div>'
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#sec-a', title: 'A' },
@@ -239,7 +240,7 @@ describe('anchor', () => {
       toJSON: () => ({}),
     })
 
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         scrollContainer: '#scroll-box',
         targetOffset: 12,
@@ -251,6 +252,9 @@ describe('anchor', () => {
     await wrapper.find('a').trigger('click')
 
     expect(scrollTo).toHaveBeenCalledWith({ top: 74, behavior: 'smooth' })
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    await wrapper.find('a').trigger('click')
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 74, behavior: 'instant' })
     expect(wrapper.find(ns.em('link-title', 'active')).exists()).toBe(true)
   })
 
@@ -271,7 +275,7 @@ describe('anchor', () => {
     })
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     const replaceState = vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [{ href: '#click-target', title: 'Target' }] },
     })
     await nextTick()
@@ -296,7 +300,7 @@ describe('anchor', () => {
     })
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#a', title: 'A' },
@@ -348,7 +352,7 @@ describe('anchor', () => {
       tops.c = 0
       window.dispatchEvent(new Event('scroll'))
     })
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#instant-a', title: 'A' },
@@ -380,7 +384,7 @@ describe('anchor', () => {
     })
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#interrupt-a', title: 'A' },
@@ -436,7 +440,7 @@ describe('anchor', () => {
       }),
     })
     vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         scrollContainer: container,
         items: [
@@ -478,7 +482,7 @@ describe('anchor', () => {
     })
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
     vi.spyOn(history, 'replaceState').mockImplementation(() => {})
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         items: [
           { href: '#replace-a', title: 'A' },
@@ -520,7 +524,7 @@ describe('anchor', () => {
       y: 30,
       toJSON: () => ({}),
     })
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { bounds: 5, items: [{ href: '#threshold-section', title: 'Threshold' }] },
     })
     await nextTick()
@@ -573,7 +577,7 @@ describe('anchor', () => {
       toJSON: () => ({}),
     })
 
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: {
         bounds: 5,
         scrollContainer: container,
@@ -601,7 +605,7 @@ describe('anchor', () => {
       toJSON: () => ({}),
     })
     const items = reactive<Array<{ href: string; title: string }>>([])
-    const wrapper = mount(Anchor, { props: { items } })
+    const wrapper = mount(CcAnchor, { props: { items } })
 
     items.push({ href: '#pushed-section', title: 'Pushed' })
     await nextTick()
@@ -626,7 +630,7 @@ describe('anchor', () => {
     const firstRemove = vi.spyOn(first, 'removeEventListener')
     const secondAdd = vi.spyOn(second, 'addEventListener')
     const secondRemove = vi.spyOn(second, 'removeEventListener')
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { scrollContainer: first, items: [{ href: '#listener-cleanup', title: 'Cleanup' }] },
     })
     const firstScrollHandler = firstAdd.mock.calls.find(([type]) => type === 'scroll')?.[1]
@@ -670,7 +674,7 @@ describe('anchor', () => {
       y: 0,
       toJSON: () => ({}),
     })
-    const wrapper = mount(Anchor, {
+    const wrapper = mount(CcAnchor, {
       props: { items: [] },
     })
 

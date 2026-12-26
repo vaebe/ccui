@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 import type { TreeNodeData, TreeNodeKey } from '../../tree/src/tree-types'
@@ -20,7 +21,7 @@ export type TreeSelectShowCheckedStrategy =
   | typeof TREE_SELECT_SHOW_CHILD
   | typeof TREE_SELECT_SHOW_ALL
 
-export type TreeSelectSize = 'large' | 'default' | 'small'
+export type TreeSelectSize = ControlSize | 'large' | 'default' | 'small'
 export type TreeSelectStatus = '' | 'error' | 'warning' | 'success' | 'validating'
 export type TreeSelectPlacement = 'bottomLeft' | 'bottomRight' | 'topLeft' | 'topRight'
 export type TreeSelectModelValue = TreeNodeKey | TreeNodeKey[] | null
@@ -47,6 +48,7 @@ export interface TreeSelectShowSearchConfig {
 }
 
 export const treeSelectProps = {
+  ...uiProps<'inputWrap' | 'popup' | 'search' | 'tag'>(),
   modelValue: {
     type: [String, Number, Array] as PropType<TreeSelectModelValue>,
     default: undefined,
@@ -119,7 +121,7 @@ export const treeSelectProps = {
   },
   size: {
     type: String as PropType<TreeSelectSize>,
-    default: 'default',
+    default: 'md',
   },
   status: {
     type: String as PropType<TreeSelectStatus>,

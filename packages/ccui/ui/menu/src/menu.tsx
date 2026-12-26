@@ -1,3 +1,5 @@
+import type { JSX } from 'vue/jsx-runtime'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { MenuInfo, MenuItem, MenuKey, MenuOpenInfo, MenuProps } from './menu-types'
 import type { UseNamespace } from '../../shared/hooks/use-namespace'
 import {
@@ -36,6 +38,7 @@ interface FlatItem {
 }
 
 interface MenuRenderContext {
+  ui: MenuProps['ui']
   mode: MenuProps['mode']
   selectedKeys: MenuKey[]
   openKeys: MenuKey[]
@@ -187,6 +190,16 @@ function renderItem({
 
   // group/submenu 的 disabled 是树级约束，递归传递后点击、键盘和 ARIA 才会使用同一有效状态。
   const disabled = ctx.disabled || ancestorDisabled || Boolean(item.disabled)
+  // 在捕获阶段阻止禁用项中嵌套链接的 click 处理器。
+  const captureGuard =
+    disabled || !isFirstKey
+      ? {
+          onClickCapture(event: MouseEvent) {
+            event.preventDefault()
+            event.stopPropagation()
+          },
+        }
+      : {}
   const indentStyle =
     ctx.mode === 'inline' && !ctx.collapsed ? { paddingInlineStart: `${ctx.inlineIndent * level}px` } : undefined
 
@@ -235,6 +248,7 @@ function renderItem({
         <div
           class={[
             ns.e('submenu-title'),
+            ctx.ui?.item,
             isOpen && ns.em('submenu-title', 'open'),
             disabled && ns.em('submenu-title', 'disabled'),
             item.danger && ns.em('submenu-title', 'danger'),
@@ -254,13 +268,7 @@ function renderItem({
           onMouseenter={() => {
             if (isFirstKey) ctx.setActiveKey(item.key, true)
           }}
-          onClickCapture={(event: MouseEvent) => {
-            if (disabled || !isFirstKey) {
-              // capture 阶段必须截断，才能阻止 VNode/RouterLink 自己的目标 click handler 先执行。
-              event.preventDefault()
-              event.stopPropagation()
-            }
-          }}
+          {...captureGuard}
           onClick={(event: MouseEvent) => {
             if (disabled || !isFirstKey) {
               // 禁用 submenu title 的 VNode label 也不得保留嵌套链接导航能力。
@@ -274,11 +282,11 @@ function renderItem({
             }
           }}
         >
-          {item.icon ? <i class={[ns.e('icon'), item.icon]} /> : null}
-          <span class={ns.e('label')}>{item.label}</span>
+          {item.icon ? <i class={[ns.e('icon'), ctx.ui?.icon, item.icon]} /> : null}
+          <span class={[ns.e('label'), ctx.ui?.label]}>{item.label}</span>
           {item.extra ? <span class={ns.e('extra')}>{item.extra}</span> : null}
           <span class={[ns.e('arrow'), isOpen && ns.em('arrow', 'open')]} aria-hidden="true">
-            &gt;
+            <ChevronRight aria-hidden="true" />
           </span>
         </div>
         {(isOpen || ctx.forceSubMenuRender) && (
@@ -311,6 +319,7 @@ function renderItem({
       key={item.key}
       class={[
         ns.e('item'),
+        ctx.ui?.item,
         selected && ns.em('item', 'selected'),
         disabled && ns.em('item', 'disabled'),
         item.danger && ns.em('item', 'danger'),
@@ -329,13 +338,7 @@ function renderItem({
       onMouseenter={() => {
         if (isFirstKey) ctx.setActiveKey(item.key, true)
       }}
-      onClickCapture={(event: MouseEvent) => {
-        if (disabled || !isFirstKey) {
-          // bubble 阶段才拦截会晚于嵌套链接自身 handler，禁用项必须在 capture 阶段终止激活。
-          event.preventDefault()
-          event.stopPropagation()
-        }
-      }}
+      {...captureGuard}
       onClick={(event: MouseEvent) => {
         if (disabled || !isFirstKey) {
           // label 允许 VNode；禁用项必须同时阻止其中原生链接或 RouterLink 的默认导航和冒泡。
@@ -347,8 +350,8 @@ function renderItem({
         ctx.selectItem(item, nextKeyPath, event)
       }}
     >
-      {item.icon ? <i class={[ns.e('icon'), item.icon]} /> : null}
-      <span class={ns.e('label')}>{item.label}</span>
+      {item.icon ? <i class={[ns.e('icon'), ctx.ui?.icon, item.icon]} /> : null}
+      <span class={[ns.e('label'), ctx.ui?.label]}>{item.label}</span>
       {item.extra ? <span class={ns.e('extra')}>{item.extra}</span> : null}
     </li>
   )
@@ -368,7 +371,7 @@ function findSiblingItems(roots: MenuItem[], keyPath: MenuKey[]): MenuItem[] {
 }
 
 export default defineComponent({
-  name: 'CMenu',
+  name: 'CcMenu',
   props: menuProps,
   emits: ['update:selectedKeys', 'update:openKeys', 'click', 'select', 'deselect', 'open-change'],
   setup(props: MenuProps, { emit, slots }) {
@@ -901,6 +904,7 @@ export default defineComponent({
     }
 
     const ctxRef = computed<MenuRenderContext>(() => ({
+      ui: props.ui,
       mode: props.mode,
       selectedKeys: selectedKeys.value,
       openKeys: renderedOpenKeys.value,
@@ -971,7 +975,8 @@ export default defineComponent({
     return () => (
       <ul
         ref={rootRef}
-        class={rootCls.value}
+        class={[rootCls.value, props.ui?.root]}
+        data-unstyled={props.unstyled || undefined}
         role={props.mode === 'horizontal' ? 'menubar' : 'menu'}
         aria-orientation={props.mode === 'horizontal' ? 'horizontal' : 'vertical'}
         aria-disabled={props.disabled || undefined}

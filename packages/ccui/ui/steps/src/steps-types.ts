@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type StepStatus = 'wait' | 'process' | 'finish' | 'error'
@@ -15,6 +16,7 @@ export interface StepItem {
 }
 
 export const stepsProps = {
+  ...uiProps<'item' | 'icon' | 'title' | 'description'>(),
   current: {
     type: Number,
     default: 0,

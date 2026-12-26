@@ -1,6 +1,7 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
-export type InputOtpSize = 'large' | 'default' | 'small'
+export type InputOtpSize = ControlSize | 'large' | 'default' | 'small'
 export type InputOtpStatus = '' | 'error' | 'warning'
 export type InputOtpType = 'number' | 'text'
 
@@ -10,6 +11,7 @@ export type InputOtpFormatter = (value: string) => string
  * 一次性密码 / 验证码输入框：单元格数量 + 单字符受控 + 自动焦点流转。
  */
 export const inputOtpProps = {
+  ...uiProps<'cell'>(),
   /**
    * 受控完整字符串（长度 = length）。短于 length 时右侧补空。
    */

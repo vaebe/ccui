@@ -1,0 +1,232 @@
+@use 'control';
+@use 'field';
+
+@mixin trigger($block, $part, $width: 100%) {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: $width;
+  max-width: 100%;
+  min-width: 0;
+
+  .#{$block}__#{$part} {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  &__input,
+  &__search {
+    @include field.editor;
+    cursor: inherit;
+  }
+  &__clear,
+  &__tag-close {
+    @include field.action;
+  }
+  &__arrow,
+  &__suffix,
+  &__prefix {
+    display: inline-flex;
+    align-items: center;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible .#{$block}__#{$part},
+  .#{$block}__#{$part}:has(input:focus),
+  .#{$block}__#{$part}:focus-visible {
+    outline: 2px solid var(--ccui-focus, currentColor);
+    outline-offset: var(--ccui-focus-offset, 2px);
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+  &:where(:not([data-unstyled])) {
+    @include control.sizes($block);
+    .#{$block}__#{$part} {
+      gap: 4px;
+      min-height: var(--_height);
+      padding-inline: min(var(--_padding), 12px);
+      border: 1px solid var(--ccui-border);
+      border-radius: var(--_radius);
+      background: var(--ccui-input);
+      color: var(--ccui-text);
+      font: inherit;
+      font-size: var(--_font);
+      line-height: 1.5;
+      &:hover {
+        border-color: var(--ccui-text-muted);
+      }
+      &:focus-within {
+        border-color: var(--ccui-focus);
+      }
+    }
+    &.#{$block}--variant-filled .#{$block}__#{$part} {
+      background: var(--ccui-hover);
+      border-color: transparent;
+    }
+    &.#{$block}--variant-borderless .#{$block}__#{$part} {
+      background: transparent;
+      border-color: transparent;
+    }
+    &.#{$block}--variant-underlined .#{$block}__#{$part} {
+      border-width: 0 0 1px;
+      border-radius: 0;
+      background: transparent;
+    }
+    @each $status in error, warning {
+      &.#{$block}--#{$status} .#{$block}__#{$part},
+      &.#{$block}--status-#{$status} .#{$block}__#{$part},
+      .#{$block}__#{$part}.#{$block}__#{$part}--status-#{$status} {
+        border-color: var(--ccui-#{$status});
+      }
+    }
+    &.is-disabled .#{$block}__#{$part},
+    &.#{$block}--disabled .#{$block}__#{$part},
+    .#{$block}__#{$part}.is-disabled {
+      background: var(--ccui-disabled);
+      color: var(--ccui-text-disabled);
+      cursor: not-allowed;
+    }
+    .#{$block}__placeholder,
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--ccui-text-placeholder);
+    }
+    input::selection,
+    textarea::selection {
+      background: var(--ccui-selected);
+      color: var(--ccui-text);
+    }
+    .#{$block}__arrow,
+    .#{$block}__suffix,
+    .#{$block}__prefix {
+      color: var(--ccui-text-muted);
+      font-size: var(--_icon-size);
+    }
+    .#{$block}__clear,
+    .#{$block}__tag-close {
+      @include field.action-style;
+    }
+  }
+}
+
+@mixin popup($block) {
+  position: absolute;
+  z-index: 1050;
+  box-sizing: border-box;
+  overflow: auto;
+  max-width: calc(100vw - 16px);
+  .#{$block}__options,
+  .#{$block}__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  [role='option'] {
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+  &:where(:not([data-unstyled])) {
+    padding: 4px;
+    background: var(--ccui-overlay);
+    color: var(--ccui-text);
+    border: 1px solid var(--ccui-border);
+    border-radius: var(--ccui-radius-overlay);
+    box-shadow: var(--ccui-box-shadow-secondary, 0 4px 16px rgb(0 0 0 / 12%));
+    font-size: var(--ccui-font);
+    line-height: 1.5;
+    .#{$block}__options,
+    .#{$block}__list,
+    .#{$block}__column {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      row-gap: var(--ccui-space-4, 4px);
+    }
+    [role='option'] {
+      padding: 5px 8px;
+      border-radius: var(--ccui-radius-small);
+      overflow-wrap: anywhere;
+      &:hover,
+      &.is-active,
+      &.#{$block}__option--active {
+        background: var(--ccui-hover);
+      }
+      &[aria-selected='true'],
+      &.#{$block}__item--active {
+        color: var(--ccui-primary);
+        background: var(--ccui-selected);
+      }
+      &.#{$block}__item--focused,
+      &.#{$block}__search-item--focused,
+      &.#{$block}__option--active {
+        outline: 1px solid var(--ccui-focus);
+        outline-offset: -1px;
+      }
+      &[aria-disabled='true'] {
+        color: var(--ccui-text-disabled);
+        background: transparent;
+      }
+    }
+    .#{$block}__empty,
+    .#{$block}__loading,
+    .#{$block}__group-label {
+      padding: 8px;
+      color: var(--ccui-text-muted);
+      font-size: var(--ccui-font-sm);
+    }
+  }
+}
+@mixin tags($block) {
+  &__tags,
+  &__tag {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  &__tags {
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  &__tag-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &:where(:not([data-unstyled])) .#{$block}__tag {
+    background: var(--ccui-hover);
+    padding-inline: 6px;
+    border-radius: var(--ccui-radius-small);
+    font-size: var(--ccui-font-sm);
+    .#{$block}__tag-close {
+      font-size: 1em;
+    }
+  }
+}
+
+@mixin fade($block) {
+  @media (prefers-reduced-motion: no-preference) {
+    .#{$block}-fade-enter-active,
+    .#{$block}-fade-leave-active {
+      &:where(:not([data-unstyled], [data-motion='off'], [data-motion='off'] *)) {
+        transition:
+          opacity 150ms ease,
+          translate 150ms ease;
+      }
+    }
+    .#{$block}-fade-enter-from,
+    .#{$block}-fade-leave-to {
+      &:where(:not([data-unstyled], [data-motion='off'], [data-motion='off'] *)) {
+        opacity: 0;
+        translate: 0 -4px;
+      }
+    }
+  }
+}

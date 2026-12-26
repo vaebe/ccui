@@ -2,9 +2,10 @@ import type { VueWrapper } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { TreeSelect } from '../index'
+import { CcConfigProvider } from '../../config-provider'
+import { CcTreeSelect } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 import { formItemInjectionKey } from '../../form/src/form-types'
 
 const ns = useNamespace('tree-select', true)
@@ -30,7 +31,7 @@ const treeData = [
 ]
 
 function mountTS(props: Record<string, unknown> = {}) {
-  const wrapper = mount(TreeSelect, {
+  const wrapper = mount(CcTreeSelect, {
     props: { treeData, treeDefaultExpandAll: true, ...props },
     attachTo: document.body,
   })
@@ -163,7 +164,7 @@ describe('tree-select popup open/close', () => {
   })
 
   it('renders empty popup when treeData is empty', async () => {
-    const wrapper = mount(TreeSelect, { props: { treeData: [] }, attachTo: document.body })
+    const wrapper = mount(CcTreeSelect, { props: { treeData: [] }, attachTo: document.body })
     wrappers.push(wrapper)
     await wrapper.find(ns.e('input-wrap')).trigger('click')
     await nextTick()
@@ -171,7 +172,7 @@ describe('tree-select popup open/close', () => {
   })
 
   it('renders custom notFoundContent', async () => {
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData: [], notFoundContent: 'No nodes' },
       attachTo: document.body,
     })
@@ -273,7 +274,7 @@ describe('tree-select fieldNames', () => {
   ]
 
   it('uses custom fieldNames', () => {
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: {
         treeData: customData,
         fieldNames: { label: 'l', value: 'v', children: 'kids' },
@@ -286,7 +287,7 @@ describe('tree-select fieldNames', () => {
   })
 
   it('emits with custom fieldNames mapping', async () => {
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: {
         treeData: customData,
         fieldNames: { label: 'l', value: 'v', children: 'kids' },
@@ -354,9 +355,9 @@ describe('tree-select size and status', () => {
 })
 
 describe('tree-select integrations', () => {
-  it('triggers FormItem.validate on blur', async () => {
+  it('triggers CcFormItem.validate on blur', async () => {
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData },
       attachTo: document.body,
       global: {
@@ -374,21 +375,21 @@ describe('tree-select integrations', () => {
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
 
-  it('inherits validate status from FormItem', async () => {
+  it('inherits validate status from CcFormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ node: string | null }>({ node: null })
         const rules = { node: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  FormItem,
+                  CcFormItem,
                   { name: 'node', prop: 'node' },
-                  { default: () => h(TreeSelect, { treeData, modelValue: model.value.node }) },
+                  { default: () => h(CcTreeSelect, { treeData, modelValue: model.value.node }) },
                 ),
             },
           )
@@ -397,7 +398,7 @@ describe('tree-select integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -429,7 +430,7 @@ describe('tree-select integrations', () => {
       setup() {
         const value = ref<string | null>(null)
         return () =>
-          h(TreeSelect, {
+          h(CcTreeSelect, {
             treeData,
             treeDefaultExpandAll: true,
             modelValue: value.value,
@@ -477,7 +478,7 @@ describe('tree-select integrations', () => {
     })
 
     it('suffixIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(TreeSelect, {
+      const wrapper = mount(CcTreeSelect, {
         props: { treeData, treeDefaultExpandAll: true, suffixIcon: 'my-arrow' },
         slots: { suffixIcon: () => h('span', { class: 'slot-suffix' }) },
         attachTo: document.body,
@@ -574,7 +575,7 @@ describe('tree-select M-B5 loadData', () => {
     const loadData = vi.fn(async () => {
       await Promise.resolve()
     })
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData: asyncData, loadData: loadData as never },
       attachTo: document.body,
     })
@@ -663,7 +664,7 @@ describe('XL-4 ARIA combobox / dialog', () => {
 
   it('多选触发器对外发出 focus/blur，并在真实离开时触发表单校验', async () => {
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData, multiple: true },
       attachTo: document.body,
       global: {
@@ -687,7 +688,7 @@ describe('XL-4 ARIA combobox / dialog', () => {
 
   it('多选 Teleport 搜索面板与触发器之间移动焦点不会提前 blur', async () => {
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData, multiple: true, showSearch: true, popupAppendToBody: true },
       attachTo: document.body,
       global: {
@@ -719,7 +720,7 @@ describe('XL-4 ARIA combobox / dialog', () => {
 
   it('多选焦点先进入内部 tag 关闭按钮，再离开组件时仍发出 blur', async () => {
     const onValidate = vi.fn(async () => true)
-    const wrapper = mount(TreeSelect, {
+    const wrapper = mount(CcTreeSelect, {
       props: { treeData, multiple: true, modelValue: ['leaf-1-1'] },
       attachTo: document.body,
       global: {
@@ -744,4 +745,20 @@ describe('XL-4 ARIA combobox / dialog', () => {
     expect(wrapper.emitted('blur')).toHaveLength(1)
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
+})
+
+it('挂到 body 的树面板继承主题和自定义样式', async () => {
+  const wrapper = mount(CcConfigProvider, {
+    props: { theme: { palette: 'clay', mode: 'dark' } },
+    slots: {
+      default: () => h(CcTreeSelect, { treeData, popupAppendToBody: true, unstyled: true, ui: { popup: 'folders' } }),
+    },
+    attachTo: document.body,
+  })
+  wrappers.push(wrapper)
+  await openPanel(wrapper)
+  const popup = document.body.querySelector('.folders')
+  expect(popup?.getAttribute('data-palette')).toBe('clay')
+  expect(popup?.getAttribute('data-mode')).toBe('dark')
+  expect(popup?.querySelector('[role="tree"]')?.hasAttribute('data-unstyled')).toBe(true)
 })

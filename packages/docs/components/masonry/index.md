@@ -14,9 +14,9 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 </script>
 
 <template>
-  <c-masonry :columns="3" :gutter="16">
+  <cc-masonry :columns="3" :gutter="16">
     <div v-for="(h, i) in heights" :key="i" class="mas-item" :style="{ height: `${h}px` }">Item {{ i + 1 }}</div>
-  </c-masonry>
+  </cc-masonry>
 </template>
 
 <style>
@@ -34,15 +34,15 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 
 ## 响应式列数
 
-`columns` 也可以传断点对象，Masonry 会按当前视口宽度选择对应列数。
+`columns` 也可以传断点对象，CcMasonry 会按当前视口宽度选择对应列数。
 
 :::demo
 
 ```vue
 <template>
-  <c-masonry :columns="{ xs: 1, sm: 2, md: 3, lg: 4 }" :gutter="12">
+  <cc-masonry :columns="{ xs: 1, sm: 2, md: 3, lg: 4 }" :gutter="12">
     <div v-for="i in 8" :key="i" class="mas-item" :style="{ height: `${60 + i * 12}px` }">Item {{ i }}</div>
-  </c-masonry>
+  </cc-masonry>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">缩窄浏览器观察列数变化</p>
 </template>
 
@@ -68,9 +68,9 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">水平 24, 垂直 8</p>
-  <c-masonry :columns="3" :gutter="[24, 8]">
+  <cc-masonry :columns="3" :gutter="[24, 8]">
     <div v-for="i in 6" :key="i" class="mas-item" :style="{ height: `${60 + i * 8}px` }">Item {{ i }}</div>
-  </c-masonry>
+  </cc-masonry>
 </template>
 
 <style>
@@ -88,7 +88,7 @@ const heights = [80, 120, 60, 100, 140, 90, 70, 110, 130]
 
 ## 卡片墙
 
-把 `<c-card>` 放进 Masonry，立刻得到卡片瀑布流。
+把 `<cc-card>` 放进 CcMasonry，立刻得到卡片瀑布流。
 
 :::demo
 
@@ -105,11 +105,11 @@ const cards = [
 </script>
 
 <template>
-  <c-masonry :columns="{ xs: 1, sm: 2, md: 3 }" :gutter="16">
-    <c-card v-for="(c, i) in cards" :key="i" :title="c.title">
+  <cc-masonry :columns="{ xs: 1, sm: 2, md: 3 }" :gutter="16">
+    <cc-card v-for="(c, i) in cards" :key="i" :title="c.title">
       <p>{{ c.body }}</p>
-    </c-card>
-  </c-masonry>
+    </cc-card>
+  </cc-masonry>
 </template>
 ```
 
@@ -117,7 +117,7 @@ const cards = [
 
 ## 内容动态变化
 
-Masonry 在子节点变化时会重新分列，方便做"加载更多"。
+CcMasonry 在子节点变化时会重新分列，方便做"加载更多"。
 
 :::demo
 
@@ -137,12 +137,12 @@ function reset() {
 </script>
 
 <template>
-  <c-masonry :columns="3" :gutter="12">
+  <cc-masonry :columns="3" :gutter="12">
     <div v-for="n in list" :key="n" class="mas-item" :style="{ height: `${60 + (n % 4) * 20}px` }">Item {{ n }}</div>
-  </c-masonry>
+  </cc-masonry>
   <div style="margin-top: 8px">
-    <c-button type="primary" @click="loadMore">加载更多</c-button>
-    <c-button style="margin-inline-start: 8px" @click="reset">重置</c-button>
+    <cc-button type="primary" @click="loadMore">加载更多</cc-button>
+    <cc-button style="margin-inline-start: 8px" @click="reset">重置</cc-button>
   </div>
 </template>
 
@@ -179,3 +179,7 @@ function reset() {
 | lg   | 992            |
 | xl   | 1200           |
 | xxl  | 1600           |
+
+## 外观定制
+
+通过 `ui` 为 `root`、`column`、`item` 添加类名。组件仅提供布局，`unstyled` 保留分列与间距。

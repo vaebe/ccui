@@ -1,9 +1,19 @@
 @use '../../style-var/index.scss' as *;
 
+@use '../../shared/styles/control';
+
 .#{$cls-prefix}-float-button {
+  @include control.reset-button;
   position: fixed;
   inset-inline-end: 24px;
   inset-block-end: 48px;
+  z-index: 99;
+  &--back-top {
+    inset-block-end: 100px;
+  }
+}
+
+.#{$cls-prefix}-float-button:where(:not([data-unstyled])) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -12,7 +22,7 @@
   padding: 0;
   border: 0;
   cursor: pointer;
-  outline: none;
+
   color: $ccui-color-text;
   background-color: $ccui-color-bg-elevated;
   box-shadow:
@@ -24,19 +34,12 @@
     transform $ccui-motion-duration-mid,
     color $ccui-motion-duration-mid;
   text-decoration: none;
-  z-index: 99;
 
   &:hover {
     transform: translateY(-2px);
   }
 
-  // outline:none 后仅在键盘导航时恢复焦点环，鼠标点击仍保持原视觉。
-  &:focus-visible {
-    outline: 2px solid $ccui-color-primary;
-    outline-offset: 2px;
-  }
-
-  &__body {
+  .#{$cls-prefix}-float-button__body {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -45,7 +48,7 @@
     height: 100%;
   }
 
-  &__content {
+  .#{$cls-prefix}-float-button__content {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
@@ -53,18 +56,18 @@
     line-height: 1;
   }
 
-  &__icon {
+  .#{$cls-prefix}-float-button__icon {
     font-size: 18px;
     line-height: 1;
   }
 
-  &__description {
+  .#{$cls-prefix}-float-button__description {
     margin-top: 2px;
     font-size: $ccui-font-size-sm;
     line-height: $ccui-line-height-sm;
   }
 
-  &__badge {
+  .#{$cls-prefix}-float-button__badge {
     position: absolute;
     top: -4px;
     inset-inline-end: -8px;
@@ -85,11 +88,11 @@
     }
   }
 
-  &--circle {
+  &.#{$cls-prefix}-float-button--circle {
     border-radius: 50%;
   }
 
-  &--square {
+  &.#{$cls-prefix}-float-button--square {
     border-radius: $ccui-border-radius;
     width: 44px;
     height: auto;
@@ -97,8 +100,8 @@
     padding: 4px 0;
   }
 
-  &--primary {
-    color: $ccui-color-white;
+  &.#{$cls-prefix}-float-button--primary {
+    color: $ccui-color-text-light-solid;
     background-color: $ccui-color-primary;
 
     &:hover {
@@ -107,7 +110,7 @@
     }
   }
 
-  &--with-description {
+  &.#{$cls-prefix}-float-button--with-description {
     width: 56px;
     height: 56px;
 
@@ -115,10 +118,6 @@
       height: auto;
       min-height: 56px;
     }
-  }
-
-  &--back-top {
-    inset-block-end: 100px;
   }
 
   // 减少动态效果时取消悬浮位移及过渡，避免位置变化；功能和可见状态保持不变。

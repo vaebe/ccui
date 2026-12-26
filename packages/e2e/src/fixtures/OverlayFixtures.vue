@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button } from '@ccui/button'
-import { ConfigProvider } from '@ccui/config-provider'
-import { Drawer } from '@ccui/drawer'
-import { Dropdown } from '@ccui/dropdown'
-import { message } from '@ccui/message'
-import { Modal } from '@ccui/modal'
-import { notification } from '@ccui/notification'
-import { Popconfirm } from '@ccui/popconfirm'
-import { Popover } from '@ccui/popover'
-import { Tooltip } from '@ccui/tooltip'
-import { Upload } from '@ccui/upload'
+import { CcButton } from '@ccui/button'
+import { CcConfigProvider } from '@ccui/config-provider'
+import { CcDrawer } from '@ccui/drawer'
+import { CcDropdown } from '@ccui/dropdown'
+import { CcMessage } from '@ccui/message'
+import { CcModal } from '@ccui/modal'
+import { CcNotification } from '@ccui/notification'
+import { CcPopconfirm } from '@ccui/popconfirm'
+import { CcPopover } from '@ccui/popover'
+import { CcTooltip } from '@ccui/tooltip'
+import { CcUpload } from '@ccui/upload'
 import type { CustomRequestOptions, UploadFile } from '@ccui/upload/src/upload-types'
 
 const dropdownSelection = ref('none')
@@ -18,6 +18,7 @@ const persistentDropdownSelection = ref('none')
 const confirmation = ref('pending')
 const focusConfirmation = ref('pending')
 const manualPopover = ref(false)
+const darkInside = ref(true)
 const manualTooltip = ref(false)
 
 const modalVisible = ref(false)
@@ -56,23 +57,23 @@ const dropdownItems = [
 ]
 
 function showMessage(type: 'info' | 'success' | 'warning' | 'error' | 'loading') {
-  message[type](`E2E ${type} message`, 0)
+  CcMessage[type](`E2E ${type} message`, 0)
 }
 
 function showMessagePlacements() {
-  message.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
-  message.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
+  CcMessage.open({ content: 'Message top left', placement: 'topLeft', duration: 0 })
+  CcMessage.open({ content: 'Message bottom right', placement: 'bottomRight', duration: 0 })
 }
 
 function showMessageMaxCount() {
-  message.config({ maxCount: 2 })
-  message.info('Message oldest', 0)
-  message.info('Message middle', 0)
-  message.info('Message newest', 0)
+  CcMessage.config({ maxCount: 2 })
+  CcMessage.info('Message oldest', 0)
+  CcMessage.info('Message middle', 0)
+  CcMessage.info('Message newest', 0)
 }
 
 function showClosableMessage() {
-  message.open({
+  CcMessage.open({
     content: 'Closable message',
     duration: 0,
     showClose: true,
@@ -81,15 +82,15 @@ function showClosableMessage() {
 }
 
 function showStatusMessage() {
-  message.open({ content: 'Polite message', duration: 0, role: 'status' })
+  CcMessage.open({ content: 'Polite message', duration: 0, role: 'status' })
 }
 
 function showSavedMessage() {
-  savedMessage = message.info('Saved handle message', 0)
+  savedMessage = CcMessage.info('Saved handle message', 0)
 }
 
 function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
-  notification[type]({
+  CcNotification[type]({
     title: `E2E ${type} notification`,
     description: `${type} notification body`,
     duration: 0,
@@ -97,19 +98,19 @@ function showNotification(type: 'info' | 'success' | 'warning' | 'error') {
 }
 
 function showNotificationPlacements() {
-  notification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
-  notification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
+  CcNotification.info({ title: 'Notification top left', placement: 'topLeft', duration: 0 })
+  CcNotification.info({ title: 'Notification bottom', placement: 'bottom', duration: 0 })
 }
 
 function showNotificationMaxCount() {
-  notification.config({ maxCount: 2 })
-  notification.info({ title: 'Notification oldest', duration: 0 })
-  notification.info({ title: 'Notification middle', duration: 0 })
-  notification.info({ title: 'Notification newest', duration: 0 })
+  CcNotification.config({ maxCount: 2 })
+  CcNotification.info({ title: 'Notification oldest', duration: 0 })
+  CcNotification.info({ title: 'Notification middle', duration: 0 })
+  CcNotification.info({ title: 'Notification newest', duration: 0 })
 }
 
 function showClosableNotification() {
-  notification.info({
+  CcNotification.info({
     title: 'Closable notification',
     duration: 0,
     onClose: () => (notificationCloseResult.value = 'closed'),
@@ -117,11 +118,11 @@ function showClosableNotification() {
 }
 
 function showStatusNotification() {
-  notification.open({ title: 'Polite notification', duration: 0, role: 'status' })
+  CcNotification.open({ title: 'Polite notification', duration: 0, role: 'status' })
 }
 
 function showSavedNotification() {
-  savedNotification = notification.info({ title: 'Saved handle notification', duration: 0 })
+  savedNotification = CcNotification.info({ title: 'Saved handle notification', duration: 0 })
 }
 
 function requestHandle() {
@@ -170,38 +171,83 @@ function uploadState(file?: UploadFile) {
   <section class="fixture overlay-components-fixture" data-testid="overlay-components-fixture">
     <h2>Overlay and provider components</h2>
 
-    <ConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
-      <Button data-testid="configured-button">Configured button</Button>
-    </ConfigProvider>
+    <CcConfigProvider unstyled :theme="{ mode: 'light' }" data-testid="outer-scope">
+      <CcConfigProvider unstyled :theme="{ palette: 'clay', mode: darkInside ? 'dark' : 'light' }" :motion="false">
+        <button data-testid="switch-scope" @click="darkInside = !darkInside">Switch theme</button>
+        <CcTooltip content="Local tip" :ui="{ popper: 'local-tip' }"><button>Local hint</button></CcTooltip>
+        <CcPopover placement="right" :ui="{ popper: 'local-layer' }">
+          <button>Local popup</button>
+          <template #content><button>Inside popup</button></template>
+        </CcPopover>
+      </CcConfigProvider>
+    </CcConfigProvider>
+    <CcConfigProvider unstyled :theme="{ mode: 'dark' }" data-testid="outer-dark">
+      <CcConfigProvider unstyled :theme="{ mode: darkInside ? 'light' : 'dark' }">
+        <CcDropdown :items="dropdownItems" :ui="{ popper: 'local-menu' }"><button>Local choices</button></CcDropdown>
+        <CcPopconfirm title="Local confirm" :ui="{ popper: 'local-confirm' }"
+          ><button>Local delete</button></CcPopconfirm
+        >
+      </CcConfigProvider>
+    </CcConfigProvider>
+    <CcConfigProvider direction="rtl" :theme="{ algorithm: 'compact', token: { colorPrimary: '#123456' } }">
+      <CcButton data-testid="configured-button">Configured button</CcButton>
+    </CcConfigProvider>
 
     <div class="fixture-group" data-testid="modal-fixtures">
-      <Button data-ccui-modal-trigger data-testid="open-basic-modal" native-type="button" @click="modalVisible = true">
+      <CcButton
+        data-ccui-modal-trigger
+        data-testid="open-basic-modal"
+        native-type="button"
+        @click="modalVisible = true"
+      >
         Open basic modal
-      </Button>
-      <Button data-testid="open-strict-modal" native-type="button" @click="strictModalVisible = true">
+      </CcButton>
+      <CcButton data-testid="open-strict-modal" native-type="button" @click="strictModalVisible = true">
         Open strict modal
-      </Button>
-      <Button data-testid="open-destroy-modal" native-type="button" @click="destroyModalVisible = true">
+      </CcButton>
+      <CcButton data-testid="open-destroy-modal" native-type="button" @click="destroyModalVisible = true">
         Open destroy modal
-      </Button>
-      <Button data-testid="open-parent-modal" native-type="button" @click="parentModalVisible = true">
+      </CcButton>
+      <CcButton data-testid="open-parent-modal" native-type="button" @click="parentModalVisible = true">
         Open parent modal
-      </Button>
+      </CcButton>
+      <CcButton
+        data-testid="confirm-short"
+        @click="
+          CcModal.confirm({
+            title: 'Continue?',
+            content: 'OK?',
+            cancelText: 'Go back',
+            okText: 'Continue now',
+            onOk: () => {
+              modalResult = 'confirmed'
+            },
+            onCancel: () => {
+              modalResult = 'cancelled'
+            },
+          })
+        "
+        >Confirm</CcButton
+      >
       <output data-testid="modal-visible">{{ modalVisible }}</output>
       <output data-testid="modal-result">{{ modalResult }}</output>
 
-      <Modal
-        v-model:visible="modalVisible"
-        title="Basic modal"
-        ok-text="Save modal"
-        cancel-text="Cancel modal"
-        @ok="modalResult = 'ok'"
-        @cancel="modalResult = 'cancel'"
-      >
-        <Button native-type="button">Modal first action</Button>
-        <Button native-type="button">Modal last action</Button>
-      </Modal>
-      <Modal
+      <CcConfigProvider unstyled :theme="{ mode: 'dark', palette: 'clay' }">
+        <cc-modal
+          class="sample-modal"
+          :ui="{ footer: 'actions' }"
+          v-model:visible="modalVisible"
+          title="Basic modal"
+          ok-text="Save modal"
+          cancel-text="Cancel modal"
+          @ok="modalResult = 'ok'"
+          @cancel="modalResult = 'cancel'"
+        >
+          <CcButton native-type="button">Modal first action</CcButton>
+          <CcButton native-type="button">Modal last action</CcButton>
+        </cc-modal>
+      </CcConfigProvider>
+      <cc-modal
         v-model:visible="strictModalVisible"
         title="Strict modal"
         :closable="false"
@@ -209,41 +255,43 @@ function uploadState(file?: UploadFile) {
         :close-on-esc="false"
         :footer="null"
       >
-        <Button native-type="button" @click="strictModalVisible = false">Close strict modal inside</Button>
-      </Modal>
-      <Modal v-model:visible="destroyModalVisible" title="Destroy modal" destroy-on-close :footer="null">
+        <CcButton native-type="button" @click="strictModalVisible = false">Close strict modal inside</CcButton>
+      </cc-modal>
+      <cc-modal v-model:visible="destroyModalVisible" title="Destroy modal" destroy-on-close :footer="null">
         <label>Destroy modal input <input data-testid="destroy-modal-input" /></label>
-        <Button native-type="button" @click="destroyModalVisible = false">Close destroy modal</Button>
-      </Modal>
-      <Modal v-model:visible="parentModalVisible" title="Parent modal" :footer="null">
-        <Button native-type="button" @click="childModalVisible = true">Open child modal</Button>
-        <Button native-type="button" @click="parentModalVisible = false">Close parent modal</Button>
-        <Modal v-model:visible="childModalVisible" title="Child modal" :footer="null">
-          <Button native-type="button">Child modal action</Button>
-        </Modal>
-      </Modal>
+        <CcButton native-type="button" @click="destroyModalVisible = false">Close destroy modal</CcButton>
+      </cc-modal>
+      <cc-modal v-model:visible="parentModalVisible" title="Parent modal" :footer="null">
+        <CcButton native-type="button" @click="childModalVisible = true">Open child modal</CcButton>
+        <CcButton native-type="button" @click="parentModalVisible = false">Close parent modal</CcButton>
+        <cc-modal v-model:visible="childModalVisible" title="Child modal" :footer="null">
+          <CcButton native-type="button">Child modal action</CcButton>
+        </cc-modal>
+      </cc-modal>
     </div>
 
     <div class="fixture-group" data-testid="drawer-fixtures">
-      <Button data-testid="open-basic-drawer" native-type="button" @click="drawerVisible = true"
-        >Open basic drawer</Button
+      <CcButton data-testid="open-basic-drawer" native-type="button" @click="drawerVisible = true"
+        >Open basic drawer</CcButton
       >
-      <Button data-testid="open-strict-drawer" native-type="button" @click="strictDrawerVisible = true">
+      <CcButton data-testid="open-strict-drawer" native-type="button" @click="strictDrawerVisible = true">
         Open strict drawer
-      </Button>
-      <Button data-testid="open-destroy-drawer" native-type="button" @click="destroyDrawerVisible = true">
+      </CcButton>
+      <CcButton data-testid="open-destroy-drawer" native-type="button" @click="destroyDrawerVisible = true">
         Open destroy drawer
-      </Button>
-      <Button data-testid="open-parent-drawer" native-type="button" @click="parentDrawerVisible = true">
+      </CcButton>
+      <CcButton data-testid="open-parent-drawer" native-type="button" @click="parentDrawerVisible = true">
         Open parent drawer
-      </Button>
+      </CcButton>
       <output data-testid="drawer-visible">{{ drawerVisible }}</output>
       <output data-testid="drawer-result">{{ drawerResult }}</output>
 
-      <Drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
-        <Button native-type="button" @click="drawerResult = 'action'">Drawer action</Button>
-      </Drawer>
-      <Drawer
+      <CcConfigProvider unstyled :theme="{ mode: 'light', palette: 'graphite' }">
+        <cc-drawer v-model:visible="drawerVisible" title="Basic drawer" placement="left" footer="Drawer footer">
+          <CcButton native-type="button" @click="drawerResult = 'action'">Drawer action</CcButton>
+        </cc-drawer>
+      </CcConfigProvider>
+      <cc-drawer
         v-model:visible="strictDrawerVisible"
         title="Strict drawer"
         :closable="false"
@@ -251,73 +299,73 @@ function uploadState(file?: UploadFile) {
         :close-on-esc="false"
         :footer="null"
       >
-        <Button native-type="button" @click="strictDrawerVisible = false">Close strict drawer inside</Button>
-      </Drawer>
-      <Drawer v-model:visible="destroyDrawerVisible" title="Destroy drawer" destroy-on-close>
+        <CcButton native-type="button" @click="strictDrawerVisible = false">Close strict drawer inside</CcButton>
+      </cc-drawer>
+      <cc-drawer v-model:visible="destroyDrawerVisible" title="Destroy drawer" destroy-on-close>
         <label>Destroy drawer input <input data-testid="destroy-drawer-input" /></label>
-        <Button native-type="button" @click="destroyDrawerVisible = false">Close destroy drawer</Button>
-      </Drawer>
-      <Drawer v-model:visible="parentDrawerVisible" title="Parent drawer" :push="{ distance: 120 }">
-        <Button native-type="button" @click="childDrawerVisible = true">Open child drawer</Button>
-        <Drawer v-model:visible="childDrawerVisible" title="Child drawer">
-          <Button native-type="button">Child drawer action</Button>
-        </Drawer>
-      </Drawer>
+        <CcButton native-type="button" @click="destroyDrawerVisible = false">Close destroy drawer</CcButton>
+      </cc-drawer>
+      <cc-drawer v-model:visible="parentDrawerVisible" title="Parent drawer" :push="{ distance: 120 }">
+        <CcButton native-type="button" @click="childDrawerVisible = true">Open child drawer</CcButton>
+        <cc-drawer v-model:visible="childDrawerVisible" title="Child drawer">
+          <CcButton native-type="button">Child drawer action</CcButton>
+        </cc-drawer>
+      </cc-drawer>
     </div>
 
     <div class="fixture-group" data-testid="small-overlay-fixtures">
-      <Dropdown trigger="click" :items="dropdownItems" @select="dropdownSelection = String($event.key)">
-        <Button native-type="button">Open dropdown</Button>
-      </Dropdown>
-      <Dropdown trigger="hover" :items="dropdownItems">
-        <Button native-type="button">Hover dropdown</Button>
-      </Dropdown>
-      <Dropdown trigger="click" :items="dropdownItems" disabled>
-        <Button native-type="button">Disabled dropdown</Button>
-      </Dropdown>
-      <Dropdown
+      <CcDropdown trigger="click" :items="dropdownItems" @select="dropdownSelection = String($event.key)">
+        <CcButton native-type="button">Open dropdown</CcButton>
+      </CcDropdown>
+      <CcDropdown trigger="hover" :items="dropdownItems">
+        <CcButton native-type="button">Hover dropdown</CcButton>
+      </CcDropdown>
+      <CcDropdown trigger="click" :items="dropdownItems" disabled>
+        <CcButton native-type="button">Disabled dropdown</CcButton>
+      </CcDropdown>
+      <CcDropdown
         trigger="click"
         :items="dropdownItems"
         :hide-on-click="false"
         @select="persistentDropdownSelection = String($event.key)"
       >
-        <Button native-type="button">Persistent dropdown</Button>
-      </Dropdown>
+        <CcButton native-type="button">Persistent dropdown</CcButton>
+      </CcDropdown>
       <output data-testid="dropdown-selection">{{ dropdownSelection }}</output>
       <output data-testid="persistent-dropdown-selection">{{ persistentDropdownSelection }}</output>
 
-      <Popover title="Popover title" content="Popover body" trigger="click" effect="dark">
-        <Button native-type="button">Open popover</Button>
-      </Popover>
-      <Popover title="Focus popover" content="Focus popover body" trigger="focus">
-        <Button native-type="button">Focus popover trigger</Button>
-      </Popover>
-      <Popover title="Disabled popover" content="Disabled popover body" trigger="click" disabled>
-        <Button native-type="button">Disabled popover trigger</Button>
-      </Popover>
-      <Popover v-model:visible="manualPopover" title="Manual popover" content="Manual popover body" trigger="manual">
-        <Button native-type="button">Manual popover trigger</Button>
-      </Popover>
-      <Button native-type="button" @click="manualPopover = !manualPopover">Toggle manual popover</Button>
+      <CcPopover title="Popover title" content="Popover body" trigger="click" effect="dark">
+        <CcButton native-type="button">Open popover</CcButton>
+      </CcPopover>
+      <CcPopover title="Focus popover" content="Focus popover body" trigger="focus">
+        <CcButton native-type="button">Focus popover trigger</CcButton>
+      </CcPopover>
+      <CcPopover title="Disabled popover" content="Disabled popover body" trigger="click" disabled>
+        <CcButton native-type="button">Disabled popover trigger</CcButton>
+      </CcPopover>
+      <CcPopover v-model:visible="manualPopover" title="Manual popover" content="Manual popover body" trigger="manual">
+        <CcButton native-type="button">Manual popover trigger</CcButton>
+      </CcPopover>
+      <CcButton native-type="button" @click="manualPopover = !manualPopover">Toggle manual popover</CcButton>
 
-      <Tooltip content="Helpful tooltip" trigger="hover">
-        <Button native-type="button">Hover for tooltip</Button>
-      </Tooltip>
-      <Tooltip content="Focus tooltip" trigger="focus">
-        <Button native-type="button">Focus tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip content="Click tooltip" trigger="click">
-        <Button native-type="button">Click tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip content="Disabled tooltip" trigger="hover" disabled>
-        <Button native-type="button">Disabled tooltip trigger</Button>
-      </Tooltip>
-      <Tooltip v-model:visible="manualTooltip" content="Manual tooltip" trigger="manual">
-        <Button native-type="button">Manual tooltip trigger</Button>
-      </Tooltip>
-      <Button native-type="button" @click="manualTooltip = !manualTooltip">Toggle manual tooltip</Button>
+      <CcTooltip content="Helpful tooltip" trigger="hover">
+        <CcButton native-type="button">Hover for tooltip</CcButton>
+      </CcTooltip>
+      <CcTooltip content="Focus tooltip" trigger="focus">
+        <CcButton native-type="button">Focus tooltip trigger</CcButton>
+      </CcTooltip>
+      <CcTooltip content="Click tooltip" trigger="click">
+        <CcButton native-type="button">Click tooltip trigger</CcButton>
+      </CcTooltip>
+      <CcTooltip content="Disabled tooltip" trigger="hover" disabled>
+        <CcButton native-type="button">Disabled tooltip trigger</CcButton>
+      </CcTooltip>
+      <CcTooltip v-model:visible="manualTooltip" content="Manual tooltip" trigger="manual">
+        <CcButton native-type="button">Manual tooltip trigger</CcButton>
+      </CcTooltip>
+      <CcButton native-type="button" @click="manualTooltip = !manualTooltip">Toggle manual tooltip</CcButton>
 
-      <Popconfirm
+      <CcPopconfirm
         title="Delete this item?"
         description="This cannot be undone"
         confirm-text="Delete"
@@ -325,12 +373,12 @@ function uploadState(file?: UploadFile) {
         @confirm="confirmation = 'confirmed'"
         @cancel="confirmation = 'cancelled'"
       >
-        <Button native-type="button">Open confirmation</Button>
-      </Popconfirm>
-      <Popconfirm title="Disabled confirmation" disabled>
-        <Button native-type="button">Disabled confirmation trigger</Button>
-      </Popconfirm>
-      <Popconfirm
+        <CcButton native-type="button">Open confirmation</CcButton>
+      </CcPopconfirm>
+      <CcPopconfirm title="Disabled confirmation" disabled>
+        <CcButton native-type="button">Disabled confirmation trigger</CcButton>
+      </CcPopconfirm>
+      <CcPopconfirm
         title="Focus confirmation"
         trigger="focus"
         confirm-text="Accept focus confirmation"
@@ -338,53 +386,53 @@ function uploadState(file?: UploadFile) {
         @confirm="focusConfirmation = 'confirmed'"
         @cancel="focusConfirmation = 'cancelled'"
       >
-        <Button native-type="button">Focus confirmation trigger</Button>
-      </Popconfirm>
+        <CcButton native-type="button">Focus confirmation trigger</CcButton>
+      </CcPopconfirm>
       <output data-testid="confirmation-result">{{ confirmation }}</output>
       <output data-testid="focus-confirmation-result">{{ focusConfirmation }}</output>
     </div>
 
     <div class="fixture-group" data-testid="message-fixtures">
-      <Button
+      <CcButton
         v-for="type in ['info', 'success', 'warning', 'error', 'loading']"
         :key="type"
         native-type="button"
         @click="showMessage(type as any)"
       >
         Show {{ type }} message
-      </Button>
-      <Button native-type="button" @click="showMessagePlacements">Show message placements</Button>
-      <Button native-type="button" @click="showMessageMaxCount">Show message max count</Button>
-      <Button native-type="button" @click="showClosableMessage">Show closable message</Button>
-      <Button native-type="button" @click="showStatusMessage">Show status message</Button>
-      <Button native-type="button" @click="showSavedMessage">Show saved message</Button>
-      <Button native-type="button" @click="savedMessage?.close()">Close saved message</Button>
-      <Button native-type="button" @click="message.destroy()">Destroy messages</Button>
+      </CcButton>
+      <CcButton native-type="button" @click="showMessagePlacements">Show message placements</CcButton>
+      <CcButton native-type="button" @click="showMessageMaxCount">Show message max count</CcButton>
+      <CcButton native-type="button" @click="showClosableMessage">Show closable message</CcButton>
+      <CcButton native-type="button" @click="showStatusMessage">Show status message</CcButton>
+      <CcButton native-type="button" @click="showSavedMessage">Show saved message</CcButton>
+      <CcButton native-type="button" @click="savedMessage?.close()">Close saved message</CcButton>
+      <CcButton native-type="button" @click="CcMessage.destroy()">Destroy messages</CcButton>
       <output data-testid="message-close-result">{{ messageCloseResult }}</output>
     </div>
 
     <div class="fixture-group" data-testid="notification-fixtures">
-      <Button
+      <CcButton
         v-for="type in ['info', 'success', 'warning', 'error']"
         :key="type"
         native-type="button"
         @click="showNotification(type as any)"
       >
         Show {{ type }} notification
-      </Button>
-      <Button native-type="button" @click="showNotificationPlacements">Show notification placements</Button>
-      <Button native-type="button" @click="showNotificationMaxCount">Show notification max count</Button>
-      <Button native-type="button" @click="showClosableNotification">Show closable notification</Button>
-      <Button native-type="button" @click="showStatusNotification">Show status notification</Button>
-      <Button native-type="button" @click="showSavedNotification">Show saved notification</Button>
-      <Button native-type="button" @click="savedNotification?.close()">Close saved notification</Button>
-      <Button native-type="button" @click="notification.destroy()">Destroy notifications</Button>
+      </CcButton>
+      <CcButton native-type="button" @click="showNotificationPlacements">Show notification placements</CcButton>
+      <CcButton native-type="button" @click="showNotificationMaxCount">Show notification max count</CcButton>
+      <CcButton native-type="button" @click="showClosableNotification">Show closable notification</CcButton>
+      <CcButton native-type="button" @click="showStatusNotification">Show status notification</CcButton>
+      <CcButton native-type="button" @click="showSavedNotification">Show saved notification</CcButton>
+      <CcButton native-type="button" @click="savedNotification?.close()">Close saved notification</CcButton>
+      <CcButton native-type="button" @click="CcNotification.destroy()">Destroy notifications</CcButton>
       <output data-testid="notification-close-result">{{ notificationCloseResult }}</output>
     </div>
 
     <div class="fixture-group" data-testid="advanced-upload-fixtures">
       <div data-testid="successful-upload-fixture">
-        <Upload
+        <cc-upload
           accept=".txt,text/plain"
           :custom-request="successfulUploadRequest"
           @update:file-list="successfulUploadFiles = $event"
@@ -394,17 +442,17 @@ function uploadState(file?: UploadFile) {
       </div>
 
       <div data-testid="failed-upload-fixture">
-        <Upload :custom-request="failedUploadRequest" @update:file-list="failedUploadFiles = $event" />
+        <cc-upload :custom-request="failedUploadRequest" @update:file-list="failedUploadFiles = $event" />
         <output data-testid="failed-upload-state">{{ uploadState(failedUploadFiles[0]) }}</output>
       </div>
 
       <div data-testid="progressing-upload-fixture">
-        <Upload :custom-request="progressingUploadRequest" @update:file-list="progressingUploadFiles = $event" />
+        <cc-upload :custom-request="progressingUploadRequest" @update:file-list="progressingUploadFiles = $event" />
         <output data-testid="progressing-upload-state">{{ uploadState(progressingUploadFiles[0]) }}</output>
       </div>
 
       <div data-testid="guarded-upload-fixture">
-        <Upload
+        <cc-upload
           v-model:file-list="guardedUploadFiles"
           multiple
           :before-upload="allowUpload"
@@ -415,13 +463,13 @@ function uploadState(file?: UploadFile) {
       </div>
 
       <div data-testid="limited-upload-fixture">
-        <Upload v-model:file-list="limitedUploadFiles" multiple :max-count="2" @reject="recordLimitedUploadReject" />
+        <cc-upload v-model:file-list="limitedUploadFiles" multiple :max-count="2" @reject="recordLimitedUploadReject" />
         <output data-testid="limited-upload-count">{{ limitedUploadFiles.length }}</output>
         <output data-testid="limited-upload-reject">{{ limitedUploadReject }}</output>
       </div>
 
       <div data-testid="accepted-upload-fixture">
-        <Upload v-model:file-list="acceptedUploadFiles" accept="image/png,.txt" multiple />
+        <cc-upload v-model:file-list="acceptedUploadFiles" accept="image/png,.txt" multiple />
         <output data-testid="accepted-upload-types">
           {{ acceptedUploadFiles.map((file) => file.type).join(',') }}
         </output>

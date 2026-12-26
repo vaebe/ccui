@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type TypographyType = 'secondary' | 'success' | 'warning' | 'danger'
@@ -50,6 +51,8 @@ export interface EllipsisConfig {
 }
 
 export const baseTextProps = {
+  ...uiProps<'copy' | 'edit' | 'editor' | 'expand' | 'collapse'>(),
+
   type: {
     type: String as PropType<TypographyType>,
     default: undefined,

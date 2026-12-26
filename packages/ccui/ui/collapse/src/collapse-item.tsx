@@ -1,16 +1,19 @@
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { CollapseItemProps } from './collapse-types'
-import { computed, defineComponent, inject, ref, Transition } from 'vue'
+import { computed, defineComponent, inject, Transition, useId } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
 import { collapseContextKey, collapseItemProps } from './collapse-types'
 
 export default defineComponent({
-  name: 'CCollapseItem',
+  name: 'CcCollapseItem',
   props: collapseItemProps,
   setup(props: CollapseItemProps, { slots }) {
     const ns = useNamespace('collapse')
     const ctx = inject(collapseContextKey)
 
-    const contentRef = ref<HTMLDivElement>()
+    const id = useId()
+    const headerId = `cc-collapse-header-${id}`
+    const panelId = `cc-collapse-panel-${id}`
 
     const isActive = computed(() => {
       if (!ctx) {
@@ -57,33 +60,34 @@ export default defineComponent({
     return () => {
       const itemCls = [
         ns.e('item'),
+        props.ui?.root,
         isActive.value && ns.em('item', 'active'),
         props.disabled && ns.em('item', 'disabled'),
       ]
 
       const arrow = props.showArrow ? (
-        <span class={[ns.e('arrow'), isActive.value && ns.em('arrow', 'active')]}>›</span>
+        <span class={[ns.e('arrow'), props.ui?.arrow, isActive.value && ns.em('arrow', 'active')]} aria-hidden="true">
+          <ChevronRight />
+        </span>
       ) : null
 
       const headerChildren =
         ctx?.expandIconPosition.value === 'end' ? (
           <>
-            <div class={ns.e('header-text')}>{slots.title ? slots.title() : props.title}</div>
+            <div class={[ns.e('header-text'), props.ui?.title]}>{slots.title ? slots.title() : props.title}</div>
             {arrow}
           </>
         ) : (
           <>
             {arrow}
-            <div class={ns.e('header-text')}>{slots.title ? slots.title() : props.title}</div>
+            <div class={[ns.e('header-text'), props.ui?.title]}>{slots.title ? slots.title() : props.title}</div>
           </>
         )
 
-      const headerId = `c-collapse-header-${String(props.name)}`
-      const panelId = `c-collapse-panel-${String(props.name)}`
       return (
-        <div class={itemCls}>
+        <div class={itemCls} data-unstyled={props.unstyled || undefined}>
           <div
-            class={ns.e('header')}
+            class={[ns.e('header'), props.ui?.header]}
             role="button"
             id={headerId}
             aria-expanded={isActive.value}
@@ -105,8 +109,8 @@ export default defineComponent({
             onAfterLeave={onAfterLeave}
           >
             {isActive.value && (
-              <div class={ns.e('wrapper')} ref={contentRef} role="region" id={panelId} aria-labelledby={headerId}>
-                <div class={ns.e('content')}>{slots.default?.()}</div>
+              <div class={[ns.e('wrapper'), props.ui?.wrapper]} role="region" id={panelId} aria-labelledby={headerId}>
+                <div class={[ns.e('content'), props.ui?.content]}>{slots.default?.()}</div>
               </div>
             )}
           </Transition>

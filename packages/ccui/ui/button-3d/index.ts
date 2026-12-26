@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Button3d from './src/button-3d'
 
 Button3d.install = function (app: App): void {
-  app.component(Button3d.name!, Button3d)
+  register(app, Button3d)
 }
 
-export { Button3d }
+export { Button3d as CcButton3d }
 export type { Button3dProps, Button3DNativeType, Button3DSizeType, Button3DType } from './src/button-3d-types'
 
 export default {
@@ -13,6 +14,6 @@ export default {
   category: '通用',
   status: '100%',
   install(app: App): void {
-    app.component(Button3d.name!, Button3d)
+    register(app, Button3d)
   },
 }

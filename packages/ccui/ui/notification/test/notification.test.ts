@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
-import { notification } from '../index'
+import { CcNotification } from '../index'
 
 afterEach(() => {
-  notification.config({
+  CcNotification.config({
     maxCount: Infinity,
     stack: false,
     pauseOnHover: true,
@@ -13,38 +13,38 @@ afterEach(() => {
     top: undefined,
     bottom: undefined,
   })
-  notification.destroy()
+  CcNotification.destroy()
 })
 
 describe('notification', () => {
   it('opens with title and description', async () => {
-    notification.success({ title: 'Done', description: 'All good', duration: 0 })
+    CcNotification.success({ title: 'Done', description: 'All good', duration: 0 })
     await nextTick()
     expect(document.body.textContent).toContain('Done')
     expect(document.body.textContent).toContain('All good')
   })
 
   it('uses correct placement container', async () => {
-    notification.info({ title: 'A', placement: 'bottomLeft', duration: 0 })
+    CcNotification.info({ title: 'A', placement: 'bottomLeft', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--bottomLeft')).not.toBeNull()
   })
 
   it('renders type icon', async () => {
-    notification.error({ title: 'Err', duration: 0 })
+    CcNotification.error({ title: 'Err', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification__icon--error')).not.toBeNull()
   })
 
   it('returns handle with close', async () => {
-    const handle = notification.warning({ title: 'W', duration: 0 })
+    const handle = CcNotification.warning({ title: 'W', duration: 0 })
     await nextTick()
     expect(typeof handle.close).toBe('function')
     handle.close()
   })
 
   it('renders close button when showClose=true and removes item on click', async () => {
-    notification.info({ title: 'closable', duration: 0, showClose: true })
+    CcNotification.info({ title: 'closable', duration: 0, showClose: true })
     await nextTick()
     const closeBtn = document.body.querySelector('.ccui-notification__close') as HTMLButtonElement
     expect(closeBtn).not.toBeNull()
@@ -53,26 +53,26 @@ describe('notification', () => {
   })
 
   it('uses topRight as default placement', async () => {
-    notification.info({ title: 'def', duration: 0 })
+    CcNotification.info({ title: 'def', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--topRight')).not.toBeNull()
   })
 
   it('renders multiple notifications in same placement', async () => {
-    notification.info({ title: 'one', duration: 0 })
-    notification.info({ title: 'two', duration: 0 })
+    CcNotification.info({ title: 'one', duration: 0 })
+    CcNotification.info({ title: 'two', duration: 0 })
     await nextTick()
     const items = document.body.querySelectorAll('.ccui-notification--topRight .ccui-notification__item')
     expect(items.length).toBe(2)
   })
 
   it('destroy() removes all placement containers', async () => {
-    notification.info({ title: 'A', placement: 'topLeft', duration: 0 })
-    notification.info({ title: 'B', placement: 'bottomRight', duration: 0 })
+    CcNotification.info({ title: 'A', placement: 'topLeft', duration: 0 })
+    CcNotification.info({ title: 'B', placement: 'bottomRight', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--topLeft')).not.toBeNull()
     expect(document.body.querySelector('.ccui-notification--bottomRight')).not.toBeNull()
-    notification.destroy()
+    CcNotification.destroy()
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--topLeft')).toBeNull()
     expect(document.body.querySelector('.ccui-notification--bottomRight')).toBeNull()
@@ -80,7 +80,7 @@ describe('notification', () => {
 
   it('renders custom class custom icon and calls onClose', async () => {
     const onClose = vi.fn()
-    notification.open({
+    CcNotification.open({
       title: 'Custom',
       description: 'Body',
       duration: 0,
@@ -101,7 +101,7 @@ describe('notification', () => {
   })
 
   it('hides close button when showClose=false', async () => {
-    notification.info({ title: 'No close', duration: 0, showClose: false })
+    CcNotification.info({ title: 'No close', duration: 0, showClose: false })
     await nextTick()
 
     expect(document.body.querySelector('.ccui-notification__close')).toBeNull()
@@ -109,7 +109,7 @@ describe('notification', () => {
 
   it('pauses auto close on mouse enter and restarts on mouse leave', async () => {
     vi.useFakeTimers()
-    notification.info({ title: 'Hover', duration: 100 })
+    CcNotification.info({ title: 'Hover', duration: 100 })
     await nextTick()
 
     const item = document.body.querySelector('.ccui-notification__item') as HTMLElement
@@ -123,13 +123,13 @@ describe('notification', () => {
     await nextTick()
     vi.useRealTimers()
 
-    expect(typeof notification.destroy).toBe('function')
+    expect(typeof CcNotification.destroy).toBe('function')
   })
 
   it('resumes auto close with the remaining duration after hover', async () => {
     vi.useFakeTimers()
     const onClose = vi.fn()
-    notification.open({ title: 'Remaining', duration: 200, onClose })
+    CcNotification.open({ title: 'Remaining', duration: 200, onClose })
     await nextTick()
     const item = document.body.querySelector('.ccui-notification__item') as HTMLElement
 
@@ -148,7 +148,7 @@ describe('notification', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date(0))
     const onClose = vi.fn()
-    notification.open({ title: 'Expired', duration: 200, onClose })
+    CcNotification.open({ title: 'Expired', duration: 200, onClose })
     await nextTick()
     const expiredItem = document.body.querySelector('.ccui-notification__item') as HTMLElement
 
@@ -159,7 +159,7 @@ describe('notification', () => {
     await nextTick()
     expect(onClose).toHaveBeenCalledTimes(1)
 
-    notification.info({ title: 'Persistent', duration: 0 })
+    CcNotification.info({ title: 'Persistent', duration: 0 })
     await nextTick()
     const persistentItem = Array.from(document.body.querySelectorAll<HTMLElement>('.ccui-notification__item')).find(
       (item) => item.textContent?.includes('Persistent'),
@@ -174,8 +174,8 @@ describe('notification', () => {
   })
 
   it('reuses existing placement container', async () => {
-    notification.info({ title: 'one', placement: 'topLeft', duration: 0 })
-    notification.success({ title: 'two', placement: 'topLeft', duration: 0 })
+    CcNotification.info({ title: 'one', placement: 'topLeft', duration: 0 })
+    CcNotification.success({ title: 'two', placement: 'topLeft', duration: 0 })
     await nextTick()
 
     expect(document.body.querySelectorAll('.ccui-notification--topLeft').length).toBe(1)
@@ -185,15 +185,15 @@ describe('notification', () => {
   // ── L-3.5 新增 ────────────────────────────────────────────
 
   it('supports top / bottom centered placements (L-3.5)', async () => {
-    notification.open({ title: 't', placement: 'top', duration: 0 })
-    notification.open({ title: 'b', placement: 'bottom', duration: 0 })
+    CcNotification.open({ title: 't', placement: 'top', duration: 0 })
+    CcNotification.open({ title: 'b', placement: 'bottom', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--top')).not.toBeNull()
     expect(document.body.querySelector('.ccui-notification--bottom')).not.toBeNull()
   })
 
   it('respects role prop and aria-live (L-3.5)', async () => {
-    notification.open({ title: 'a', duration: 0, role: 'status' })
+    CcNotification.open({ title: 'a', duration: 0, role: 'status' })
     await nextTick()
     const item = document.body.querySelector('.ccui-notification__item') as HTMLElement
     expect(item.getAttribute('role')).toBe('status')
@@ -201,10 +201,10 @@ describe('notification', () => {
   })
 
   it('config.maxCount caps and ejects oldest per-placement (L-3.5)', async () => {
-    notification.config({ maxCount: 2 })
-    notification.open({ title: 'a', duration: 0 })
-    notification.open({ title: 'b', duration: 0 })
-    notification.open({ title: 'c', duration: 0 })
+    CcNotification.config({ maxCount: 2 })
+    CcNotification.open({ title: 'a', duration: 0 })
+    CcNotification.open({ title: 'b', duration: 0 })
+    CcNotification.open({ title: 'c', duration: 0 })
     await nextTick()
     const items = document.body.querySelectorAll('.ccui-notification--topRight .ccui-notification__item')
     expect(items.length).toBe(2)
@@ -214,29 +214,29 @@ describe('notification', () => {
   })
 
   it('config.stack toggles --stack modifier on container (L-3.5)', async () => {
-    notification.config({ stack: true })
-    notification.open({ title: 's', duration: 0 })
+    CcNotification.config({ stack: true })
+    CcNotification.open({ title: 's', duration: 0 })
     await nextTick()
     expect(document.body.querySelector('.ccui-notification--stack')).not.toBeNull()
-    notification.config({ stack: false })
+    CcNotification.config({ stack: false })
     expect(document.body.querySelector('.ccui-notification--stack')).toBeNull()
   })
 
   it('pauseOnHover=false does not pause timer (L-3.5)', async () => {
     vi.useFakeTimers()
-    notification.open({ title: 'np', duration: 0.05, pauseOnHover: false })
+    CcNotification.open({ title: 'np', duration: 0.05, pauseOnHover: false })
     await nextTick()
     const item = document.body.querySelector('.ccui-notification__item') as HTMLElement
     item.dispatchEvent(new MouseEvent('mouseenter'))
     vi.advanceTimersByTime(60)
     await nextTick()
     vi.useRealTimers()
-    expect(typeof notification.destroy).toBe('function')
+    expect(typeof CcNotification.destroy).toBe('function')
   })
 
   it('duration as seconds (≤100) converts to ms (L-3.5)', async () => {
     vi.useFakeTimers()
-    notification.open({ title: 'sec', duration: 0.05 })
+    CcNotification.open({ title: 'sec', duration: 0.05 })
     await nextTick()
     expect(document.body.textContent).toContain('sec')
     vi.advanceTimersByTime(10)
@@ -245,23 +245,35 @@ describe('notification', () => {
     vi.advanceTimersByTime(60)
     await nextTick()
     vi.useRealTimers()
-    expect(typeof notification.destroy).toBe('function')
+    expect(typeof CcNotification.destroy).toBe('function')
   })
 
   describe('M-A2 classNames / styles 钩子', () => {
     it('classNames.root 注入到 item 根节点', async () => {
-      notification.open({ title: 'cn', duration: 0, classNames: { root: 'my-root' } })
+      CcNotification.open({ title: 'cn', duration: 0, classNames: { root: 'my-root' } })
       await nextTick()
       const item = document.body.querySelector('.ccui-notification__item.my-root')
       expect(item).not.toBeNull()
     })
 
     it('styles.root 注入到 item 根节点 style', async () => {
-      notification.open({ title: 'st', duration: 0, styles: { root: { color: 'red' } } })
+      CcNotification.open({ title: 'st', duration: 0, styles: { root: { color: 'red' } } })
       await nextTick()
       const item = document.body.querySelector('.ccui-notification__item') as HTMLElement | null
       expect(item).not.toBeNull()
       expect(item!.getAttribute('style') || '').toContain('red')
     })
   })
+})
+
+it('notifies each caller once when closed manually or destroyed', async () => {
+  const onClose = vi.fn()
+  const first = CcNotification.info({ title: 'First', duration: 0, onClose })
+  CcNotification.info({ title: 'Second', duration: 0, onClose })
+  await nextTick()
+  first.close()
+  first.close()
+  expect(onClose).toHaveBeenCalledTimes(1)
+  CcNotification.destroy()
+  expect(onClose).toHaveBeenCalledTimes(2)
 })

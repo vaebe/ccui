@@ -1,6 +1,6 @@
 # TreeSelect 树选择
 
-把 `Tree` 嵌进下拉浮层做为选项面板的选择器。`v-model` 在单选模式下是单值（节点 value），多选模式下是 value 数组。多选默认渲染 checkbox（`treeCheckable=true`），关闭后回退到 `c-tree` 的 multiple selectable 模式。fieldNames 与 Cascader/Select 保持一致（`label/value/children/disabled`），内部映射到 `c-tree` 的 `title/key/...`。
+把 `CcTree` 嵌进下拉浮层做为选项面板的选择器。`v-model` 在单选模式下是单值（节点 value），多选模式下是 value 数组。多选默认渲染 checkbox（`treeCheckable=true`），关闭后回退到 `cc-tree` 的 multiple selectable 模式。fieldNames 与 Cascader/Select 保持一致（`label/value/children/disabled`），内部映射到 `cc-tree` 的 `title/key/...`。
 
 ## 单选
 
@@ -34,7 +34,12 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" tree-default-expand-all />
+  <cc-tree-select
+    :ui="{ inputWrap: 'custom-tree-select' }"
+    v-model="value"
+    :tree-data="treeData"
+    tree-default-expand-all
+  />
 </template>
 ```
 
@@ -72,7 +77,7 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" multiple tree-default-expand-all :max-tag-count="2" />
+  <cc-tree-select v-model="value" :tree-data="treeData" multiple tree-default-expand-all :max-tag-count="2" />
 </template>
 ```
 
@@ -102,7 +107,7 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" multiple tree-check-strictly tree-default-expand-all />
+  <cc-tree-select v-model="value" :tree-data="treeData" multiple tree-check-strictly tree-default-expand-all />
 </template>
 ```
 
@@ -110,7 +115,7 @@ const treeData = [
 
 ## 多选 selectable（无 checkbox）
 
-`treeCheckable=false` 时多选走 `c-tree` 的 multiple selectable 模式：不显示 checkbox，点击节点高亮并加入选中集合。
+`treeCheckable=false` 时多选走 `cc-tree` 的 multiple selectable 模式：不显示 checkbox，点击节点高亮并加入选中集合。
 
 :::demo
 
@@ -129,7 +134,7 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" multiple :tree-checkable="false" tree-default-expand-all />
+  <cc-tree-select v-model="value" :tree-data="treeData" multiple :tree-checkable="false" tree-default-expand-all />
 </template>
 ```
 
@@ -137,7 +142,7 @@ const treeData = [
 
 ## 自定义字段名 (fieldNames)
 
-如果数据源字段不叫 `label / value / children / disabled`，用 `fieldNames` 映射。组件内部会自动转成 `c-tree` 期望的 `title / key / children / disabled`。
+如果数据源字段不叫 `label / value / children / disabled`，用 `fieldNames` 映射。组件内部会自动转成 `cc-tree` 期望的 `title / key / children / disabled`。
 
 :::demo
 
@@ -157,7 +162,7 @@ const fieldNames = { label: 'l', value: 'v', children: 'kids' }
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" :field-names="fieldNames" tree-default-expand-all />
+  <cc-tree-select v-model="value" :tree-data="treeData" :field-names="fieldNames" tree-default-expand-all />
 </template>
 ```
 
@@ -176,9 +181,9 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" size="small" />
-  <c-tree-select v-model="value" :tree-data="treeData" />
-  <c-tree-select v-model="value" :tree-data="treeData" size="large" />
+  <cc-tree-select v-model="value" :tree-data="treeData" size="sm" />
+  <cc-tree-select v-model="value" :tree-data="treeData" />
+  <cc-tree-select v-model="value" :tree-data="treeData" size="lg" />
 </template>
 ```
 
@@ -186,7 +191,7 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 
 ## 表单联动
 
-放进 `c-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
+放进 `cc-form-item` 内时，`status` 会自动跟随 `FormItem` 的校验状态。
 
 :::demo
 
@@ -210,14 +215,14 @@ const treeData = [
 </script>
 
 <template>
-  <c-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
-    <c-form-item name="owner" label="负责人" prop="owner">
-      <c-tree-select v-model="form.owner" :tree-data="treeData" tree-default-expand-all />
-    </c-form-item>
-    <c-form-item :wrapper-col="{ span: 24 }">
-      <c-button type="primary" @click="formRef?.validate()"> 校验 </c-button>
-    </c-form-item>
-  </c-form>
+  <cc-form ref="formRef" :model="form" :rules="rules" :label-col="{ span: 4 }" :wrapper-col="{ span: 20 }">
+    <cc-form-item name="owner" label="负责人" prop="owner">
+      <cc-tree-select v-model="form.owner" :tree-data="treeData" tree-default-expand-all />
+    </cc-form-item>
+    <cc-form-item :wrapper-col="{ span: 24 }">
+      <cc-button type="primary" @click="formRef?.validate()"> 校验 </cc-button>
+    </cc-form-item>
+  </cc-form>
 </template>
 ```
 
@@ -238,7 +243,7 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" popup-append-to-body />
+  <cc-tree-select v-model="value" :tree-data="treeData" popup-append-to-body />
 </template>
 ```
 
@@ -253,9 +258,9 @@ const treeData = [{ value: 'a', label: 'A', children: [{ value: 'a1', label: 'A1
 ```vue
 <template>
   <div style="margin-bottom: 12px">
-    <c-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
+    <cc-segmented v-model="variant" :options="['outlined', 'filled', 'borderless', 'underlined']" />
   </div>
-  <c-tree-select v-model="value" :variant="variant" :tree-data="data" placeholder="请选择" />
+  <cc-tree-select v-model="value" :variant="variant" :tree-data="data" placeholder="请选择" />
 </template>
 
 <script setup>
@@ -295,7 +300,7 @@ const data = [
 | placeholder             | string                                                     | `请选择`                | 占位文案                                                                        |
 | disabled                | boolean                                                    | `false`                 | 是否禁用                                                                        |
 | clearable               | boolean                                                    | `true`                  | 是否显示清除按钮                                                                |
-| size                    | `'small' \| 'default' \| 'large'`                          | `'default'`             | 输入框尺寸                                                                      |
+| size                    | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                     | `'md'`                  | 输入框尺寸                                                                      |
 | status                  | `'' \| 'error' \| 'warning' \| ...`                        | `''`                    | 校验状态；置于 `FormItem` 时自动继承                                            |
 | placement               | `'bottomLeft' \| 'bottomRight' \| 'topLeft' \| 'topRight'` | `'bottomLeft'`          | 浮层方位                                                                        |
 | popupClassName          | string                                                     | --                      | 浮层根元素自定义 class                                                          |
@@ -355,7 +360,7 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" show-search tree-default-expand-all />
+  <cc-tree-select v-model="value" :tree-data="treeData" show-search tree-default-expand-all />
 </template>
 ```
 
@@ -402,7 +407,7 @@ function filterTreeNode(input: string, node: Record<string, unknown>) {
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" :show-search="{ filterTreeNode }" tree-default-expand-all />
+  <cc-tree-select v-model="value" :tree-data="treeData" :show-search="{ filterTreeNode }" tree-default-expand-all />
 </template>
 ```
 
@@ -435,7 +440,7 @@ async function loadData(node: { value: string; label: string; children?: unknown
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" :load-data="loadData" placeholder="点开节点触发懒加载" />
+  <cc-tree-select v-model="value" :tree-data="treeData" :load-data="loadData" placeholder="点开节点触发懒加载" />
 </template>
 ```
 
@@ -447,7 +452,7 @@ async function loadData(node: { value: string; label: string; children?: unknown
 
 - `Enter` / `Space` / `↓`：打开面板
 - `Esc` / `Tab`：关闭面板
-- 面板打开后 `↑ ↓ ← →` / `Enter` 由 `c-tree` 接管（移动 focus / 展开收起 / 选中）
+- 面板打开后 `↑ ↓ ← →` / `Enter` 由 `cc-tree` 接管（移动 focus / 展开收起 / 选中）
 
 `showSearch` 启用时，搜索框聚焦后方向键 / `Enter` 仍会转发到 tree。
 
@@ -472,7 +477,7 @@ const treeData = [
 </script>
 
 <template>
-  <c-tree-select v-model="value" :tree-data="treeData" tree-default-expand-all placeholder="聚焦后按方向键试试" />
+  <cc-tree-select v-model="value" :tree-data="treeData" tree-default-expand-all placeholder="聚焦后按方向键试试" />
 </template>
 ```
 
@@ -496,13 +501,17 @@ import { TREE_SELECT_SHOW_ALL, TREE_SELECT_SHOW_CHILD, TREE_SELECT_SHOW_PARENT }
 | TREE_SELECT_SHOW_CHILD  | `showCheckedStrategy` 取值：只输出叶子节点              |
 | TREE_SELECT_SHOW_ALL    | `showCheckedStrategy` 取值：输出所有选中节点（父 + 子） |
 
-> 当前 TreeSelect 尚未接入 `showCheckedStrategy` 这条 API；常量先 export 出去，方便外部代码提前引用，待后续接入实际逻辑时直接对接。
+> 当前 CcTreeSelect 尚未接入 `showCheckedStrategy` 这条 API；常量先 export 出去，方便外部代码提前引用，待后续接入实际逻辑时直接对接。
 
 ## 已知限制（未交付）
 
-- **showCheckedStrategy**：多选 checkable 模式下，输出的 v-model 总是 `c-tree` 的 `checkedKeys` 全集；不暴露 `SHOW_PARENT` / `SHOW_CHILD` / `SHOW_ALL` 切换。常量符号已顶层 export，未来接入实际逻辑后即可直接使用。
-- **半选 v-model 输出**：多选模式 v-model 不携带 `halfCheckedKeys`（业务需要时可监听 `c-tree` 的 check 事件自取）。
+- **showCheckedStrategy**：多选 checkable 模式下，输出的 v-model 总是 `cc-tree` 的 `checkedKeys` 全集；不暴露 `SHOW_PARENT` / `SHOW_CHILD` / `SHOW_ALL` 切换。常量符号已顶层 export，未来接入实际逻辑后即可直接使用。
+- **半选 v-model 输出**：多选模式 v-model 不携带 `halfCheckedKeys`（业务需要时可监听 `cc-tree` 的 check 事件自取）。
 
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`inputWrap`、`popup`。
+
+## 样式定制
+
+`ui` 接受区域名到 CSS 类名的映射，可用区域为 root、inputWrap、popup、search、tag。开启 `unstyled` 可移除默认外观，保留布局与键盘交互。

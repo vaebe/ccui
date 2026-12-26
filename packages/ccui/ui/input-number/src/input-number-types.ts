@@ -1,3 +1,4 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -11,7 +12,7 @@ export type InputNumberValue = number | undefined
 /**
  * 输入框尺寸类型。与库内其他录入组件（Input / Select 等）统一。
  */
-export type ISize = 'large' | 'default' | 'small'
+export type ISize = ControlSize | 'large' | 'default' | 'small'
 
 /**
  * 控制按钮位置类型
@@ -48,6 +49,7 @@ export interface FormatOptions {
 }
 
 export const inputNumberProps = {
+  ...uiProps<'input' | 'controls' | 'increase' | 'decrease'>(),
   modelValue: {
     type: Number as PropType<number | undefined>,
     default: undefined,

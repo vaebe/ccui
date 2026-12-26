@@ -4,7 +4,9 @@
 // 再用 offset-anchor 90% 50% 形成拖尾彗星，offset-distance 0→100% 循环。
 .#{$cls-prefix}-border-beam {
   position: relative;
-  border-radius: var(--ccui-bb-radius);
+  &:where(:not([data-unstyled])) {
+    border-radius: var(--ccui-bb-radius);
+  }
 
   &__effect {
     display: none;
@@ -33,9 +35,11 @@
       mask-composite: exclude;
 
       @supports (offset-path: rect(0 auto auto 0 round 1px)) {
-        display: block;
+        &:where(:not([data-unstyled])) {
+          display: block;
+        }
 
-        &::before {
+        &:where(:not([data-unstyled]))::before {
           content: '';
           position: absolute;
           top: 0;
@@ -75,4 +79,9 @@
   .#{$cls-prefix}-border-beam__effect::before {
     display: none;
   }
+}
+
+[data-motion='off'] .ccui-border-beam__effect::before {
+  animation: none;
+  display: none;
 }

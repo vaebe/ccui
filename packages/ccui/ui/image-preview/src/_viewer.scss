@@ -1,0 +1,67 @@
+@use '../../shared/styles/control';
+
+@mixin viewer($toolbar, $image) {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-out;
+  #{$image} {
+    max-width: 90vw;
+    max-height: 90vh;
+    user-select: none;
+    object-fit: contain;
+    cursor: default;
+  }
+  #{$toolbar} {
+    position: absolute;
+    top: 24px;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    cursor: default;
+    button {
+      @include control.reset-button;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+    }
+  }
+  &:where(:not([data-unstyled])) {
+    background: var(--ccui-image-mask, var(--ccui-overlay));
+    #{$toolbar} {
+      padding: 4px;
+      background: var(--ccui-surface);
+      color: var(--ccui-text);
+      border-radius: var(--ccui-radius-control);
+      font-size: 18px;
+      button {
+        border-radius: var(--ccui-radius-small);
+        &:hover {
+          background: var(--ccui-hover);
+        }
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &:not([data-motion='off']) #{$image} {
+        transition: transform 140ms;
+      }
+      &:not([data-motion='off']):is(.ccui-image-preview-fade-enter-active, .ccui-image-preview-fade-leave-active) {
+        transition: opacity 140ms;
+      }
+      &:not([data-motion='off']):is(.ccui-image-preview-fade-enter-from, .ccui-image-preview-fade-leave-to) {
+        opacity: 0;
+      }
+    }
+  }
+}

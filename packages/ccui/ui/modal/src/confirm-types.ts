@@ -1,8 +1,11 @@
+import type { ModalProps } from './modal-types'
 import type { VNode } from 'vue'
 
 export type ModalFuncType = 'confirm' | 'info' | 'success' | 'error' | 'warning'
 
 export interface ModalFuncOptions {
+  ui?: ModalProps['ui']
+  unstyled?: boolean
   title?: string | VNode
   content?: string | VNode
   type?: ModalFuncType

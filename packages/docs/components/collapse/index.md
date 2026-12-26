@@ -16,11 +16,11 @@ const value = ref(['1'])
 </script>
 
 <template>
-  <c-collapse v-model="value">
-    <c-collapse-item name="1" title="面板一">默认展开的内容。</c-collapse-item>
-    <c-collapse-item name="2" title="面板二">点击标题展开。</c-collapse-item>
-    <c-collapse-item name="3" title="面板三（禁用）" disabled> 面板被禁用，无法展开。 </c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="value">
+    <cc-collapse-item name="1" title="面板一">默认展开的内容。</cc-collapse-item>
+    <cc-collapse-item name="2" title="面板二">点击标题展开。</cc-collapse-item>
+    <cc-collapse-item name="3" title="面板三（禁用）" disabled> 面板被禁用，无法展开。 </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -40,11 +40,11 @@ const v = ref('a')
 </script>
 
 <template>
-  <c-collapse v-model="v" accordion>
-    <c-collapse-item name="a" title="A 面板">A 的详情内容</c-collapse-item>
-    <c-collapse-item name="b" title="B 面板">B 的详情内容</c-collapse-item>
-    <c-collapse-item name="c" title="C 面板">C 的详情内容</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="v" accordion>
+    <cc-collapse-item name="a" title="A 面板">A 的详情内容</cc-collapse-item>
+    <cc-collapse-item name="b" title="B 面板">B 的详情内容</cc-collapse-item>
+    <cc-collapse-item name="c" title="C 面板">C 的详情内容</cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -66,16 +66,16 @@ const b = ref(['1'])
 
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin-bottom: 4px">bordered=false</p>
-  <c-collapse v-model="a" :bordered="false">
-    <c-collapse-item name="1" title="无边框面板一">内容</c-collapse-item>
-    <c-collapse-item name="2" title="无边框面板二">内容</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="a" :bordered="false">
+    <cc-collapse-item name="1" title="无边框面板一">内容</cc-collapse-item>
+    <cc-collapse-item name="2" title="无边框面板二">内容</cc-collapse-item>
+  </cc-collapse>
 
   <p style="color: var(--ccui-color-text-secondary); margin-top: 16px; margin-bottom: 4px">ghost</p>
-  <c-collapse v-model="b" ghost>
-    <c-collapse-item name="1" title="幽灵面板一">内容</c-collapse-item>
-    <c-collapse-item name="2" title="幽灵面板二">内容</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="b" ghost>
+    <cc-collapse-item name="1" title="幽灵面板一">内容</cc-collapse-item>
+    <cc-collapse-item name="2" title="幽灵面板二">内容</cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -95,10 +95,10 @@ const v = ref(['1'])
 </script>
 
 <template>
-  <c-collapse v-model="v" expand-icon-position="end">
-    <c-collapse-item name="1" title="箭头放右边">内容靠右展开图标</c-collapse-item>
-    <c-collapse-item name="2" title="另一面板">内容</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="v" expand-icon-position="end">
+    <cc-collapse-item name="1" title="箭头放右边">内容靠右展开图标</cc-collapse-item>
+    <cc-collapse-item name="2" title="另一面板">内容</cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -118,18 +118,18 @@ const v = ref(['1'])
 </script>
 
 <template>
-  <c-collapse v-model="v">
-    <c-collapse-item name="1">
+  <cc-collapse v-model="v">
+    <cc-collapse-item name="1">
       <template #title>
         <span style="font-weight: 600">订单 #2025-001</span>
-        <c-tag color="success" style="margin-inline-start: 8px">已发货</c-tag>
+        <cc-tag color="success" style="margin-inline-start: 8px">已发货</cc-tag>
       </template>
       <p>订单详情内容…</p>
-    </c-collapse-item>
-    <c-collapse-item name="2" title="订单 #2025-002">
+    </cc-collapse-item>
+    <cc-collapse-item name="2" title="订单 #2025-002">
       <p>另一笔订单</p>
-    </c-collapse-item>
-  </c-collapse>
+    </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -154,11 +154,11 @@ function onChange(names) {
 </script>
 
 <template>
-  <c-collapse v-model="v" @change="onChange">
-    <c-collapse-item name="1" title="面板一">内容 1</c-collapse-item>
-    <c-collapse-item name="2" title="面板二">内容 2</c-collapse-item>
-    <c-collapse-item name="3" title="面板三">内容 3</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="v" @change="onChange">
+    <cc-collapse-item name="1" title="面板一">内容 1</cc-collapse-item>
+    <cc-collapse-item name="2" title="面板二">内容 2</cc-collapse-item>
+    <cc-collapse-item name="3" title="面板三">内容 3</cc-collapse-item>
+  </cc-collapse>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">最近一次激活：{{ log }}</p>
 </template>
 ```
@@ -179,11 +179,11 @@ const v = ref(['1'])
 </script>
 
 <template>
-  <c-collapse v-model="v">
-    <c-collapse-item name="1" title="正常面板">默认状态</c-collapse-item>
-    <c-collapse-item name="2" title="禁用面板" disabled>无法展开</c-collapse-item>
-    <c-collapse-item name="3" title="无箭头面板" :show-arrow="false">仍可点击展开 / 收起</c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="v">
+    <cc-collapse-item name="1" title="正常面板">默认状态</cc-collapse-item>
+    <cc-collapse-item name="2" title="禁用面板" disabled>无法展开</cc-collapse-item>
+    <cc-collapse-item name="3" title="无箭头面板" :show-arrow="false">仍可点击展开 / 收起</cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -191,7 +191,7 @@ const v = ref(['1'])
 
 ## 嵌套面板
 
-Collapse 支持嵌套；外层 ghost / 内层带边框是常见组合，强调层级关系。
+CcCollapse 支持嵌套；外层 ghost / 内层带边框是常见组合，强调层级关系。
 
 :::demo
 
@@ -204,17 +204,17 @@ const inner = ref(['1-1'])
 </script>
 
 <template>
-  <c-collapse v-model="outer" ghost>
-    <c-collapse-item name="1" title="项目 Alpha">
-      <c-collapse v-model="inner">
-        <c-collapse-item name="1-1" title="开发任务">开发任务详情…</c-collapse-item>
-        <c-collapse-item name="1-2" title="测试任务">测试任务详情…</c-collapse-item>
-      </c-collapse>
-    </c-collapse-item>
-    <c-collapse-item name="2" title="项目 Beta">
+  <cc-collapse v-model="outer" ghost>
+    <cc-collapse-item name="1" title="项目 Alpha">
+      <cc-collapse v-model="inner">
+        <cc-collapse-item name="1-1" title="开发任务">开发任务详情…</cc-collapse-item>
+        <cc-collapse-item name="1-2" title="测试任务">测试任务详情…</cc-collapse-item>
+      </cc-collapse>
+    </cc-collapse-item>
+    <cc-collapse-item name="2" title="项目 Beta">
       <p style="margin: 0">尚未拆分子任务</p>
-    </c-collapse-item>
-  </c-collapse>
+    </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -240,15 +240,15 @@ const faqs = [
 </script>
 
 <template>
-  <c-collapse v-model="v" accordion>
-    <c-collapse-item v-for="(faq, i) in faqs" :key="faq.name" :name="faq.name">
+  <cc-collapse v-model="v" accordion>
+    <cc-collapse-item v-for="(faq, i) in faqs" :key="faq.name" :name="faq.name">
       <template #title>
         <span style="color: var(--ccui-color-primary); font-weight: 500; margin-inline-end: 6px">Q{{ i + 1 }}</span>
         <span>{{ faq.q }}</span>
       </template>
       <p style="margin: 0; color: var(--ccui-color-text-secondary); line-height: 1.6">{{ faq.a }}</p>
-    </c-collapse-item>
-  </c-collapse>
+    </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -283,14 +283,14 @@ function collapseAll() {
 
 <template>
   <div style="display: flex; gap: 8px; margin-bottom: 12px">
-    <c-button size="small" @click="expandAll">全部展开</c-button>
-    <c-button size="small" @click="collapseAll">全部收起</c-button>
+    <cc-button size="small" @click="expandAll">全部展开</cc-button>
+    <cc-button size="small" @click="collapseAll">全部收起</cc-button>
   </div>
-  <c-collapse v-model="v">
-    <c-collapse-item v-for="item in items" :key="item.name" :name="item.name" :title="item.title">
+  <cc-collapse v-model="v">
+    <cc-collapse-item v-for="item in items" :key="item.name" :name="item.name" :title="item.title">
       {{ item.title }} 的详细内容
-    </c-collapse-item>
-  </c-collapse>
+    </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -316,28 +316,28 @@ const form = reactive({
 </script>
 
 <template>
-  <c-collapse v-model="v">
-    <c-collapse-item name="basic" title="基础信息">
-      <c-form :model="form" label-width="80px">
-        <c-form-item label="名称" prop="name">
-          <c-input v-model="form.name" placeholder="请输入" />
-        </c-form-item>
-        <c-form-item label="邮箱" prop="email">
-          <c-input v-model="form.email" placeholder="example@x.com" />
-        </c-form-item>
-      </c-form>
-    </c-collapse-item>
-    <c-collapse-item name="advanced" title="高级配置（默认收起）">
-      <c-form :model="form" label-width="80px">
-        <c-form-item label="Webhook" prop="webhook">
-          <c-input v-model="form.webhook" placeholder="https://..." />
-        </c-form-item>
-        <c-form-item label="重试次数" prop="retryLimit">
-          <c-input-number v-model="form.retryLimit" :min="0" :max="10" />
-        </c-form-item>
-      </c-form>
-    </c-collapse-item>
-  </c-collapse>
+  <cc-collapse v-model="v">
+    <cc-collapse-item name="basic" title="基础信息">
+      <cc-form :model="form" label-width="80px">
+        <cc-form-item label="名称" prop="name">
+          <cc-input v-model="form.name" placeholder="请输入" />
+        </cc-form-item>
+        <cc-form-item label="邮箱" prop="email">
+          <cc-input v-model="form.email" placeholder="example@x.com" />
+        </cc-form-item>
+      </cc-form>
+    </cc-collapse-item>
+    <cc-collapse-item name="advanced" title="高级配置（默认收起）">
+      <cc-form :model="form" label-width="80px">
+        <cc-form-item label="Webhook" prop="webhook">
+          <cc-input v-model="form.webhook" placeholder="https://..." />
+        </cc-form-item>
+        <cc-form-item label="重试次数" prop="retryLimit">
+          <cc-input-number v-model="form.retryLimit" :min="0" :max="10" />
+        </cc-form-item>
+      </cc-form>
+    </cc-collapse-item>
+  </cc-collapse>
 </template>
 ```
 
@@ -345,7 +345,7 @@ const form = reactive({
 
 ## API
 
-### Collapse Props
+### CcCollapse Props
 
 | 参数               | 类型                                     | 默认值    | 说明                                |
 | ------------------ | ---------------------------------------- | --------- | ----------------------------------- |
@@ -355,14 +355,14 @@ const form = reactive({
 | ghost              | boolean                                  | `false`   | 透明背景（无填充）                  |
 | expandIconPosition | `'start' \| 'end'`                       | `'start'` | 展开图标位置                        |
 
-### Collapse Events
+### CcCollapse Events
 
 | 事件名            | 回调签名                               | 触发时机           |
 | ----------------- | -------------------------------------- | ------------------ |
 | update:modelValue | `(names: string \| number \| (...)[])` | 激活项变化         |
 | change            | 同上                                   | 同上（语义化别名） |
 
-### CollapseItem Props
+### CcCollapseItem Props
 
 | 参数      | 类型               | 默认值  | 说明                         |
 | --------- | ------------------ | ------- | ---------------------------- |
@@ -371,9 +371,16 @@ const form = reactive({
 | disabled  | boolean            | `false` | 禁用展开                     |
 | showArrow | boolean            | `true`  | 是否显示展开箭头             |
 
-### CollapseItem Slots
+### CcCollapseItem Slots
 
 | 名称    | 说明       |
 | ------- | ---------- |
 | default | 面板内容   |
 | title   | 自定义标题 |
+
+## 样式定制
+
+通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
+
+- `CcCollapse` 支持 `root`。
+- `CcCollapseItem` 支持 `root`、`header`、`title`、`arrow`、`wrapper`、`content`。

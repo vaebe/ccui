@@ -1,11 +1,13 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type ProgressType = 'line' | 'circle' | 'dashboard'
 export type ProgressStatus = 'success' | 'exception' | 'normal' | 'active'
 /** Line progress preset, thickness, or `[width, thickness]` in pixels. */
-export type ProgressSize = 'default' | 'small' | number | [number, number]
+export type ProgressSize = ControlSize | 'default' | 'small' | number | [number, number]
 
 export const progressProps = {
+  ...uiProps<'track' | 'trail' | 'text'>(),
   percent: {
     type: Number,
     default: 0,

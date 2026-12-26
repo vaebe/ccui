@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type UploadStatus = 'uploading' | 'done' | 'error' | 'removed'
@@ -42,6 +43,7 @@ export type CustomRequest = (
 ) => UploadRequestHandle | void | Promise<UploadRequestHandle | void>
 
 export const uploadProps = {
+  ...uiProps<'trigger' | 'list' | 'item' | 'preview' | 'remove'>(),
   // 受控文件列表，支持 v-model:fileList
   fileList: {
     type: Array as PropType<UploadFile[]>,

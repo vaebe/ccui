@@ -10,7 +10,7 @@
 
 ```vue
 <template>
-  <c-steps
+  <cc-steps
     :current="1"
     :items="[
       { title: '已完成', description: '提交订单' },
@@ -33,7 +33,7 @@
 ```vue
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 6px">status="error"（当前步骤报错）</p>
-  <c-steps
+  <cc-steps
     :current="1"
     status="error"
     :items="[{ title: '已完成' }, { title: '出错了', description: '无法继续' }, { title: '待处理' }]"
@@ -51,7 +51,7 @@
 
 ```vue
 <template>
-  <c-steps
+  <cc-steps
     :current="2"
     :items="[
       { title: '步骤 1', status: 'finish' },
@@ -73,7 +73,7 @@
 
 ```vue
 <template>
-  <c-steps
+  <cc-steps
     direction="vertical"
     :current="1"
     :items="[
@@ -96,7 +96,7 @@
 
 ```vue
 <template>
-  <c-steps size="small" :current="1" :items="[{ title: '准备' }, { title: '执行' }, { title: '完成' }]" />
+  <cc-steps size="small" :current="1" :items="[{ title: '准备' }, { title: '执行' }, { title: '完成' }]" />
 </template>
 ```
 
@@ -110,7 +110,7 @@
 
 ```vue
 <template>
-  <c-steps
+  <cc-steps
     progress-dot
     :current="1"
     :items="[
@@ -140,12 +140,12 @@ const items = [{ title: '第一步' }, { title: '第二步' }, { title: '第三�
 </script>
 
 <template>
-  <c-steps :current="cur" :items="items" @update:current="(i) => (cur = i)" />
+  <cc-steps :current="cur" :items="items" @update:current="(i) => (cur = i)" />
   <div style="margin-top: 12px">
-    <c-button :disabled="cur === 0" @click="cur -= 1">上一步</c-button>
-    <c-button type="primary" style="margin-inline-start: 8px" :disabled="cur === items.length - 1" @click="cur += 1">
+    <cc-button :disabled="cur === 0" @click="cur -= 1">上一步</cc-button>
+    <cc-button type="primary" style="margin-inline-start: 8px" :disabled="cur === items.length - 1" @click="cur += 1">
       下一步
-    </c-button>
+    </cc-button>
   </div>
 </template>
 ```
@@ -190,3 +190,9 @@ const items = [{ title: '第一步' }, { title: '第二步' }, { title: '第三�
 ```ts
 type StepStatus = 'wait' | 'process' | 'finish' | 'error'
 ```
+
+## 样式定制
+
+根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+
+- `CcSteps` 支持 `ui.item`、`ui.icon`、`ui.title`、`ui.description`。

@@ -2,7 +2,7 @@ import { mount, shallowMount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { describe, expect, it } from 'vite-plus/test'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Rate } from '../index'
+import { CcRate } from '../index'
 
 const ns = useNamespace('rate', true)
 const baseClass = ns.b()
@@ -10,11 +10,11 @@ const iconClass = ns.e('icon')
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(Rate, { props, slots })
+  return mount(CcRate, { props, slots })
 }
 
 function createShallowWrapper(props = {}) {
-  return shallowMount(Rate, { props })
+  return shallowMount(CcRate, { props })
 }
 
 describe('rate', () => {
@@ -135,7 +135,7 @@ describe('rate', () => {
   })
 
   it('supports keyboard selection and roving tabindex', async () => {
-    const wrapper = mount(Rate, { props: { count: 5, modelValue: 2 }, attachTo: document.body })
+    const wrapper = mount(CcRate, { props: { count: 5, modelValue: 2 }, attachTo: document.body })
     const icons = wrapper.findAll(iconClass)
     expect(icons[1].attributes('tabindex')).toBe('0')
     ;(icons[1].element as HTMLElement).focus()
@@ -156,4 +156,17 @@ describe('rate', () => {
     expect(wrapper.findAll(iconClass)[0].attributes('aria-setsize')).toBe('5')
     expect(wrapper.findAll(iconClass)[0].attributes('aria-posinset')).toBe('1')
   })
+})
+
+it('keeps disabled ratings inert and tracks a changed count when enabled', async () => {
+  const wrapper = mount(CcRate, { props: { disabled: true, modelValue: 2 } })
+  const current = wrapper.get('[aria-checked="true"]')
+  await current.trigger('keydown', { key: 'End' })
+  await current.trigger('click')
+  expect(wrapper.emitted('change')).toBeUndefined()
+  await wrapper.setProps({ disabled: false, count: 3 })
+  await current.trigger('keydown', { key: 'End' })
+  expect(wrapper.get('[aria-checked="true"]').attributes('aria-posinset')).toBe('3')
+  expect(wrapper.findAll('[role="radio"]')).toHaveLength(3)
+  wrapper.unmount()
 })

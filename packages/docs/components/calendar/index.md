@@ -7,6 +7,8 @@
 - 单选某一天作为业务输入。
 - 自定义每天的 cell，叠加业务标记（如待办数量、状态徽标）。
 
+可通过 `ui` 设置 `root`、`header`、`body`、`cell` 的类名。`unstyled` 可关闭默认外观。
+
 ## 基本使用
 
 `v-model` 默认绑定 `YYYY-MM-DD` 字符串，点击单元格切换选中日。
@@ -21,7 +23,7 @@ const date = ref(new Date().toISOString().slice(0, 10))
 </script>
 
 <template>
-  <c-calendar v-model="date" />
+  <cc-calendar v-model="date" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">已选：{{ date }}</p>
 </template>
 ```
@@ -47,7 +49,7 @@ function onChange(val) {
 </script>
 
 <template>
-  <c-calendar v-model="date" @change="onChange" />
+  <cc-calendar v-model="date" @change="onChange" />
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">最近 change：{{ log }}</p>
 </template>
 ```
@@ -68,7 +70,7 @@ const date = ref(new Date().toISOString().slice(0, 10))
 </script>
 
 <template>
-  <c-calendar v-model="date" read-only />
+  <cc-calendar v-model="date" read-only />
 </template>
 ```
 
@@ -95,21 +97,21 @@ const date = ref(new Date().toISOString().slice(0, 10))
 </script>
 
 <template>
-  <c-calendar v-model="date">
+  <cc-calendar v-model="date">
     <template #header="{ value, currentMonth, setDate, changeMonth }">
       <div
         style="padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--ccui-color-border-secondary)"
       >
-        <c-button size="small" @click="changeMonth('lastMonth')">‹ 上月</c-button>
-        <c-button size="small" @click="changeMonth('nextMonth')">下月 ›</c-button>
-        <c-button size="small" type="primary" @click="setDate(new Date().toISOString().slice(0, 10))">今天</c-button>
+        <cc-button size="sm" @click="changeMonth('lastMonth')">‹ 上月</cc-button>
+        <cc-button size="sm" @click="changeMonth('nextMonth')">下月 ›</cc-button>
+        <cc-button size="sm" type="primary" @click="setDate(new Date().toISOString().slice(0, 10))">今天</cc-button>
         <span style="margin-inline-start: auto; color: var(--ccui-color-text-secondary)"
           >当前月：{{ currentMonth }}</span
         >
         <span style="color: var(--ccui-color-text-secondary)">选中：{{ value }}</span>
       </div>
     </template>
-  </c-calendar>
+  </cc-calendar>
 </template>
 ```
 
@@ -136,7 +138,7 @@ const events = {
 </script>
 
 <template>
-  <c-calendar v-model="date">
+  <cc-calendar v-model="date">
     <template #dateCell="{ isSelected, day }">
       <div :style="{ position: 'relative', height: '100%' }">
         <span>{{ day }}</span>
@@ -153,7 +155,7 @@ const events = {
         </span>
       </div>
     </template>
-  </c-calendar>
+  </cc-calendar>
 </template>
 ```
 
@@ -167,18 +169,19 @@ const events = {
 
 ```vue
 <script setup>
+import { Check } from '@vaebe/ccui-icons/icons/check'
 import { ref } from 'vue'
 
 const date = ref('2026-03-15')
 </script>
 
 <template>
-  <c-calendar v-model="date">
+  <cc-calendar v-model="date">
     <template #dateCell="{ isSelected, day }">
-      <c-icon v-if="isSelected" name="mdi:check" />
+      <Check v-if="isSelected" />
       <template v-else>{{ day }}</template>
     </template>
-  </c-calendar>
+  </cc-calendar>
 </template>
 ```
 
@@ -198,7 +201,7 @@ const date = ref('2026-03-15')
 </script>
 
 <template>
-  <c-calendar v-model="date" />
+  <cc-calendar v-model="date" />
   <p>当前值（string）：{{ date }}</p>
 </template>
 ```
@@ -219,7 +222,7 @@ const date = ref(new Date(2026, 2, 15))
 </script>
 
 <template>
-  <c-calendar v-model="date" value-format="date" />
+  <cc-calendar v-model="date" value-format="date" />
   <p>ISO：{{ date.toISOString() }}</p>
 </template>
 ```
@@ -240,7 +243,7 @@ const ts = ref(Date.now())
 </script>
 
 <template>
-  <c-calendar v-model="ts" value-format="number" />
+  <cc-calendar v-model="ts" value-format="number" />
   <p>timestamp：{{ ts }}</p>
   <p>反解：{{ new Date(ts).toLocaleDateString() }}</p>
 </template>
@@ -262,7 +265,7 @@ const date = ref('2026/03/15')
 </script>
 
 <template>
-  <c-calendar v-model="date" format="YYYY/MM/DD" />
+  <cc-calendar v-model="date" format="YYYY/MM/DD" />
   <p>当前值：{{ date }}</p>
 </template>
 ```
@@ -284,7 +287,7 @@ const date = ref(dayjs().add(7, 'day').format('YYYY-MM-DD'))
 </script>
 
 <template>
-  <c-calendar v-model="date" />
+  <cc-calendar v-model="date" />
   <p>七天后：{{ date }}</p>
 </template>
 ```
@@ -305,7 +308,7 @@ const date = ref(null)
 </script>
 
 <template>
-  <c-calendar v-model="date" />
+  <cc-calendar v-model="date" />
   <p>当前值：{{ date ?? '（未选择）' }}</p>
 </template>
 ```
@@ -331,13 +334,13 @@ function isWeekend(d) {
 </script>
 
 <template>
-  <c-calendar v-model="date">
+  <cc-calendar v-model="date">
     <template #dateCell="{ date: d, day }">
       <span :style="{ color: isWeekend(d) ? 'var(--c-color-error)' : 'inherit', fontWeight: isWeekend(d) ? 600 : 400 }">
         {{ day }}
       </span>
     </template>
-  </c-calendar>
+  </cc-calendar>
 </template>
 ```
 
@@ -345,7 +348,7 @@ function isWeekend(d) {
 
 ## 双月对照
 
-并列两个 Calendar 浏览跨月范围。
+并列两个 CcCalendar 浏览跨月范围。
 
 :::demo
 
@@ -360,8 +363,8 @@ const right = ref(dayjs().add(1, 'month').format('YYYY-MM-DD'))
 
 <template>
   <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-    <c-calendar v-model="left" style="flex: 1; min-width: 280px;" />
-    <c-calendar v-model="right" style="flex: 1; min-width: 280px;" />
+    <cc-calendar v-model="left" style="flex: 1; min-width: 280px;" />
+    <cc-calendar v-model="right" style="flex: 1; min-width: 280px;" />
   </div>
 </template>
 ```

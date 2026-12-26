@@ -9,7 +9,7 @@
 
 ## 基本使用
 
-Timeline 可拆分成多个按照时间戳排列的活动，时间戳是其区分于其他控件的重要特征。
+CcTimeline 可拆分成多个按照时间戳排列的活动，时间戳是其区分于其他控件的重要特征。
 
 :::demo
 
@@ -26,17 +26,17 @@ export default defineComponent({
 
 <template>
   <div class="demo-timeline-basic">
-    <c-timeline>
-      <c-timeline-item timestamp="2025/09/09">
+    <cc-timeline>
+      <cc-timeline-item timestamp="2025/09/09">
         <p>更新 Github 模板</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/08">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/08">
         <p>更新 Github 模板</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/07">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/07">
         <p>更新 Github 模板</p>
-      </c-timeline-item>
-    </c-timeline>
+      </cc-timeline-item>
+    </cc-timeline>
   </div>
 </template>
 
@@ -64,20 +64,20 @@ export default defineComponent({
 
 <template>
   <div class="demo-timeline-node">
-    <c-timeline>
-      <c-timeline-item timestamp="2025/09/09" type="primary">
+    <cc-timeline>
+      <cc-timeline-item timestamp="2025/09/09" type="primary">
         <p>支持使用图标</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/08" color="#0bbd87">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/08" color="#0bbd87">
         <p>支持自定义颜色</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/07" size="large">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/07" size="large">
         <p>支持自定义尺寸</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/06" type="warning" hollow>
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/06" type="warning" hollow>
         <p>支持空心点</p>
-      </c-timeline-item>
-    </c-timeline>
+      </cc-timeline-item>
+    </cc-timeline>
   </div>
 </template>
 
@@ -105,26 +105,26 @@ export default defineComponent({
 
 <template>
   <div class="demo-timeline-timestamp">
-    <c-timeline>
-      <c-timeline-item timestamp="2025/09/09" placement="top">
+    <cc-timeline>
+      <cc-timeline-item timestamp="2025/09/09" placement="top">
         <div>
           <h4>更新 Github 模板</h4>
           <p>Tom 在 2025/09/09 20:46 提交了更新</p>
         </div>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/08" placement="top">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/08" placement="top">
         <div>
           <h4>更新 Github 模板</h4>
           <p>Tom 在 2025/09/08 20:46 提交了更新</p>
         </div>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/07" placement="top">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/07" placement="top">
         <div>
           <h4>更新 Github 模板</h4>
           <p>Tom 在 2025/09/07 20:46 提交了更新</p>
         </div>
-      </c-timeline-item>
-    </c-timeline>
+      </cc-timeline-item>
+    </cc-timeline>
   </div>
 </template>
 
@@ -135,7 +135,7 @@ export default defineComponent({
 
 ## 垂直居中
 
-垂直居中样式的 Timeline-Item。
+垂直居中样式的 CcTimelineItem。
 
 :::demo
 
@@ -152,20 +152,20 @@ export default defineComponent({
 
 <template>
   <div class="demo-timeline-center">
-    <c-timeline>
-      <c-timeline-item timestamp="2025/09/09" center>
+    <cc-timeline>
+      <cc-timeline-item timestamp="2025/09/09" center>
         <div>
           <h4>更新 Github 模板</h4>
           <p>Tom 在 2025/09/09 20:46 提交了更新</p>
         </div>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/08" center>
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/08" center>
         <div>
           <h4>更新 Github 模板</h4>
           <p>Tom 在 2025/09/08 20:46 提交了更新</p>
         </div>
-      </c-timeline-item>
-    </c-timeline>
+      </cc-timeline-item>
+    </cc-timeline>
   </div>
 </template>
 
@@ -193,8 +193,8 @@ export default defineComponent({
 
 <template>
   <div class="demo-timeline-dot">
-    <c-timeline>
-      <c-timeline-item timestamp="2025/09/09">
+    <cc-timeline>
+      <cc-timeline-item timestamp="2025/09/09">
         <template #dot>
           <div
             style="width: 16px; height: 16px; background: #409eff; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
@@ -203,11 +203,11 @@ export default defineComponent({
           </div>
         </template>
         <p>自定义节点内容</p>
-      </c-timeline-item>
-      <c-timeline-item timestamp="2025/09/08" type="success">
+      </cc-timeline-item>
+      <cc-timeline-item timestamp="2025/09/08" type="success">
         <p>普通节点</p>
-      </c-timeline-item>
-    </c-timeline>
+      </cc-timeline-item>
+    </cc-timeline>
   </div>
 </template>
 
@@ -218,13 +218,13 @@ export default defineComponent({
 
 ## API
 
-### Timeline Slots
+### CcTimeline Slots
 
-| 插槽名  | 说明                          | 子标签        |
-| ------- | ----------------------------- | ------------- |
-| default | timeline 组件的自定义默认内容 | Timeline-Item |
+| 插槽名  | 说明                          | 子标签         |
+| ------- | ----------------------------- | -------------- |
+| default | timeline 组件的自定义默认内容 | CcTimelineItem |
 
-### Timeline-Item Props
+### CcTimelineItem Props
 
 | 参数           | 说明           | 类型             | 可选值                                | 默认值 |
 | -------------- | -------------- | ---------------- | ------------------------------------- | ------ |
@@ -238,23 +238,30 @@ export default defineComponent({
 | icon           | 自定义图标     | string/Component | —                                     | —      |
 | hollow         | 是否空心点     | boolean          | —                                     | false  |
 
-### Timeline-Item Events
+### CcTimelineItem Events
 
 | 事件名 | 说明 | 回调参数 |
 | ------ | ---- | -------- |
 | —      | —    | —        |
 
-### Timeline-Item Slots
+### CcTimelineItem Slots
 
 | 插槽名  | 说明       |
 | ------- | ---------- |
 | default | 自定义内容 |
 | dot     | 自定义节点 |
 
-## Timeline类型定义
+## CcTimeline 类型定义
 
 ### TimelineItemType
 
 ```ts
 export type TimelineItemType = 'primary' | 'success' | 'warning' | 'danger' | 'info' | ''
 ```
+
+## 样式定制
+
+通过 `ui` 添加区域类名，`unstyled` 关闭默认外观。
+
+- `CcTimeline` 支持 `root`。
+- `CcTimelineItem` 支持 `root`、`tail`、`node`、`dot`、`icon`、`timestamp`、`wrapper`、`content`。

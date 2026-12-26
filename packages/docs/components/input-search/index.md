@@ -1,6 +1,6 @@
 # InputSearch 搜索框
 
-带搜索按钮的输入框，作为独立顶层组件存在（不挂在 Input 命名空间下）。
+带搜索按钮的输入框，作为独立顶层组件存在（不挂在 CcInput 命名空间下）。
 
 ## 何时使用
 
@@ -30,7 +30,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-search v-model="value" placeholder="输入关键字后按 Enter" @search="onSearch" />
+  <cc-input-search v-model="value" placeholder="输入关键字后按 Enter" @search="onSearch" />
 </template>
 ```
 
@@ -57,8 +57,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-search v-model="v1" :enter-button="true" placeholder="enterButton=true" />
-  <c-input-search v-model="v2" enter-button="搜索" placeholder="enterButton='搜索'" style="margin-top: 12px" />
+  <cc-input-search v-model="v1" :enter-button="true" placeholder="enterButton=true" />
+  <cc-input-search v-model="v2" enter-button="搜索" placeholder="enterButton='搜索'" style="margin-top: 12px" />
 </template>
 ```
 
@@ -84,8 +84,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-search :loading="true" :enter-button="true" placeholder="loading" />
-  <c-input-search :loading="true" placeholder="loading 无按钮态" style="margin-top: 12px" />
+  <cc-input-search :loading="true" :enter-button="true" placeholder="loading" />
+  <cc-input-search :loading="true" placeholder="loading 无按钮态" style="margin-top: 12px" />
 </template>
 ```
 
@@ -109,11 +109,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-search v-model="value" placeholder="自定义按钮内容">
+  <cc-input-search v-model="value" placeholder="自定义按钮内容">
     <template #enter-button>
       <span>🔍 立即搜</span>
     </template>
-  </c-input-search>
+  </cc-input-search>
 </template>
 ```
 
@@ -140,33 +140,33 @@ export default defineComponent({
 </script>
 
 <template>
-  <c-input-search v-model="value" clearable enter-button="搜索" />
+  <cc-input-search v-model="value" clearable enter-button="搜索" />
 </template>
 ```
 
 :::
 
-## InputSearch 参数
+## CcInputSearch 参数
 
-| 参数         | 类型                            | 默认    | 说明                                                                               |
-| ------------ | ------------------------------- | ------- | ---------------------------------------------------------------------------------- |
-| modelValue   | string                          | --      | 绑定值（v-model）                                                                  |
-| defaultValue | string                          | --      | 非受控初值                                                                         |
-| placeholder  | string                          | --      | 占位符                                                                             |
-| enterButton  | boolean \| string \| VNode      | false   | 搜索按钮：false 仅 suffix 放大镜；true 默认图标按钮；string 文字按钮；VNode 自定义 |
-| loading      | boolean                         | false   | 搜索中状态，搜索入口暂停；清除仍更新值但不会触发 search                            |
-| size         | 'large' \| 'default' \| 'small' | default | 尺寸                                                                               |
-| disabled     | boolean                         | false   | 整体禁用                                                                           |
-| readonly     | boolean                         | false   | 只读                                                                               |
-| clearable    | boolean                         | false   | 清除按钮，清除时同步 emit @search('')                                              |
-| maxLength    | number                          | --      | 最大长度                                                                           |
-| status       | '' \| 'error' \| 'warning'      | ''      | 校验状态                                                                           |
+| 参数         | 类型                         | 默认      | 说明                                                                               |
+| ------------ | ---------------------------- | --------- | ---------------------------------------------------------------------------------- |
+| modelValue   | string                       | --        | 绑定值（v-model）                                                                  |
+| defaultValue | string                       | --        | 非受控初值                                                                         |
+| placeholder  | string                       | --        | 占位符                                                                             |
+| enterButton  | boolean \| string \| VNode   | false     | 搜索按钮：false 仅 suffix 放大镜；true 默认图标按钮；string 文字按钮；VNode 自定义 |
+| loading      | boolean                      | false     | 搜索中状态，搜索入口暂停；清除仍更新值但不会触发 search                            |
+| size         | `xs`、`sm`、`md`、`lg`、`xl` | `default` | 兼容 `small`、`default`、`large`，分别对应 sm、md、lg                              |
+| disabled     | boolean                      | false     | 整体禁用                                                                           |
+| readonly     | boolean                      | false     | 只读                                                                               |
+| clearable    | boolean                      | false     | 清除按钮，清除时同步 emit @search('')                                              |
+| maxLength    | number                       | --        | 最大长度                                                                           |
+| status       | '' \| 'error' \| 'warning'   | ''        | 校验状态                                                                           |
 
 原生输入属性（例如 `name`、`autocomplete`、`aria-label`）会透传到内部 `input`；外部 `class` 和 `style` 仍作用于组件根节点。位于 FormItem 内时，组件会继承校验状态及错误描述，并在值变化和组件失焦时触发对应校验。
 
-> 兼容说明：`showPassword`、`prepend`、`append`、`showCount`、`variant` 曾随 Input props 一并暴露，因此当前仍保留类型和运行时识别，避免升级破坏；InputSearch 不实现这些效果，现已弃用，请勿在新代码中使用。后续只会在破坏性版本中移除。
+> 兼容说明：`showPassword`、`prepend`、`append`、`showCount`、`variant` 曾随 CcInput props 一并暴露，因此当前仍保留类型和运行时识别，避免升级破坏；CcInputSearch 不实现这些效果，现已弃用，请勿在新代码中使用。后续只会在破坏性版本中移除。
 
-## InputSearch 事件
+## CcInputSearch 事件
 
 | 事件名            | 参数            | 说明                                                                                    |
 | ----------------- | --------------- | --------------------------------------------------------------------------------------- |
@@ -179,10 +179,24 @@ export default defineComponent({
 | blur              | event           | 失去焦点                                                                                |
 | clear             | --              | 点击清除按钮                                                                            |
 
-## InputSearch 插槽
+## CcInputSearch 插槽
 
 | 插槽名       | 说明                                       |
 | ------------ | ------------------------------------------ |
 | enter-button | 完全自定义按钮内容，优先级高于 enterButton |
 | prefix       | 输入框左侧前缀                             |
 | suffix       | 输入框右侧后缀（与放大镜共存）             |
+
+## 外观定制
+
+`class` 作用于根节点。使用 `ui` 为指定区域添加类名，可用区域有 `root`、`wrapper`、`input`、`prefix`、`suffix`、`clear`、`button`。设置 `unstyled` 可关闭默认外观，保留布局和键盘焦点。
+
+:::demo
+
+```vue
+<template>
+  <cc-input-search size="lg" :ui="{ root: 'custom-field' }" style="--ccui-field-radius: 12px" />
+</template>
+```
+
+:::

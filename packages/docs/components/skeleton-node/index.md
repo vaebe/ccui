@@ -10,14 +10,14 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 
 ```vue
 <template>
-  <c-space>
-    <c-skeleton-node active>
+  <cc-space>
+    <cc-skeleton-node active>
       <svg viewBox="0 0 1024 1024" width="48" height="48" fill="currentColor">
         <path d="M512 64L128 256l384 192 384-192L512 64zM128 768l384 192 384-192V384L512 576 128 384v384z" />
       </svg>
-    </c-skeleton-node>
-    <c-skeleton-node :width="200" :height="200" />
-  </c-space>
+    </cc-skeleton-node>
+    <cc-skeleton-node :width="200" :height="200" />
+  </cc-space>
 </template>
 ```
 
@@ -31,16 +31,16 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 
 ```vue
 <template>
-  <c-space direction="vertical">
-    <c-skeleton-node width="100%" height="120px" active />
-    <c-skeleton-node :width="240" :height="80" />
-  </c-space>
+  <cc-space direction="vertical">
+    <cc-skeleton-node width="100%" height="120px" active />
+    <cc-skeleton-node :width="240" :height="80" />
+  </cc-space>
 </template>
 ```
 
 :::
 
-## SkeletonNode 参数
+## CcSkeletonNode 参数
 
 | 参数   | 类型               | 默认      | 说明                       |
 | ------ | ------------------ | --------- | -------------------------- |
@@ -48,8 +48,12 @@ default slot 内可放任意 VNode（最常见是一个 Icon）；本组件提�
 | width  | `string \| number` | `'160px'` | 占位宽度；number 自动加 px |
 | height | `string \| number` | `'96px'`  | 占位高度；number 自动加 px |
 
-## SkeletonNode 插槽
+## CcSkeletonNode 插槽
 
 | 插槽名  | 说明                            |
 | ------- | ------------------------------- |
 | default | 占位内部内容（图标 / VNode 等） |
+
+## 外观定制
+
+`ui` 可为`root` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

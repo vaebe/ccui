@@ -1,4 +1,5 @@
 import type { ExtractPropTypes } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 /**
  * 卡片元信息组件：
@@ -8,6 +9,7 @@ import type { ExtractPropTypes } from 'vue'
  * - 三段都可用 slot 替换
  */
 export const cardMetaProps = {
+  ...uiProps<'avatar' | 'detail' | 'title' | 'description'>(),
   title: {
     type: String,
     default: '',

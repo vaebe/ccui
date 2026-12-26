@@ -149,3 +149,28 @@ describe('useNotification', () => {
     wrapper.unmount()
   })
 })
+
+it('keeps the local theme during updates and discards notifications on holder teardown', async () => {
+  const { CcConfigProvider } = await import('../../config-provider')
+  const { notification, holder } = useNotification()
+  const mountHost = () =>
+    mount(CcConfigProvider, {
+      props: { theme: { palette: 'clay', mode: 'dark' }, motion: false },
+      slots: { default: () => h(holder) },
+    })
+  const host = mountHost()
+  const handle = notification.info({ title: 'Pending', duration: 0 })
+  await nextTick()
+  await nextTick()
+  handle.update({ type: 'error', title: 'Failed', unstyled: true, ui: { title: 'failure' } })
+  await nextTick()
+  expect(
+    document.querySelector('[data-palette="clay"][data-mode="dark"][data-motion="off"] [data-unstyled] .failure')
+      ?.textContent,
+  ).toBe('Failed')
+  host.unmount()
+  const fresh = mountHost()
+  await nextTick()
+  expect(document.body.textContent).not.toContain('Failed')
+  fresh.unmount()
+})

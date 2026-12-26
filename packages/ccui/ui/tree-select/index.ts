@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import TreeSelect from './src/tree-select'
 
 TreeSelect.install = function (app: App): void {
-  app.component(TreeSelect.name!, TreeSelect)
+  register(app, TreeSelect)
 }
 
-export { TreeSelect }
+export { TreeSelect as CcTreeSelect }
 
 export { TREE_SELECT_SHOW_ALL, TREE_SELECT_SHOW_CHILD, TREE_SELECT_SHOW_PARENT } from './src/tree-select-types'
 export type { TreeSelectShowCheckedStrategy } from './src/tree-select-types'
@@ -15,6 +16,6 @@ export default {
   category: '数据录入',
   status: '80%',
   install(app: App): void {
-    app.component(TreeSelect.name!, TreeSelect)
+    register(app, TreeSelect)
   },
 }

@@ -1,9 +1,11 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
+import { uiProps } from '../../shared/ui'
 
 export type ShadowType = PropType<'always' | 'hover' | 'never'>
 
 export const cardProps = {
+  ...uiProps<'cover' | 'header' | 'body'>(),
   shadow: {
     type: String as ShadowType,
     default: 'always',
@@ -14,9 +16,7 @@ export const cardProps = {
   },
   bodyStyle: {
     type: Object,
-    default: () => {
-      return { padding: '20px' }
-    },
+    default: undefined,
   },
   /**
    * 语义化 DOM className 注入。可用 key：`root` / `header` / `body` / `cover`。

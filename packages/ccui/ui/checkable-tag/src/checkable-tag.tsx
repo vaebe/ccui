@@ -7,7 +7,7 @@ import { checkableTagGroupInjectionKey, checkableTagProps } from './checkable-ta
 import './checkable-tag.scss'
 
 export default defineComponent({
-  name: 'CCheckableTag',
+  name: 'CcCheckableTag',
   inheritAttrs: false,
   props: checkableTagProps,
   emits: ['update:checked', 'change'],
@@ -60,14 +60,15 @@ export default defineComponent({
       [ns.b()]: true,
       [ns.m('checked')]: isChecked.value,
       [ns.m('disabled')]: isDisabled.value,
-      [ns.m(group?.size.value ?? 'default')]: true,
+      [ns.m(props.size ?? group?.size.value ?? 'default')]: true,
     }))
 
     return () =>
       h(
         'span',
         mergeProps(attrs, {
-          class: wrapperCls.value,
+          class: [wrapperCls.value, group?.appearance?.ui?.item, props.ui?.root],
+          'data-unstyled': props.unstyled || group?.appearance?.unstyled || undefined,
           role: 'checkbox',
           'aria-checked': isChecked.value,
           'aria-disabled': isDisabled.value ? true : undefined,
@@ -76,7 +77,7 @@ export default defineComponent({
           onKeydown: (e: KeyboardEvent) => {
             if (e.key === ' ' || e.key === 'Enter') {
               e.preventDefault()
-              handleClick()
+              if (!e.repeat) handleClick()
             }
           },
         }),

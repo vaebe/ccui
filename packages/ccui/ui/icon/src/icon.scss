@@ -1,82 +1,48 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-icon {
+.ccui-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: inherit;
-  fill: currentColor;
   line-height: 0;
-  transform: rotate(var(--ccui-icon-rotate, 0deg));
-  transform-origin: center;
   vertical-align: -0.125em;
-
-  svg,
-  i {
-    display: block;
-    width: 1em;
-    height: 1em;
-    flex: none;
-    fill: currentColor;
-    stroke: currentColor;
+  &__content,
+  &__loading-spinner {
+    display: inline-flex;
+    align-items: center;
+    > :where(svg, i) {
+      display: block;
+      width: 1em;
+      height: 1em;
+      flex: none;
+    }
   }
-
-  &--spin {
-    animation: ccui-icon-spin 1s linear infinite;
-  }
-
-  &--spin-ccw {
-    animation-direction: reverse;
-  }
-
   &--clickable {
     cursor: pointer;
-    transition: opacity 0.2s;
+    @include control.focus-ring;
   }
-
-  &--clickable:hover {
-    opacity: 0.7;
-  }
-
-  &--clickable:focus-visible {
-    outline: 2px solid $ccui-primary;
-    outline-offset: 2px;
-  }
-
   &--disabled {
     cursor: not-allowed;
-    color: $ccui-color-text-disabled;
-    opacity: 0.5;
   }
-
-  &--loading {
-    color: $ccui-color-text-tertiary;
-  }
-
-  &__loading-spinner {
-    display: block;
-    width: 1em;
-    height: 1em;
-  }
-
-  &--two-tone {
-    color: var(--ccui-icon-two-tone-color, $ccui-color-primary);
-  }
-}
-
-// 动效偏好由系统控制时，图标仍保持可见但不持续旋转。
-@media (prefers-reduced-motion: reduce) {
-  .#{$cls-prefix}-icon--spin {
-    animation: none;
-  }
-}
-
-@keyframes ccui-icon-spin {
-  from {
+  &:where(:not([data-unstyled])) {
+    font-size: var(--ccui-icon-size, inherit);
+    color: var(--ccui-icon-color, inherit);
     transform: rotate(var(--ccui-icon-rotate, 0deg));
-  }
-
-  to {
-    transform: rotate(calc(var(--ccui-icon-rotate, 0deg) + 1turn));
+    &.ccui-icon--spin {
+      @include control.spin;
+    }
+    &.ccui-icon--spin-ccw {
+      animation-direction: reverse;
+    }
+    &.ccui-icon--clickable {
+      transition: opacity 140ms;
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+    &.ccui-icon--disabled {
+      color: var(--ccui-text-disabled);
+    }
   }
 }

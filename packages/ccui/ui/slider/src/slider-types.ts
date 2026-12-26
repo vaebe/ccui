@@ -1,10 +1,12 @@
+import { uiProps, type ControlSize } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
-export type SliderSize = 'large' | 'default' | 'small'
+export type SliderSize = ControlSize | 'large' | 'default' | 'small'
 export type SliderPlacement = 'top' | 'right' | 'bottom' | 'left'
 export type SliderMarks = Record<number, string | { style?: Record<string, any>; label?: any }>
 
 export const sliderProps = {
+  ...uiProps<'track' | 'bar' | 'button'>(),
   modelValue: {
     type: [Number, Array] as PropType<number | number[]>,
     default: 0,

@@ -1,59 +1,84 @@
+@use '../../shared/styles/picker';
+@use '../../shared/styles/control';
 @use '../../style-var/index.scss' as *;
 
 .#{$cls-prefix}-calendar {
   width: 100%;
-  background: $ccui-base-bg;
+  @include picker.styled {
+    background: $ccui-base-bg;
+  }
 
   &__header {
     display: flex;
-    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
     justify-content: space-between;
     padding: 5px;
-    border: 1px solid $ccui-form-control-line;
+    @include picker.styled {
+      border: 1px solid $ccui-form-control-line;
+    }
     border-bottom: none;
 
-    button {
-      margin-left: 10px;
+    > div:last-child {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   }
 
   .current-month {
-    color: $ccui-text;
+    @include picker.styled {
+      color: $ccui-text;
+    }
   }
 
   &__day-box {
     width: 100%;
 
     &--day {
+      @include control.focus-ring;
+      box-sizing: border-box;
       width: calc(100% / 7);
       height: 85px;
       padding: 8px;
       font-weight: 400;
-      color: $ccui-text-weak;
+      @include picker.styled {
+        color: $ccui-text-weak;
+      }
       cursor: default;
-      border-bottom: 1px solid $ccui-form-control-line;
-      border-left: 1px solid $ccui-form-control-line;
+      @include picker.styled {
+        border-bottom: 1px solid $ccui-form-control-line;
+        border-left: 1px solid $ccui-form-control-line;
+      }
     }
 
     &--day:nth-of-type(7n) {
       margin-right: 0;
-      border-right: 1px solid $ccui-form-control-line;
+      @include picker.styled {
+        border-right: 1px solid $ccui-form-control-line;
+      }
     }
 
     &--day:hover {
-      color: $ccui-list-item-active-text;
-      background: $ccui-list-item-active-hover-bg;
+      @include picker.styled {
+        color: $ccui-list-item-active-text;
+        background: $ccui-list-item-active-hover-bg;
+      }
     }
 
     &--day.is-disabled {
-      color: $ccui-color-text-disabled;
+      @include picker.styled {
+        color: $ccui-color-text-disabled;
+      }
       cursor: not-allowed;
       background: transparent;
     }
 
     .current-date {
-      color: $ccui-list-item-active-text;
-      background: $ccui-list-item-active-bg;
+      @include picker.styled {
+        color: $ccui-list-item-active-text;
+        background: $ccui-list-item-active-bg;
+      }
     }
   }
 
@@ -67,14 +92,19 @@
     flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
-    border: 1px solid $ccui-form-control-line;
+    @include picker.styled {
+      border: 1px solid $ccui-form-control-line;
+    }
 
     &--item {
+      box-sizing: border-box;
       padding: 8px;
       width: calc(100% / 7);
       height: 40px;
       text-align: center;
-      color: $ccui-text-weak;
+      @include picker.styled {
+        color: $ccui-text-weak;
+      }
       font-weight: 400;
       cursor: default;
     }

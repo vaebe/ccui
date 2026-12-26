@@ -3,17 +3,17 @@ import { mount } from '@vue/test-utils'
 import dayjs from 'dayjs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test'
 import { defineComponent, h, nextTick, ref } from 'vue'
-import { ConfigProvider } from '../../config-provider'
+import { CcConfigProvider } from '../../config-provider'
 import enUS from '../../locale/en-US'
-import { RangePicker } from '../index'
+import { CcRangePicker } from '../index'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Form, FormItem } from '../../form'
+import { CcForm, CcFormItem } from '../../form'
 
 const ns = useNamespace('range-picker', true)
 const wrappers: VueWrapper[] = []
 
 function mountRP(props: Record<string, unknown> = {}) {
-  const wrapper = mount(RangePicker, { props, attachTo: document.body })
+  const wrapper = mount(CcRangePicker, { props, attachTo: document.body })
   wrappers.push(wrapper)
   return wrapper
 }
@@ -375,10 +375,10 @@ describe('range-picker size and status', () => {
 })
 
 describe('range-picker integrations', () => {
-  it('triggers FormItem.validate on blur of start / end input', async () => {
+  it('triggers CcFormItem.validate on blur of start / end input', async () => {
     const onValidate = vi.fn(async () => true)
     const { formItemInjectionKey } = await import('../../form/src/form-types')
-    const wrapper = mount(RangePicker, {
+    const wrapper = mount(CcRangePicker, {
       attachTo: document.body,
       global: {
         provide: {
@@ -398,21 +398,21 @@ describe('range-picker integrations', () => {
     expect(onValidate).toHaveBeenCalledWith('blur')
   })
 
-  it('inherits validate status from FormItem', async () => {
+  it('inherits validate status from CcFormItem', async () => {
     const Wrapper = defineComponent({
       setup() {
         const model = ref<{ range: [string, string] | null }>({ range: null })
         const rules = { range: [{ required: true, message: '必填' }] }
         return () =>
           h(
-            Form,
+            CcForm,
             { model: model.value, rules },
             {
               default: () =>
                 h(
-                  FormItem,
+                  CcFormItem,
                   { name: 'range', prop: 'range' },
-                  { default: () => h(RangePicker, { modelValue: model.value.range }) },
+                  { default: () => h(CcRangePicker, { modelValue: model.value.range }) },
                 ),
             },
           )
@@ -421,7 +421,7 @@ describe('range-picker integrations', () => {
     const wrapper = mount(Wrapper, { attachTo: document.body })
     wrappers.push(wrapper as unknown as VueWrapper)
     await nextTick()
-    const form = wrapper.findComponent(Form).vm.$.exposed as { validate: () => Promise<boolean> }
+    const form = wrapper.findComponent(CcForm).vm.$.exposed as { validate: () => Promise<boolean> }
     await form.validate().catch(() => false)
     await nextTick()
     expect(
@@ -453,7 +453,7 @@ describe('range-picker integrations', () => {
       setup() {
         const value = ref<[string, string] | null>(null)
         return () =>
-          h(RangePicker, {
+          h(CcRangePicker, {
             modelValue: value.value,
             'onUpdate:modelValue': (v: [string, string] | null) => (value.value = v),
           })
@@ -473,17 +473,17 @@ describe('range-picker integrations', () => {
 })
 
 describe('range-picker locale', () => {
-  it('switches placeholders / weekdays / panel labels to enUS via ConfigProvider', async () => {
+  it('switches placeholders / weekdays / panel labels to enUS via CcConfigProvider', async () => {
     const wrapper = mount(
       defineComponent({
-        components: { ConfigProvider, RangePicker },
+        components: { CcConfigProvider, CcRangePicker },
         setup() {
           return { enUS }
         },
         template: `
-          <ConfigProvider :locale="enUS">
-            <RangePicker />
-          </ConfigProvider>
+          <CcConfigProvider :locale="enUS">
+            <CcRangePicker />
+          </CcConfigProvider>
         `,
       }),
       { attachTo: document.body },
@@ -723,7 +723,7 @@ describe('range-picker showTime', () => {
     })
 
     it('suffixIcon slot 优先级高于 prop', () => {
-      const wrapper = mount(RangePicker, {
+      const wrapper = mount(CcRangePicker, {
         props: { suffixIcon: 'my-calendar' },
         slots: { suffixIcon: () => h('span', { class: 'slot-suffix' }) },
         attachTo: document.body,

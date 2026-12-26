@@ -16,7 +16,7 @@
 
 ```vue
 <template>
-  <c-empty />
+  <cc-empty />
 </template>
 ```
 
@@ -30,8 +30,8 @@
 
 ```vue
 <template>
-  <c-empty description="还没有任何订单" />
-  <c-empty description="未匹配到搜索结果" style="margin-top: 16px" />
+  <cc-empty description="还没有任何订单" />
+  <cc-empty description="未匹配到搜索结果" style="margin-top: 16px" />
 </template>
 ```
 
@@ -45,9 +45,9 @@
 
 ```vue
 <template>
-  <c-empty description="还没有创建任何应用">
-    <c-button type="primary">+ 立即创建</c-button>
-  </c-empty>
+  <cc-empty description="还没有创建任何应用">
+    <cc-button type="primary">+ 立即创建</cc-button>
+  </cc-empty>
 </template>
 ```
 
@@ -61,7 +61,7 @@
 
 ```vue
 <template>
-  <c-empty
+  <cc-empty
     description="搜索没有命中任何条目"
     image="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI0MSIgdmlld0JveD0iMCAwIDY0IDQxIj48ZyBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMCwwLDAsMC4yNSkiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNOCAxNiBMMjAgMTYgTDI0IDIyIEw0MCAyMiBMNDQgMTYgTDU2IDE2IEw1MiAzNCBMMTIgMzQgWiIgZmlsbD0icmdiYSgwLDAsMCwwLjA0KSIvPjxwYXRoIGQ9Ik04IDE2IEwxNCA2IEw1MCA2IEw1NiAxNiIvPjwvZz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzOCIgcng9IjIyIiByeT0iMi41IiBmaWxsPSJyZ2JhKDAsMCwwLDAuMDYpIi8+PC9zdmc+"
   />
@@ -78,8 +78,8 @@
 
 ```vue
 <template>
-  <c-empty description="迷你空态" :image-style="{ height: '32px' }" />
-  <c-empty description="大插图空态" :image-style="{ height: '120px' }" style="margin-top: 16px" />
+  <cc-empty description="迷你空态" :image-style="{ height: '32px' }" />
+  <cc-empty description="大插图空态" :image-style="{ height: '120px' }" style="margin-top: 16px" />
 </template>
 ```
 
@@ -93,7 +93,7 @@
 
 ```vue
 <template>
-  <c-empty description="自定义插图">
+  <cc-empty description="自定义插图">
     <template #image>
       <div
         style="
@@ -112,8 +112,8 @@
         ?
       </div>
     </template>
-    <c-button type="primary">了解更多</c-button>
-  </c-empty>
+    <cc-button type="primary">了解更多</cc-button>
+  </cc-empty>
 </template>
 ```
 
@@ -130,9 +130,9 @@
   <div
     style="border: 1px solid var(--ccui-color-border-secondary); border-radius: 6px; padding: 24px 16px; background: var(--ccui-color-bg-container)"
   >
-    <c-empty description="该项目还没有任何成员" :image-style="{ height: '56px' }">
-      <c-button type="primary">+ 邀请成员</c-button>
-    </c-empty>
+    <cc-empty description="该项目还没有任何成员" :image-style="{ height: '56px' }">
+      <cc-button type="primary">+ 邀请成员</cc-button>
+    </cc-empty>
   </div>
 </template>
 ```
@@ -157,10 +157,10 @@ function reset() {
 </script>
 
 <template>
-  <c-input v-model="keyword" placeholder="试着搜点什么" style="margin-bottom: 12px" />
-  <c-empty v-if="results.length === 0" description="未匹配到任何结果" :image-style="{ height: '48px' }">
-    <c-button @click="reset">清除筛选条件</c-button>
-  </c-empty>
+  <cc-input v-model="keyword" placeholder="试着搜点什么" style="margin-bottom: 12px" />
+  <cc-empty v-if="results.length === 0" description="未匹配到任何结果" :image-style="{ height: '48px' }">
+    <cc-button @click="reset">清除筛选条件</cc-button>
+  </cc-empty>
 </template>
 ```
 
@@ -174,15 +174,15 @@ function reset() {
 
 ```vue
 <template>
-  <c-empty>
+  <cc-empty>
     <template #description>
       <div style="color: var(--ccui-color-text-secondary); line-height: 1.6">
         当前账户尚未开通任何应用 <br />
-        <a href="#" style="color: var(--ccui-color-primary)">查看接入指引 <c-icon name="mdi:arrow-right" /></a>
+        <a href="#" style="color: var(--ccui-color-primary)">查看接入指引 →</a>
       </div>
     </template>
-    <c-button type="primary">立即开通</c-button>
-  </c-empty>
+    <cc-button type="primary">立即开通</cc-button>
+  </cc-empty>
 </template>
 ```
 
@@ -199,15 +199,15 @@ function reset() {
   <div style="display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap">
     <div>
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">迷你（嵌入式）</p>
-      <c-empty description="无数据" :image-style="{ height: '32px' }" />
+      <cc-empty description="无数据" :image-style="{ height: '32px' }" />
     </div>
     <div>
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">默认</p>
-      <c-empty description="暂无数据" />
+      <cc-empty description="暂无数据" />
     </div>
     <div>
       <p style="color: var(--ccui-color-text-secondary); margin: 0 0 8px">大插图（专题页）</p>
-      <c-empty description="还没有任何项目" :image-style="{ height: '120px' }" />
+      <cc-empty description="还没有任何项目" :image-style="{ height: '120px' }" />
     </div>
   </div>
 </template>
@@ -229,8 +229,8 @@ const active = ref('订单')
 </script>
 
 <template>
-  <c-segmented v-model="active" :options="['订单', '退款', '评价']" style="margin-bottom: 16px" />
-  <c-empty :description="`暂无任何${active}记录`" :image-style="{ height: '48px' }" />
+  <cc-segmented v-model="active" :options="['订单', '退款', '评价']" style="margin-bottom: 16px" />
+  <cc-empty :description="`暂无任何${active}记录`" :image-style="{ height: '48px' }" />
 </template>
 ```
 
@@ -253,3 +253,7 @@ const active = ref('订单')
 | default     | 描述下方的额外内容                    |
 | description | 自定义描述（覆盖 `description` 属性） |
 | image       | 自定义插画                            |
+
+## 外观定制
+
+`ui` 可为`root`、`image`、`description`、`footer` 指定类名。设置 `unstyled` 可关闭默认装饰，保留结构和交互。

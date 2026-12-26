@@ -1,15 +1,16 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import CheckableTag from './src/checkable-tag'
 import CheckableTagGroup from './src/checkable-tag-group'
 
 const install = (app: App): void => {
-  app.component(CheckableTag.name!, CheckableTag)
-  app.component(CheckableTagGroup.name!, CheckableTagGroup)
+  register(app, CheckableTag)
+  register(app, CheckableTagGroup)
 }
 
 CheckableTag.install = install
 
-export { CheckableTag, CheckableTagGroup }
+export { CheckableTag as CcCheckableTag, CheckableTagGroup as CcCheckableTagGroup }
 
 export type {
   CheckableTagGroupContext,

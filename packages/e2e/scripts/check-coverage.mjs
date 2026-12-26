@@ -1,16 +1,27 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import manifest from '../../ccui/ui/shared/components.json' with { type: 'json' }
 import { coverageRequirements, coverageSuites } from '../coverage-manifest.mjs'
 
 const e2eRoot = fileURLToPath(new URL('..', import.meta.url))
-const uiRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
+const baseRoot = fileURLToPath(new URL('../../ccui/ui', import.meta.url))
+const entries = manifest.packages['@vaebe/ccui']
 const publicComponents = new Set()
-
-for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
-  const indexFile = `${uiRoot}/${entry.name}/index.ts`
+const errors = []
+if (!(coverageRequirements.minimumTotalTests >= 280 && coverageRequirements.defaultMinimumScenarios >= 2)) {
+  errors.push('Global minimums must retain 280 tests and two scenarios per component')
+}
+for (const entry of readdirSync(baseRoot, { withFileTypes: true })) {
+  const indexFile = `${baseRoot}/${entry.name}/index.ts`
   if (!entry.isDirectory() || entry.name === 'locale' || !existsSync(indexFile)) continue
-  const source = readFileSync(indexFile, 'utf8')
+  let source = readFileSync(indexFile, 'utf8')
+  // 解析 export *，只跟随本组件的本地源码，不把清单中的计划项当成导出。
+  for (const [, path] of source.matchAll(/export\s+\*\s+from\s+['"](\.\/src\/[\w-]+)['"]/g)) {
+    const module = ['tsx', 'ts'].map((ext) => `${baseRoot}/${entry.name}/${path}.${ext}`).find(existsSync)
+    if (!module) errors.push(`${indexFile}: missing ${path}`)
+    else source += '\n' + readFileSync(module, 'utf8')
+  }
   for (const match of source.matchAll(/export\s*\{([^}]+)\}/g)) {
     for (const rawExport of match[1].split(',')) {
       const name = rawExport
@@ -27,9 +38,21 @@ for (const entry of readdirSync(uiRoot, { withFileTypes: true })) {
     if (!/^[A-Z0-9_]+$/.test(name)) publicComponents.add(name)
   }
 }
-
 const assigned = new Map()
-const errors = []
+for (const name of Object.keys(entries)) {
+  if (!entries[name].globalOnly && !publicComponents.has(name)) errors.push(`${name}: missing public export`)
+}
+
+// 与迁移前的独立基线比较，防止改名时显式门槛悄悄回退到默认值。
+const baseline = readFileSync(new URL('../../../docs-notes/specs/baseline/entries.tsv', import.meta.url), 'utf8')
+for (const line of baseline.trim().split(/\r?\n/).slice(1)) {
+  const [legacy, , , minimum] = line.split('\t')
+  const name = manifest.prefix + legacy
+  if (!publicComponents.has(name)) errors.push(`${name}: missing baseline component`)
+  if (Number(minimum) > 2 && !(coverageRequirements.minimumScenarios[name] >= Number(minimum))) {
+    errors.push(`${name}: must retain minimum of ${minimum} scenarios`)
+  }
+}
 
 for (const [suiteName, suite] of Object.entries(coverageSuites)) {
   for (const relativePath of [suite.spec, suite.fixture].filter(Boolean)) {
@@ -64,6 +87,7 @@ const scenarioCounts = new Map()
 const scenarioTitles = new Set()
 let totalTests = 0
 const fixtureBySpec = {
+  'theme.spec.ts': 'src/fixtures/ThemeFixtures.vue',
   'components.spec.ts': 'src/App.vue',
   'display.spec.ts': 'src/fixtures/DisplayFixtures.vue',
   'inputs.spec.ts': 'src/fixtures/InputFixtures.vue',
@@ -74,16 +98,25 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
   const specSource = readFileSync(specFile, 'utf8')
   const specName = specFile.split('/').at(-1)
   const fixtureFile = fixtureBySpec[specName]
+  if (!fixtureFile) errors.push(specFile + ': missing fixture mapping')
   const fixtureSource = fixtureFile ? readFileSync(`${e2eRoot}/${fixtureFile}`, 'utf8') : ''
   const mountedComponents = new Set()
-  for (const match of fixtureSource.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]@ccui\//g)) {
+  for (const match of fixtureSource.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"](?:@ccui\/|@vaebe\/ccui['"])/g)) {
     for (const rawImport of match[1].split(',')) {
       const name = rawImport
         .trim()
         .split(/\s+as\s+/)
+        .at(0)
+      const localName = rawImport
+        .trim()
+        .split(/\s+as\s+/)
         .at(-1)
-      mountedComponents.add(name)
-      mountedComponents.add(`${name.charAt(0).toUpperCase()}${name.slice(1)}`)
+      const kebab = localName.replace(/([a-z])([A-Z0-9])/g, '$1-$2').toLowerCase()
+      const tag = new RegExp('<(?:' + localName + '|' + kebab + ')(?=[\\s/>])')
+      const command = entries[name]?.imperative && new RegExp('\\b' + localName + '[.(]').test(fixtureSource)
+      const render = new RegExp('\\bh\\(\\s*' + localName + '\\s*[,)]')
+      if (command || render.test(fixtureSource) || tag.test(fixtureSource.replace(/<!--[\s\S]*?-->/g, '')))
+        mountedComponents.add(name)
     }
   }
   if (/\btest(?:\.describe)?\.(?:only|skip|fixme|fail)\s*\(/.test(specSource)) {
@@ -110,7 +143,7 @@ for (const specFile of collectSpecFiles(`${e2eRoot}/tests`)) {
         continue
       }
       if (fixtureFile && !mountedComponents.has(component)) {
-        errors.push(`${specFile}: ${component} is tagged but not directly imported by ${fixtureFile}`)
+        errors.push(`${specFile}: ${component} is tagged but not mounted by ${fixtureFile}`)
       }
       scenarioCounts.set(component, (scenarioCounts.get(component) ?? 0) + 1)
     }
@@ -142,6 +175,59 @@ if (playwright.status !== 0 || !registeredMatch) {
   errors.push(`Playwright registers ${registeredTests} tests, requires ${coverageRequirements.minimumTotalTests}`)
 }
 
+for (const title of scenarioTitles) {
+  const parts = title.split(/\$\{[^}]+\}/g)
+  if (!listOutput.split('\n').some((line) => parts.every((part) => line.includes(part))))
+    errors.push('Playwright did not register ' + title)
+}
+// 用 Playwright 展开后的完整标题逐条对照，快捷命令的每个变体都必须存在。
+const registered = new Map()
+for (const line of listOutput.split('\n')) {
+  const match = line.match(/ › \[([^\]]+)\] (.+)$/)
+  if (!match) continue
+  const tags = match[1].split(',').map((name) => name.trim())
+  const group = registered.get(match[2]) ?? []
+  group.push(tags)
+  registered.set(match[2], group)
+}
+const scenarios = readFileSync(new URL('../../../docs-notes/specs/baseline/scenarios.tsv', import.meta.url), 'utf8')
+for (const row of scenarios.trim().split(/\r?\n/).slice(1)) {
+  const [location, title] = row.split('\t')
+  const [, tags, description] = title.match(/^\[([^\]]+)\] (.+)$/)
+  const expected = tags.split(',').map((name) => manifest.prefix + name.trim())
+  if (!registered.get(description)?.some((names) => expected.every((name) => names.includes(name)))) {
+    errors.push(`${location}: missing baseline scenario ${title}`)
+  }
+}
+if (process.argv.includes('--report')) {
+  console.log('入口\t旧源码\t新源码\t旧最低\t新最低\t旧登记\t新登记')
+  const counts = [...registered.values()].flat()
+  const previous = new Map(
+    baseline
+      .trim()
+      .split(/\r?\n/)
+      .slice(1)
+      .map((row) => {
+        const [name, , source, min, total] = row.split('\t')
+        return [manifest.prefix + name, { source, min, total }]
+      }),
+  )
+  for (const name of [...publicComponents].sort(compareNames)) {
+    const old = previous.get(name)
+    const min = coverageRequirements.minimumScenarios[name] ?? coverageRequirements.defaultMinimumScenarios
+    console.log(
+      [
+        name,
+        old?.source ?? '-',
+        scenarioCounts.get(name),
+        old?.min ?? '-',
+        min,
+        old?.total ?? '-',
+        counts.filter((tags) => tags.includes(name)).length,
+      ].join('\t'),
+    )
+  }
+}
 if (errors.length) {
   console.error(`E2E coverage check failed:\n- ${errors.join('\n- ')}`)
   process.exitCode = 1

@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Watermark } from '../index'
+import { CcWatermark } from '../index'
 
 const ns = useNamespace('watermark', true)
 
@@ -22,7 +22,7 @@ describe('watermark', () => {
   })
 
   it('renders default container with slot content', () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'demo' },
       attrs: { id: 'watermark-root', 'aria-label': '受保护内容' },
       slots: { default: '<p class="inside">Hello</p>' },
@@ -34,7 +34,7 @@ describe('watermark', () => {
   })
 
   it('appends a watermark layer node', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'mark' },
     })
     await waitWatermarkRender()
@@ -46,7 +46,7 @@ describe('watermark', () => {
   })
 
   it('keeps watermark when content prop changes', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'first' },
     })
     await waitWatermarkRender()
@@ -57,7 +57,7 @@ describe('watermark', () => {
   })
 
   it('accepts content as string array', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: ['line1', 'line2'] },
     })
     await waitWatermarkRender()
@@ -65,7 +65,7 @@ describe('watermark', () => {
   })
 
   it('respects custom rotate / zIndex / gap props', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'demo', rotate: 0, zIndex: 100, gap: [50, 50] },
     })
     await waitWatermarkRender()
@@ -74,7 +74,7 @@ describe('watermark', () => {
   })
 
   it('normalizes non-finite canvas and style values', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: {
         content: 'demo',
         width: Number.NaN,
@@ -98,7 +98,7 @@ describe('watermark', () => {
     } as unknown as CanvasRenderingContext2D)
     vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/png;base64,watermark')
 
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'demo', width: 120, height: 64, gap: [-200, -100] },
     })
     await waitWatermarkRender()
@@ -109,7 +109,7 @@ describe('watermark', () => {
   })
 
   it('rebuilds watermark when its node is removed (MutationObserver)', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'guard' },
       attachTo: document.body,
     })
@@ -125,7 +125,7 @@ describe('watermark', () => {
   })
 
   it('cleans up watermark node on unmount', async () => {
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: { content: 'bye' },
       attachTo: document.body,
     })
@@ -151,7 +151,7 @@ describe('watermark', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(ctx)
     vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue('data:image/png;base64,watermark')
 
-    const wrapper = mount(Watermark, {
+    const wrapper = mount(CcWatermark, {
       props: {
         content: ['first', 'second'],
         font: { color: 'red', fontSize: 20, fontWeight: 700 },
@@ -196,7 +196,7 @@ describe('watermark', () => {
     }
     vi.stubGlobal('Image', ErrorImage)
 
-    mount(Watermark, {
+    mount(CcWatermark, {
       props: { image: '/bad.png', content: 'fallback text' },
     })
     await waitWatermarkRender()

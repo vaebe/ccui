@@ -25,7 +25,7 @@
     "predev": "pnpm --filter @vaebe/ccui-icons build && node ../cli/index.js create -t ccui --ignore-parse-error && node ../cli/index.js generate:theme && node ./scripts/generate-llms.mjs",
     "dev": "vitepress dev",
     "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview --base /ccui/"
   },
   "dependencies": {
     "@vaebe/ccui": "workspace:*",
@@ -33,7 +33,8 @@
     "@vaebe/ccui-theme": "workspace:*",
     "@vitepress-code-preview/container": "^1.0.8",
     "@vitepress-code-preview/plugin": "^1.0.6",
-    "dayjs": "^1.11.19"
+    "dayjs": "^1.11.19",
+    "vue": "3.5.33"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.6",

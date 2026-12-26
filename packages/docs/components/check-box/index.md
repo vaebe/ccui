@@ -21,7 +21,7 @@ const checked = ref(true)
 </script>
 
 <template>
-  <c-check-box v-model="checked">这是一个多选框</c-check-box>
+  <cc-check-box v-model="checked">这是一个多选框</cc-check-box>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">当前：{{ checked ? '选中' : '未选中' }}</p>
 </template>
 ```
@@ -43,8 +43,8 @@ const b = ref(true)
 </script>
 
 <template>
-  <c-check-box v-model="a" label="使用 label 作为文案" />
-  <c-check-box v-model="b" label="另一个" />
+  <cc-check-box v-model="a" label="使用 label 作为文案" />
+  <cc-check-box v-model="b" label="另一个" />
 </template>
 ```
 
@@ -65,8 +65,8 @@ const b = ref(false)
 </script>
 
 <template>
-  <c-check-box v-model="a" disabled>禁用且选中</c-check-box>
-  <c-check-box v-model="b" disabled>禁用未选</c-check-box>
+  <cc-check-box v-model="a" disabled>禁用且选中</cc-check-box>
+  <cc-check-box v-model="b" disabled>禁用未选</cc-check-box>
 </template>
 ```
 
@@ -88,9 +88,9 @@ const c = ref(true)
 </script>
 
 <template>
-  <c-check-box v-model="a" color="#52c41a">绿色</c-check-box>
-  <c-check-box v-model="b" color="#fa541c">橙色</c-check-box>
-  <c-check-box v-model="c" color="#722ed1">紫色</c-check-box>
+  <cc-check-box v-model="a" color="#52c41a">绿色</cc-check-box>
+  <cc-check-box v-model="b" color="#fa541c">橙色</cc-check-box>
+  <cc-check-box v-model="c" color="#722ed1">紫色</cc-check-box>
 </template>
 ```
 
@@ -98,7 +98,7 @@ const c = ref(true)
 
 ## 多选框组
 
-`<c-check-box-group>` 把一组 CheckBox 放进同一个数组 `v-model`。
+`<cc-check-box-group>` 把一组 CcCheckBox 放进同一个数组 `v-model`。
 
 :::demo
 
@@ -110,12 +110,12 @@ const cities = ref(['shanghai'])
 </script>
 
 <template>
-  <c-check-box-group v-model="cities">
-    <c-check-box label="beijing">北京</c-check-box>
-    <c-check-box label="shanghai">上海</c-check-box>
-    <c-check-box label="guangzhou">广州</c-check-box>
-    <c-check-box label="shenzhen">深圳</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="cities">
+    <cc-check-box label="beijing">北京</cc-check-box>
+    <cc-check-box label="shanghai">上海</cc-check-box>
+    <cc-check-box label="guangzhou">广州</cc-check-box>
+    <cc-check-box label="shenzhen">深圳</cc-check-box>
+  </cc-check-box-group>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">已选：{{ cities.join(', ') || '（空）' }}</p>
 </template>
 ```
@@ -138,18 +138,18 @@ const b = ref([])
 
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">column（默认）</p>
-  <c-check-box-group v-model="a" direction="column">
-    <c-check-box label="1">选项 1</c-check-box>
-    <c-check-box label="2">选项 2</c-check-box>
-    <c-check-box label="3">选项 3</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="a" direction="column">
+    <cc-check-box label="1">选项 1</cc-check-box>
+    <cc-check-box label="2">选项 2</cc-check-box>
+    <cc-check-box label="3">选项 3</cc-check-box>
+  </cc-check-box-group>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 4px">row</p>
-  <c-check-box-group v-model="b" direction="row">
-    <c-check-box label="1">选项 1</c-check-box>
-    <c-check-box label="2">选项 2</c-check-box>
-    <c-check-box label="3">选项 3</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="b" direction="row">
+    <cc-check-box label="1">选项 1</cc-check-box>
+    <cc-check-box label="2">选项 2</cc-check-box>
+    <cc-check-box label="3">选项 3</cc-check-box>
+  </cc-check-box-group>
 </template>
 ```
 
@@ -171,18 +171,18 @@ const b = ref(['1'])
 
 <template>
   <p style="color: var(--ccui-color-text-secondary); margin: 0 0 4px">整组禁用</p>
-  <c-check-box-group v-model="a" disabled direction="row">
-    <c-check-box label="1">选项 1</c-check-box>
-    <c-check-box label="2">选项 2</c-check-box>
-    <c-check-box label="3">选项 3</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="a" disabled direction="row">
+    <cc-check-box label="1">选项 1</cc-check-box>
+    <cc-check-box label="2">选项 2</cc-check-box>
+    <cc-check-box label="3">选项 3</cc-check-box>
+  </cc-check-box-group>
 
   <p style="color: var(--ccui-color-text-secondary); margin: 16px 0 4px">整组改颜色</p>
-  <c-check-box-group v-model="b" color="#fa541c" direction="row">
-    <c-check-box label="1">选项 1</c-check-box>
-    <c-check-box label="2">选项 2</c-check-box>
-    <c-check-box label="3">选项 3</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="b" color="#fa541c" direction="row">
+    <cc-check-box label="1">选项 1</cc-check-box>
+    <cc-check-box label="2">选项 2</cc-check-box>
+    <cc-check-box label="3">选项 3</cc-check-box>
+  </cc-check-box-group>
 </template>
 ```
 
@@ -212,11 +212,11 @@ function beforeChange(isChecked, label) {
 </script>
 
 <template>
-  <c-check-box-group v-model="v" :before-change="beforeChange" direction="row">
-    <c-check-box label="a">A</c-check-box>
-    <c-check-box label="b">B</c-check-box>
-    <c-check-box label="locked">锁定项（被禁切换）</c-check-box>
-  </c-check-box-group>
+  <cc-check-box-group v-model="v" :before-change="beforeChange" direction="row">
+    <cc-check-box label="a">A</cc-check-box>
+    <cc-check-box label="b">B</cc-check-box>
+    <cc-check-box label="locked">锁定项（被禁切换）</cc-check-box>
+  </cc-check-box-group>
   <p style="margin-top: 8px; color: var(--ccui-color-text-secondary)">日志：{{ log }}</p>
 </template>
 ```
@@ -225,7 +225,7 @@ function beforeChange(isChecked, label) {
 
 ## API
 
-### CheckBox Props
+### CcCheckBox Props
 
 | 参数          | 类型                                                                                  | 默认值  | 说明                                                       |
 | ------------- | ------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------- |
@@ -237,13 +237,13 @@ function beforeChange(isChecked, label) {
 | color         | string                                                                                | —       | 自定义选中色                                               |
 | beforeChange  | `(isChecked: boolean, v: string \| number \| boolean) => boolean \| Promise<boolean>` | —       | 切换前的钩子；拒绝 Promise 时阻止切换                      |
 
-### CheckBox Events
+### CcCheckBox Events
 
 | 事件   | 回调签名           | 说明         |
 | ------ | ------------------ | ------------ |
 | change | `(value: boolean)` | 值改变时触发 |
 
-### CheckBoxGroup Props
+### CcCheckBoxGroup Props
 
 | 参数         | 类型                                                                                  | 默认值     | 说明                                        |
 | ------------ | ------------------------------------------------------------------------------------- | ---------- | ------------------------------------------- |
@@ -254,7 +254,7 @@ function beforeChange(isChecked, label) {
 | direction    | `'row' \| 'column'`                                                                   | `'column'` | 排列方向                                    |
 | beforeChange | `(isChecked: boolean, v: string \| number \| boolean) => boolean \| Promise<boolean>` | —          | 切换前的钩子；动态更新会立即生效            |
 
-### CheckBoxGroup Events
+### CcCheckBoxGroup Events
 
 | 事件   | 回调签名                                       | 说明             |
 | ------ | ---------------------------------------------- | ---------------- |
@@ -265,3 +265,11 @@ function beforeChange(isChecked, label) {
 | 名称    | 说明           |
 | ------- | -------------- |
 | default | 多选框右侧文本 |
+
+## 键盘与样式定制
+
+安装 `CcCheckBox` 时会一并全局注册 `CcCheckBoxGroup`，可在模板里使用 `<cc-check-box-group>`。组的 `v-model` 绑定数组，子项的 `label` 保留原类型。聚焦后按空格切换当前项。
+
+单项支持 `ui.root`、`ui.input` 和 `ui.icon`。组支持 `ui.root` 和 `ui.item`，后者作用于每个子项。可用 `--ccui-choice-accent` 修改选中颜色。
+
+`size` 支持 `xs`、`sm`、`md`、`lg` 和 `xl`，默认使用中号。根节点可直接传 `class`。设置 `unstyled` 可关闭默认配色和装饰，保留布局、交互和键盘焦点。

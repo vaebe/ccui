@@ -1,11 +1,12 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Menu from './src/menu'
 
 Menu.install = function (app: App): void {
-  app.component(Menu.name!, Menu)
+  register(app, Menu)
 }
 
-export { Menu }
+export { Menu as CcMenu }
 export type {
   MenuInfo,
   MenuItem,
@@ -22,6 +23,6 @@ export default {
   category: '导航',
   status: '100%',
   install(app: App): void {
-    app.component(Menu.name!, Menu)
+    register(app, Menu)
   },
 }

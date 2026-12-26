@@ -10,7 +10,8 @@ function toCss(value: string | number): string {
 }
 
 export default defineComponent({
-  name: 'CSkeletonNode',
+  name: 'CcSkeletonNode',
+  inheritAttrs: false,
   props: skeletonNodeProps,
   setup(props: SkeletonNodeProps, { slots }) {
     const ns = useNamespace('skeleton-node')
@@ -31,7 +32,8 @@ export default defineComponent({
         'span',
         {
           ...mergeProps(attrs, {
-            class: cls.value,
+            'data-unstyled': props.unstyled || undefined,
+            class: [cls.value, props.ui?.root],
             style: style.value,
             // The node is decorative placeholder content and must not be announced twice.
             'aria-busy': 'true',

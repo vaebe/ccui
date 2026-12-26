@@ -1,50 +1,62 @@
 @use '../../style-var/index.scss' as *;
 
-.#{$cls-prefix}-breadcrumb {
-  color: $ccui-color-text-secondary;
-  font-size: $ccui-font-size;
-  line-height: $ccui-line-height-base;
+@use '../../shared/styles/control';
 
+.#{$cls-prefix}-breadcrumb {
+  &__link {
+    @include control.focus-ring;
+  }
   &__list {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    margin: 0;
-    padding: 0;
     list-style: none;
   }
-
   &__item {
     display: inline-flex;
     align-items: center;
   }
+}
 
-  &__link {
-    color: $ccui-color-text-secondary;
-    text-decoration: none !important;
-    transition: color $ccui-motion-duration-mid;
+.#{$cls-prefix}-breadcrumb:where(:not([data-unstyled])) {
+  color: $ccui-color-text-secondary;
+  font-size: $ccui-font-size;
+  line-height: $ccui-line-height-base;
+
+  .#{$cls-prefix}-breadcrumb__list {
+    align-items: center;
+
+    margin: 0;
+    padding: 0;
   }
 
-  a.#{$cls-prefix}-breadcrumb__link {
-    padding: 0 4px;
-    color: $ccui-color-text-secondary;
-    cursor: pointer;
-
-    &:hover {
-      color: $ccui-color-text;
-      background-color: $ccui-color-fill-secondary;
-      border-radius: $ccui-border-radius-sm;
+  .#{$cls-prefix}-breadcrumb__item:where(:not([data-unstyled])) {
+    .#{$cls-prefix}-breadcrumb__link {
+      color: $ccui-color-text-secondary;
+      text-decoration: none;
+      transition: color $ccui-motion-duration-mid;
     }
-  }
 
-  // 当前页样式跟随 aria-current，而非依赖 DOM :last-child，避免 slot 中的非条目节点干扰。
-  &__link[aria-current='page'] {
-    color: $ccui-color-text;
-  }
+    a.#{$cls-prefix}-breadcrumb__link {
+      padding: 0 4px;
+      color: $ccui-color-text-secondary;
+      cursor: pointer;
 
-  &__separator {
-    margin: 0 8px;
-    color: $ccui-color-text-quaternary;
-    user-select: none;
+      &:hover {
+        color: $ccui-color-text;
+        background-color: $ccui-color-fill-secondary;
+        border-radius: $ccui-border-radius-sm;
+      }
+    }
+
+    // 当前页样式跟随 aria-current，而非依赖 DOM :last-child，避免 slot 中的非条目节点干扰。
+    .#{$cls-prefix}-breadcrumb__link[aria-current='page'] {
+      color: $ccui-color-text;
+    }
+
+    .#{$cls-prefix}-breadcrumb__separator {
+      margin: 0 8px;
+      color: $ccui-color-text-quaternary;
+      user-select: none;
+    }
   }
 }

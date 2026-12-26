@@ -1,13 +1,14 @@
 import type { App } from 'vue'
+import { register } from '../shared/register'
 import Descriptions from './src/descriptions'
 import DescriptionsItem from './src/descriptions-item'
 
 Descriptions.install = function (app: App): void {
-  app.component(Descriptions.name!, Descriptions)
-  app.component(DescriptionsItem.name!, DescriptionsItem)
+  register(app, Descriptions)
+  register(app, DescriptionsItem)
 }
 
-export { Descriptions, DescriptionsItem }
+export { Descriptions as CcDescriptions, DescriptionsItem as CcDescriptionsItem }
 
 // Export documented contracts from the public entry so consumers do not import internals.
 export type {
@@ -23,7 +24,7 @@ export default {
   category: '数据展示',
   status: '100%',
   install(app: App): void {
-    app.component(Descriptions.name!, Descriptions)
-    app.component(DescriptionsItem.name!, DescriptionsItem)
+    register(app, Descriptions)
+    register(app, DescriptionsItem)
   },
 }

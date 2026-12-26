@@ -22,7 +22,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer
+  <cc-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -52,7 +52,13 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" show-search />
+  <cc-transfer
+    :ui="{ column: 'custom-transfer' }"
+    v-model:target-keys="target"
+    v-model:selected-keys="selected"
+    :data-source="data"
+    show-search
+  />
 </template>
 ```
 
@@ -78,14 +84,14 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
+  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data">
     <template #render="{ item }">
       <span
         ><strong>{{ item.title }}</strong> ·
         <small style="color:var(--ccui-color-text-tertiary)">{{ item.description }}</small></span
       >
     </template>
-  </c-transfer>
+  </cc-transfer>
 </template>
 ```
 
@@ -111,7 +117,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
+  <cc-transfer v-model:target-keys="target" v-model:selected-keys="selected" :data-source="data" />
 </template>
 ```
 
@@ -137,7 +143,7 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer
+  <cc-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
@@ -159,6 +165,8 @@ const selected = ref<string[]>([])
 
 ```vue
 <script setup lang="ts">
+import { Star } from '@vaebe/ccui-icons/icons/star'
+import { Check } from '@vaebe/ccui-icons/icons/check'
 import { ref } from 'vue'
 
 const data = [
@@ -172,17 +180,17 @@ const selected = ref<string[]>([])
 </script>
 
 <template>
-  <c-transfer
+  <cc-transfer
     v-model:target-keys="target"
     v-model:selected-keys="selected"
     :data-source="data"
     :titles="['可选角色', '已分配']"
   >
     <template #selections-icon="{ direction, selectedCount, totalCount }">
-      <span v-if="direction === 'right'"><c-icon name="mdi:star" /> {{ selectedCount }}/{{ totalCount }}</span>
-      <span v-else><c-icon name="mdi:checkbox-blank-outline" /> {{ selectedCount }}/{{ totalCount }}</span>
+      <span v-if="direction === 'right'"><Star /> {{ selectedCount }}/{{ totalCount }}</span>
+      <span v-else><Check /> {{ selectedCount }}/{{ totalCount }}</span>
     </template>
-  </c-transfer>
+  </cc-transfer>
 </template>
 ```
 
@@ -230,3 +238,9 @@ const selected = ref<string[]>([])
 
 - **虚拟滚动**：列表项 > 1000 时滚动不优化，复用 `use-virtual-list` 留后续。
 - **direction='rtl'**：阿语等 RTL 语言下左右布局未做反转。
+
+筛选只影响当前可移动的项。移动时，隐藏项保留勾选，禁用项留在原列。
+
+## 样式定制
+
+`ui` 接受区域名到 CSS 类名的映射，可用区域为 root、column、header、search、list、item、operation。开启 `unstyled` 可移除默认外观，保留布局与键盘交互。

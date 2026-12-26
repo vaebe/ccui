@@ -1,3 +1,4 @@
+import { uiProps, type Ui } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 import type { CcSemanticClasses, CcSemanticStyles } from '../../shared/hooks/use-semantic'
 
@@ -8,6 +9,8 @@ export type MessagePlacement = 'top' | 'topLeft' | 'topRight' | 'bottom' | 'bott
 export type MessageAriaRole = 'alert' | 'status'
 
 export interface MessageOptions {
+  ui?: Ui<'icon' | 'content' | 'close'>
+  unstyled?: boolean
   content: string | VNode
   type?: MessageType
   // 单位优先「秒」，>100 自动按 ms 兼容；0 表示不自动关闭
@@ -38,6 +41,7 @@ export interface MessageGlobalConfig {
 }
 
 export const messageItemProps = {
+  ...uiProps<'icon' | 'content' | 'close'>(),
   id: {
     type: String,
     required: true,
@@ -94,5 +98,6 @@ export const messageItemProps = {
 export type MessageItemProps = ExtractPropTypes<typeof messageItemProps>
 
 export interface MessageHandle {
+  update: (patch: Partial<Omit<MessageOptions, 'placement'>>) => void
   close: () => void
 }

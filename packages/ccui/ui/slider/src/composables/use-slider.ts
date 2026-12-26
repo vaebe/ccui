@@ -38,6 +38,7 @@ export function useSliderCalculation(props: SliderProps) {
     const range = props.max - props.min
     if (range <= 0) return props.min
 
+    if (percent >= 100) return props.max
     const raw = props.min + (percent / 100) * range
 
     if (props.step <= 0) return Math.max(props.min, Math.min(props.max, raw))
@@ -153,21 +154,23 @@ export function useSliderInteraction(
     const percent = getPosition(event)
     const newValue = getValueFromPercent(percent)
 
+    let next: number | number[]
     if (props.range && Array.isArray(currentValue.value)) {
       const [start, end] = currentValue.value
       const mid = (start + end) / 2
 
       if (newValue <= mid) {
-        currentValue.value = [Math.max(props.min, Math.min(newValue, end)), end]
+        next = [Math.max(props.min, Math.min(newValue, end)), end]
       } else {
-        currentValue.value = [start, Math.min(props.max, Math.max(newValue, start))]
+        next = [start, Math.min(props.max, Math.max(newValue, start))]
       }
     } else {
-      currentValue.value = Math.max(props.min, Math.min(props.max, newValue))
+      next = Math.max(props.min, Math.min(props.max, newValue))
     }
 
-    emit('change', currentValue.value)
-    emit('change-complete', currentValue.value)
+    currentValue.value = next
+    emit('change', next)
+    emit('change-complete', next)
   }
 
   // 拖拽移动
@@ -247,6 +250,8 @@ export function useSliderKeyboard(
 ) {
   // 将值对齐到 step 网格并应用 precision，与 getValueFromPercent 的对齐保持一致
   const snap = (v: number) => {
+    if (v >= props.max) return props.max
+    if (v <= props.min) return props.min
     let r = props.step > 0 ? props.min + Math.round((v - props.min) / props.step) * props.step : v
     if (props.precision != null) {
       const f = 10 ** props.precision
@@ -281,23 +286,25 @@ export function useSliderKeyboard(
 
     event.preventDefault()
 
+    let next: number | number[]
     if (props.range && Array.isArray(currentValue.value)) {
       const [start, end] = currentValue.value
 
       if (index === 0) {
         const newStart = Math.max(props.min, Math.min(snap(start + delta), end))
-        currentValue.value = [newStart, end]
+        next = [newStart, end]
       } else {
         const newEnd = Math.min(props.max, Math.max(snap(end + delta), start))
-        currentValue.value = [start, newEnd]
+        next = [start, newEnd]
       }
     } else {
       const current = Array.isArray(currentValue.value) ? currentValue.value[0] : currentValue.value
-      currentValue.value = Math.max(props.min, Math.min(props.max, snap(current + delta)))
+      next = Math.max(props.min, Math.min(props.max, snap(current + delta)))
     }
 
-    emit('change', currentValue.value)
-    emit('change-complete', currentValue.value)
+    currentValue.value = next
+    emit('change', next)
+    emit('change-complete', next)
   }
 
   return {
@@ -364,19 +371,21 @@ export function useSliderInput(
 
     const clampedValue = Math.max(props.min, Math.min(props.max, value))
 
+    let next: number | number[]
     if (props.range && Array.isArray(currentValue.value)) {
       const [start, end] = currentValue.value
       if (index === 0) {
-        currentValue.value = [Math.min(clampedValue, end), end]
+        next = [Math.min(clampedValue, end), end]
       } else {
-        currentValue.value = [start, Math.max(clampedValue, start)]
+        next = [start, Math.max(clampedValue, start)]
       }
     } else {
-      currentValue.value = clampedValue
+      next = clampedValue
     }
 
-    emit('change', currentValue.value)
-    emit('change-complete', currentValue.value)
+    currentValue.value = next
+    emit('change', next)
+    emit('change-complete', next)
 
     // 触发表单验证
     if (props.validateEvent) {

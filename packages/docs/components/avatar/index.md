@@ -15,13 +15,13 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" />
+  <cc-avatar name="张三" />
   &nbsp;
-  <c-avatar name="李四" />
+  <cc-avatar name="李四" />
   &nbsp;
-  <c-avatar name="lihua" />
+  <cc-avatar name="lihua" />
   &nbsp;
-  <c-avatar name="hua li" />
+  <cc-avatar name="hua li" />
 </template>
 ```
 
@@ -35,13 +35,13 @@
 
 ```vue
 <template>
-  <c-avatar :width="24" :height="24" name="张三" />
+  <cc-avatar :width="24" :height="24" name="张三" />
   &nbsp;
-  <c-avatar :width="32" :height="32" name="张三" />
+  <cc-avatar :width="32" :height="32" name="张三" />
   &nbsp;
-  <c-avatar :width="40" :height="40" name="张三" />
+  <cc-avatar :width="40" :height="40" name="张三" />
   &nbsp;
-  <c-avatar :width="56" :height="56" name="张三" />
+  <cc-avatar :width="56" :height="56" name="张三" />
 </template>
 ```
 
@@ -55,9 +55,9 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" :is-round="false" />
+  <cc-avatar name="张三" :is-round="false" />
   &nbsp;
-  <c-avatar :width="40" :height="40" name="hua li" :is-round="false" />
+  <cc-avatar :width="40" :height="40" name="hua li" :is-round="false" />
 </template>
 ```
 
@@ -71,15 +71,15 @@
 
 ```vue
 <template>
-  <c-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
+  <cc-avatar name="刘武" img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg" />
   &nbsp;
-  <c-avatar
+  <cc-avatar
     name="刘武"
     fit="contain"
     img-src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
   />
   &nbsp;
-  <c-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
+  <cc-avatar name="孙六" :is-round="false" img-src="https://invalid-url.example/x.png" />
 </template>
 ```
 
@@ -93,9 +93,9 @@
 
 ```vue
 <template>
-  <c-avatar name="李六" custom-text="王二" />
+  <cc-avatar name="李六" custom-text="王二" />
   &nbsp;
-  <c-avatar name="anything" custom-text="VIP" />
+  <cc-avatar name="anything" custom-text="VIP" />
 </template>
 ```
 
@@ -109,11 +109,11 @@
 
 ```vue
 <template>
-  <c-avatar name="女用户" gender="female" />
+  <cc-avatar name="女用户" gender="female" />
   &nbsp;
-  <c-avatar name="男用户" gender="male" />
+  <cc-avatar name="男用户" gender="male" />
   &nbsp;
-  <c-avatar name="未知" />
+  <cc-avatar name="未知" />
 </template>
 ```
 
@@ -127,15 +127,15 @@
 
 ```vue
 <template>
-  <c-avatar custom-text="👤" gender="male" />
+  <cc-avatar custom-text="👤" gender="male" />
   &nbsp;
-  <c-avatar custom-text="🤖" />
+  <cc-avatar custom-text="🤖" />
   &nbsp;
-  <c-avatar custom-text="VIP" gender="female" />
+  <cc-avatar custom-text="VIP" gender="female" />
   &nbsp;
-  <c-avatar custom-text="管" gender="male" />
+  <cc-avatar custom-text="管" gender="male" />
   &nbsp;
-  <c-avatar custom-text="🎉" :width="48" :height="48" />
+  <cc-avatar custom-text="🎉" :width="48" :height="48" />
 </template>
 ```
 
@@ -149,11 +149,11 @@
 
 ```vue
 <template>
-  <c-avatar name="张三" img-src="https://invalid-url.example/x.png" />
+  <cc-avatar name="张三" img-src="https://invalid-url.example/x.png" />
   &nbsp;
-  <c-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
+  <cc-avatar custom-text="VIP" img-src="https://still-invalid.example/y.jpg" gender="female" />
   &nbsp;
-  <c-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
+  <cc-avatar name="default fallback" img-src="https://broken.example/z.png" :is-round="false" />
 </template>
 ```
 
@@ -177,7 +177,7 @@
       :key="u.name"
       style="display: flex; align-items: center; gap: 12px"
     >
-      <c-avatar :name="u.name" :gender="u.gender" />
+      <cc-avatar :name="u.name" :gender="u.gender" />
       <div>
         <div style="font-weight: 600">{{ u.name }}</div>
         <div style="font-size: 12px; color: var(--ccui-color-text-tertiary)">{{ u.desc }}</div>
@@ -200,7 +200,7 @@
   <div
     style="display: flex; gap: 12px; padding: 12px; border: 1px solid var(--ccui-color-border-secondary); border-radius: 8px"
   >
-    <c-avatar name="李四" gender="male" :width="40" :height="40" />
+    <cc-avatar name="李四" gender="male" :width="40" :height="40" />
     <div style="flex: 1">
       <div style="font-weight: 600">
         李四
@@ -246,3 +246,7 @@
 ## 语义化 DOM
 
 `classNames?: Record<RegionKey, string | undefined>` 与 `styles?: Record<RegionKey, CSSProperties | undefined>` 分别向语义区域注入 class 和内联样式，默认均为 `undefined`。`RegionKey` 可用值为 `root`、`image`、`text`。
+
+## 样式定制
+
+用 `class` 设置根节点，用 `ui` 分别指定 `root`、`image`、`text`、`icon` 的类名。设置 `unstyled` 可关闭默认装饰，保留布局和键盘焦点。

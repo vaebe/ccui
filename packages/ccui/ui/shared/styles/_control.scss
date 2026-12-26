@@ -1,0 +1,65 @@
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--ccui-focus, currentColor);
+    outline-offset: var(--ccui-focus-offset, 2px);
+    @media (forced-colors: active) {
+      outline-color: Highlight;
+    }
+  }
+}
+
+@mixin reset-button {
+  :where(&) {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+  }
+  @include focus-ring;
+  cursor: pointer;
+  &:disabled,
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+// Set private size defaults on each control so nested controls start at md.
+@mixin sizes($block) {
+  --_height: var(--ccui-height);
+  --_font: var(--ccui-font);
+  --_radius: var(--ccui-radius-control);
+  --_padding: var(--ccui-space-16);
+  --_icon-size: 20px;
+  @each $name, $size, $icon in (xs, xs, 16px), (sm, sm, 18px), (small, sm, 18px), (md, md, 20px), (lg, lg, 22px),
+    (large, lg, 22px), (xl, xl, 24px)
+  {
+    &.#{$block}--#{$name} {
+      --_height: var(--ccui-height-#{$size});
+      --_font: var(--ccui-font-#{$size});
+      --_icon-size: #{$icon};
+      @if $size == xs or $size == sm {
+        --_radius: var(--ccui-radius-small);
+        --_padding: var(--ccui-space-8);
+      } @else if $size == xl {
+        --_padding: var(--ccui-space-20);
+      }
+    }
+  }
+}
+
+@mixin spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ccui-spin 1s linear infinite;
+    [data-motion='off'] & {
+      animation: none;
+    }
+  }
+}
+@keyframes ccui-spin {
+  to {
+    rotate: 1turn;
+  }
+}
