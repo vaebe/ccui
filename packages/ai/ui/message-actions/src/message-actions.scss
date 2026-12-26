@@ -1,0 +1,4 @@
+@use '../../shared/styles/choices';
+.ccui-message-actions {
+  @include choices.buttons;
+}

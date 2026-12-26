@@ -1,0 +1,28 @@
+@use './control';
+@mixin buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ccui-space-8);
+  &__button {
+    @include control.reset-button;
+    min-width: 0;
+    min-height: var(--ccui-height);
+    overflow-wrap: anywhere;
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+  &:where(:not([data-unstyled])) > &__button {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+    border-radius: var(--ccui-radius-control);
+    padding: var(--ccui-space-4) var(--ccui-space-12);
+    &:enabled:hover {
+      background: var(--ccui-hover);
+    }
+    &[aria-current='true'] {
+      background: var(--ccui-selected);
+      font-weight: 600;
+    }
+  }
+}
