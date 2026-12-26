@@ -129,7 +129,7 @@
 ### 阶段 5 · AI 组件与分包（故事 16–53、58）
 
 - [x] 5.1 建立 @vaebe/ccui-ai，与 @vaebe/ccui、@vaebe/ccui-icons 共享设计规范。接入构建、类型、样式、解析器、版本管理、依赖顺序、打包和发布预演。基础包不引入 AI 包与其专用渲染依赖。根测试、持续集成和发布预演都要运行 AI 测试。将两个包的公开入口接入浏览器覆盖检查，完成下文反向验证。同步修订维护者发布说明。
-- [ ] 5.2 对话九项。Bubble、BubbleList、Sender、Conversations、Prompts、Welcome、MessageActions、Attachments、Suggestion。逐项验收故事 22–30。输入法组合期间避免误发送，指令取消后保留草稿，移除附件不触发上传。
+- [x] 5.2 对话九项。Bubble、BubbleList、Sender、Conversations、Prompts、Welcome、MessageActions、Attachments、Suggestion。逐项验收故事 22–30。输入法组合期间避免误发送，指令取消后保留草稿，移除附件不触发上传。
 - [ ] 5.3 内容九项。Markdown、CodeBlock、Mermaid、Math、Citation、Sources、LinkPreview、FileCard、Artifact。逐项验收故事 31–38。集成成熟 Markdown 库，验证分段追加、未闭合代码块、GFM 表格、可定制渲染和扩展回退。重型扩展按需加载。应用提供链接和文件信息。首次正式实现后冻结长对话追加和 AI 扩展增量基线，记录测量版本。
 - [ ] 5.4 执行九项。Thinking、ToolCall、ToolResult、TaskPlan、TaskProgress、Approval、Terminal、CodeDiff、ExecutionTimeline。逐项验收故事 39–47。以调用标识区分同时执行的任务，事件携带目标和操作，进度、结果与时间线由应用传入。
 - [ ] 5.5 辅助九项。ModelSelector、TokenUsage、ContextUsage、VoiceInput、AudioWaveform、MemoryCard、SkillCard、AgentCard、BranchSelector。逐项验收故事 48–53。用空值、更新值和不可用状态验证展示，未知用量不得误报为零。
