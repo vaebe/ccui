@@ -46,6 +46,44 @@ try {
   await dialog.getByRole('button', { name: '确认保存' }).click()
   await expect(settings.getByRole('status')).toContainText('已保存')
   await expect(dialog).toBeHidden()
+
+  const local = page.locator('#local-theme')
+  for (const [outer, inner, outerColor, before, after] of [
+    ['light', 'dark', 'rgb(32, 33, 36)', 'rgb(241, 237, 230)', 'rgb(49, 43, 39)'],
+    ['dark', 'light', 'rgb(236, 238, 240)', 'rgb(49, 43, 39)', 'rgb(241, 237, 230)'],
+  ]) {
+    await mode.selectOption(outer)
+    for (const name of ['弹窗', '菜单', '气泡']) {
+      await local.getByLabel('局部模式').selectOption(inner)
+      const trigger = local.getByRole('button', { name })
+      await trigger.press('Enter')
+      const overlay = page.locator('body > :is(dialog[open], :popover-open)')
+      await expect(overlay).toHaveCSS('color', before, { timeout: 1000 })
+      await overlay.getByRole('button', { name: '切换模式' }).click()
+      await expect(overlay).toHaveCSS('color', after)
+      await expect(trigger).toHaveCSS('color', after)
+      await expect(title).toHaveCSS('color', outerColor)
+      await page.keyboard.press('Escape')
+      await expect(overlay).toHaveCount(0)
+      await expect(trigger).toBeFocused()
+    }
+  }
+
+  const motion = page.getByLabel('开启动效')
+  const status = local.getByRole('status')
+  const indicator = status.locator('span')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(indicator).not.toHaveCSS('animation-name', 'none', { timeout: 1000 })
+  await motion.uncheck()
+  await expect(indicator).toHaveCSS('animation-name', 'none')
+  await expect(status).toHaveText('正在生成摘要')
+  await motion.check()
+  await expect(indicator).not.toHaveCSS('animation-name', 'none')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(indicator).toHaveCSS('animation-name', 'none')
+  await expect(status).toHaveText('正在生成摘要')
+  await local.getByRole('button', { name: '停止' }).click()
+  await expect(status).toHaveText('已停止生成')
 } finally {
   await browser.close()
 }
