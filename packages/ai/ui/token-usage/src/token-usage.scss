@@ -1,0 +1,14 @@
+.ccui-token-usage {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--ccui-space-8);
+  overflow-wrap: anywhere;
+  &:where(:not([data-unstyled])) {
+    font-variant-numeric: tabular-nums;
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font-sm);
+    > strong {
+      color: var(--ccui-text);
+    }
+  }
+}

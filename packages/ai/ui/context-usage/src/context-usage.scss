@@ -1,0 +1,23 @@
+.ccui-context-usage {
+  display: inline-grid;
+  gap: var(--ccui-space-4);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  &__track {
+    display: flex;
+    overflow: hidden;
+    height: 6px;
+  }
+  &:where(:not([data-unstyled])) {
+    font-variant-numeric: tabular-nums;
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font-sm);
+    .ccui-context-usage__track {
+      background: var(--ccui-border);
+      border-radius: var(--ccui-radius-small);
+    }
+    .ccui-context-usage__fill {
+      background: var(--ccui-primary);
+    }
+  }
+}

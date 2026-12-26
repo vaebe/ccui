@@ -1,0 +1,20 @@
+.ccui-audio-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ccui-height);
+  min-width: 0;
+  &__bar {
+    flex: 1;
+    max-width: 6px;
+    min-height: 2px;
+  }
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text-secondary);
+    font-size: var(--ccui-font-sm);
+    .ccui-audio-waveform__bar {
+      border-radius: var(--ccui-radius-small);
+      background: var(--ccui-primary);
+    }
+  }
+}

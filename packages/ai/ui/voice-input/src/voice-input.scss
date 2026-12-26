@@ -1,0 +1,29 @@
+@use '../../shared/styles/control';
+.ccui-voice-input {
+  @include control.reset-button;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ccui-space-8);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  &__icon {
+    display: flex;
+  }
+  &:where(:not([data-unstyled])) {
+    min-height: var(--ccui-height);
+    padding-inline: var(--ccui-space-12);
+    font-size: var(--ccui-font);
+    border-radius: var(--ccui-radius-control);
+    color: var(--ccui-text);
+    &:enabled:hover {
+      background: var(--ccui-hover);
+    }
+    &[aria-pressed='true'] {
+      color: var(--ccui-error);
+    }
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}
