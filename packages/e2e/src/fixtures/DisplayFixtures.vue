@@ -6,8 +6,8 @@ import { Badge } from '@ccui/badge'
 import { BadgeRibbon } from '@ccui/badge-ribbon'
 import { BorderBeam } from '@ccui/border-beam'
 import { Breadcrumb, BreadcrumbItem } from '@ccui/breadcrumb'
-import { Button, ButtonGroup } from '@ccui/button'
-import { Button3d } from '@ccui/button-3d'
+import { CcButton, CcButtonGroup } from '@ccui/button'
+import { CcButton3d } from '@ccui/button-3d'
 import { Card } from '@ccui/card'
 import { CardMeta } from '@ccui/card-meta'
 import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
@@ -15,7 +15,7 @@ import { Divider } from '@ccui/divider'
 import { Empty } from '@ccui/empty'
 import { Flex } from '@ccui/flex'
 import { Col, Row } from '@ccui/grid'
-import { Icon } from '@ccui/icon'
+import { CcIcon } from '@ccui/icon'
 import { Content, Footer, Header, Layout, Sider } from '@ccui/layout'
 import { Progress } from '@ccui/progress'
 import { Result } from '@ccui/result'
@@ -103,16 +103,16 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-actions">
-      <ButtonGroup size="small">
-        <Button type="primary" @click="buttonClicks++">Primary action</Button>
-        <Button disabled>Unavailable action</Button>
-      </ButtonGroup>
-      <Button3d type="success" @click="buttonClicks++">3D action</Button3d>
+      <cc-button-group size="small">
+        <cc-button type="primary" @click="buttonClicks++">Primary action</cc-button>
+        <cc-button disabled>Unavailable action</cc-button>
+      </cc-button-group>
+      <cc-button-3d type="success" @click="buttonClicks++">3D action</cc-button-3d>
       <output data-testid="display-button-clicks">{{ buttonClicks }}</output>
-      <Icon aria-label="Settings icon" size="24px" color="rgb(255, 0, 0)">
+      <cc-icon aria-label="Settings icon" size="24px" color="rgb(255, 0, 0)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z" /></svg>
-      </Icon>
-      <Icon aria-label="Clickable icon" clickable @click="iconClicks++">+</Icon>
+      </cc-icon>
+      <cc-icon aria-label="Clickable icon" clickable @click="iconClicks++">+</cc-icon>
       <output data-testid="icon-click-count">{{ iconClicks }}</output>
     </section>
 
@@ -142,7 +142,7 @@ function widenBorderBeamHost(): void {
         <Footer>Site footer</Footer>
       </Layout>
       <Space direction="vertical" :size="12"><span>Space A</span><span>Space B</span></Space>
-      <SpaceCompact><Button>Compact A</Button><Button>Compact B</Button></SpaceCompact>
+      <SpaceCompact><cc-button>Compact A</cc-button><cc-button>Compact B</cc-button></SpaceCompact>
       <output data-testid="sider-collapsed">{{ siderCollapsed }}</output>
     </section>
 

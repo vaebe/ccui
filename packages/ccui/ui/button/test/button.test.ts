@@ -1,9 +1,10 @@
 import type { ButtonGroupProps, ButtonProps, ButtonSizeType, ButtonType } from '../index'
+import { Search } from '@vaebe/ccui-icons'
 import { mount, shallowMount } from '@vue/test-utils'
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vite-plus/test'
 import { effectScope, h, reactive } from 'vue'
 import { useNamespace } from '../../shared/hooks/use-namespace'
-import { Button, ButtonGroup } from '../index'
+import { CcButton, CcButtonGroup } from '../index'
 
 const ns = useNamespace('button', true)
 const baseClass = ns.b()
@@ -28,30 +29,50 @@ afterEach(() => {
 
 // 测试辅助函数
 function createWrapper(props = {}, slots = {}) {
-  return mount(Button, {
+  return mount(CcButton, {
     props,
     slots: {
-      default: 'Button',
+      default: 'CcButton',
       ...slots,
     },
   })
 }
 
 function createShallowWrapper(props = {}, slots = {}) {
-  return shallowMount(Button, {
+  return shallowMount(CcButton, {
     props,
     slots: {
-      default: 'Button',
+      default: 'CcButton',
       ...slots,
     },
   })
 }
 
 describe('button', () => {
-  it('从入口导出 Button 与 ButtonGroup 公开类型', () => {
+  it('从入口导出 CcButton 与 CcButtonGroup 公开类型', () => {
     expectTypeOf<ButtonProps['nativeType']>().toEqualTypeOf<'button' | 'submit' | 'reset'>()
     expectTypeOf<ButtonProps['loading']>().toMatchTypeOf<boolean | { delay?: number }>()
     expectTypeOf<ButtonGroupProps['size']>().toEqualTypeOf<ButtonSizeType>()
+  })
+
+  it('保留用户区域类名、图标插槽与含两个汉字的元素', async () => {
+    expectTypeOf<keyof NonNullable<ButtonProps['ui']>>().toEqualTypeOf<'root' | 'icon' | 'content' | 'loadingIcon'>()
+    const wrapper = mount(CcButton, {
+      props: { ui: { root: 'action', icon: 'leading', content: 'caption', loadingIcon: 'pending' }, icon: 'fallback' },
+      attrs: { class: 'personal' },
+      slots: {
+        default: () => h('strong', '搜索'),
+        icon: () => h(Search, { strokeWidth: 2 }),
+        loadingIcon: () => h('svg', { class: 'external' }),
+      },
+    })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['action', 'personal']))
+    expect(wrapper.get('.leading').attributes('aria-hidden')).toBe('true')
+    expect(wrapper.get('.leading svg').attributes('stroke-width')).toBe('2')
+    expect(wrapper.get('.caption strong').text()).toBe('搜索')
+    await wrapper.setProps({ loading: true })
+    expect(wrapper.find('.pending svg.external').exists()).toBe(true)
+    expect(wrapper.find('.leading').exists()).toBe(false)
   })
 
   it('dom', () => {
@@ -189,7 +210,7 @@ describe('button', () => {
   })
 
   it('renders button without default content', () => {
-    const wrapper = mount(Button)
+    const wrapper = mount(CcButton)
     expect(wrapper.find(ns.e('content')).exists()).toBe(false)
   })
 
@@ -255,7 +276,7 @@ describe('button', () => {
       document.body.append(host)
       const delegatedClick = vi.fn()
       host.addEventListener('click', delegatedClick)
-      const wrapper = mount(Button, {
+      const wrapper = mount(CcButton, {
         attachTo: host,
         props: { href: '/danger', disabled: true },
         slots: { default: () => 'Disabled link' },
@@ -273,8 +294,8 @@ describe('button', () => {
     })
 
     it('原生 aria-label 透传，为纯图标 button 与 link 提供可访问名称', () => {
-      const button = shallowMount(Button, { props: { icon: 'mdi:magnify' }, attrs: { 'aria-label': '搜索' } })
-      const link = shallowMount(Button, {
+      const button = shallowMount(CcButton, { props: { icon: 'mdi:magnify' }, attrs: { 'aria-label': '搜索' } })
+      const link = shallowMount(CcButton, {
         props: { href: '/search', icon: 'mdi:magnify' },
         attrs: { 'aria-label': '搜索页面' },
       })
@@ -361,7 +382,7 @@ describe('button', () => {
       document.body.append(host)
       const delegatedClick = vi.fn()
       host.addEventListener('click', delegatedClick)
-      const wrapper = mount(Button, {
+      const wrapper = mount(CcButton, {
         attachTo: host,
         props: { href: '/save', loading: { delay: 100 } },
         slots: { default: () => 'Save' },
@@ -427,7 +448,7 @@ describe('button', () => {
       vi.spyOn(console, 'warn').mockImplementation(() => {})
       vi.stubGlobal('window', undefined)
       const scope = effectScope()
-      const setup = (Button as unknown as { setup: (props: ButtonProps, context: unknown) => unknown }).setup
+      const setup = (CcButton as unknown as { setup: (props: ButtonProps, context: unknown) => unknown }).setup
 
       scope.run(() => setup({ loading: { delay: 100 } } as ButtonProps, { slots: {}, emit: vi.fn() }))
 
@@ -436,12 +457,12 @@ describe('button', () => {
     })
   })
 
-  describe('Button.Group 注入', () => {
+  describe('CcButton.Group 注入', () => {
     it('Group 的 size 注入子按钮', async () => {
-      const { ButtonGroup } = await import('../index')
+      const { CcButtonGroup } = await import('../index')
       const wrapper = mount({
-        components: { Button, ButtonGroup },
-        template: `<ButtonGroup size="large"><Button>A</Button><Button>B</Button></ButtonGroup>`,
+        components: { CcButton, CcButtonGroup },
+        template: `<CcButtonGroup size="large"><CcButton>A</CcButton><CcButton>B</CcButton></CcButtonGroup>`,
       })
       const btns = wrapper.findAll(baseClass)
       expect(btns.length).toBe(2)
@@ -451,20 +472,20 @@ describe('button', () => {
     })
 
     it('Group 的 disabled 注入子按钮', async () => {
-      const { ButtonGroup } = await import('../index')
+      const { CcButtonGroup } = await import('../index')
       const wrapper = mount({
-        components: { Button, ButtonGroup },
-        template: `<ButtonGroup disabled><Button>A</Button></ButtonGroup>`,
+        components: { CcButton, CcButtonGroup },
+        template: `<CcButtonGroup disabled><CcButton>A</CcButton></CcButtonGroup>`,
       })
       const btn = wrapper.find('button')
       expect(btn.attributes('disabled')).toBe('')
     })
 
     it('子按钮显式 size 优先于 Group', async () => {
-      const { ButtonGroup } = await import('../index')
+      const { CcButtonGroup } = await import('../index')
       const wrapper = mount({
-        components: { Button, ButtonGroup },
-        template: `<ButtonGroup size="large"><Button size="small">A</Button></ButtonGroup>`,
+        components: { CcButton, CcButtonGroup },
+        template: `<CcButtonGroup size="large"><CcButton size="small">A</CcButton></CcButtonGroup>`,
       })
       const btn = wrapper.find(baseClass)
       expect(btn.classes()).toContain('ccui-button--small')
@@ -472,10 +493,10 @@ describe('button', () => {
     })
 
     it('Group 的 size/disabled 动态更新并透传原生 group 名称', async () => {
-      const wrapper = mount(ButtonGroup, {
+      const wrapper = mount(CcButtonGroup, {
         props: { size: 'small', disabled: false },
         attrs: { 'aria-label': '编辑操作' },
-        slots: { default: () => h(Button, null, { default: () => 'Edit' }) },
+        slots: { default: () => h(CcButton, null, { default: () => 'Edit' }) },
       })
       expect(wrapper.attributes('role')).toBe('group')
       expect(wrapper.attributes('aria-label')).toBe('编辑操作')

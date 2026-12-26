@@ -3,7 +3,7 @@ import { register } from '../shared/register'
 import Button from './src/button'
 import ButtonGroup from './src/button-group'
 
-// 平铺导出：模板用 <c-button-group>，TSX 用 import { ButtonGroup }
+// 平铺导出：模板用 <cc-button-group>，TSX 用 import { CcButtonGroup }
 // 不做 React 风格的 Button.Group 静态属性挂载（详见 docs-notes/decisions/benchmark-principles.md）
 Button.install = function (app: App): void {
   register(app, Button)

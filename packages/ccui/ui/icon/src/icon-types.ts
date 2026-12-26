@@ -1,6 +1,7 @@
+import { uiProps, type Ui, type ControlSize } from '../../shared/ui'
 import type { Component, PropType } from 'vue'
 
-export type IconSizePreset = 'small' | 'default' | 'large'
+export type IconSizePreset = ControlSize | 'small' | 'default' | 'large'
 // Use `(string & {})` to keep IconSizePreset literal autocomplete without lint absorbing them into string.
 export type IconSize = IconSizePreset | number | (string & {})
 export type IconTheme = 'outlined' | 'filled' | 'two-tone'
@@ -8,6 +9,8 @@ export type IconSpinDirection = 'cw' | 'ccw'
 export type IconThemePrefixMap = Partial<Record<IconTheme, string>>
 
 export interface IconProps {
+  ui?: Ui<'content' | 'loadingIcon'>
+  unstyled?: boolean
   name?: string
   component?: Component
   size?: IconSize
@@ -28,6 +31,7 @@ export interface IconProps {
 }
 
 export const iconProps = {
+  ...uiProps<'content' | 'loadingIcon'>(),
   name: {
     type: String,
     default: '',

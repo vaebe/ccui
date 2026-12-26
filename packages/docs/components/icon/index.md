@@ -1,6 +1,36 @@
-# Icon 图标
+# CcIcon 图标
 
 统一图标尺寸、颜色、旋转和无障碍属性的基础包装器，内置 [Iconify](https://iconify.design/) 适配，可直接通过 `name="<prefix>:<icon>"` 渲染来自 200+ 图标集的任意图标。
+
+## 自研与外部图标
+
+通过 `component` 传入自研或第三方 Vue 图标，也可以把 SVG 放进默认插槽。图标本身有含义时请提供 `aria-label`，与文字并列的装饰图标默认对辅助技术隐藏。
+
+`class` 和 `ui.root` 添加到根元素，`ui.content`、`ui.loadingIcon` 设置内部类名。可用 `#loadingIcon` 替换加载图形。默认外观支持 `--ccui-icon-size` 和 `--ccui-icon-color`，`unstyled` 关闭默认视觉和旋转动画。
+
+:::demo
+
+```vue
+<script setup lang="ts">
+import { Search } from '@vaebe/ccui-icons'
+</script>
+
+<template>
+  <cc-icon :component="Search" aria-label="搜索" style="--ccui-icon-size: 24px" />
+  <cc-icon unstyled aria-label="圆形" :ui="{ content: 'circle-art' }">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" /></svg>
+  </cc-icon>
+</template>
+
+<style>
+.circle-art {
+  color: var(--ccui-success);
+  font-size: 24px;
+}
+</style>
+```
+
+:::
 
 ## 基本使用
 
@@ -11,10 +41,10 @@
 ```vue
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="mdi:home" />
-    <c-icon name="mdi:home" size="20" color="#1677ff" />
-    <c-icon name="mdi:reload" spin />
-    <c-icon name="mdi:star" :rotate="45" />
+    <cc-icon name="mdi:home" />
+    <cc-icon name="mdi:home" :size="20" color="#1677ff" />
+    <cc-icon name="mdi:reload" spin />
+    <cc-icon name="mdi:star" :rotate="45" />
   </div>
 </template>
 ```
@@ -23,18 +53,18 @@
 
 ## 尺寸预设
 
-支持 `small / default / large` 三档预设，也可以传 `number`（按 px 解析）或任意 CSS 长度字符串（例如 `1.5em`）。`default` 不设内联字号，由父级 `font-size` 级联决定。
+支持 `xs / sm / md / lg / xl`（16 / 18 / 20 / 22 / 24 px）和旧版 `small / default / large` 预设，也可以传 `number`（按 px 解析）或任意 CSS 长度字符串（例如 `1.5em`）。`default` 不设内联字号，由父级 `font-size` 级联决定。
 
 :::demo
 
 ```vue
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="mdi:heart" size="small" />
-    <c-icon name="mdi:heart" size="default" />
-    <c-icon name="mdi:heart" size="large" />
-    <c-icon name="mdi:heart" :size="32" />
-    <c-icon name="mdi:heart" size="2em" />
+    <cc-icon name="mdi:heart" size="small" />
+    <cc-icon name="mdi:heart" size="default" />
+    <cc-icon name="mdi:heart" size="large" />
+    <cc-icon name="mdi:heart" :size="32" />
+    <cc-icon name="mdi:heart" size="2em" />
   </div>
 </template>
 ```
@@ -50,9 +80,9 @@
 ```vue
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="mdi:star-outline" theme="outlined" :size="24" />
-    <c-icon name="mdi:star" theme="filled" :size="24" color="#faad14" />
-    <c-icon name="mdi:star" theme="two-tone" two-tone-color="#1677ff" :size="24" />
+    <cc-icon name="mdi:star-outline" theme="outlined" :size="24" />
+    <cc-icon name="mdi:star" theme="filled" :size="24" color="#faad14" />
+    <cc-icon name="mdi:star" theme="two-tone" two-tone-color="#1677ff" :size="24" />
   </div>
 </template>
 ```
@@ -85,8 +115,8 @@ registerIcon('app-logo', Logo)
 
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="app-logo" :size="32" color="#52c41a" />
-    <c-icon name="app-logo" spin />
+    <cc-icon name="app-logo" :size="32" color="#52c41a" />
+    <cc-icon name="app-logo" spin />
   </div>
 </template>
 ```
@@ -107,7 +137,7 @@ function handleClick() {
 </script>
 
 <template>
-  <c-icon name="mdi:bell" :size="24" clickable aria-label="通知" @click="handleClick" />
+  <cc-icon name="mdi:bell" :size="24" clickable aria-label="通知" @click="handleClick" />
 </template>
 ```
 
@@ -122,8 +152,8 @@ function handleClick() {
 ```vue
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="mdi:cloud-upload" loading :size="24" />
-    <c-icon name="mdi:reload" loading :size="24" color="#1677ff" />
+    <cc-icon name="mdi:cloud-upload" loading :size="24" />
+    <cc-icon name="mdi:reload" loading :size="24" color="#1677ff" />
   </div>
 </template>
 ```
@@ -139,8 +169,8 @@ function handleClick() {
 ```vue
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
-    <c-icon name="mdi:bell" :size="24" clickable aria-label="通知" />
-    <c-icon name="mdi:bell" :size="24" clickable disabled aria-label="通知（禁用）" />
+    <cc-icon name="mdi:bell" :size="24" clickable aria-label="通知" />
+    <cc-icon name="mdi:bell" :size="24" clickable disabled aria-label="通知（禁用）" />
   </div>
 </template>
 ```
@@ -156,8 +186,8 @@ function handleClick() {
 ```vue
 <template>
   <div style="display: flex; gap: 16px;">
-    <c-icon name="mdi:loading" spin :size="24" />
-    <c-icon name="mdi:loading" spin spin-direction="ccw" :size="24" />
+    <cc-icon name="mdi:loading" spin :size="24" />
+    <cc-icon name="mdi:loading" spin spin-direction="ccw" :size="24" />
   </div>
 </template>
 ```
@@ -166,14 +196,14 @@ function handleClick() {
 
 ## 全局默认（CcConfigProvider）
 
-外层套 `<cc-config-provider :component-size="..." :icon-prefix-cls="...">` 时，Icon 自动读取：
+外层套 `<cc-config-provider :component-size="..." :icon-prefix-cls="...">` 时，CcIcon 自动读取：
 
 - `componentSize`：`small`/`middle`/`large` 映射为 14px / 默认级联 / 20px。`size` prop 显式覆盖。
 - `iconPrefixCls`：作为字体图标兜底类名前缀（默认 `ccui-icon`）。`prefixCls` prop 显式覆盖。
 
 ```vue
 <cc-config-provider component-size="small" icon-prefix-cls="my-iconfont">
-  <c-icon name="edit" />  <!-- 渲染 <i class="my-iconfont my-iconfont-edit"/>，14px -->
+  <cc-icon name="edit" />  <!-- 渲染 <i class="my-iconfont my-iconfont-edit"/>，14px -->
 </cc-config-provider>
 ```
 
@@ -197,7 +227,7 @@ import mdiSet from '@iconify-json/mdi/icons.json'
 addCollection(mdiSet)
 ```
 
-注入后即使无网络也能正常渲染对应 `<c-icon name="mdi:home" />`。
+注入后即使无网络也能正常渲染对应 `<cc-icon name="mdi:home" />`。
 
 ## 直接传入插槽 SVG
 
@@ -207,11 +237,11 @@ addCollection(mdiSet)
 
 ```vue
 <template>
-  <c-icon :size="24" color="#722ed1">
+  <cc-icon :size="24" color="#722ed1">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2 2 22h20L12 2z" />
     </svg>
-  </c-icon>
+  </cc-icon>
 </template>
 ```
 
@@ -219,7 +249,7 @@ addCollection(mdiSet)
 
 ## 项目内 mdi 图标一览
 
-ccui 全部组件、demo 与文档统一使用 Iconify 的 [`mdi`](https://icon-sets.iconify.design/mdi/) 图标集（Material Design Icons），下表覆盖项目目前使用的全部图标，**按所属组件分组**。点击卡片复制图标名。
+以下为兼容旧用法的 Iconify [`mdi`](https://icon-sets.iconify.design/mdi/) 图标集（Material Design Icons），**按所属组件分组**。点击卡片复制图标名。
 
 <ClientOnly>
   <IconShowcase
@@ -319,7 +349,7 @@ ccui 全部组件、demo 与文档统一使用 Iconify 的 [`mdi`](https://icon-
 | ----------------------- | -------------------------------------------------------------------- |
 | `installCcuiMdiIcons()` | 幂等注册 `ccuiMdiCollection` 到 Iconify，ccui 入口已自动调用         |
 | `ccuiMdiCollection`     | 原始 `IconifyJSON` 数据对象，自定义 Iconify 集成时可复用             |
-| `CaretRightOutlined`    | SVG 函数组件，可独立渲染，也可塞进 `<c-icon :component="..." />`     |
+| `CaretRightOutlined`    | SVG 函数组件，可独立渲染，也可塞进 `<cc-icon :component="..." />`    |
 | `createIcon({ ... })`   | 自定义 SVG 函数组件构造器，与内置组件同 `size / color / rotate` 协议 |
 
 :::demo
@@ -332,7 +362,7 @@ import { CaretRightOutlined } from '@vaebe/ccui-icons'
 <template>
   <div style="display: flex; gap: 16px; align-items: center;">
     <CaretRightOutlined :size="20" color="#1677ff" />
-    <c-icon :component="CaretRightOutlined" :size="20" />
+    <cc-icon :component="CaretRightOutlined" :size="20" />
   </div>
 </template>
 ```

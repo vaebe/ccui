@@ -1,4 +1,4 @@
-# Button 按钮
+# CcButton 按钮
 
 常用的操作按钮。
 
@@ -23,13 +23,13 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-button>默认按钮</c-button>
-    <c-button type="primary"> 主要按钮 </c-button>
-    <c-button type="success"> 成功按钮 </c-button>
-    <c-button type="warning"> 警告按钮 </c-button>
-    <c-button type="danger"> 危险按钮 </c-button>
-    <c-button type="info"> 信息按钮 </c-button>
-    <c-button type="text"> 文字按钮 </c-button>
+    <cc-button>默认按钮</cc-button>
+    <cc-button type="primary"> 主要按钮 </cc-button>
+    <cc-button type="success"> 成功按钮 </cc-button>
+    <cc-button type="warning"> 警告按钮 </cc-button>
+    <cc-button type="danger"> 危险按钮 </cc-button>
+    <cc-button type="info"> 信息按钮 </cc-button>
+    <cc-button type="text"> 文字按钮 </cc-button>
   </div>
 </template>
 
@@ -45,35 +45,52 @@ export default defineComponent({
 
 ## 不同尺寸
 
+默认使用 md。small、default、large 仍可用，分别对应 sm、md、lg。
+
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
+<template>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <cc-button v-for="size in ['xs', 'sm', 'md', 'lg', 'xl']" :key="size" :size="size">{{ size }}</cc-button>
+  </div>
+</template>
+```
 
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
+:::
+
+## 定制按钮
+
+`class` 和 `ui.root` 都添加到根元素。`ui` 还接受 `icon`、`content`、`loadingIcon`，值为类名。使用 `#icon` 或 `#loadingIcon` 可以替换图形。纯图标按钮要设置 `aria-label`。
+
+默认按钮支持 `--ccui-button-bg`、`--ccui-button-color`、`--ccui-button-border`、`--ccui-button-radius`、`--ccui-button-height`、`--ccui-button-gap` 和 `--ccui-button-icon-size`。开启 `unstyled` 后，布局和键盘焦点仍保留。
+
+:::demo
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Search } from '@vaebe/ccui-icons'
+const count = ref(0)
 </script>
 
 <template>
-  <div>
-    <c-button type="primary" size="large"> 大型按钮 </c-button>
-    <c-button type="primary"> 默认按钮 </c-button>
-    <c-button type="primary" size="small"> 小型按钮 </c-button>
-  </div>
-  <div style="margin-top: 10px;">
-    <c-button type="success" size="large" round> 大型按钮 </c-button>
-    <c-button type="success" round> 默认按钮 </c-button>
-    <c-button type="success" size="small" round> 小型按钮 </c-button>
-  </div>
+  <cc-button type="primary" style="--ccui-button-radius: 12px" @click="count++">默认外观</cc-button>
+  <cc-button unstyled class="custom-action" :ui="{ content: 'action-caption' }" @click="count++">
+    <template #icon><Search /></template>
+    搜索记录
+  </cc-button>
+  已触发 {{ count }} 次
 </template>
 
 <style>
-.ccui-button {
-  margin-right: 10px;
+.custom-action {
+  margin-inline: 12px;
+  gap: 4px;
+  color: var(--ccui-info);
+}
+.action-caption {
+  text-decoration: underline;
 }
 </style>
 ```
@@ -97,13 +114,13 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-button disabled> 默认按钮 </c-button>
-    <c-button type="primary" disabled> 主要按钮 </c-button>
-    <c-button type="success" disabled> 成功按钮 </c-button>
-    <c-button type="warning" disabled> 警告按钮 </c-button>
-    <c-button type="danger" disabled> 危险按钮 </c-button>
-    <c-button type="info" disabled> 信息按钮 </c-button>
-    <c-button type="text" disabled> 文字按钮 </c-button>
+    <cc-button disabled> 默认按钮 </cc-button>
+    <cc-button type="primary" disabled> 主要按钮 </cc-button>
+    <cc-button type="success" disabled> 成功按钮 </cc-button>
+    <cc-button type="warning" disabled> 警告按钮 </cc-button>
+    <cc-button type="danger" disabled> 危险按钮 </cc-button>
+    <cc-button type="info" disabled> 信息按钮 </cc-button>
+    <cc-button type="text" disabled> 文字按钮 </cc-button>
   </div>
 </template>
 
@@ -134,9 +151,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-button type="primary" round> 圆角按钮 </c-button>
-    <c-button type="success" round> 圆角按钮 </c-button>
-    <c-button type="warning" size="small" round> 小型圆角 </c-button>
+    <cc-button type="primary" round> 圆角按钮 </cc-button>
+    <cc-button type="success" round> 圆角按钮 </cc-button>
+    <cc-button type="warning" size="small" round> 小型圆角 </cc-button>
   </div>
 </template>
 
@@ -154,107 +171,41 @@ export default defineComponent({
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
+<script setup lang="ts">
+import { ArrowUp, Check, Copy } from '@vaebe/ccui-icons'
 </script>
 
 <template>
   <div>
-    <c-button type="primary" circle> A </c-button>
-    <c-button type="success" circle> B </c-button>
-    <c-button type="warning" circle> C </c-button>
+    <cc-button type="primary" circle> A </cc-button>
+    <cc-button type="success" circle> B </cc-button>
+    <cc-button type="warning" circle> C </cc-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <c-button type="primary" size="large" circle> D </c-button>
-    <c-button type="primary" circle> E </c-button>
-    <c-button type="primary" size="small" circle> F </c-button>
+    <cc-button type="primary" size="large" circle> D </cc-button>
+    <cc-button type="primary" circle> E </cc-button>
+    <cc-button type="primary" size="small" circle> F </cc-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <c-button type="primary" circle>
+    <cc-button type="primary" circle aria-label="发送">
       <template #icon>
-        <svg
-          t="1649322922975"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="3628"
-          width="16"
-          height="16"
-        >
-          <path
-            d="M943.273421 506.259252C906.84065 320.247768 724.900901 185.233772 510.685052 185.233772c-214.228129 0-396.154575 135.01502-432.589392 321.025481-0.529049 2.765997-0.529049 5.611811 0 8.376785C114.530476 700.66901 296.457946 835.685054 510.685052 835.685054c84.754313 0 166.926824-21.296025 237.682307-61.551868 10.854209-6.196119 14.542204-19.829628 8.197706-30.479175-6.341429-10.599406-20.225647-14.158465-31.172977-8.006348-63.754023 36.307927-138.010237 55.516408-214.709083 55.516408-190.771905 0-352.71932-117.805056-386.970402-280.715403 34.250058-162.89909 196.22101-280.690844 386.970402-280.690844 190.771905 0 352.71932 117.791753 386.969379 280.690844-12.098549 57.384965-41.084721 111.433952-84.026742 156.599617-8.574283 8.997931-8.032954 23.089881 1.174756 31.464619 9.184173 8.356318 23.608697 7.872295 32.207539-1.147126 49.846268-52.396347 83.111906-115.577319 96.265484-182.739974C943.813726 511.859807 943.813726 509.026272 943.273421 506.259252z"
-            p-id="3629"
-            fill="#ffffff"
-          />
-          <path
-            d="M328.909032 515.482311c0 100.308567 81.792864 181.669596 182.689832 181.669596 100.872409 0 182.665273-81.362053 182.665273-181.669596 0.001023-100.307543-81.791841-181.634804-182.665273-181.634804l0 0C410.701896 333.847507 328.909032 415.174768 328.909032 515.482311zM648.616494 515.482311c0 75.237565-61.337997 136.257314-137.01763 136.257314l0 0c-75.67861 0-137.042189-61.018725-137.042189-136.257314 0-75.211982 61.362556-136.231731 137.042189-136.231731C587.277474 379.25058 648.616494 440.270329 648.616494 515.482311z"
-            p-id="3630"
-            fill="#ffffff"
-          />
-        </svg>
+        <ArrowUp />
       </template>
-    </c-button>
+    </cc-button>
 
-    <c-button type="success" circle>
+    <cc-button type="success" circle aria-label="确认">
       <template #icon>
-        <svg
-          t="1649322922975"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="3628"
-          width="12"
-          height="12"
-        >
-          <path
-            d="M943.273421 506.259252C906.84065 320.247768 724.900901 185.233772 510.685052 185.233772c-214.228129 0-396.154575 135.01502-432.589392 321.025481-0.529049 2.765997-0.529049 5.611811 0 8.376785C114.530476 700.66901 296.457946 835.685054 510.685052 835.685054c84.754313 0 166.926824-21.296025 237.682307-61.551868 10.854209-6.196119 14.542204-19.829628 8.197706-30.479175-6.341429-10.599406-20.225647-14.158465-31.172977-8.006348-63.754023 36.307927-138.010237 55.516408-214.709083 55.516408-190.771905 0-352.71932-117.805056-386.970402-280.715403 34.250058-162.89909 196.22101-280.690844 386.970402-280.690844 190.771905 0 352.71932 117.791753 386.969379 280.690844-12.098549 57.384965-41.084721 111.433952-84.026742 156.599617-8.574283 8.997931-8.032954 23.089881 1.174756 31.464619 9.184173 8.356318 23.608697 7.872295 32.207539-1.147126 49.846268-52.396347 83.111906-115.577319 96.265484-182.739974C943.813726 511.859807 943.813726 509.026272 943.273421 506.259252z"
-            p-id="3629"
-            fill="#ffffff"
-          />
-          <path
-            d="M328.909032 515.482311c0 100.308567 81.792864 181.669596 182.689832 181.669596 100.872409 0 182.665273-81.362053 182.665273-181.669596 0.001023-100.307543-81.791841-181.634804-182.665273-181.634804l0 0C410.701896 333.847507 328.909032 415.174768 328.909032 515.482311zM648.616494 515.482311c0 75.237565-61.337997 136.257314-137.01763 136.257314l0 0c-75.67861 0-137.042189-61.018725-137.042189-136.257314 0-75.211982 61.362556-136.231731 137.042189-136.231731C587.277474 379.25058 648.616494 440.270329 648.616494 515.482311z"
-            p-id="3630"
-            fill="#ffffff"
-          />
-        </svg>
+        <Check />
       </template>
-    </c-button>
+    </cc-button>
 
-    <c-button type="warning" size="small" circle>
+    <cc-button type="warning" size="small" circle aria-label="复制">
       <template #icon>
-        <svg
-          t="1649322922975"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="3628"
-          width="10"
-          height="10"
-        >
-          <path
-            d="M943.273421 506.259252C906.84065 320.247768 724.900901 185.233772 510.685052 185.233772c-214.228129 0-396.154575 135.01502-432.589392 321.025481-0.529049 2.765997-0.529049 5.611811 0 8.376785C114.530476 700.66901 296.457946 835.685054 510.685052 835.685054c84.754313 0 166.926824-21.296025 237.682307-61.551868 10.854209-6.196119 14.542204-19.829628 8.197706-30.479175-6.341429-10.599406-20.225647-14.158465-31.172977-8.006348-63.754023 36.307927-138.010237 55.516408-214.709083 55.516408-190.771905 0-352.71932-117.805056-386.970402-280.715403 34.250058-162.89909 196.22101-280.690844 386.970402-280.690844 190.771905 0 352.71932 117.791753 386.969379 280.690844-12.098549 57.384965-41.084721 111.433952-84.026742 156.599617-8.574283 8.997931-8.032954 23.089881 1.174756 31.464619 9.184173 8.356318 23.608697 7.872295 32.207539-1.147126 49.846268-52.396347 83.111906-115.577319 96.265484-182.739974C943.813726 511.859807 943.813726 509.026272 943.273421 506.259252z"
-            p-id="3629"
-            fill="#ffffff"
-          />
-          <path
-            d="M328.909032 515.482311c0 100.308567 81.792864 181.669596 182.689832 181.669596 100.872409 0 182.665273-81.362053 182.665273-181.669596 0.001023-100.307543-81.791841-181.634804-182.665273-181.634804l0 0C410.701896 333.847507 328.909032 415.174768 328.909032 515.482311zM648.616494 515.482311c0 75.237565-61.337997 136.257314-137.01763 136.257314l0 0c-75.67861 0-137.042189-61.018725-137.042189-136.257314 0-75.211982 61.362556-136.231731 137.042189-136.231731C587.277474 379.25058 648.616494 440.270329 648.616494 515.482311z"
-            p-id="3630"
-            fill="#ffffff"
-          />
-        </svg>
+        <Copy />
       </template>
-    </c-button>
+    </cc-button>
   </div>
 </template>
 
@@ -284,11 +235,11 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-button type="primary" plain> 朴素按钮 </c-button>
-    <c-button type="success" plain> 朴素按钮 </c-button>
-    <c-button type="warning" plain> 朴素按钮 </c-button>
-    <c-button type="danger" plain> 朴素按钮 </c-button>
-    <c-button type="info" plain> 朴素按钮 </c-button>
+    <cc-button type="primary" plain> 朴素按钮 </cc-button>
+    <cc-button type="success" plain> 朴素按钮 </cc-button>
+    <cc-button type="warning" plain> 朴素按钮 </cc-button>
+    <cc-button type="danger" plain> 朴素按钮 </cc-button>
+    <cc-button type="info" plain> 朴素按钮 </cc-button>
   </div>
 </template>
 
@@ -331,9 +282,9 @@ export default defineComponent({
 
 <template>
   <div>
-    <c-button type="primary" loading> 加载中 </c-button>
-    <c-button type="success" loading> 提交中 </c-button>
-    <c-button type="primary" :loading="loading" @click="handleClick"> 点击加载 </c-button>
+    <cc-button type="primary" loading> 加载中 </cc-button>
+    <cc-button type="success" loading> 提交中 </cc-button>
+    <cc-button type="primary" :loading="loading" @click="handleClick"> 点击加载 </cc-button>
   </div>
 </template>
 
@@ -348,56 +299,30 @@ export default defineComponent({
 
 ## 图标按钮
 
-纯图标按钮没有可见文字时，请通过 `aria-label` 提供明确操作名称，例如 `<c-button icon="mdi:magnify" aria-label="搜索" />`。
+纯图标按钮没有可见文字时，请通过 `aria-label` 提供明确操作名称，例如 `<cc-button icon="mdi:magnify" aria-label="搜索" />`。
 
 :::demo
 
 ```vue
-<script>
-import { defineComponent } from 'vue'
-
-export default defineComponent({
-  setup() {
-    return {}
-  },
-})
+<script setup lang="ts">
+import { Search } from '@vaebe/ccui-icons'
 </script>
 
 <template>
   <div>
-    <c-button type="primary" icon="mdi:magnify"> 搜索 </c-button>
-    <c-button type="success" icon="mdi:pencil"> 编辑 </c-button>
-    <c-button type="warning" icon="mdi:delete"> 删除 </c-button>
-    <c-button type="danger" icon="mdi:plus"> 添加 </c-button>
+    <cc-button type="primary" icon="mdi:magnify"> 搜索 </cc-button>
+    <cc-button type="success" icon="mdi:pencil"> 编辑 </cc-button>
+    <cc-button type="warning" icon="mdi:delete"> 删除 </cc-button>
+    <cc-button type="danger" icon="mdi:plus"> 添加 </cc-button>
   </div>
 
   <div style="margin-top: 10px;">
-    <c-button type="primary">
+    <cc-button type="primary">
       <template #icon>
-        <svg
-          t="1649322922975"
-          class="icon"
-          viewBox="0 0 1024 1024"
-          version="1.1"
-          xmlns="http://www.w3.org/2000/svg"
-          p-id="3628"
-          width="16"
-          height="16"
-        >
-          <path
-            d="M943.273421 506.259252C906.84065 320.247768 724.900901 185.233772 510.685052 185.233772c-214.228129 0-396.154575 135.01502-432.589392 321.025481-0.529049 2.765997-0.529049 5.611811 0 8.376785C114.530476 700.66901 296.457946 835.685054 510.685052 835.685054c84.754313 0 166.926824-21.296025 237.682307-61.551868 10.854209-6.196119 14.542204-19.829628 8.197706-30.479175-6.341429-10.599406-20.225647-14.158465-31.172977-8.006348-63.754023 36.307927-138.010237 55.516408-214.709083 55.516408-190.771905 0-352.71932-117.805056-386.970402-280.715403 34.250058-162.89909 196.22101-280.690844 386.970402-280.690844 190.771905 0 352.71932 117.791753 386.969379 280.690844-12.098549 57.384965-41.084721 111.433952-84.026742 156.599617-8.574283 8.997931-8.032954 23.089881 1.174756 31.464619 9.184173 8.356318 23.608697 7.872295 32.207539-1.147126 49.846268-52.396347 83.111906-115.577319 96.265484-182.739974C943.813726 511.859807 943.813726 509.026272 943.273421 506.259252z"
-            p-id="3629"
-            fill="#ffffff"
-          />
-          <path
-            d="M328.909032 515.482311c0 100.308567 81.792864 181.669596 182.689832 181.669596 100.872409 0 182.665273-81.362053 182.665273-181.669596 0.001023-100.307543-81.791841-181.634804-182.665273-181.634804l0 0C410.701896 333.847507 328.909032 415.174768 328.909032 515.482311zM648.616494 515.482311c0 75.237565-61.337997 136.257314-137.01763 136.257314l0 0c-75.67861 0-137.042189-61.018725-137.042189-136.257314 0-75.211982 61.362556-136.231731 137.042189-136.231731C587.277474 379.25058 648.616494 440.270329 648.616494 515.482311z"
-            p-id="3630"
-            fill="#ffffff"
-          />
-        </svg>
+        <Search />
       </template>
       带图标的按钮
-    </c-button>
+    </cc-button>
   </div>
 </template>
 
@@ -420,19 +345,19 @@ export default defineComponent({
 ```vue
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
-    <c-button type="primary" color="#722ed1">实心紫</c-button>
-    <c-button type="success" color="#13c2c2">青色 success</c-button>
-    <c-button color="#fa541c">描边橙</c-button>
-    <c-button type="dashed" color="#eb2f96">描边粉</c-button>
-    <c-button type="text" color="#1677ff">文字蓝</c-button>
-    <c-button type="link" color="#52c41a">链接绿</c-button>
+    <cc-button type="primary" color="#722ed1">实心紫</cc-button>
+    <cc-button type="success" color="#13c2c2">青色 success</cc-button>
+    <cc-button color="#fa541c">描边橙</cc-button>
+    <cc-button type="dashed" color="#eb2f96">描边粉</cc-button>
+    <cc-button type="text" color="#1677ff">文字蓝</cc-button>
+    <cc-button type="link" color="#52c41a">链接绿</cc-button>
   </div>
 </template>
 ```
 
 :::
 
-## Button参数
+## CcButton参数
 
 | 参数            | 类型                                                  | 默认   | 说明                                                                                                                    |
 | --------------- | ----------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
@@ -455,16 +380,18 @@ export default defineComponent({
 | loading         | boolean \| { delay?: number; icon?: VNode \| string } | false  | 加载状态；对象形 `delay` 仅推迟图标显示，点击与表单提交会立即禁用；支持自定义 `icon`                                    |
 | color           | string                                                | --     | 自定义按钮颜色（任意 CSS color 字符串）；实心型 type 注入 bg + border；描边型注入 color + border；text/link 仅 color    |
 
-## ButtonGroup 参数
+## CcButtonGroup 参数
 
-`ButtonGroup`（`<c-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
+组支持 `class`、`ui.root` 和 `--ccui-button-group-gap`。设置 `unstyled` 可同时关闭组内普通和 3D 按钮的默认外观。
 
-| 参数     | 类型                            | 默认    | 说明                                       |
-| -------- | ------------------------------- | ------- | ------------------------------------------ |
-| size     | 'large' \| 'default' \| 'small' | default | 注入给所有子按钮（子按钮显式 prop 仍优先） |
-| disabled | boolean                         | false   | 注入给所有子按钮                           |
+`CcButtonGroup`（`<cc-button-group>`）：按钮组，向子按钮注入 `size` / `disabled`，并让相邻边框对齐。需要向辅助技术说明用途时，可直接传入 `aria-label`。
 
-## Button类型定义
+| 参数     | 类型                              | 默认    | 说明                                       |
+| -------- | --------------------------------- | ------- | ------------------------------------------ |
+| size     | [ButtonSizeType](#buttonsizetype) | default | 注入给所有子按钮（子按钮显式 prop 仍优先） |
+| disabled | boolean                           | false   | 注入给所有子按钮                           |
+
+## CcButton类型定义
 
 ### ButtonType
 
@@ -486,7 +413,7 @@ export type ButtonType =
 ### ButtonSizeType
 
 ```ts
-export type ButtonSizeType = 'large' | 'default' | 'small'
+export type ButtonSizeType = '' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'large' | 'default' | 'small'
 ```
 
 ### ButtonNativeType
@@ -495,14 +422,14 @@ export type ButtonSizeType = 'large' | 'default' | 'small'
 export type ButtonNativeType = 'button' | 'submit' | 'reset'
 ```
 
-## Button插槽
+## CcButton插槽
 
 | 插槽名  | 说明           |
 | ------- | -------------- |
 | default | 按钮内容       |
 | icon    | 自定义图标组件 |
 
-## Button事件
+## CcButton事件
 
 | 事件名 | 回调参数              | 说明                                             |
 | ------ | --------------------- | ------------------------------------------------ |

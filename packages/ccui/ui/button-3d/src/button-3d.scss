@@ -1,215 +1,94 @@
 @use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-$button-3d-info-color: $ccui-button-info;
-$button-3d-info-active-color: $ccui-button-info-active;
-
-.#{$cls-prefix}-button-3d {
+.ccui-button-3d {
+  @include control.reset-button;
   position: relative;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  transition: filter 250ms;
-  -webkit-tap-highlight-color: transparent;
-  font-size: 14px;
-  border-radius: $ccui-border-radius;
-  outline-offset: 4px;
+  vertical-align: middle;
   user-select: none;
-
-  .shadow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: $ccui-border-radius;
-    background: hsl(0deg 0% 0% / 0.25);
-    transform: translateY(4px);
-    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    will-change: transform;
-  }
-
-  .edge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: $ccui-border-radius;
-    background: linear-gradient(
-      to left,
-      hsl(207, 8%, 36%) 0%,
-      hsl(216, 8%, 18%) 8%,
-      hsl(210, 8%, 18%) 92%,
-      hsl(210, 8%, 36%) 100%
-    );
-  }
-
-  .front {
+  &__front {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    border-radius: $ccui-border-radius;
-    will-change: transform;
-    transform: translateY(-4px);
-    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    z-index: 1;
-    padding: 8px 15px;
-    height: 32px;
-    color: $ccui-text;
-    background: $ccui-base-bg;
-    border-radius: $ccui-border-radius;
-    text-align: center;
     white-space: nowrap;
-    vertical-align: middle;
+  }
+  &__loading {
+    display: inline-flex;
   }
 
-  // 主要按钮类型样式
-  // .edge 四个 stop 颜色一致，仅 type 不同，用 mixin + @each 收敛
-  @mixin edge-gradient($c) {
-    .edge {
-      background: linear-gradient(to left, $c 0%, $c 8%, $c 92%, $c 100%);
-    }
-  }
-
-  @each $name, $edge,
-    $front
-      in (
-        ('primary', $ccui-color-primary-active, $ccui-color-primary),
-        ('success', $ccui-color-success-active, $ccui-color-success),
-        ('info', $button-3d-info-active-color, $button-3d-info-color),
-        ('warning', $ccui-color-warning-active, $ccui-color-warning),
-        ('danger', $ccui-color-error-active, $ccui-color-error)
-      )
-  {
-    &--#{$name} {
-      @include edge-gradient($edge);
-
-      .front {
-        background: $front;
-        color: $ccui-color-text-light-solid;
+  &:where(:not([data-unstyled])) {
+    @include control.sizes(ccui-button-3d);
+    --_face: var(--ccui-input);
+    --_ink: var(--ccui-text);
+    --ccui-focus-offset: 5px;
+    border-radius: var(--ccui-button-radius, var(--_radius));
+    font-size: var(--_font);
+    @each $name, $role in (primary, primary), (success, success), (info, info), (warning, warning), (danger, error) {
+      &.ccui-button-3d--#{$name} {
+        --_face: var(--ccui-#{$role});
+        --_ink: var(--ccui-on-primary);
       }
     }
-  }
-
-  // 大小
-  &--large {
-    .front {
-      font-size: 1.25rem;
-      height: 40px;
-      padding: 12px 19px;
+    &.ccui-button-3d--secondary {
+      --_face: var(--ccui-surface);
+    }
+    &:disabled {
+      opacity: 0.6;
+    }
+    &.is-loading {
+      cursor: wait;
+    }
+    .ccui-button-3d__loading {
+      font-size: var(--_icon-size);
+      @include control.spin;
     }
   }
-
-  &--small {
-    .front {
-      height: 24px;
-      padding: 5px 11px;
-      font-size: 12px;
-    }
+  > .shadow,
+  > .edge {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  > .shadow {
+    transform: translateY(2px);
+    background: rgb(0 0 0 / 14%);
+  }
+  > .edge {
+    background: color-mix(in srgb, var(--ccui-button-bg, var(--_face)) 78%, black);
+  }
+  > .front {
+    box-sizing: border-box;
+    height: var(--ccui-button-height, var(--_height));
+    padding-inline: var(--_padding);
+    gap: var(--ccui-button-gap, var(--ccui-space-8));
+    border-radius: inherit;
+    color: var(--ccui-button-color, var(--_ink));
+    background: var(--ccui-button-bg, var(--_face));
+    transform: translateY(-3px);
+    transition: transform 160ms ease-out;
+  }
+  &:not(:disabled):hover .front:where(.ccui-button-3d__front) {
+    transform: translateY(-4px);
+  }
+  &:not(:disabled):active .front:where(.ccui-button-3d__front) {
+    transform: translateY(-1px);
+    transition: transform 50ms;
   }
 
-  // 状态样式
-  &:not(:disabled):hover {
-    filter: brightness(110%);
-
-    .front {
-      transform: translateY(-6px);
-      transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-    }
-
-    .shadow {
-      transform: translateY(6px);
-    }
-  }
-
-  &:focus:not(:focus-visible) {
-    outline: none;
-  }
-
-  // 不依赖浏览器默认 outline，确保键盘焦点在所有色型上都有稳定位置提示。
-  &:focus-visible {
-    outline: 2px solid $ccui-color-primary;
-  }
-
-  &:not(:disabled):active {
-    .front {
-      transform: translateY(-2px);
-      transition: transform 34ms;
-    }
-
-    .shadow {
-      transform: translateY(1px);
-      transition: transform 34ms;
-    }
-  }
-
-  &.is-disabled {
-    cursor: not-allowed;
-    filter: grayscale(1);
-    opacity: 0.6;
-
-    &:hover,
-    &:active {
-      .front {
-        transform: translateY(-4px);
-      }
-
-      .shadow {
-        transform: translateY(4px);
-      }
-    }
-  }
-
-  // 加载状态
-  &.is-loading {
-    cursor: wait;
-
-    .front {
-      opacity: 0.8;
-    }
-  }
-
-  // 加载动画
-  .loading-spinner {
-    display: inline-block;
-    width: 16px;
-    height: 16px;
-    // 轨道与指示色跟随 .front 的字色：彩色 type 下解析为白，默认浅底 type 下解析为深色，保证可见
-    border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
-    border-radius: 50%;
-    border-top-color: currentColor;
-    animation: spin 1s ease-in-out infinite;
-    margin-right: 8px;
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  // 减少动态效果偏好下禁用位移过渡和无限旋转，但保留静态 3D 层级与 busy 语义。
   @media (prefers-reduced-motion: reduce) {
-    &,
-    &:not(:disabled):hover,
-    &:not(:disabled):active {
+    .front:where(.ccui-button-3d__front),
+    &:not(:disabled):hover .front:where(.ccui-button-3d__front),
+    &:not(:disabled):active .front:where(.ccui-button-3d__front) {
       transition: none;
-
-      // 状态选择器需与上方 hover/active 至少等特异度，才能在媒体查询中可靠覆盖短时 transition。
-      .front,
-      .shadow {
-        transition: none;
-      }
+      transform: translateY(-3px);
     }
-
     .loading-spinner {
       animation: none;
+      transition: none;
     }
   }
-
-  // 强制色模式会丢弃渐变背景；用系统色恢复前景、边缘和焦点的最小可辨识边界。
   @media (forced-colors: active) {
     .front,
     .edge {
@@ -217,17 +96,11 @@ $button-3d-info-active-color: $ccui-button-info-active;
       background: ButtonFace;
       border: 1px solid ButtonText;
     }
-
-    .shadow {
+    > .shadow {
       background: ButtonText;
-    }
-
-    &:focus-visible {
-      outline-color: Highlight;
     }
   }
 }
-
-.#{$cls-prefix}-button-3d + .#{$cls-prefix}-button-3d {
-  margin-left: 6px;
+[data-motion='off'] .ccui-button-3d:not(:disabled):is(:hover, :active) .front {
+  transform: translateY(-3px);
 }

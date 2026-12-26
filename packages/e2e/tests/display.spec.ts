@@ -93,29 +93,29 @@ test('[BreadcrumbItem] marks the terminal item as the current page', async ({ pa
   await expect(page.getByText('Components', { exact: true })).toHaveAttribute('aria-current', 'page')
 })
 
-test('[Button] emits a click through the native button surface', async ({ page }) => {
+test('[CcButton] emits a click through the native button surface', async ({ page }) => {
   await page.getByRole('button', { name: 'Primary action' }).click()
   await expect(page.getByTestId('display-button-clicks')).toHaveText('1')
 })
 
-test('[Button] maps disabled state to native semantics', async ({ page }) => {
+test('[CcButton] maps disabled state to native semantics', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Unavailable action' })).toBeDisabled()
 })
 
-test('[ButtonGroup] wraps its two related buttons', async ({ page }) => {
+test('[CcButtonGroup] wraps its two related buttons', async ({ page }) => {
   await expect(page.locator('.ccui-button-group').getByRole('button')).toHaveCount(2)
 })
 
-test('[ButtonGroup] propagates the small size to grouped buttons', async ({ page }) => {
+test('[CcButtonGroup] propagates the small size to grouped buttons', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Primary action' })).toHaveClass(/small/)
 })
 
-test('[Button3d] emits click events from the front control', async ({ page }) => {
+test('[CcButton3d] emits click events from the front control', async ({ page }) => {
   await page.getByRole('button', { name: '3D action' }).click()
   await expect(page.getByTestId('display-button-clicks')).toHaveText('1')
 })
 
-test('[Button3d] applies the success visual state and button semantics', async ({ page }) => {
+test('[CcButton3d] applies the success visual state and button semantics', async ({ page }) => {
   const button = page.getByRole('button', { name: '3D action' })
   await expect(button).toHaveClass(/ccui-button-3d--success/)
   await expect(button).toBeEnabled()
@@ -204,13 +204,13 @@ test('[Col] inherits half of the Row gutter as padding', async ({ page }) => {
   await expect(page.locator('.ccui-col').first()).toHaveCSS('padding-left', '8px')
 })
 
-test('[Icon] exposes labelled noninteractive icons as images', async ({ page }) => {
+test('[CcIcon] exposes labelled noninteractive icons as images', async ({ page }) => {
   const icon = page.getByRole('img', { name: 'Settings icon' })
   await expect(icon).toHaveCSS('font-size', '24px')
   await expect(icon.locator('svg')).toBeVisible()
 })
 
-test('[Icon] supports keyboard activation when clickable', async ({ page }) => {
+test('[CcIcon] supports keyboard activation when clickable', async ({ page }) => {
   const icon = page.getByRole('button', { name: 'Clickable icon' })
   await icon.focus()
   await page.keyboard.press('Enter')

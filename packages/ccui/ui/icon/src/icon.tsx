@@ -1,3 +1,4 @@
+import { Loading } from '@vaebe/ccui-icons'
 import type { CSSProperties } from 'vue'
 import type { ConfigContext } from '../../config-provider/src/config-provider-types'
 import type { IconProps, IconSize } from './icon-types'
@@ -8,7 +9,7 @@ import { useNamespace } from '../../shared/hooks/use-namespace'
 import { resolveIcon } from './icon-registry'
 import { iconProps } from './icon-types'
 import './icon.scss'
-// 副作用 import：覆盖只用 `<c-icon>` 但没走 renderIconNode 的场景
+// 副作用 import：覆盖只用 `<cc-icon>` 但没走 renderIconNode 的场景
 // （use-icon.ts 也有相同 import，重复触发幂等无副作用）。
 import '@vaebe/ccui-icons/install'
 
@@ -22,6 +23,11 @@ const DEFAULT_CONFIG: ConfigContext = {
 }
 
 const SIZE_PRESETS: Record<string, number> = {
+  xs: 16,
+  sm: 18,
+  md: 20,
+  lg: 22,
+  xl: 24,
   small: 14,
   large: 20,
 }
@@ -50,7 +56,7 @@ function mapConfigSize(size: 'small' | 'middle' | 'large' | undefined): IconSize
 }
 
 export default defineComponent({
-  name: 'CIcon',
+  name: 'CcIcon',
   inheritAttrs: false,
   props: iconProps,
   emits: ['click'],
@@ -138,20 +144,7 @@ export default defineComponent({
 
       let content
       if (props.loading) {
-        content = h(
-          'svg',
-          { viewBox: '0 0 24 24', class: ns.e('loading-spinner'), 'aria-hidden': 'true' },
-          h('circle', {
-            cx: '12',
-            cy: '12',
-            r: '9',
-            fill: 'none',
-            stroke: 'currentColor',
-            'stroke-width': '2.5',
-            'stroke-linecap': 'round',
-            'stroke-dasharray': '40 18',
-          }),
-        )
+        content = slots.loadingIcon?.() ?? h(Loading)
       } else if (registryIcon.value) {
         content = h(registryIcon.value as never)
       } else if (iconifyName.value) {
@@ -170,8 +163,9 @@ export default defineComponent({
         'span',
         {
           ...restAttrs,
-          class: [attrClass, iconCls.value],
-          style: [attrStyle as CSSProperties, iconStyle.value],
+          class: [attrClass, iconCls.value, props.ui?.root],
+          'data-unstyled': props.unstyled || undefined,
+          style: [iconStyle.value, attrStyle as CSSProperties],
           role,
           tabindex,
           'aria-hidden': interactive ? undefined : accessibleLabel ? undefined : 'true',
@@ -182,7 +176,16 @@ export default defineComponent({
           onClick,
           onKeydown,
         },
-        content,
+        h(
+          'span',
+          {
+            'aria-hidden': accessibleLabel || props.loading ? 'true' : undefined,
+            class: props.loading
+              ? [ns.e('loading-spinner'), props.ui?.loadingIcon]
+              : [ns.e('content'), props.ui?.content],
+          },
+          content,
+        ),
       )
     }
   },
