@@ -10,7 +10,7 @@ import { CcInput } from '@ccui/input'
 import { CcModal } from '@ccui/modal'
 import { Panel, Splitter } from '@ccui/splitter'
 import { Table } from '@ccui/table'
-import { Tab, Tabs } from '@ccui/tabs'
+import { CcTab, CcTabs } from '@ccui/tabs'
 import { Upload } from '@ccui/upload'
 import DisplayFixtures from './fixtures/DisplayFixtures.vue'
 import InputFixtures from './fixtures/InputFixtures.vue'
@@ -276,11 +276,11 @@ function controlledUploadState(file?: UploadFile) {
 
       <section v-if="showFixture('core')" class="fixture" data-testid="tabs-fixture">
         <h2>Tabs</h2>
-        <Tabs v-model="activeTab">
-          <Tab name="one" label="One"><p data-testid="tab-one-panel">First panel</p></Tab>
-          <Tab name="two" label="Two" disabled><p>Disabled panel</p></Tab>
-          <Tab name="three" label="Three"><p data-testid="tab-three-panel">Third panel</p></Tab>
-        </Tabs>
+        <CcTabs v-model="activeTab">
+          <CcTab name="one" label="One"><p data-testid="tab-one-panel">First panel</p></CcTab>
+          <CcTab name="two" label="Two" disabled><p>Disabled panel</p></CcTab>
+          <CcTab name="three" label="Three"><p data-testid="tab-three-panel">Third panel</p></CcTab>
+        </CcTabs>
         <Button data-testid="activate-third-tab" native-type="button" @click="activeTab = 'three'"
           >Activate third</Button
         >

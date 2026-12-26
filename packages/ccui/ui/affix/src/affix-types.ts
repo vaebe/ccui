@@ -1,6 +1,8 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export const affixProps = {
+  ...uiProps<'inner'>(),
   offsetTop: {
     type: Number,
     default: undefined,

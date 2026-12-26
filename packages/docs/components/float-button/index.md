@@ -7,13 +7,17 @@
 :::demo
 
 ```vue
+<script setup lang="ts">
+import { HelpCircle } from '@vaebe/ccui-icons'
+</script>
+
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button aria-label="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
+    <cc-float-button aria-label="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <c-icon name="mdi:help-circle-outline" />
+        <cc-icon :component="HelpCircle" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -27,16 +31,16 @@
 ```vue
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button
+    <cc-float-button
       type="primary"
       :badge="5"
       aria-label="通知，5 条未读"
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:bell-outline" />
+        <cc-icon name="mdi:bell-outline" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -50,15 +54,15 @@
 ```vue
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button
+    <cc-float-button
       shape="square"
       aria-label="首页"
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:home-outline" />
+        <cc-icon name="mdi:home-outline" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -67,27 +71,30 @@
 
 ## 图标按钮
 
-通过 `#icon` slot 放入任意图标组件（推荐 `<c-icon>`）；`description` 同时存在时图标在上、文字在下。`icon` prop 仅适用于 iconfont 类名（无内置字体图标时为空，按需使用）。
+通过 `#icon` slot 放入任意图标组件（推荐 `<cc-icon>`）；`description` 同时存在时图标在上、文字在下。`icon` prop 仅适用于 iconfont 类名（无内置字体图标时为空，按需使用）。
 
 :::demo
 
 ```vue
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button description="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
+    <cc-float-button
+      description="帮助"
+      :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
+    >
       <template #icon>
-        <c-icon name="mdi:help-circle-outline" :size="20" />
+        <cc-icon name="mdi:help-circle-outline" :size="20" />
       </template>
-    </c-float-button>
-    <c-float-button
+    </cc-float-button>
+    <cc-float-button
       type="primary"
       description="客服"
       :style="{ insetBlockEnd: '80px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:message-text-outline" :size="20" />
+        <cc-icon name="mdi:message-text-outline" :size="20" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -103,16 +110,16 @@
 ```vue
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button
+    <cc-float-button
       href="https://github.com/vaebe/ccui"
       target="_blank"
       aria-label="打开 CCUI GitHub 文档"
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:file-document-outline" />
+        <cc-icon name="mdi:file-document-outline" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -128,15 +135,15 @@
 ```vue
 <template>
   <div style="position: relative; height: 200px; background: var(--ccui-area)">
-    <c-float-button
+    <cc-float-button
       type="primary"
       tooltip="点击查看帮助文档"
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:help-circle-outline" />
+        <cc-icon name="mdi:help-circle-outline" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -152,26 +159,26 @@
 ```vue
 <template>
   <div style="position: relative; height: 280px; background: var(--ccui-area)">
-    <c-float-button tooltip="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
+    <cc-float-button tooltip="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <c-icon name="mdi:help-circle-outline" />
+        <cc-icon name="mdi:help-circle-outline" />
       </template>
-    </c-float-button>
-    <c-float-button tooltip="反馈" :style="{ insetBlockEnd: '80px', insetInlineEnd: '16px', position: 'absolute' }">
+    </cc-float-button>
+    <cc-float-button tooltip="反馈" :style="{ insetBlockEnd: '80px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
-        <c-icon name="mdi:email-outline" />
+        <cc-icon name="mdi:email-outline" />
       </template>
-    </c-float-button>
-    <c-float-button
+    </cc-float-button>
+    <cc-float-button
       type="primary"
       :badge="3"
       tooltip="新建工单"
       :style="{ insetBlockEnd: '144px', insetInlineEnd: '16px', position: 'absolute' }"
     >
       <template #icon>
-        <c-icon name="mdi:plus" />
+        <cc-icon name="mdi:plus" />
       </template>
-    </c-float-button>
+    </cc-float-button>
   </div>
 </template>
 ```
@@ -186,7 +193,7 @@
 
 ```vue
 <template>
-  <c-back-top />
+  <cc-back-top />
 </template>
 ```
 
@@ -201,7 +208,7 @@
 
 ```vue
 <template>
-  <c-back-top :visibility-height="100" :duration="800" />
+  <cc-back-top :visibility-height="100" :duration="800" />
   <div style="color: var(--ccui-color-text-tertiary); font-size: 12px">滚动超过 100px 即出现按钮，动画时长 800ms。</div>
 </template>
 ```
@@ -222,7 +229,7 @@
 
 ```vue
 <template>
-  <c-back-top type="primary" shape="square" />
+  <cc-back-top type="primary" shape="square" />
 </template>
 ```
 
@@ -232,35 +239,42 @@
 
 ### FloatButton Props
 
-| 参数        | 类型                     | 默认值      | 说明                                                   |
-| ----------- | ------------------------ | ----------- | ------------------------------------------------------ |
-| shape       | `'circle' \| 'square'`   | `'circle'`  | 形状                                                   |
-| type        | `'default' \| 'primary'` | `'default'` | 类型                                                   |
-| description | string                   | —           | 内部文字（与 icon 同时存在时在下方）                   |
-| icon        | string                   | —           | iconfont CSS 类名；推荐改用 `#icon` slot 放 `<c-icon>` |
-| badge       | `number \| string`       | —           | 右上角徽标数                                           |
-| href        | string                   | —           | 链接地址                                               |
-| target      | string                   | —           | 链接 target（`_blank` 等）                             |
-| tooltip     | string                   | —           | 悬浮提示文字                                           |
+| 参数        | 类型                     | 默认值      | 说明                                                    |
+| ----------- | ------------------------ | ----------- | ------------------------------------------------------- |
+| shape       | `'circle' \| 'square'`   | `'circle'`  | 形状                                                    |
+| type        | `'default' \| 'primary'` | `'default'` | 类型                                                    |
+| description | string                   | —           | 内部文字（与 icon 同时存在时在下方）                    |
+| icon        | string                   | —           | iconfont CSS 类名；推荐改用 `#icon` slot 放 `<cc-icon>` |
+| badge       | `number \| string`       | —           | 右上角徽标数                                            |
+| href        | string                   | —           | 链接地址                                                |
+| target      | string                   | —           | 链接 target（`_blank` 等）                              |
+| tooltip     | string                   | —           | 悬浮提示文字                                            |
 
 ### FloatButton Slots
 
-| 名称        | 说明                                            |
-| ----------- | ----------------------------------------------- |
-| icon        | 自定义图标（覆盖 `icon` prop，推荐 `<c-icon>`） |
-| description | 自定义文字内容（覆盖 `description` prop）       |
+| 名称        | 说明                                             |
+| ----------- | ------------------------------------------------ |
+| icon        | 自定义图标（覆盖 `icon` prop，推荐 `<cc-icon>`） |
+| description | 自定义文字内容（覆盖 `description` prop）        |
 
 ### BackTop Props
 
-| 参数             | 类型                                                               | 默认值      | 说明                                                   |
-| ---------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------ |
-| visibilityHeight | number                                                             | `400`       | 滚动条到达多少 px 时显示按钮                           |
-| duration         | number                                                             | `450`       | 滚回顶部的动画时长（ms）                               |
-| target           | `string \| HTMLElement \| Window \| (() => HTMLElement \| Window)` | `window`    | 监听滚动的目标容器                                     |
-| shape            | `'circle' \| 'square'`                                             | `'circle'`  | 形状                                                   |
-| type             | `'default' \| 'primary'`                                           | `'default'` | 类型                                                   |
-| icon             | string                                                             | —           | iconfont CSS 类名；推荐改用 `#icon` slot 放 `<c-icon>` |
+| 参数             | 类型                                                               | 默认值      | 说明                                                    |
+| ---------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------- |
+| visibilityHeight | number                                                             | `400`       | 滚动条到达多少 px 时显示按钮                            |
+| duration         | number                                                             | `450`       | 滚回顶部的动画时长（ms）                                |
+| target           | `string \| HTMLElement \| Window \| (() => HTMLElement \| Window)` | `window`    | 监听滚动的目标容器                                      |
+| shape            | `'circle' \| 'square'`                                             | `'circle'`  | 形状                                                    |
+| type             | `'default' \| 'primary'`                                           | `'default'` | 类型                                                    |
+| icon             | string                                                             | —           | iconfont CSS 类名；推荐改用 `#icon` slot 放 `<cc-icon>` |
 
 ### Events
 
 FloatButton 与 BackTop 都会在可用状态下发送 `click(event: MouseEvent)`；BackTop 随后滚动当前 target。
+
+## 样式定制
+
+根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+
+- `CcFloatButton` 支持 `ui.body`、`ui.content`、`ui.icon`、`ui.description`、`ui.badge`。
+- `CcBackTop` 支持 `ui.body`、`ui.content`、`ui.icon`。

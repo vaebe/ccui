@@ -1,12 +1,23 @@
 @use '../../style-var/index.scss' as *;
 
+@use '../../shared/styles/control';
+
 .#{$cls-prefix}-anchor {
   position: relative;
+  &__link-title {
+    @include control.focus-ring;
+  }
+  &[data-unstyled] &__ink {
+    display: none;
+  }
+}
+
+.#{$cls-prefix}-anchor:where(:not([data-unstyled])) {
   padding-inline-start: 2px;
   font-size: $ccui-font-size;
   color: $ccui-color-text;
 
-  &__ink {
+  .#{$cls-prefix}-anchor__ink {
     position: absolute;
     top: 0;
     inset-inline-start: 0;
@@ -15,7 +26,7 @@
     background-color: $ccui-color-border;
   }
 
-  &__ink-ball {
+  .#{$cls-prefix}-anchor__ink-ball {
     position: absolute;
     inset-inline-start: 0;
     width: 2px;
@@ -28,11 +39,11 @@
       opacity $ccui-motion-duration-mid;
   }
 
-  &__link {
+  .#{$cls-prefix}-anchor__link {
     padding: 4px 0;
   }
 
-  &__link-title {
+  .#{$cls-prefix}-anchor__link-title {
     display: block;
     padding: 4px 0 4px 16px;
     color: $ccui-color-text;
@@ -53,7 +64,7 @@
     }
   }
 
-  &__children {
+  .#{$cls-prefix}-anchor__children {
     .#{$cls-prefix}-anchor__link-title {
       color: $ccui-color-text-secondary;
 

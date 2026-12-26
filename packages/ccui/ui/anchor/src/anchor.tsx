@@ -66,7 +66,7 @@ function getElementOffsetTop(el: HTMLElement, container: HTMLElement | Window): 
 }
 
 export default defineComponent({
-  name: 'CAnchor',
+  name: 'CcAnchor',
   props: anchorProps,
   emits: ['change', 'click'],
   setup(props: AnchorProps, { emit, slots }) {
@@ -287,9 +287,10 @@ export default defineComponent({
       clearProgrammaticTarget()
       programmaticTarget = { element: target, container: cont, offset }
       setActiveLink(link.href)
+      const behavior = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
       if (isWindow(cont)) {
         const top = target.getBoundingClientRect().top + window.scrollY - offset
-        window.scrollTo({ top, behavior: 'smooth' })
+        window.scrollTo({ top, behavior })
       } else if (typeof cont.scrollTo === 'function' && typeof cont.getBoundingClientRect === 'function') {
         // clientTop 是容器边框，不属于可滚动内容；不扣除会让目标停在边框宽度之后。
         const top =
@@ -298,7 +299,7 @@ export default defineComponent({
           cont.clientTop +
           cont.scrollTop -
           offset
-        cont.scrollTo({ top, behavior: 'smooth' })
+        cont.scrollTo({ top, behavior })
       } else {
         clearProgrammaticTarget()
       }
@@ -323,7 +324,7 @@ export default defineComponent({
         <div class={ns.e('link')} key={instanceId}>
           <a
             ref={getLinkRef(instanceId)}
-            class={[ns.e('link-title'), active && ns.em('link-title', 'active')]}
+            class={[ns.e('link-title'), props.ui?.link, active && ns.em('link-title', 'active')]}
             href={link.href}
             aria-current={active ? 'location' : undefined}
             style={{ paddingInlineStart: `${16 + level * 16}px` }}
@@ -348,10 +349,11 @@ export default defineComponent({
       return (
         <nav
           ref={wrapperRef}
-          class={[ns.b(), props.affix && ns.m('affix')]}
+          class={[ns.b(), props.affix && ns.m('affix'), props.ui?.root]}
+          data-unstyled={props.unstyled || undefined}
           style={props.affix ? { position: 'sticky', top: `${props.offsetTop}px`, alignSelf: 'flex-start' } : undefined}
         >
-          <div class={ns.e('ink')} aria-hidden="true">
+          <div class={[ns.e('ink'), props.ui?.ink]} aria-hidden="true">
             <span ref={inkRef} class={ns.e('ink-ball')} />
           </div>
           {props.items.length

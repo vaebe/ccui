@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import type { TreeNodeData } from '@ccui/tree/src/tree-types'
 import { ref } from 'vue'
-import { Affix } from '@ccui/affix'
-import { Anchor } from '@ccui/anchor'
+import { CcAffix } from '@ccui/affix'
+import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
 import { Calendar } from '@ccui/calendar'
 import { Carousel } from '@ccui/carousel'
 import { Collapse, CollapseItem } from '@ccui/collapse'
-import { BackTop, FloatButton } from '@ccui/float-button'
+import { CcBackTop, CcFloatButton } from '@ccui/float-button'
 import { Image } from '@ccui/image'
 import { ImagePreview } from '@ccui/image-preview'
 import { Masonry } from '@ccui/masonry'
-import { Menu } from '@ccui/menu'
+import { CcMenu } from '@ccui/menu'
 import { Pagination } from '@ccui/pagination'
 import { Table } from '@ccui/table'
 import { TableColumn } from '@ccui/table-column'
@@ -125,16 +125,16 @@ function updateAdvancedTreeExternally() {
       <h2>Affix</h2>
       <div id="e2e-affix-scroll" class="local-scroll">
         <div class="spacer">Scroll to pin the marker</div>
-        <Affix target="#e2e-affix-scroll" :offset-top="0">
+        <CcAffix target="#e2e-affix-scroll" :offset-top="0">
           <div data-testid="affix-marker">Affix marker</div>
-        </Affix>
+        </CcAffix>
         <div class="spacer" />
       </div>
     </section>
 
     <section class="fixture" data-testid="anchor-fixture">
       <h2>Anchor</h2>
-      <Anchor :items="anchorItems" scroll-container="#e2e-anchor-scroll" :affix="false" />
+      <CcAnchor :items="anchorItems" scroll-container="#e2e-anchor-scroll" :affix="false" />
       <div id="e2e-anchor-scroll" class="local-scroll anchor-scroll">
         <article id="e2e-anchor-a">Anchor target A</article>
         <article id="e2e-anchor-b">Anchor target B</article>
@@ -188,14 +188,14 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="float-button-fixture">
       <h2>FloatButton and BackTop</h2>
-      <FloatButton description="Fixture action" :badge="2" @click="floatButtonClicks++" />
+      <CcFloatButton description="Fixture action" :badge="2" @click="floatButtonClicks++" />
       <output data-testid="float-button-clicks">{{ floatButtonClicks }}</output>
       <div id="e2e-backtop-scroll" class="local-scroll">
         <div class="backtop-content">Scroll down for BackTop</div>
       </div>
-      <BackTop target="#e2e-backtop-scroll" :visibility-height="80" :duration="0">
+      <CcBackTop target="#e2e-backtop-scroll" :visibility-height="80" :duration="0">
         <span aria-hidden="true">↑</span>
-      </BackTop>
+      </CcBackTop>
     </section>
 
     <section class="fixture" data-testid="image-fixture">
@@ -214,7 +214,7 @@ function updateAdvancedTreeExternally() {
 
     <section class="fixture" data-testid="menu-fixture">
       <h2>Menu</h2>
-      <Menu v-model:selected-keys="menuSelectedKeys" v-model:open-keys="menuOpenKeys" :items="menuItems" />
+      <CcMenu v-model:selected-keys="menuSelectedKeys" v-model:open-keys="menuOpenKeys" :items="menuItems" />
       <output data-testid="menu-selection">{{ menuSelectedKeys.join(',') }}</output>
     </section>
 

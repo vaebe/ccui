@@ -5,7 +5,7 @@ import { Avatar } from '@ccui/avatar'
 import { Badge } from '@ccui/badge'
 import { BadgeRibbon } from '@ccui/badge-ribbon'
 import { BorderBeam } from '@ccui/border-beam'
-import { Breadcrumb, BreadcrumbItem } from '@ccui/breadcrumb'
+import { CcBreadcrumb, CcBreadcrumbItem } from '@ccui/breadcrumb'
 import { CcButton, CcButtonGroup } from '@ccui/button'
 import { CcButton3d } from '@ccui/button-3d'
 import { Card } from '@ccui/card'
@@ -24,7 +24,7 @@ import { SkeletonNode } from '@ccui/skeleton-node'
 import { Space } from '@ccui/space'
 import { SpaceCompact } from '@ccui/space-compact'
 import { Spin } from '@ccui/spin'
-import { Steps } from '@ccui/steps'
+import { CcSteps } from '@ccui/steps'
 import { Tag } from '@ccui/tag'
 import { Timeline, TimelineItem } from '@ccui/timeline'
 import { Link, Paragraph, Text, Title, Typography } from '@ccui/typography'
@@ -83,11 +83,11 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-navigation">
-      <Breadcrumb>
-        <BreadcrumbItem href="/home">Home</BreadcrumbItem>
-        <BreadcrumbItem>Components</BreadcrumbItem>
-      </Breadcrumb>
-      <Steps
+      <CcBreadcrumb>
+        <CcBreadcrumbItem href="/home">Home</CcBreadcrumbItem>
+        <CcBreadcrumbItem>Components</CcBreadcrumbItem>
+      </CcBreadcrumb>
+      <CcSteps
         v-model:current="currentStep"
         type="navigation"
         :items="[

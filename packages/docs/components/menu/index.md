@@ -5,7 +5,7 @@
 ## 配置式 API
 
 ::: tip 为什么不暴露子组件命名空间
-ccui 的 `<c-menu>` 走**配置式 API**：所有菜单项、子菜单、分组、分割线都通过 `items: MenuItem[]` prop 用 `type` 字段表达，**不暴露 `Menu.SubMenu` / `Menu.ItemGroup` / `Menu.Divider` 子组件命名空间**（与 ccui「平铺独立顶层组件，不挂静态属性」原则一致）。
+ccui 的 `<cc-menu>` 走**配置式 API**：所有菜单项、子菜单、分组、分割线都通过 `items: MenuItem[]` prop 用 `type` 字段表达，**不暴露 `Menu.SubMenu` / `Menu.ItemGroup` / `Menu.Divider` 子组件命名空间**（与 ccui「平铺独立顶层组件，不挂静态属性」原则一致）。
 
 Menu 数据结构高度规整（树形 + 类型枚举），配置式 API 在动态菜单（如基于后端权限）场景比模板式更简洁；模板式如 `<c-sub-menu>` 等子组件如有强需求，留作后续演进项。
 :::
@@ -40,7 +40,7 @@ const items = [
 </script>
 
 <template>
-  <c-menu v-model:selected-keys="selectedKeys" mode="horizontal" :items="items" />
+  <cc-menu v-model:selected-keys="selectedKeys" mode="horizontal" :items="items" />
 </template>
 ```
 
@@ -80,7 +80,7 @@ const items = [
 </script>
 
 <template>
-  <c-menu
+  <cc-menu
     v-model:selected-keys="selectedKeys"
     v-model:open-keys="openKeys"
     mode="inline"
@@ -100,7 +100,7 @@ const items = [
 
 ```vue
 <template>
-  <c-menu
+  <cc-menu
     mode="inline"
     style="width: 256px"
     :default-selected-keys="['dashboard']"
@@ -139,7 +139,7 @@ const items = [
 </script>
 
 <template>
-  <c-menu v-model:selected-keys="selectedKeys" multiple :items="items" />
+  <cc-menu v-model:selected-keys="selectedKeys" multiple :items="items" />
 </template>
 ```
 
@@ -151,7 +151,7 @@ const items = [
 
 ```vue
 <template>
-  <c-menu
+  <cc-menu
     style="width: 256px"
     :items="[
       {
@@ -198,7 +198,7 @@ const items = [
 
 <template>
   <button type="button" @click="collapsed = !collapsed">切换</button>
-  <c-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
+  <cc-menu theme="dark" mode="inline" :inline-collapsed="collapsed" :default-open-keys="['system']" :items="items" />
 </template>
 ```
 
@@ -269,3 +269,9 @@ Vue 会把模板中的 `@open-change` 与 JSX/渲染函数中的 `onOpenChange` 
 
 - Menu 不绑定特定 Router，也没有 `href` / `to` prop；导航请在 `click` 事件中调用项目 Router。`label` 用于展示内容，不建议嵌套可交互链接；禁用项会阻止 label 内原生链接或 RouterLink 的导航与冒泡。
 - `triggerSubMenuAction="hover"` 没有延迟配置：非 inline 模式在指针进入/离开时立即展开或收起，inline 模式进入后保持展开。需要延时策略时由业务层控制 `openKeys`。
+
+## 样式定制
+
+根节点支持 `class` 和 `ui.root`。设置 `unstyled` 可关闭默认外观，保留交互。
+
+- `CcMenu` 支持 `ui.item`、`ui.label`、`ui.icon`。

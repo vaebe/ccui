@@ -319,6 +319,7 @@ test('[Tabs] ArrowRight skips a disabled tab and updates the panel', async ({ pa
   const tabs = fixture.getByRole('tab')
   await tabs.nth(0).focus()
   await page.keyboard.press('ArrowRight')
+  await expect(tabs.nth(2)).toBeFocused()
   await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true')
   await expect(fixture.getByTestId('tab-three-panel')).toBeVisible()
 })

@@ -1,6 +1,21 @@
 @use '../../../../style-var/index.scss' as *;
 
-.#{$cls-prefix}-tabs {
+@use '../../../../shared/styles/control';
+
+.#{$cls-prefix}-tabs > [role='tablist'] {
+  display: flex;
+  &[aria-orientation='vertical'] {
+    flex-direction: column;
+  }
+  > [role='tab'] {
+    @include control.focus-ring;
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+}
+
+.#{$cls-prefix}-tabs:where(:not([data-unstyled])) {
   @mixin nav-base-line {
     position: relative;
     display: flex;
@@ -24,13 +39,17 @@
       color $ccui-motion-duration-mid,
       border-color $ccui-motion-duration-mid;
 
-    &:hover {
+    &[aria-disabled='true'] {
+      color: $ccui-color-text-disabled;
+      cursor: not-allowed;
+    }
+    &:hover:not([aria-disabled='true']) {
       color: $ccui-color-primary-hover;
     }
   }
 
   // ============== 默认 line 风格 ==============
-  .#{$cls-prefix}-tabs-nav {
+  > .#{$cls-prefix}-tabs-nav {
     &--top,
     &--bottom {
       @include nav-base-line;
@@ -127,7 +146,7 @@
   }
 
   // ============== card 风格 ==============
-  .#{$cls-prefix}-tabs-nav-card {
+  > .#{$cls-prefix}-tabs-nav-card {
     &--top,
     &--bottom {
       position: relative;
@@ -211,7 +230,7 @@
   }
 
   // ============== border-card 风格 ==============
-  .#{$cls-prefix}-tabs-nav-border-card {
+  > .#{$cls-prefix}-tabs-nav-border-card {
     &--top,
     &--bottom {
       position: relative;
