@@ -9,6 +9,16 @@
     padding: var(--ccui-space-12);
     background: var(--ccui-input);
   }
+  form:has(textarea:focus) {
+    outline: 2px solid var(--ccui-focus);
+    outline-offset: 2px;
+  }
+  textarea:focus {
+    outline: none;
+  }
+  textarea::placeholder {
+    color: var(--ccui-text-placeholder);
+  }
   textarea {
     display: block;
     box-sizing: border-box;

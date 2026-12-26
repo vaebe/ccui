@@ -2,7 +2,11 @@
   const local = document.querySelector('#local-theme')
   const layers = document.querySelectorAll('.local-layer')
   const syncTheme = () => {
-    for (const select of local.querySelectorAll('select')) {
+    const selects = [...local.querySelectorAll('select')]
+    document.querySelector('#current-theme').textContent = selects
+      .map((select) => select.selectedOptions[0].text)
+      .join(' · ')
+    for (const select of selects) {
       for (const target of [local, ...layers]) {
         target.dataset[select.name] = select.value
       }
