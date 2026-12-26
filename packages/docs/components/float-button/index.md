@@ -8,7 +8,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button aria-label="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
         <cc-icon name="HelpCircle" />
@@ -26,7 +26,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button
       type="primary"
       :badge="5"
@@ -49,7 +49,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button
       shape="square"
       aria-label="首页"
@@ -73,7 +73,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button
       description="帮助"
       :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }"
@@ -105,7 +105,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button
       href="https://github.com/vaebe/ccui"
       target="_blank"
@@ -130,7 +130,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 200px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 200px; background: var(--ccui-area)">
     <cc-float-button
       type="primary"
       tooltip="点击查看帮助文档"
@@ -154,7 +154,7 @@
 
 ```vue
 <template>
-  <div style="position: relative; height: 280px; background: var(--ccui-area)">
+  <div style="position: relative; isolation: isolate; height: 280px; background: var(--ccui-area)">
     <cc-float-button tooltip="帮助" :style="{ insetBlockEnd: '16px', insetInlineEnd: '16px', position: 'absolute' }">
       <template #icon>
         <cc-icon name="HelpCircle" />
