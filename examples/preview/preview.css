@@ -1,0 +1,128 @@
+html {
+  color: var(--ccui-text);
+  background: var(--ccui-bg);
+  font:
+    var(--ccui-font)/1.5 system-ui,
+    sans-serif;
+}
+body {
+  max-width: 960px;
+  margin: auto;
+  padding: var(--ccui-space-24);
+}
+h1 {
+  font-size: 24px;
+  margin: 0 auto 0 0;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 var(--ccui-space-16);
+}
+.ccui-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ccui-space-16);
+}
+main > :not(:empty) {
+  margin-top: var(--ccui-space-24);
+}
+#settings {
+  background: var(--ccui-surface);
+  padding: var(--ccui-space-20);
+  border-radius: var(--ccui-radius-dialog);
+}
+label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ccui-space-8);
+}
+input[type='text'],
+select,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--ccui-height);
+  padding: 0 var(--ccui-space-12);
+  background: var(--ccui-input);
+  color: var(--ccui-text);
+  border: 1px solid var(--ccui-border);
+  border-radius: var(--ccui-radius-control);
+  font: inherit;
+}
+input::placeholder {
+  color: var(--ccui-text-placeholder);
+}
+input[type='checkbox'] {
+  accent-color: var(--ccui-primary);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+:focus-visible {
+  outline: 2px solid var(--ccui-focus);
+  outline-offset: 2px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  background: var(--ccui-hover);
+}
+button:active {
+  background: var(--ccui-pressed);
+}
+.ccui-primary {
+  color: var(--ccui-on-primary);
+  background: var(--ccui-primary);
+  border-color: transparent;
+}
+.ccui-primary:hover {
+  background: color-mix(in srgb, var(--ccui-primary), var(--ccui-on-primary) 10%);
+}
+#settings .ccui-row + .ccui-row {
+  margin-top: var(--ccui-space-16);
+}
+#settings [role='status'] {
+  color: var(--ccui-success);
+  overflow-wrap: anywhere;
+}
+.ccui-overlay {
+  background: var(--ccui-overlay);
+  color: var(--ccui-text);
+  padding: var(--ccui-space-8);
+  border-radius: var(--ccui-radius-overlay);
+  border: 1px solid var(--ccui-border-subtle);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 12%);
+}
+@supports (backdrop-filter: blur(10px)) {
+  .ccui-overlay[popover] {
+    background: color-mix(in srgb, var(--ccui-overlay) 94%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+#presets button {
+  display: block;
+  border: none;
+  width: 100%;
+  border-radius: var(--ccui-radius-small);
+}
+@supports (position-area: bottom) {
+  #presets {
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline;
+    margin: var(--ccui-space-8) 0;
+  }
+}
+dialog.ccui-overlay {
+  border-radius: var(--ccui-radius-dialog);
+  padding: var(--ccui-space-24);
+  width: min(360px, 72vw);
+  overflow-wrap: anywhere;
+}
+dialog.ccui-overlay::backdrop {
+  background: rgb(0 0 0 / 28%);
+}
