@@ -1,3 +1,4 @@
+import { uiProps } from '../../shared/ui'
 import type { ExtractPropTypes, PropType, VNode } from 'vue'
 
 export type TransferDirection = 'left' | 'right'
@@ -20,6 +21,7 @@ export interface TransferLocale {
 export type TransferRender = (item: TransferItem) => unknown
 
 export const transferProps = {
+  ...uiProps<'column' | 'header' | 'search' | 'list' | 'item' | 'operation'>(),
   dataSource: {
     type: Array as PropType<TransferItem[]>,
     default: () => [],

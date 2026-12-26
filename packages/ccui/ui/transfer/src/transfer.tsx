@@ -1,3 +1,5 @@
+import { ChevronLeft } from '@vaebe/ccui-icons/icons/chevron-left'
+import { ChevronRight } from '@vaebe/ccui-icons/icons/chevron-right'
 import type { VNode } from 'vue'
 import type { FormItemInjectedContext } from '../../form/src/form-types'
 import type { TransferDirection, TransferItem, TransferProps } from './transfer-types'
@@ -34,7 +36,7 @@ function partition(data: TransferItem[], targetKeys: string[]): PartitionResult 
 }
 
 export default defineComponent({
-  name: 'CTransfer',
+  name: 'CcTransfer',
   props: transferProps,
   emits: ['update:targetKeys', 'update:selectedKeys', 'change', 'select-change', 'search'],
   setup(props: TransferProps, { emit, slots }) {
@@ -213,12 +215,12 @@ export default defineComponent({
       const unit = total === 1 ? locale.value.itemUnit : locale.value.itemsUnit
       const countText = selectedCount > 0 ? `${selectedCount}/${total} ${unit}` : `${total} ${unit}`
       return (
-        <div class={ns.e('header')}>
+        <div class={[ns.e('header'), props.ui?.header]}>
           <input
             type="checkbox"
             class={ns.e('header-checkbox')}
             checked={checked}
-            disabled={props.disabled || total === 0}
+            disabled={props.disabled || !list.some((item) => !item.disabled)}
             aria-checked={indeterminate ? 'mixed' : checked ? 'true' : 'false'}
             ref={(el: any) => {
               if (el) (el as HTMLInputElement).indeterminate = indeterminate
@@ -245,7 +247,7 @@ export default defineComponent({
       if (!props.showSearch) return null
       const value = direction === 'left' ? leftSearch.value : rightSearch.value
       return (
-        <div class={ns.e('search')}>
+        <div class={[ns.e('search'), props.ui?.search]}>
           <input
             class={ns.e('search-input')}
             type="text"
@@ -275,10 +277,10 @@ export default defineComponent({
             type="button"
             class={ns.e('page-btn')}
             aria-label="上一页"
-            disabled={current <= 1}
+            disabled={props.disabled || current <= 1}
             onClick={() => setPage(current - 1)}
           >
-            {renderIconNode('mdi:chevron-left')}
+            {h(ChevronLeft)}
           </button>
           <span class={ns.e('page-info')}>
             {current} / {pages}
@@ -287,10 +289,10 @@ export default defineComponent({
             type="button"
             class={ns.e('page-btn')}
             aria-label="下一页"
-            disabled={current >= pages}
+            disabled={props.disabled || current >= pages}
             onClick={() => setPage(current + 1)}
           >
-            {renderIconNode('mdi:chevron-right')}
+            {h(ChevronRight)}
           </button>
         </div>
       )
@@ -301,27 +303,32 @@ export default defineComponent({
       const items = direction === 'left' ? pagedLeft.value : pagedRight.value
       const isDraggableColumn = direction === 'right' && props.draggable
       return (
-        <div class={ns.e('column')}>
+        <div class={[ns.e('column'), props.ui?.column]}>
           {renderListHeader(direction, allItems)}
           {renderSearchBox(direction)}
           {allItems.length === 0 ? (
             <div class={ns.e('empty')}>{locale.value.notFoundContent}</div>
           ) : (
-            <ul class={ns.e('list')} role="listbox" aria-multiselectable="true">
+            <ul class={[ns.e('list'), props.ui?.list]} role="listbox" aria-multiselectable="true">
               {items.map((item) => {
                 const checked = selectedSet.value.has(item.key)
                 const isDisabled = !!item.disabled || props.disabled
                 return (
                   <li
                     key={item.key}
-                    class={[ns.e('item'), checked ? ns.is('checked') : '', isDisabled ? ns.is('disabled') : '']}
+                    class={[
+                      ns.e('item'),
+                      props.ui?.item,
+                      checked ? ns.is('checked') : '',
+                      isDisabled ? ns.is('disabled') : '',
+                    ]}
                     role="option"
                     aria-selected={checked}
                     aria-disabled={isDisabled}
                     draggable={isDraggableColumn && !isDisabled}
                     onClick={() => toggleItem(item.key, isDisabled)}
-                    onDragstart={() => isDraggableColumn && onDragStart(item.key)}
-                    onDragover={(e: DragEvent) => isDraggableColumn && onDragOver(item.key, e)}
+                    onDragstart={() => isDraggableColumn && !isDisabled && onDragStart(item.key)}
+                    onDragover={(e: DragEvent) => isDraggableColumn && !isDisabled && onDragOver(item.key, e)}
                     onDragend={() => isDraggableColumn && onDragEnd()}
                   >
                     <input
@@ -348,28 +355,31 @@ export default defineComponent({
         <div class={ns.e('operations')}>
           <button
             type="button"
-            class={[ns.e('operation'), ns.em('operation', 'right')]}
+            class={[ns.e('operation'), props.ui?.operation, ns.em('operation', 'right')]}
             aria-label={props.operations[0] || '移到右侧'}
             disabled={props.disabled || leftSelected.value.length === 0}
             onClick={() => move('right')}
           >
-            {props.operations[0] ? props.operations[0] : renderIconNode('mdi:chevron-right')}
+            {props.operations[0] ? props.operations[0] : h(ChevronRight)}
           </button>
           <button
             type="button"
-            class={[ns.e('operation'), ns.em('operation', 'left')]}
+            class={[ns.e('operation'), props.ui?.operation, ns.em('operation', 'left')]}
             aria-label={props.operations[1] || '移到左侧'}
             disabled={props.disabled || rightSelected.value.length === 0}
             onClick={() => move('left')}
           >
-            {props.operations[1] ? props.operations[1] : renderIconNode('mdi:chevron-left')}
+            {props.operations[1] ? props.operations[1] : h(ChevronLeft)}
           </button>
         </div>
       )
     }
 
     return () => (
-      <div class={[ns.b(), props.disabled ? ns.is('disabled') : '']}>
+      <div
+        data-unstyled={props.unstyled || undefined}
+        class={[ns.b(), props.ui?.root, props.disabled ? ns.is('disabled') : '']}
+      >
         {renderList('left')}
         {renderOperations()}
         {renderList('right')}

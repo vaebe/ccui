@@ -1,4 +1,5 @@
 import type { ExtractPropTypes, PropType } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 /**
  * Tag 视觉变体。
@@ -29,6 +30,7 @@ export type TagColor =
   | 'purple'
 
 export const tagProps = {
+  ...uiProps<'icon' | 'content' | 'close'>(),
   color: {
     type: String,
     default: 'default',

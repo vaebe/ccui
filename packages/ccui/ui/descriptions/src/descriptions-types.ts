@@ -1,4 +1,5 @@
 import type { ExtractPropTypes, PropType } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 export type DescriptionsSize = 'small' | 'middle' | 'default'
 export type DescriptionsLayout = 'horizontal' | 'vertical'
@@ -12,6 +13,7 @@ export interface DescriptionsItem {
 }
 
 export const descriptionsProps = {
+  ...uiProps<'header' | 'title' | 'extra' | 'view' | 'row' | 'cell' | 'label' | 'content'>(),
   title: {
     type: String,
     default: '',
@@ -49,6 +51,7 @@ export const descriptionsProps = {
 export type DescriptionsProps = ExtractPropTypes<typeof descriptionsProps>
 
 export const descriptionsItemProps = {
+  ...uiProps<'label' | 'content'>(),
   label: {
     type: String,
     default: '',

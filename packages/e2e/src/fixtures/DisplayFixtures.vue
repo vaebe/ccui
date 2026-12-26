@@ -2,15 +2,16 @@
 import { ref } from 'vue'
 import { CcAlert } from '@ccui/alert'
 import { CcAvatar } from '@ccui/avatar'
-import { Badge } from '@ccui/badge'
-import { BadgeRibbon } from '@ccui/badge-ribbon'
+import { CcBadge } from '@ccui/badge'
+import { CcBadgeRibbon } from '@ccui/badge-ribbon'
 import { CcBorderBeam } from '@ccui/border-beam'
 import { CcBreadcrumb, CcBreadcrumbItem } from '@ccui/breadcrumb'
 import { CcButton, CcButtonGroup } from '@ccui/button'
 import { CcButton3d } from '@ccui/button-3d'
-import { Card } from '@ccui/card'
-import { CardMeta } from '@ccui/card-meta'
-import { Descriptions, DescriptionsItem } from '@ccui/descriptions'
+import { CcCard } from '@ccui/card'
+import { CcCardMeta } from '@ccui/card-meta'
+import { CcConfigProvider } from '@ccui/config-provider'
+import { CcDescriptions, CcDescriptionsItem } from '@ccui/descriptions'
 import { CcDivider } from '@ccui/divider'
 import { CcEmpty } from '@ccui/empty'
 import { CcFlex } from '@ccui/flex'
@@ -26,11 +27,12 @@ import { CcSpace } from '@ccui/space'
 import { CcSpaceCompact } from '@ccui/space-compact'
 import { CcSpin } from '@ccui/spin'
 import { CcSteps } from '@ccui/steps'
-import { Tag } from '@ccui/tag'
-import { Timeline, TimelineItem } from '@ccui/timeline'
+import { CcTag } from '@ccui/tag'
+import { CcTimeline, CcTimelineItem } from '@ccui/timeline'
 import { CcLink, CcParagraph, CcText, CcTitle, CcTypography } from '@ccui/typography'
 import { CcWatermark } from '@ccui/watermark'
 
+const plainCard = ref(false)
 const buttonClicks = ref(0)
 const alertCloses = ref(0)
 const currentStep = ref(1)
@@ -63,8 +65,8 @@ function widenBorderBeamHost(): void {
 
     <section data-testid="display-identity">
       <cc-avatar name="Ada Lovelace" :width="48" :height="48" />
-      <Badge :count="120"><span>Inbox</span></Badge>
-      <BadgeRibbon text="Featured" placement="end"><div>Ribbon content</div></BadgeRibbon>
+      <cc-badge :count="120"><span>Inbox</span></cc-badge>
+      <cc-badge-ribbon text="Featured" placement="end"><div>Ribbon content</div></cc-badge-ribbon>
       <cc-border-beam color="#1677ff"><div>Beam content</div></cc-border-beam>
       <cc-border-beam as-child :count="3" border-width="2px">
         <div
@@ -80,7 +82,7 @@ function widenBorderBeamHost(): void {
           <div class="border-beam-dynamic-host" data-testid="border-beam-dynamic-host">Dynamic beam content</div>
         </cc-border-beam>
       </div>
-      <Tag v-if="!tagClosed" color="success" closable @close="tagClosed = true">Stable</Tag>
+      <cc-tag v-if="!tagClosed" color="success" closable @close="tagClosed = true">Stable</cc-tag>
     </section>
 
     <section data-testid="display-navigation">
@@ -97,10 +99,10 @@ function widenBorderBeamHost(): void {
           { title: 'Done', description: 'Finish setup' },
         ]"
       />
-      <Timeline>
-        <TimelineItem color="green">Project created</TimelineItem>
-        <TimelineItem type="warning">Review requested</TimelineItem>
-      </Timeline>
+      <cc-timeline>
+        <cc-timeline-item color="green">Project created</cc-timeline-item>
+        <cc-timeline-item type="warning">Review requested</cc-timeline-item>
+      </cc-timeline>
     </section>
 
     <section data-testid="display-actions">
@@ -118,13 +120,16 @@ function widenBorderBeamHost(): void {
     </section>
 
     <section data-testid="display-content">
-      <Card header="Release notes">
-        <CardMeta title="Version 2" description="A stable release" />
-      </Card>
-      <Descriptions title="User profile" bordered :column="2">
-        <DescriptionsItem label="Name">Grace Hopper</DescriptionsItem>
-        <DescriptionsItem label="Role">Admiral</DescriptionsItem>
-      </Descriptions>
+      <button type="button" @click="plainCard = !plainCard">Toggle card style</button>
+      <cc-config-provider :theme="{ mode: 'dark', token: { text: '#ededab' } }">
+        <cc-card header="Release notes" :unstyled="plainCard" :ui="{ body: 'release-body' }">
+          <cc-card-meta title="Version 2" description="A stable release" />
+        </cc-card>
+      </cc-config-provider>
+      <cc-descriptions title="User profile" bordered :column="2">
+        <cc-descriptions-item label="Name">Grace Hopper</cc-descriptions-item>
+        <cc-descriptions-item label="Role">Admiral</cc-descriptions-item>
+      </cc-descriptions>
       <cc-divider>More content</cc-divider>
       <CcEmpty description="Nothing to display" />
     </section>

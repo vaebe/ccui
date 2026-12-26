@@ -100,13 +100,23 @@ test('[CcCarousel] supports ArrowRight and Home keyboard navigation', async ({ p
   await expect(fixture.getByTestId('carousel-value')).toHaveText('0')
 })
 
-test('[Collapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
+test('[CcCollapse] unstyled accordion keeps visible focus and keyboard operation', async ({ page }) => {
+  const group = page.locator('.custom-group')
+  await expect(group).toHaveCSS('border-top-width', '0px')
+  const header = group.locator('.custom-header')
+  await header.focus()
+  await expect(header).toHaveCSS('outline-style', 'solid')
+  await header.press('Space')
+  await expect(group.getByRole('region', { name: 'Accordion one' })).toBeVisible()
+})
+
+test('[CcCollapse] exposes collapsed headers as accessible buttons', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await expect(fixture.getByRole('button')).toHaveCount(3)
   await expect(fixture.getByRole('button', { name: 'Collapse panel one' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Collapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
+test('[CcCollapse] keeps a keyboard-expanded item controlled and visible', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   await header.focus()
@@ -114,23 +124,26 @@ test('[Collapse] keeps a keyboard-expanded item controlled and visible', async (
   await expect(header).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CollapseItem] links each item header to its panel', async ({ page }) => {
+test('[CcCollapseItem] links each item header to its panel', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   const header = fixture.getByRole('button', { name: 'Collapse panel one' })
   const controls = await header.getAttribute('aria-controls')
   expect(controls).toBeTruthy()
   await header.click()
   await expect(fixture.locator(`#${controls}`)).toHaveAttribute('role', 'region')
-  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', 'c-collapse-header-one')
+  const id = await header.getAttribute('id')
+  expect(id).toBeTruthy()
+  await expect(fixture.locator(`#${controls}`)).toHaveAttribute('aria-labelledby', id!)
+  await expect(page.locator(`#${id}`)).toHaveCount(1)
 })
 
-test('[CollapseItem] reveals slotted item content after activation', async ({ page }) => {
+test('[CcCollapseItem] reveals slotted item content after activation', async ({ page }) => {
   const fixture = page.getByTestId('regular-collapse')
   await fixture.getByRole('button', { name: 'Collapse panel two' }).click()
   await expect(fixture.getByRole('region', { name: 'Collapse panel two' })).toContainText('Collapse content two')
 })
 
-test('[Collapse] accordion mode closes the previous item', async ({ page }) => {
+test('[CcCollapse] accordion mode closes the previous item', async ({ page }) => {
   const fixture = page.getByTestId('accordion-collapse')
   const first = fixture.getByRole('button', { name: 'Accordion one' })
   const second = fixture.getByRole('button', { name: 'Accordion two' })
@@ -141,7 +154,7 @@ test('[Collapse] accordion mode closes the previous item', async ({ page }) => {
   await expect(second).toHaveAttribute('aria-expanded', 'true')
 })
 
-test('[CollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
+test('[CcCollapseItem] disabled item ignores pointer and keyboard activation', async ({ page }) => {
   const item = page.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
   await item.click({ force: true })
@@ -150,7 +163,7 @@ test('[CollapseItem] disabled item ignores pointer and keyboard activation', asy
   await expect(item).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Collapse] external model updates replace the expanded set', async ({ page }) => {
+test('[CcCollapse] external model updates replace the expanded set', async ({ page }) => {
   const fixture = page.getByTestId('collapse-fixture')
   await fixture.getByTestId('regular-collapse').getByRole('button', { name: 'Collapse panel one' }).click()
   await fixture.getByTestId('collapse-external').click()
@@ -430,13 +443,13 @@ test('[CcTableSummary] remains stable when the body is sorted', async ({ page })
   await expect(fixture.getByTestId('table-summary-row')).toContainText('Total age60')
 })
 
-test('[Tree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
+test('[CcTree] exposes tree and collapsed root treeitem semantics', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await expect(fixture.getByRole('tree')).toBeVisible()
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Tree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
+test('[CcTree] expands by keyboard and synchronizes selected child state', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('ArrowRight')
@@ -446,7 +459,7 @@ test('[Tree] expands by keyboard and synchronizes selected child state', async (
   await expect(page.getByTestId('tree-selection')).toHaveText('child-one')
 })
 
-test('[Tree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
+test('[CcTree] assigns correct hierarchy levels to roots and children', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await expect(root).toHaveAttribute('aria-level', '1')
@@ -455,21 +468,21 @@ test('[Tree] assigns correct hierarchy levels to roots and children', async ({ p
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toHaveAttribute('aria-level', '2')
 })
 
-test('[Tree] omits expansion state from leaf nodes', async ({ page }) => {
+test('[CcTree] omits expansion state from leaf nodes', async ({ page }) => {
   await expect(page.getByTestId('basic-tree').getByRole('treeitem', { name: 'Tree Leaf' })).not.toHaveAttribute(
     'aria-expanded',
     /.+/,
   )
 })
 
-test('[Tree] moves focus to the last visible node with End', async ({ page }) => {
+test('[CcTree] moves focus to the last visible node with End', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
   await expect(fixture.getByRole('treeitem', { name: 'Tree Leaf' })).toBeFocused()
 })
 
-test('[Tree] returns focus to the first node with Home', async ({ page }) => {
+test('[CcTree] returns focus to the first node with Home', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   await fixture.getByRole('tree').focus()
   await page.keyboard.press('End')
@@ -477,7 +490,7 @@ test('[Tree] returns focus to the first node with Home', async ({ page }) => {
   await expect(fixture.getByRole('treeitem', { name: 'Tree Root' })).toBeFocused()
 })
 
-test('[Tree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
+test('[CcTree] moves into the first child when ArrowRight is pressed twice', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -486,7 +499,7 @@ test('[Tree] moves into the first child when ArrowRight is pressed twice', async
   await expect(fixture.getByRole('treeitem', { name: 'Tree Child One' })).toBeFocused()
 })
 
-test('[Tree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
+test('[CcTree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
   const fixture = page.getByTestId('basic-tree')
   const root = fixture.getByRole('treeitem', { name: 'Tree Root' })
   await root.focus()
@@ -496,7 +509,7 @@ test('[Tree] collapses an expanded parent with ArrowLeft', async ({ page }) => {
   await expect(root).toHaveAttribute('aria-expanded', 'false')
 })
 
-test('[Tree] checkable mode updates checked state and controlled keys', async ({ page }) => {
+test('[CcTree] checkable mode updates checked state and controlled keys', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check One' })
   await item.getByRole('checkbox').click()
@@ -504,7 +517,7 @@ test('[Tree] checkable mode updates checked state and controlled keys', async ({
   await expect(page.getByTestId('advanced-tree-checked')).toContainText('check-one')
 })
 
-test('[Tree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
+test('[CcTree] disabled nodes ignore selection and checkbox operations', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const item = fixture.getByRole('treeitem', { name: 'Check Disabled' })
   await expect(item).toHaveAttribute('aria-disabled', 'true')
@@ -514,7 +527,7 @@ test('[Tree] disabled nodes ignore selection and checkbox operations', async ({ 
   await expect(item.getByRole('checkbox')).toHaveAttribute('aria-checked', 'false')
 })
 
-test('[Tree] lazy nodes load children on first expansion only', async ({ page }) => {
+test('[CcTree] lazy nodes load children on first expansion only', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   const lazy = fixture.getByRole('treeitem', { name: 'Lazy Root' })
   await lazy.locator('.ccui-tree__content').click()
@@ -525,7 +538,7 @@ test('[Tree] lazy nodes load children on first expansion only', async ({ page })
   await expect(page.getByTestId('tree-load-count')).toHaveText('1')
 })
 
-test('[Tree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
+test('[CcTree] filter predicate retains matching nodes and their ancestors', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-filter').click()
   await expect(fixture.getByRole('treeitem', { name: 'Advanced Root' })).toBeVisible()
@@ -533,7 +546,7 @@ test('[Tree] filter predicate retains matching nodes and their ancestors', async
   await expect(fixture.getByRole('treeitem', { name: 'Check One' })).toHaveCount(0)
 })
 
-test('[Tree] external controlled updates synchronize selection and checks', async ({ page }) => {
+test('[CcTree] external controlled updates synchronize selection and checks', async ({ page }) => {
   const fixture = page.getByTestId('advanced-tree')
   await page.getByTestId('tree-external-update').click()
   const selected = fixture.getByRole('treeitem', { name: 'Filter Match' })

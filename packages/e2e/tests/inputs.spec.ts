@@ -805,7 +805,7 @@ test('[CcTimeRangePicker] disables both endpoint inputs', async ({ page }) => {
   await expect(disabled.nth(1)).toBeDisabled()
 })
 
-test('[Transfer] exposes listbox semantics for its populated side', async ({ page }) => {
+test('[CcTransfer] exposes listbox semantics for its populated side', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   await expect(transfer.getByRole('listbox')).toHaveCount(1)
@@ -813,7 +813,7 @@ test('[Transfer] exposes listbox semantics for its populated side', async ({ pag
   await expect(transfer.getByRole('option', { name: 'Apple' })).toHaveAttribute('aria-selected', 'false')
 })
 
-test('[Transfer] selects and moves an item right', async ({ page }) => {
+test('[CcTransfer] selects and moves an item right', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   await transfer.getByRole('option', { name: 'Apple' }).click()
@@ -821,7 +821,7 @@ test('[Transfer] selects and moves an item right', async ({ page }) => {
   await expect(fixture.getByTestId('transfer-value')).toHaveText('["apple"]')
 })
 
-test('[Transfer] moves a chosen item back left', async ({ page }) => {
+test('[CcTransfer] moves a chosen item back left', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   await fixture.getByTestId('transfer-prepare-left').click()
@@ -830,7 +830,7 @@ test('[Transfer] moves a chosen item back left', async ({ page }) => {
   await expect(fixture.getByTestId('transfer-value')).toHaveText('[]')
 })
 
-test('[Transfer] follows an external target update', async ({ page }) => {
+test('[CcTransfer] follows an external target update', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   await fixture.getByTestId('transfer-external').click()
   await expect(fixture.getByTestId('transfer-value')).toHaveText('["banana"]')
@@ -839,14 +839,14 @@ test('[Transfer] follows an external target update', async ({ page }) => {
   await expect(columns.nth(0).getByRole('option', { name: 'Banana' })).toHaveCount(0)
 })
 
-test('[Transfer] prevents selecting a disabled item', async ({ page }) => {
+test('[CcTransfer] prevents selecting a disabled item', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const cherry = fixture.locator('.ccui-transfer').first().getByRole('option', { name: 'Cherry' })
   await expect(cherry).toHaveAttribute('aria-disabled', 'true')
   await expect(cherry).toHaveAttribute('aria-selected', 'false')
 })
 
-test('[Transfer] filters the available list with search', async ({ page }) => {
+test('[CcTransfer] filters the available list with search', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   const left = transfer.locator('.ccui-transfer__column').first()
@@ -856,7 +856,7 @@ test('[Transfer] filters the available list with search', async ({ page }) => {
   await expect(left.getByRole('option', { name: 'Apple' })).toHaveCount(0)
 })
 
-test('[Transfer] selects every enabled available item from the header', async ({ page }) => {
+test('[CcTransfer] selects every enabled available item from the header', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   await transfer.locator('.ccui-transfer__header-checkbox').first().check()
@@ -866,7 +866,7 @@ test('[Transfer] selects every enabled available item from the header', async ({
   await expect(transfer.getByRole('option', { name: 'Cherry' })).toHaveAttribute('aria-selected', 'false')
 })
 
-test('[Transfer] preserves lists models and events while disabled', async ({ page }) => {
+test('[CcTransfer] preserves lists models and events while disabled', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.getByTestId('disabled-transfer').locator('.ccui-transfer')
   const columns = transfer.locator('.ccui-transfer__column')
@@ -883,42 +883,42 @@ test('[Transfer] preserves lists models and events while disabled', async ({ pag
   await expect(columns.nth(1).getByRole('option', { name: 'Locked item' })).toHaveCount(0)
 })
 
-test('[TreeSelect] displays a controlled tree label', async ({ page }) => {
+test('[CcTreeSelect] displays a controlled tree label', async ({ page }) => {
   await expect(page.getByTestId('tree-select-fixture').locator('input').first()).toHaveValue('Leaf A')
 })
 
-test('[TreeSelect] opens an accessible tree popup', async ({ page }) => {
+test('[CcTreeSelect] opens an accessible tree popup', async ({ page }) => {
   const input = page.getByTestId('tree-select-fixture').locator('input').first()
   await input.click()
   await expect(input).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByTestId('tree-select-fixture').getByRole('tree')).toBeVisible()
 })
 
-test('[TreeSelect] selects another tree node', async ({ page }) => {
+test('[CcTreeSelect] selects another tree node', async ({ page }) => {
   const fixture = page.getByTestId('tree-select-fixture')
   await fixture.locator('input').first().click()
   await fixture.getByText('Leaf B', { exact: true }).click()
   await expect(fixture.getByTestId('tree-value')).toHaveText('leaf-b')
 })
 
-test('[TreeSelect] clears a selected node', async ({ page }) => {
+test('[CcTreeSelect] clears a selected node', async ({ page }) => {
   const fixture = page.getByTestId('tree-select-fixture')
   await fixture.locator('.ccui-tree-select').first().hover()
   await fixture.locator('.ccui-tree-select__clear').first().click()
   await expect(fixture.getByTestId('tree-value')).toHaveText('empty')
 })
 
-test('[TreeSelect] follows an external controlled update', async ({ page }) => {
+test('[CcTreeSelect] follows an external controlled update', async ({ page }) => {
   const fixture = page.getByTestId('tree-select-fixture')
   await fixture.getByTestId('tree-external').click()
   await expect(fixture.locator('input').first()).toHaveValue('Leaf B')
 })
 
-test('[TreeSelect] exposes disabled control semantics', async ({ page }) => {
+test('[CcTreeSelect] exposes disabled control semantics', async ({ page }) => {
   await expect(page.getByPlaceholder('Disabled tree')).toBeDisabled()
 })
 
-test('[TreeSelect] prevents selecting a disabled node', async ({ page }) => {
+test('[CcTreeSelect] prevents selecting a disabled node', async ({ page }) => {
   const fixture = page.getByTestId('tree-select-fixture')
   await fixture.locator('input').first().click()
   const disabledNode = fixture.getByRole('treeitem').filter({ hasText: 'Leaf Disabled' })
@@ -1044,14 +1044,14 @@ test('[CcTimeRangePicker] shrinks to the available width in a narrow form column
   expect(geometry.width).toBeLessThan(320)
 })
 
-test('[Transfer] disables move operations until an item is selected', async ({ page }) => {
+test('[CcTransfer] disables move operations until an item is selected', async ({ page }) => {
   const fixture = page.getByTestId('transfer-fixture')
   const transfer = fixture.locator('.ccui-transfer').first()
   await expect(transfer.locator('.ccui-transfer__operation--right')).toBeDisabled()
   await expect(transfer.locator('.ccui-transfer__operation--left')).toBeDisabled()
 })
 
-test('[Transfer] stacks its columns within the available narrow width', async ({ page }) => {
+test('[CcTransfer] stacks its columns within the available narrow width', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
 

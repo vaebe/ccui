@@ -16,7 +16,7 @@ function normalize(val: CollapseProps['modelValue'], accordion: boolean): (strin
 }
 
 export default defineComponent({
-  name: 'CCollapse',
+  name: 'CcCollapse',
   props: collapseProps,
   emits: ['update:modelValue', 'change'],
   setup(props: CollapseProps, { attrs, emit, slots }) {
@@ -69,6 +69,11 @@ export default defineComponent({
     }))
 
     // Keep caller-supplied semantics on the public root while merging the namespace class.
-    return () => h('div', { ...attrs, class: [cls.value, attrs.class] }, slots.default?.())
+    return () =>
+      h(
+        'div',
+        { ...attrs, class: [cls.value, attrs.class, props.ui?.root], 'data-unstyled': props.unstyled || undefined },
+        slots.default?.(),
+      )
   },
 })

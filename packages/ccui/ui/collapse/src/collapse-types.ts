@@ -1,9 +1,11 @@
 import type { ExtractPropTypes, InjectionKey, PropType, Ref } from 'vue'
+import { uiProps } from '../../shared/ui'
 
 export type CollapseModelValue = string | number | (string | number)[]
 export type CollapseExpandIconPosition = 'start' | 'end'
 
 export const collapseProps = {
+  ...uiProps(),
   modelValue: {
     type: [String, Number, Array] as PropType<CollapseModelValue>,
     default: () => [],
@@ -29,6 +31,7 @@ export const collapseProps = {
 export type CollapseProps = ExtractPropTypes<typeof collapseProps>
 
 export const collapseItemProps = {
+  ...uiProps<'header' | 'title' | 'arrow' | 'wrapper' | 'content'>(),
   name: {
     type: [String, Number] as PropType<string | number>,
     required: true,

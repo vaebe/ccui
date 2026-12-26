@@ -5,7 +5,7 @@ import { badgeRibbonProps, isRibbonPresetColor } from './badge-ribbon-types'
 import './badge-ribbon.scss'
 
 export default defineComponent({
-  name: 'CBadgeRibbon',
+  name: 'CcBadgeRibbon',
   props: badgeRibbonProps,
   setup(props: BadgeRibbonProps, { slots }) {
     const ns = useNamespace('badge-ribbon')
@@ -20,18 +20,18 @@ export default defineComponent({
     }))
 
     return () =>
-      h('div', { class: ns.e('wrapper') }, [
+      h('div', { 'data-unstyled': props.unstyled || undefined, class: [ns.e('wrapper'), props.ui?.root] }, [
         slots.default?.(),
         h(
           'div',
           {
-            class: ribbonCls.value,
+            class: [ribbonCls.value, props.ui?.ribbon],
             style: customColor.value ? { backgroundColor: customColor.value } : undefined,
           },
           [
-            h('span', { class: ns.e('text') }, slots.text ? slots.text() : props.text),
+            h('span', { class: [ns.e('text'), props.ui?.text] }, slots.text ? slots.text() : props.text),
             h('div', {
-              class: ns.e('corner'),
+              class: [ns.e('corner'), props.ui?.corner],
               style: customColor.value ? { color: customColor.value } : undefined,
             }),
           ],

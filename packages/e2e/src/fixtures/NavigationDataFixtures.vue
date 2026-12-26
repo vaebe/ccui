@@ -8,7 +8,7 @@ import { CcAnchor } from '@ccui/anchor'
 import { Button } from '@ccui/button'
 import { CcCalendar } from '@ccui/calendar'
 import { CcCarousel } from '@ccui/carousel'
-import { Collapse, CollapseItem } from '@ccui/collapse'
+import { CcCollapse, CcCollapseItem } from '@ccui/collapse'
 import { CcBackTop, CcFloatButton } from '@ccui/float-button'
 import { CcConfigProvider } from '@ccui/config-provider'
 import { CcImage } from '@ccui/image'
@@ -20,7 +20,7 @@ import { CcTable } from '@ccui/table'
 import { CcTableColumn } from '@ccui/table-column'
 import { CcTableColumnGroup } from '@ccui/table-column-group'
 import { CcTableSummary } from '@ccui/table-summary'
-import { Tree } from '@ccui/tree'
+import { CcTree } from '@ccui/tree'
 
 const anchorItems = [
   { href: '#e2e-anchor-a', title: 'Anchor section A' },
@@ -184,20 +184,22 @@ function updateAdvancedTreeExternally() {
     <section class="fixture" data-testid="collapse-fixture">
       <h2>Collapse</h2>
       <div data-testid="regular-collapse">
-        <Collapse v-model="collapseValue">
-          <CollapseItem name="one" title="Collapse panel one">Collapse content one</CollapseItem>
-          <CollapseItem name="two" title="Collapse panel two">Collapse content two</CollapseItem>
-          <CollapseItem name="disabled" title="Collapse disabled" disabled>Disabled content</CollapseItem>
-        </Collapse>
+        <cc-collapse v-model="collapseValue">
+          <cc-collapse-item name="one" title="Collapse panel one">Collapse content one</cc-collapse-item>
+          <cc-collapse-item name="two" title="Collapse panel two">Collapse content two</cc-collapse-item>
+          <cc-collapse-item name="disabled" title="Collapse disabled" disabled>Disabled content</cc-collapse-item>
+        </cc-collapse>
       </div>
       <Button data-testid="collapse-external" native-type="button" @click="collapseValue = ['two']"
         >Open panel two</Button
       >
       <div data-testid="accordion-collapse">
-        <Collapse v-model="accordionValue" accordion>
-          <CollapseItem name="one" title="Accordion one">Accordion content one</CollapseItem>
-          <CollapseItem name="two" title="Accordion two">Accordion content two</CollapseItem>
-        </Collapse>
+        <cc-collapse v-model="accordionValue" accordion unstyled :ui="{ root: 'custom-group' }">
+          <cc-collapse-item name="one" title="Accordion one" :ui="{ header: 'custom-header' }"
+            >Accordion content one</cc-collapse-item
+          >
+          <cc-collapse-item name="two" title="Accordion two">Accordion content two</cc-collapse-item>
+        </cc-collapse>
       </div>
     </section>
 
@@ -281,9 +283,9 @@ function updateAdvancedTreeExternally() {
     </section>
 
     <section class="fixture" data-testid="tree-fixture">
-      <h2>Tree</h2>
+      <h2>CcTree</h2>
       <div data-testid="basic-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="treeSelectedKeys"
           v-model:expanded-keys="treeExpandedKeys"
           :data="treeData"
@@ -292,7 +294,7 @@ function updateAdvancedTreeExternally() {
       </div>
       <output data-testid="tree-selection">{{ treeSelectedKeys.join(',') }}</output>
       <div data-testid="advanced-tree">
-        <Tree
+        <CcTree
           v-model:selected-keys="advancedSelectedKeys"
           v-model:checked-keys="advancedCheckedKeys"
           v-model:expanded-keys="advancedExpandedKeys"

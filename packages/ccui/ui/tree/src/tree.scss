@@ -1,8 +1,10 @@
-@use '../../style-var/index.scss' as *;
+@use '../../shared/styles/control';
 
-.#{$cls-prefix}-tree {
-  color: $ccui-text;
-  font-size: $ccui-font-size;
+.ccui-tree {
+  &:where(:not([data-unstyled])) {
+    color: var(--ccui-text);
+    font-size: var(--ccui-font);
+  }
 
   &__node {
     position: relative;
@@ -11,26 +13,16 @@
     align-items: center;
     gap: 4px;
     padding: 2px 4px;
-    border-radius: $ccui-border-radius;
     cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  &__node:hover {
-    background: $ccui-color-fill-tertiary;
-  }
-
-  &__node--selected {
-    background: $ccui-color-primary-bg;
-    color: $ccui-primary;
   }
 
   &__node--focused {
-    box-shadow: inset 0 0 0 2px color-mix(in srgb, $ccui-color-primary 45%, transparent);
+    outline: 1px solid var(--ccui-focus);
+    outline-offset: -1px;
   }
 
   &__node:focus-visible {
-    outline: 2px solid $ccui-primary;
+    outline: 2px solid var(--ccui-focus);
     outline-offset: -2px;
   }
 
@@ -43,12 +35,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background: $ccui-color-border-secondary;
     pointer-events: none;
-  }
-
-  &__node--hover-expand {
-    background: color-mix(in srgb, $ccui-color-primary 6%, transparent);
   }
 
   &__switcher-error {
@@ -57,27 +44,16 @@
     height: 16px;
     align-items: center;
     justify-content: center;
-    border-radius: 50%;
-    background: $ccui-color-error-bg;
-    color: $ccui-color-error;
     cursor: pointer;
-    font-weight: 700;
-    font-size: 12px;
     line-height: 1;
   }
 
   &__node--disabled {
-    color: $ccui-color-text-disabled;
     cursor: not-allowed;
   }
 
   &__node--block {
     width: 100%;
-  }
-
-  &__node--drop-inside {
-    background: $ccui-color-primary-bg;
-    box-shadow: inset 0 0 0 1px $ccui-primary;
   }
 
   &__node--drop-before::before,
@@ -86,7 +62,6 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background: $ccui-primary;
     content: '';
   }
 
@@ -105,7 +80,6 @@
     align-items: center;
     justify-content: center;
     flex: none;
-    color: $ccui-color-text-tertiary;
   }
 
   &__switcher {
@@ -113,7 +87,6 @@
     align-items: center;
     justify-content: center;
     line-height: 0;
-    transition: transform 0.2s ease;
   }
 
   &__switcher--open {
@@ -132,8 +105,7 @@
     height: 14px;
     text-align: center;
     line-height: 14px;
-    font-size: 14px;
-    animation: ccui-tree-spin 1s linear infinite;
+    @include control.spin;
   }
 
   &__checkbox {
@@ -143,32 +115,10 @@
     align-items: center;
     justify-content: center;
     flex: none;
-    border: 1px solid $ccui-color-border;
-    border-radius: 2px;
-    background: $ccui-color-bg-container;
-    color: transparent;
-    font-size: 12px;
     line-height: 1;
-    transition:
-      background-color 0.2s,
-      border-color 0.2s;
-  }
-
-  &__checkbox--checked {
-    background: $ccui-primary;
-    border-color: $ccui-primary;
-    color: #fff;
-  }
-
-  &__checkbox--indeterminate {
-    border-color: $ccui-primary;
-    color: $ccui-primary;
   }
 
   &__checkbox--disabled {
-    background: $ccui-disabled-bg;
-    border-color: $ccui-color-border;
-    color: $ccui-color-text-disabled;
     cursor: not-allowed;
   }
 
@@ -184,7 +134,6 @@
   &__icon {
     display: inline-flex;
     flex: none;
-    color: $ccui-color-text-secondary;
   }
 
   &__title {
@@ -193,28 +142,85 @@
     white-space: nowrap;
   }
 
-  &__highlight {
-    background: $ccui-color-warning-bg;
-    color: $ccui-color-warning;
-  }
-
   &__empty {
     padding: 16px;
-    color: $ccui-color-text-tertiary;
     text-align: center;
   }
 
   &--draggable &__node {
     cursor: grab;
   }
-}
-
-@keyframes ccui-tree-spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
+  &:where(:not([data-unstyled])) {
+    .ccui-tree__node {
+      border-radius: var(--ccui-radius-small);
+    }
+    .ccui-tree__node:hover {
+      background: var(--ccui-hover);
+    }
+    .ccui-tree__node--selected {
+      background: var(--ccui-selected);
+      color: var(--ccui-primary);
+    }
+    .ccui-tree__guide {
+      background: var(--ccui-border);
+    }
+    .ccui-tree__node--hover-expand {
+      background: color-mix(in srgb, var(--ccui-primary) 6%, transparent);
+    }
+    .ccui-tree__switcher-error {
+      border-radius: 50%;
+      background: var(--ccui-disabled);
+      color: var(--ccui-error);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .ccui-tree__node--disabled {
+      color: var(--ccui-text-disabled);
+    }
+    .ccui-tree__node--drop-inside {
+      background: var(--ccui-selected);
+      box-shadow: inset 0 0 0 1px var(--ccui-primary);
+    }
+    .ccui-tree__node--drop-before::before,
+    .ccui-tree__node--drop-after::after {
+      background: var(--ccui-primary);
+    }
+    .ccui-tree__switcher-wrap {
+      color: var(--ccui-text-muted);
+    }
+    .ccui-tree__switcher-loading {
+      font-size: 14px;
+    }
+    .ccui-tree__checkbox {
+      border: 1px solid var(--ccui-border);
+      border-radius: 4px;
+      background: var(--ccui-input);
+      color: transparent;
+      font-size: 12px;
+    }
+    .ccui-tree__checkbox--checked {
+      background: var(--ccui-primary);
+      border-color: var(--ccui-primary);
+      color: var(--ccui-on-primary);
+    }
+    .ccui-tree__checkbox--indeterminate {
+      border-color: var(--ccui-primary);
+      color: var(--ccui-primary);
+    }
+    .ccui-tree__checkbox--disabled {
+      background: var(--ccui-disabled);
+      border-color: var(--ccui-border);
+      color: var(--ccui-text-disabled);
+    }
+    .ccui-tree__icon {
+      color: var(--ccui-text-muted);
+    }
+    .ccui-tree__highlight {
+      background: var(--ccui-selected);
+      color: var(--ccui-primary);
+    }
+    .ccui-tree__empty {
+      color: var(--ccui-text-muted);
+    }
   }
 }
